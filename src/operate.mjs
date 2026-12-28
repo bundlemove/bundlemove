@@ -1,0 +1,191 @@
+// The organiser's side: bundle briefs, ask movers, compare quotes, make offers.
+// Whoever runs the hub does this, and so can anyone organising their own van.
+import { AppError, isDate, localDay } from './core.mjs';
+import { all, one, run, now, log, tx } from './db.mjs';
+import { findBundles, planBundle, split } from './match.mjs';
+import { km, regionOf, isGermanArea } from './geo.mjs';
+import { settings } from './settings.mjs';
+import { quoteRequest, confirmation } from './messages.mjs';
+
+const parse = (r) => (r ? { ...r, data: JSON.parse(r.data), offer: r.offer ? JSON.parse(r.offer) : null } : null);
+export const brief = (id) => parse(one('SELECT * FROM briefs WHERE id=?', id));
+export const briefs = () => all('SELECT * FROM briefs ORDER BY created DESC').map((r) => ({ id: r.id, source: r.source, status: r.status, created: r.created, ...JSON.parse(r.data), offer: r.offer ? JSON.parse(r.offer) : null }));
+const openBriefs = () => briefs().filter((b) => b.status === 'open' && b.date_to >= localDay());
+
+export function suggestions() { return findBundles(openBriefs(), settings().van_m3); }
+
+export function createBundle(ids) {
+  const uniq = [...new Set(Array.isArray(ids) ? ids : [])];
+  const members = uniq.map((id) => briefs().find((b) => b.id === id && b.status === 'open'));
+  if (!members.length || members.some((b) => !b)) throw new AppError('brief_taken', 409);
+  const plan = planBundle(members, settings().van_m3);
+  if (!plan) throw new AppError('cannot_share');
+  return tx(() => {
+    const { lastInsertRowid } = run('INSERT INTO bundles (status,data,created) VALUES (?,?,?)', 'planned', JSON.stringify(plan), now());
+    for (const id of uniq) run("UPDATE briefs SET status='bundled' WHERE id=?", id);
+    log('you', 'bundle_created', lastInsertRowid);
+    return Number(lastInsertRowid);
+  });
+}
+
+const row = (id) => { const b = one('SELECT * FROM bundles WHERE id=?', id); if (!b) throw new AppError('not_found', 404); return { ...b, data: JSON.parse(b.data) }; };
+export function bundle(id) {
+  const b = row(id);
+  const members = b.data.members.map((m) => brief(m)).filter(Boolean).map((m) => ({ ...m.data, status: m.status, offer: m.offer, source: m.source }));
+  const quotes = all('SELECT q.*, m.name, m.licensed, m.insured AS mover_insured FROM quotes q JOIN movers m ON m.id=q.mover_id WHERE bundle_id=? ORDER BY cents', id)
+    .map((q) => ({ ...q, shares: split(q.cents, members) }));
+  return { id: b.id, status: b.status, quote_id: b.quote_id, created: b.created, ...b.data, members, quotes,
+    messages: all('SELECT id,mover_id,kind,status FROM messages WHERE bundle_id=?', id), movers: nearbyMovers(b.data) };
+}
+export const bundles = () => all('SELECT * FROM bundles ORDER BY created DESC').map((b) => ({ id: b.id, status: b.status, created: b.created, ...JSON.parse(b.data) }));
+
+export function dissolve(id) {
+  const b = row(id);
+  if (['confirmed', 'done'].includes(b.status)) throw new AppError('already_confirmed', 409);
+  tx(() => { for (const m of b.data.members) run("UPDATE briefs SET status='open', offer=NULL WHERE id=?", m); run('DELETE FROM bundles WHERE id=?', id); log('you', 'bundle_dissolved', id); });
+}
+
+// ---- movers
+const clip = (v, n) => String(v ?? '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, n);
+export function cleanMover(m) {
+  const name = clip(m.name, 120), area = clip(m.area, 5);
+  if (!name || !isGermanArea(area)) throw new AppError('bad_mover');
+  const email = clip(m.email, 200);
+  if (email && !/^[^\s@,;?&<>"]+@[^\s@,;?&<>"]+\.[^\s@,;?&<>"]+$/.test(email)) throw new AppError('bad_email');
+  const website = /^https?:\/\/\S+$/i.test(m.website || '') ? clip(m.website, 300) : '';
+  return { name, area, city: clip(m.city, 80) || regionOf(area).name, email, phone: clip(m.phone, 60), website, capacity: Number(m.capacity) > 0 ? Math.min(200, Number(m.capacity)) : null, licensed: m.licensed ? 1 : 0, insured: m.insured ? 1 : 0, no_contact: m.no_contact ? 1 : 0 };
+}
+export const movers = () => all('SELECT * FROM movers ORDER BY name COLLATE NOCASE');
+export function saveMover(input, id) {
+  const m = cleanMover(input), v = [m.name, m.area, m.city, m.email, m.phone, m.website, m.capacity, m.licensed, m.insured, m.no_contact];
+  if (id) { run('UPDATE movers SET name=?,area=?,city=?,email=?,phone=?,website=?,capacity=?,licensed=?,insured=?,no_contact=? WHERE id=?', ...v, id); return id; }
+  return Number(run('INSERT INTO movers (name,area,city,email,phone,website,capacity,licensed,insured,no_contact,source,source_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', ...v, input.source === 'osm' ? 'osm' : 'manual', input.source_id || null).lastInsertRowid);
+}
+export const removeMover = (id) => run('DELETE FROM movers WHERE id=?', id);
+
+function nearbyMovers(b) {
+  const points = b.stops.map((s) => s.area);
+  return movers().filter((m) => !m.no_contact && (!m.capacity || m.capacity >= b.peak))
+    .map((m) => ({ ...m, km: Math.round(Math.min(...points.map((p) => km(m.area, p)))) }))
+    .filter((m) => m.km <= 120).sort((a, b2) => (b2.licensed + b2.insured) - (a.licensed + a.insured) || a.km - b2.km).slice(0, 30);
+}
+
+/** Moving companies near a postal region, from OpenStreetMap. Free, no key. */
+export async function searchMovers(area, fetcher = fetch) {
+  const r = regionOf(area);
+  if (!r) throw new AppError('bad_area');
+  const q = `[out:json][timeout:25];(nwr["office"="moving_company"](around:35000,${r.lat},${r.lon});nwr["shop"="moving_company"](around:35000,${r.lat},${r.lon}););out tags 200;`;
+  let data;
+  try {
+    const res = await fetcher('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'user-agent': 'bundlemove/0.1', 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ data: q }), signal: AbortSignal.timeout(40000) });
+    if (!res.ok) throw 0;
+    data = await res.json();
+  } catch { throw new AppError('osm_unreachable', 502); }
+  let added = 0;
+  for (const e of data.elements || []) {
+    const t = e.tags || {}, id = `osm:${e.type}/${e.id}`;
+    if (!t.name || one('SELECT 1 x FROM movers WHERE source_id=?', id)) continue;
+    const plz = /^\d{5}$/.test(t['addr:postcode'] || '') && isGermanArea(t['addr:postcode']) ? t['addr:postcode'] : String(area).slice(0, 2);
+    const first = (v) => String(v || '').split(';')[0].trim();
+    const m = { name: t.name, area: plz, city: t['addr:city'], phone: first(t.phone || t['contact:phone']), email: first(t.email || t['contact:email']), website: first(t.website || t['contact:website']), source: 'osm', source_id: id };
+    try { saveMover(m); added++; } catch { try { saveMover({ ...m, email: '' }); added++; } catch { /* unusable entry */ } }
+  }
+  log('you', 'movers_found', added);
+  return { found: (data.elements || []).length, added };
+}
+
+// ---- asking, quotes, offers
+export function askMovers(id, moverIds) {
+  const b = bundle(id);
+  if (!['planned', 'asking'].includes(b.status)) throw new AppError('wrong_step', 409);
+  let written = 0;
+  tx(() => {
+    for (const mid of new Set(moverIds || [])) {
+      const m = one('SELECT * FROM movers WHERE id=? AND no_contact=0', mid);
+      if (!m || b.messages.some((x) => x.mover_id === m.id && x.kind === 'request' && x.status !== 'rejected')) continue;
+      const { subject, body } = quoteRequest(b, 'de');
+      run('INSERT INTO messages (bundle_id,mover_id,kind,language,subject,body,status,created) VALUES (?,?,?,?,?,?,?,?)', id, m.id, 'request', 'de', subject, body, 'draft', now());
+      written++;
+    }
+    if (written) { run("UPDATE bundles SET status='asking' WHERE id=?", id); log('you', 'requests_written', id); }
+  });
+  return written;
+}
+export const messages = () => all('SELECT x.*, m.name AS mover, m.email, m.phone, m.website FROM messages x JOIN movers m ON m.id=x.mover_id ORDER BY x.id DESC');
+const STEPS = { draft: ['approved', 'rejected'], approved: ['sent', 'draft', 'rejected'], sent: [], rejected: [] };
+export function moveMessage(id, { status, subject, body }) {
+  const m = one('SELECT * FROM messages WHERE id=?', id);
+  if (!m) throw new AppError('not_found', 404);
+  if (subject !== undefined || body !== undefined) {
+    if (m.status !== 'draft') throw new AppError('wrong_step', 409);
+    run('UPDATE messages SET subject=?, body=? WHERE id=?', clip(subject ?? m.subject, 200), String(body ?? m.body).slice(0, 5000), id);
+  }
+  if (status) {
+    if (!STEPS[m.status].includes(status)) throw new AppError('wrong_step', 409);
+    run('UPDATE messages SET status=? WHERE id=?', status, id);
+    log('you', `message_${status}`, m.bundle_id);
+  }
+}
+
+export function addQuote(id, { mover_id, euros, day, insured, note }) {
+  const b = row(id), cents = Math.round(Number(euros) * 100);
+  if (!['planned', 'asking'].includes(b.status)) throw new AppError('wrong_step', 409);
+  if (!one('SELECT 1 x FROM movers WHERE id=?', mover_id) || !(cents > 0 && cents < 1e8)) throw new AppError('bad_quote');
+  if (!isDate(day) || day < b.data.date_from || day > b.data.date_to) throw new AppError('quote_day');
+  run('INSERT INTO quotes (bundle_id,mover_id,cents,day,insured,note,created) VALUES (?,?,?,?,?,?,?)', id, mover_id, cents, day, insured ? 1 : 0, clip(note, 300), now());
+  if (b.status === 'planned') run("UPDATE bundles SET status='asking' WHERE id=?", id);
+  log('you', 'quote_added', id);
+}
+
+/** Offers every load its share of one quote. Nobody is committed until they accept. */
+export function chooseQuote(quoteId) {
+  const q = one('SELECT * FROM quotes WHERE id=?', quoteId);
+  if (!q) throw new AppError('not_found', 404);
+  const b = bundle(q.bundle_id);
+  if (b.status !== 'asking') throw new AppError('wrong_step', 409);
+  const m = one('SELECT * FROM movers WHERE id=?', q.mover_id), shares = split(q.cents, b.members);
+  tx(() => {
+    for (const x of b.members) run("UPDATE briefs SET status='offered', offer=? WHERE id=?", JSON.stringify({ cents: shares[x.id], day: q.day, mover: m.name, city: m.city, insured: !!q.insured, licensed: !!m.licensed, loads: b.members.length, note: q.note || '', contact: { email: m.email || '', phone: m.phone || '', website: m.website || '' } }), x.id);
+    run("UPDATE bundles SET status='offered', quote_id=? WHERE id=?", q.id, b.id);
+    log('you', 'offers_made', b.id);
+  });
+}
+
+/** One load says yes or no. All yes confirms the van; one no reopens the bundle. */
+export function answerOffer(id, accept) {
+  const b = brief(id);
+  if (!b || b.status !== 'offered') throw new AppError('no_offer', 409);
+  const found = bundles().find((x) => x.status === 'offered' && x.members.includes(id));
+  if (!found) throw new AppError('no_offer', 409);
+  tx(() => {
+    log('mover', accept ? 'offer_accepted' : 'offer_declined', id);
+    if (!accept) {
+      for (const m of found.members) run("UPDATE briefs SET status='open', offer=NULL WHERE id=?", m);
+      run("UPDATE bundles SET status='declined' WHERE id=?", found.id);
+      return;
+    }
+    run("UPDATE briefs SET status='accepted' WHERE id=?", id);
+    if (found.members.every((m) => one('SELECT status FROM briefs WHERE id=?', m).status === 'accepted')) {
+      for (const m of found.members) run("UPDATE briefs SET status='confirmed' WHERE id=?", m);
+      run("UPDATE bundles SET status='confirmed' WHERE id=?", found.id);
+      const full = bundle(found.id), q = full.quotes.find((x) => x.id === full.quote_id);
+      const { subject, body } = confirmation(full, q, 'de');
+      run('INSERT INTO messages (bundle_id,mover_id,kind,language,subject,body,status,created) VALUES (?,?,?,?,?,?,?,?)', found.id, q.mover_id, 'confirm', 'de', subject, body, 'draft', now());
+      log('bundlemove', 'bundle_confirmed', found.id);
+    }
+  });
+}
+export function finish(id) {
+  const b = row(id);
+  if (b.status !== 'confirmed') throw new AppError('wrong_step', 409);
+  tx(() => { run("UPDATE bundles SET status='done' WHERE id=?", id); for (const m of b.data.members) run("UPDATE briefs SET status='done' WHERE id=?", m); log('you', 'bundle_done', id); });
+}
+
+/** Quotes and requests go with their bundle (see the foreign keys in db.mjs). */
+export const eraseBundle = (id) => run('DELETE FROM bundles WHERE id=?', id);
+/** Data nobody needs any more goes 30 days after its last possible day. Runs at the start and once a day. */
+export function purge(today = localDay()) {
+  const gone = (x) => (Date.parse(today) - Date.parse(x.date_to)) / 864e5 > 30, old = briefs().filter(gone);
+  tx(() => { for (const b of bundles().filter(gone)) eraseBundle(b.id); for (const b of old) run('DELETE FROM briefs WHERE id=?', b.id); });
+  return old.length;
+}

@@ -1,0 +1,334 @@
+import { t, setLang, getLang, TEXT } from './i18n.js';
+
+// ---- basics
+const $ = (s, el = document) => el.querySelector(s);
+const main = $('#main');
+/** Tagged template that escapes every value. `raw()` marks markup we built ourselves. */
+class Raw { constructor(s) { this.s = s; } }
+const raw = (s) => new Raw(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const put = (v) => (v instanceof Raw ? v.s : Array.isArray(v) ? v.map(put).join('') : v === false || v === null || v === undefined ? '' : esc(v));
+const html = (s, ...v) => raw(s.reduce((a, x, i) => a + x + (i < v.length ? put(v[i]) : ''), ''));
+
+const hashToken = /^#token=([\w-]+)$/.exec(location.hash)?.[1];
+// Kept for this address only, so a link your agent gives you opens without the key in it.
+if (hashToken) { localStorage.setItem('token', hashToken); history.replaceState(null, '', location.pathname); }
+const token = localStorage.getItem('token');
+
+async function api(method, path, body) {
+  let res, data;
+  try { res = await fetch(`/api${path}`, { method, headers: { authorization: `Bearer ${token}`, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body && JSON.stringify(body) }); data = await res.json(); } catch { throw new Error('generic'); }
+  if (!res.ok) throw new Error(data.error || 'generic');
+  return data;
+}
+const errText = (e) => (TEXT[`e_${e.message}`] ? t(`e_${e.message}`) : t('e_generic'));
+let toastTimer;
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 4200); }
+/** Runs a click's work with the button disabled, and says so if it fails. */
+async function busy(btn, fn) { if (btn) btn.disabled = true; try { return await fn(); } catch (e) { toast(errText(e)); } finally { if (btn?.isConnected) btn.disabled = false; } }
+const on = (sel, ev, fn, el = main) => el.querySelectorAll(sel).forEach((n) => n.addEventListener(ev, (e) => fn(e, n)));
+
+let cat, conf;
+const loc = () => (getLang() === 'de' ? 'de-DE' : 'en-GB');
+const eur = (n, cents) => new Intl.NumberFormat(loc(), { style: 'currency', currency: 'EUR', minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 }).format(n);
+const nr = (n, d = 1) => new Intl.NumberFormat(loc(), { maximumFractionDigits: d }).format(n);
+const day = (d, o = { day: 'numeric', month: 'short' }) => (d ? new Intl.DateTimeFormat(loc(), { ...o, timeZone: 'UTC' }).format(new Date(d)) : '');
+const span = (a, b) => (!a ? '–' : a === b ? day(a) : `${day(a)} – ${day(b)}`);
+const itemName = (i) => (i.id ? cat.items.find((x) => x.id === i.id)[getLang()] : i.name);
+const place = (e) => e.region || '?';
+const route = (m) => `${place(m.from)} – ${place(m.to)}`;
+const mailto = (to, s, b) => `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b.replace(/\n/g, '\r\n'))}`;
+const pill = (s) => html`<span class="pill ${['confirmed', 'done', 'accepted'].includes(s) ? 'ok' : ['draft', 'offered'].includes(s) ? 'wait' : ''}">${t(`st_${s}`)}</span>`;
+const floorText = (n) => (n === null ? '' : n < 0 ? t('fl_b') : n === 0 ? t('fl_0') : n >= 6 ? t('fl_6') : t('fl_n', { n }));
+const endText = (e) => [`${e.area.padEnd(5, 'x')} ${e.region}`, floorText(e.floor), e.building && t(`b_${e.building}`), e.lift !== 'unknown' && (e.lift === 'none' ? t('lift_none') : `${t('lift')}: ${t(`lift_${e.lift}`)}`), e.carry_m && `${e.carry_m} m`, e.parking && t('parking')].filter(Boolean).join(', ');
+const loadText = (m) => [...m.items.map((i) => `${i.qty}× ${itemName(i)}`), m.boxes && `${m.boxes}× ${t('boxes')}`, m.small && `${m.small}× ${t('small')}`].filter(Boolean).join(', ');
+const extraText = (m) => [...m.special.map((s) => t(`sp_${s}`)), ...m.services.map((s) => t(`sv_${s}`)), m.stops && `${m.stops}× ${t('stops')}`, m.slot !== 'any' && t(`slot_${m.slot}`)].filter(Boolean).join(', ');
+
+// ---- pictures
+/** The van seen from the side: every load is a block as wide as the space it takes. */
+function van(loads, max) {
+  const W = 300, sum = loads.reduce((a, b) => a + b.m3, 0), scale = W / Math.max(max, sum, 1);
+  let x = 6;
+  const blocks = loads.map((l, i) => { const w = l.m3 * scale, r = html`<rect class="c${i % 6}" x="${x + 1}" y="12" width="${Math.max(2, w - 2)}" height="70" rx="4"/>${w > 44 ? html`<text x="${x + w / 2}" y="51" text-anchor="middle">${nr(l.m3)} m³</text>` : ''}`; x += w; return r; });
+  return html`<svg class="van" viewBox="0 0 382 112" role="img" aria-label="${t('vol', { v: nr(sum), max: nr(max) })}"><rect class="free" x="4" y="9" width="304" height="76" rx="6"/>${blocks}<rect class="shell" x="4" y="9" width="304" height="76" rx="6"/><path class="cab" d="M314 32h34q6 0 9 5l17 25q3 4 3 9v14h-63z"/><path fill="var(--card)" d="M324 41h22l13 20h-35z"/><circle class="cab" cx="62" cy="92" r="15"/><circle class="cab" cx="338" cy="92" r="15"/><circle fill="var(--card)" cx="62" cy="92" r="6"/><circle fill="var(--card)" cx="338" cy="92" r="6"/></svg>`;
+}
+const LAND = [[54.9, 8.4], [54.83, 9.4], [54.45, 10.0], [54.3, 11.1], [53.95, 10.85], [54.15, 12.1], [54.45, 12.6], [54.65, 13.4], [54.2, 13.8], [53.9, 14.2], [53.2, 14.4], [52.85, 14.15], [52.4, 14.6], [51.85, 14.65], [51.3, 15.03], [50.87, 14.82], [51.0, 14.3], [50.6, 13.5], [50.3, 12.3], [50.3, 12.1], [49.9, 12.5], [49.3, 13.0], [48.95, 13.6], [48.55, 13.8], [48.2, 12.8], [47.75, 13.0], [47.6, 12.8], [47.7, 12.2], [47.4, 11.2], [47.4, 10.4], [47.3, 10.2], [47.6, 9.7], [47.65, 8.9], [47.75, 8.6], [47.6, 7.6], [48.1, 7.6], [48.6, 7.85], [49.0, 8.2], [49.15, 7.4], [49.2, 6.75], [49.5, 6.4], [50.1, 6.15], [50.5, 6.3], [50.8, 6.0], [51.3, 6.15], [51.85, 6.0], [52.0, 6.8], [52.25, 7.05], [52.6, 6.75], [52.8, 7.05], [53.25, 7.2], [53.65, 7.2], [53.7, 8.0], [53.5, 8.3], [53.9, 8.7], [54.1, 8.9], [54.35, 8.65]];
+const xy = ([la, lo]) => [(lo - 5.6) * 40, (55.15 - la) * 64];
+function map(routes) {
+  const pts = (stops) => stops.map((s) => { const r = cat.regions[s.area.slice(0, 2)]; return xy([r.lat, r.lon]).map((n) => n.toFixed(1)).join(','); });
+  const names = new Map();
+  for (const r of routes.filter((x) => !x.dim)) for (const s of r.stops) { const g = cat.regions[s.area.slice(0, 2)]; names.set(g.name, xy([g.lat, g.lon])); }
+  // A name that would sit on a neighbour's goes to the other side of its dot.
+  const taken = [], left = ([x, y]) => { const l = x > 330 || taken.some(([a, b, s]) => !s && Math.abs(a - x) < 80 && Math.abs(b - y) < 15); taken.push([x, y, l]); return l; };
+  return html`<svg class="map" viewBox="0 0 390 520" role="img" aria-label="${routes.map((r) => r.stops.map((s) => cat.regions[s.area.slice(0, 2)].name).join(', ')).join('; ')}"><path class="land" d="M${LAND.map((p) => xy(p).map((n) => n.toFixed(1)).join(' ')).join('L')}Z"/>${routes.map((r) => html`<polyline class="way ${r.dim ? 'dim' : ''}" points="${pts(r.stops).join(' ')}"/>`)}${[...names].sort((a, b) => b[1][0] - a[1][0]).map(([n, p]) => { const [x, y] = p, l = left(p); return html`<circle class="p" cx="${x}" cy="${y}" r="5"/><text x="${l ? x - 9 : x + 9}" y="${y + 4}" ${l ? raw('text-anchor="end"') : ''}>${n}</text>`; })}</svg>`;
+}
+const dot = (i) => html`<svg class="dot" viewBox="0 0 12 12" aria-hidden="true"><rect class="c${i % 6}" width="12" height="12" rx="3"/></svg>`;
+
+// ---- frame
+function frame(active, n = {}) {
+  document.documentElement.lang = getLang(); $('#skip').textContent = t('skip');
+  const links = [['today', n.needs], ['new'], ...(conf?.operator ? [['bundles'], ['movers'], ['outbox', n.outbox]] : []), ['setup']];
+  $('#top').innerHTML = html`<div class="bar"><a class="brand" href="#today"><img src="logo.svg" alt="">Bundlemove</a><nav>${token ? links.map(([k, c]) => html`<a href="#${k}" ${k === active ? raw('aria-current="page"') : ''}>${t(`nav_${k}`)}${c ? html`<span class="n">${c}</span>` : ''}</a>`) : ''}</nav><div class="lang" role="group" aria-label="Sprache / Language">${['de', 'en'].map((l) => html`<button lang="${l}" aria-pressed="${getLang() === l}">${l.toUpperCase()}</button>`)}</div></div>`.s;
+  on('.lang button', 'click', (_, b) => { setLang(b.lang); try { localStorage.setItem('language', b.lang); } catch { /* private mode */ } go(); }, $('#top'));
+}
+const show = (h) => { main.innerHTML = put(h); };
+const head = (h, p, right) => html`<div class="head"><div><h1>${h}</h1>${p ? html`<p>${p}</p>` : ''}</div>${right || ''}</div>`;
+
+// ---- today
+async function today() {
+  const o = await api('GET', '/overview');
+  frame('today', { needs: o.needs.length });
+  if (!o.moves.length && !conf.operator) { show(html`${head(t('hello_h'), t('hello_p'))}${sayBox()}`); return bindSay(); }
+  const needText = (x) => { const v = { route: x.move && route(x.move.move), n: x.count, km: nr(x.saved || 0, 0), id: x.id }; return t(x.count === 1 && TEXT[`n_${x.kind}1`] ? `n_${x.kind}1` : `n_${x.kind}`, v); };
+  const link = (x) => ({ finish: `#move/${x.id}`, send: `#send/${x.id}`, offer: `#move/${x.id}`, handover: `#move/${x.id}`, bundles: '#bundles', approve: '#outbox', mail: '#outbox', quotes: `#bundle/${x.id}` }[x.kind]);
+  show(html`${head(o.needs.length === 0 ? t('today_quiet') : o.needs.length === 1 ? t('today_need1') : t('today_needs', { n: o.needs.length }), '', html`<a class="btn main" href="#new">${t('nav_new')}</a>`)}
+  <div class="cols"><div class="stack">
+    ${o.needs.length ? html`<section class="card"><h2>${t('needs_h')}</h2><ul class="list gap">${o.needs.map((x, i) => html`<li><b>${needText(x)}</b><a class="btn sm ${i ? '' : 'main'}" href="${link(x)}">${t('open')}</a></li>`)}</ul></section>` : ''}
+    ${o.moves.length ? html`<section class="card"><h2>${t('moves_h')}</h2><ul class="list gap">${o.moves.map((m) => html`<li><div><a href="#move/${m.id}"><b>${route(m.move)}</b></a><div class="soft small">${span(m.move.date_from, m.move.date_to)} · ${nr(m.brief.volume_m3)} m³${m.offer ? ` · ${eur(m.offer.cents / 100, true)}` : m.estimate ? ` · ${eur(m.estimate.low)} – ${eur(m.estimate.high)}` : ''}</div></div>${pill(m.status)}</li>`)}</ul></section>` : ''}
+  </div><aside class="stack">
+    ${conf.operator ? html`<section class="card"><div class="big">${o.pool.open}</div><div class="soft">${t('stat_open')}</div><div class="big gap">${nr(o.saved_km, 0)} km</div><div class="soft">${t('stat_saved')}</div></section>` : ''}
+    <section class="card"><h2>${t('events_h')}</h2><ul class="list gap small">${o.events.slice(0, 7).map((e) => html`<li><span>${t(`ev_${e.kind}`)}</span><span class="soft">${new Intl.DateTimeFormat(loc(), { day: 'numeric', month: 'short' }).format(new Date(e.at))}</span></li>`)}</ul></section>
+  </aside></div>`);
+}
+
+// ---- say it
+const aiName = () => (conf.ai_ready === 'codex' ? 'ChatGPT' : 'Claude');
+const sayBox = () => html`<section class="card say"><label for="said"><h2>${t('say_h')}</h2></label><p class="soft gap">${t('say_p')}</p>
+  <textarea id="said" class="gap" maxlength="5000" placeholder="${t('say_ph')}"></textarea><div id="micnote" class="gap" hidden></div>
+  <div class="row gap"><button class="btn main" id="fill">${t('fill')}</button>${conf.ai_ready ? html`<button class="btn" id="fillai">${t('fill_ai', { ai: aiName() })}</button>` : ''}<button class="btn mic" id="mic">${t('mic')}</button><button class="btn quiet" id="self">${t('fill_self')}</button></div>
+  <p class="soft small gap">${t('say_local')}${conf.ai_ready ? ` ${t('say_ai', { ai: aiName() })}` : ''}</p></section>`;
+function bindSay() {
+  const said = $('#said'), note = $('#micnote'), mic = $('#mic');
+  const tell = (h) => { note.hidden = !h; note.innerHTML = put(h || ''); };
+  const make = async (u) => { const m = await api('POST', '/moves', { move: { ...u.move, language: getLang() }, private: u.private || {} }); location.hash = `#move/${m.id}`; };
+  $('#fill').onclick = (e) => busy(e.target, async () => { if (!said.value.trim()) return said.focus(); await make(await api('POST', '/understand', { text: said.value })); });
+  if ($('#fillai')) $('#fillai').onclick = (e) => busy(e.target, async () => {
+    if (!said.value.trim()) return said.focus();
+    const label = e.target.textContent; e.target.textContent = t('thinking');
+    try { const [local, ai] = [await api('POST', '/understand', { text: said.value }), await api('POST', '/understand-ai', { text: said.value })]; await make({ move: ai.move, private: local.private }); } finally { e.target.textContent = label; }
+  });
+  $('#self').onclick = (e) => busy(e.target, () => make({ move: {} }));
+
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null;
+  const listen = (onDevice) => {
+    tell(); rec = new SR(); rec.lang = getLang() === 'de' ? 'de-DE' : 'en-US'; rec.continuous = true; rec.interimResults = true;
+    if (onDevice) rec.processLocally = true;
+    const before = said.value ? `${said.value.trim()} ` : '';
+    rec.onresult = (e) => { said.value = before + [...e.results].map((r) => r[0].transcript).join(' ').replace(/\s+/g, ' '); };
+    rec.onerror = (e) => { if (e.error !== 'aborted' && e.error !== 'no-speech') tell(html`<p class="note warn">${t('mic_fail')}</p>`); };
+    rec.onend = () => { rec = null; if (mic.isConnected) { mic.textContent = t('mic'); mic.classList.remove('on'); } };
+    rec.start(); mic.textContent = t('mic_stop'); mic.classList.add('on');
+  };
+  mic.onclick = async () => {
+    if (rec) return rec.stop();
+    if (!SR) return tell(html`<p class="note">${t('mic_none')}</p>`);
+    // Prefer recognition on this computer. Never fall back to the cloud without asking.
+    if (SR.available) {
+      const want = { langs: [getLang() === 'de' ? 'de-DE' : 'en-US'], processLocally: true };
+      try {
+        let state = await SR.available(want);
+        if (['downloadable', 'downloading'].includes(state)) { tell(html`<p class="note">${t('mic_wait')}</p>`); if (await SR.install(want)) state = 'available'; }
+        if (state === 'available') return listen(true);
+      } catch { /* ask below */ }
+    }
+    tell(html`<div class="note warn">${t('mic_cloud')}<div class="row"><button class="btn sm" id="anyway">${t('mic_anyway')}</button><button class="btn sm" id="type">${t('mic_type')}</button></div></div>`);
+    $('#anyway').onclick = () => listen(false); $('#type').onclick = () => { tell(); said.focus(); };
+  };
+}
+function fresh() { frame('new'); show(html`${head(t('hello_h'), t('hello_p'))}${sayBox()}`); bindSay(); $('#said').focus(); }
+
+// ---- a draft
+const sel = (name, value, opts) => html`<select name="${name}">${opts.map(([v, l]) => html`<option value="${v}" ${String(v) === String(value ?? '') ? raw('selected') : ''}>${l}</option>`)}</select>`;
+const field = (label, input, cls = '') => html`<label class="f ${cls}"><span>${label}</span>${input}</label>`;
+const chips = (name, list, chosen, type = 'checkbox') => html`<div class="chips">${list.map(([v, l]) => html`<label><input type="${type}" name="${name}" value="${v}" ${chosen.includes(v) ? raw('checked') : ''}><span>${l}</span></label>`)}</div>`;
+const stepper = (key, label, n) => html`<div class="step"><button type="button" data-step="${key}" data-by="-1" aria-label="${t('less', { x: label })}">−</button><output>${n}</output><button type="button" data-step="${key}" data-by="1" aria-label="${t('more', { x: label })}">+</button></div>`;
+
+function summary(m) {
+  const e = m.estimate;
+  return html`<section class="card">${van([{ m3: m.brief.volume_m3 }].filter((x) => x.m3), conf.van_m3)}<p class="small soft num">${t('vol', { v: nr(m.brief.volume_m3), max: conf.van_m3 })}${m.brief.distance_km ? ` · ${t('km', { n: nr(m.brief.distance_km, 0) })}` : ''}</p>
+    <h2 class="gap">${t('est_h')}</h2>${e ? html`<div class="big">${eur(e.low)} – ${eur(e.high)}</div><p class="soft small">${t('est_own', { eur: eur(e.dedicated) })}<br>${t('est_note')}</p>${e.large ? html`<p class="note warn gap">${t('est_large')}</p>` : ''}` : html`<p class="soft">${t('est_none')}</p>`}
+    ${m.missing.length ? html`<h3 class="gap">${t('miss_h')}</h3><ul class="small">${m.missing.map((k) => html`<li>· ${t(`miss_${k.replace('.', '_')}`)}</li>`)}</ul>` : ''}
+    <a class="btn wide gap ${m.missing.length ? '' : 'main'}" href="#send/${m.id}" ${m.missing.length ? raw('aria-disabled="true"') : ''} id="next">${t('check_send')}</a></section>`;
+}
+function draft(m) {
+  let mv = m.move, priv = m.private, timer;
+  const push = () => { clearTimeout(timer); timer = setTimeout(async () => { try { const r = await api('PUT', `/moves/${m.id}`, { move: mv, private: priv }); m = r; mv = { ...r.move, note: mv.note, from: { ...r.move.from, area: mv.from.area || r.move.from.area }, to: { ...r.move.to, area: mv.to.area || r.move.to.area } }; if ($('#sum')) { $('#sum').innerHTML = summary(r).s; bindNext(); } } catch (e) { toast(errText(e)); } }, 250); };
+  const bindNext = () => { $('#next').onclick = (e) => { if (m.missing.length) { e.preventDefault(); toast(t('e_incomplete')); } }; };
+  const end = (s, title) => { const e = mv[s]; return html`<fieldset class="card" data-end="${s}"><legend class="skip">${title}</legend><h2>${title}</h2><div class="grid gap">
+    ${field(t('area'), html`<input name="area" autocomplete="off" value="${priv[`${s}_plz`] || priv[`${s}_city`] || e.region}">`, 'all')}
+    ${field(t('floor'), sel('floor', e.floor, [['', t('floor_none')], [-1, t('fl_b')], [0, t('fl_0')], ...[1, 2, 3, 4, 5].map((n) => [n, t('fl_n', { n })]), [6, t('fl_6')]]))}
+    ${field(t('lift'), sel('lift', e.lift, ['unknown', 'none', 'small', 'medium', 'large'].map((v) => [v, t(`lift_${v}`)])))}
+    ${field(t('building'), sel('building', e.building, [['', t('b_none')], ...['front', 'back', 'side', 'house'].map((v) => [v, t(`b_${v}`)])]))}
+    ${field(t('carry'), html`<input name="carry_m" type="number" min="0" max="200" step="5" value="${e.carry_m || ''}">`)}
+    <label class="check all"><input type="checkbox" name="parking" ${e.parking ? raw('checked') : ''}><span>${t('parking')}</span></label></div></fieldset>`; };
+  frame('today');
+  show(html`<a class="back" href="#today">← ${t('back')}</a>${head(t('edit_h'))}<div class="cols"><form class="stack" autocomplete="off"><div class="half">${end('from', t('from_h'))}${end('to', t('to_h'))}</div>
+    <section class="card"><h2>${t('when_h')}</h2><div class="grid four gap">${field(t('date_from'), html`<input type="date" name="date_from" min="${cat.today}" value="${mv.date_from}">`)}${field(t('date_to'), html`<input type="date" name="date_to" min="${cat.today}" value="${mv.date_to}">`)}${field(t('slot'), sel('slot', mv.slot, ['any', 'morning', 'midday', 'evening'].map((v) => [v, t(`slot_${v}`)])))}${field(t('stops'), sel('stops', mv.stops, [0, 1, 2, 3].map((n) => [n, n])))}</div><p class="soft small gap">${t('when_hint')}</p></section>
+    <section class="card"><h2>${t('what_h')}</h2><div class="add gap">${field(t('add_item'), html`<input id="add" placeholder="${t('add_ph')}" autocomplete="off">`)}<div class="opts" id="opts" hidden></div></div><ul class="list gap" id="items"></ul><h3 class="gap">${t('special_h')}</h3><div class="gap">${chips('special', ['over80', 'piano', 'sbs_fridge', 'glass'].map((v) => [v, t(`sp_${v}`)]), mv.special)}</div></section>
+    <section class="card"><h2>${t('extra_h')}</h2><div class="gap">${chips('services', ['pack', 'unpack', 'dismantle', 'reassemble', 'storage', 'disposal'].map((v) => [v, t(`sv_${v}`)]), mv.services)}</div><div class="gap">${field(html`${t('note')} <small>${t('note_hint')}</small>`, html`<textarea name="note" rows="2" maxlength="500">${mv.note}</textarea>`)}</div></section></form>
+    <aside class="side"><div id="sum">${summary(m)}</div><button class="btn quiet danger wide gap" id="del">${t('del_move')}</button></aside></div>`);
+  bindNext(); bindDelete(m.id);
+  const f = $('form'); f.onsubmit = (e) => e.preventDefault();
+
+  const items = () => {
+    $('#items').innerHTML = put(html`${mv.items.map((i, n) => html`<li><div><b>${itemName(i)}</b>${i.id ? '' : html`<div class="grid small gap" role="group" aria-label="${t('own_dims')}">${['w', 'd', 'h'].map((k) => html`<label class="f"><span>${t(k)} (cm)</span><input type="number" min="0" max="600" data-dim="${n}" data-k="${k}" value="${i[k] || ''}"></label>`)}</div>`}</div>${stepper(n, itemName(i), i.qty)}</li>`)}<li><b>${t('boxes')}</b>${stepper('boxes', t('boxes'), mv.boxes)}</li><li><b>${t('small')}</b>${stepper('small', t('small'), mv.small)}</li>`);
+    on('[data-step]', 'click', (_, b) => {
+      const k = b.dataset.step, by = Number(b.dataset.by);
+      if (k === 'boxes' || k === 'small') mv[k] = Math.max(0, mv[k] + by);
+      else { mv.items[k].qty += by; if (mv.items[k].qty < 1) mv.items.splice(k, 1); }
+      items(); $(`[data-step="${k}"][data-by="${by}"]`)?.focus(); push();
+    });
+    on('[data-dim]', 'input', (_, el) => { mv.items[el.dataset.dim][el.dataset.k] = Number(el.value) || 0; push(); });
+  };
+  items();
+  const add = $('#add'), opts = $('#opts');
+  const pick = (item) => { const same = item.id && mv.items.find((i) => i.id === item.id); if (same) same.qty++; else mv.items.push(item); add.value = ''; opts.hidden = true; items(); push(); add.focus(); };
+  const suggest = () => {
+    const q = add.value.trim().toLowerCase();
+    const hits = cat.items.filter((i) => !q || i.en.toLowerCase().includes(q) || i.de.toLowerCase().includes(q)).slice(0, q ? 8 : 60);
+    opts.innerHTML = put(html`${hits.map((i) => html`<button type="button" data-id="${i.id}"><span>${i[getLang()]}</span><span class="soft num">${nr(i.m3, 2)} m³</span></button>`)}${q ? html`<button type="button" data-own>${t('add_own', { q: add.value.trim() })}</button>` : ''}`);
+    opts.hidden = false;
+    on('[data-id]', 'click', (_, b) => pick({ id: b.dataset.id, qty: 1 }), opts); on('[data-own]', 'click', () => pick({ name: add.value.trim(), qty: 1, w: 0, d: 0, h: 0 }), opts);
+  };
+  add.oninput = add.onfocus = suggest;
+  add.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('button', opts)?.click(); } if (e.key === 'ArrowDown') { e.preventDefault(); $('button', opts)?.focus(); } if (e.key === 'Escape') opts.hidden = true; };
+  $('.add').addEventListener('focusout', (e) => { if (!$('.add').contains(e.relatedTarget)) setTimeout(() => { if (!$('.add')?.contains(document.activeElement)) opts.hidden = true; }, 150); });
+
+  f.addEventListener('input', (e) => {
+    const el = e.target, s = el.closest('[data-end]')?.dataset.end;
+    if (!el.name) return;
+    if (s) {
+      if (el.name === 'area') { const v = el.value.trim(), plz = /^\d{5}$/.test(v); mv[s].area = v; priv = { ...priv, [`${s}_plz`]: plz ? v : '', [`${s}_city`]: plz ? cat.regions[v.slice(0, 2)]?.name || '' : v }; }
+      else mv[s][el.name] = el.type === 'checkbox' ? el.checked : el.name === 'floor' ? (el.value === '' ? null : Number(el.value)) : el.name === 'carry_m' ? Number(el.value) || 0 : el.value;
+    } else if (el.type === 'checkbox') mv[el.name] = [...f.querySelectorAll(`[name=${el.name}]:checked`)].map((x) => x.value);
+    else mv[el.name] = el.name === 'stops' ? Number(el.value) : el.value;
+    if (el.name === 'date_from' && mv.date_to < mv.date_from) { mv.date_to = mv.date_from; f.date_to.value = mv.date_from; }
+    push();
+  });
+}
+function bindDelete(id) { const b = $('#del'); if (b) b.onclick = () => { if (confirm(t('del_sure'))) busy(b, async () => { try { await api('DELETE', `/moves/${id}`); } catch (e) { if (!['hub_unreachable', 'already_confirmed'].includes(e.message)) throw e; if (!confirm(t('del_here', { why: errText(e) }))) return; await api('DELETE', `/moves/${id}?here=1`); }
+    toast(t('deleted')); location.hash = '#today'; }); }; }
+
+// ---- what leaves this computer
+const briefList = (b) => html`<dl class="kv"><dt>${t('b_id')}</dt><dd><b class="num">${b.id}</b></dd><dt>${t('b_from')}</dt><dd>${endText(b.from)}</dd><dt>${t('b_to')}</dt><dd>${endText(b.to)}</dd><dt>${t('b_when')}</dt><dd>${span(b.date_from, b.date_to)}</dd><dt>${t('b_what')}</dt><dd>${loadText(b)}</dd><dt>${t('b_vol')}</dt><dd>${nr(b.volume_m3)} m³</dd>${extraText(b) ? html`<dt>${t('b_extra')}</dt><dd>${extraText(b)}</dd>` : ''}${b.note ? html`<dt>${t('b_note')}</dt><dd>${b.note}</dd>` : ''}</dl>`;
+async function sendPage(id) {
+  const m = await api('GET', `/moves/${id}`);
+  if (m.status !== 'draft') { location.replace(`#move/${id}`); return; }
+  if (m.missing.length) { location.replace(`#move/${id}`); return; }
+  frame('today');
+  const p = m.private, empty = html`<span class="soft">${t('p_notyet')}</span>`, addr = (s) => [p[`${s}_street`], [p[`${s}_plz`], p[`${s}_city`]].filter(Boolean).join(' ')].filter(Boolean).join(', ') || empty;
+  show(html`<a class="back" href="#move/${id}">← ${t('back')}</a>${head(t('send_h'))}
+    <div class="half"><section class="card keep"><h2>${t('keep_h')}</h2><p class="soft small gap">${t('keep_p')}</p><dl class="kv gap"><dt>${t('p_name')}</dt><dd>${p.name || empty}</dd><dt>${t('p_phone')}</dt><dd>${p.phone || empty}</dd><dt>${t('p_email')}</dt><dd>${p.email || empty}</dd><dt>${t('p_from')}</dt><dd>${addr('from')}</dd><dt>${t('p_to')}</dt><dd>${addr('to')}</dd></dl></section>
+    <section class="card goes"><h2>${t('goes_h')}</h2><p class="soft small gap">${t('goes_p')}</p><div class="gap">${briefList(m.brief)}</div></section></div>
+    <section class="card"><label class="check"><input type="checkbox" id="c1"><span>${t('c_share')}</span></label><label class="check"><input type="checkbox" id="c2"><span>${t('c_broker')}</span></label>
+    ${conf.hub_url ? '' : html`<p class="note gap">${t('send_nohub')}</p>`}<div class="row gap">${conf.hub_url ? html`<button class="btn main" data-via="hub">${t('send_hub')}</button>` : ''}<button class="btn ${conf.hub_url ? '' : 'main'}" data-via="self">${t('send_self')}</button></div></section>`);
+  on('[data-via]', 'click', (_, b) => busy(b, async () => {
+    await api('POST', `/moves/${id}/send`, { via: b.dataset.via, consent: { share: $('#c1').checked, broker: $('#c2').checked } });
+    if (b.dataset.via === 'self' && !conf.operator) conf = await api('PUT', '/settings', { operator: true });
+    toast(t('sent')); location.hash = `#move/${id}`;
+  }));
+}
+
+// ---- a sent move
+async function movePage(id) {
+  const m = await api('GET', `/moves/${id}`);
+  if (m.status === 'draft') return draft(m);
+  frame('today');
+  const steps = ['open', 'bundled', 'offered', 'accepted', 'confirmed'], at = m.status === 'done' ? 5 : steps.indexOf(m.status), o = m.offer;
+  show(html`<a class="back" href="#today">← ${t('back')}</a>${head(route(m.move), `${m.id} · ${span(m.move.date_from, m.move.date_to)}`, html`<button class="btn" id="ref">${t('refresh')}</button>`)}
+  <div class="cols"><div class="stack"><section class="card"><h2>${t('track_h')}</h2><ol class="track gap">${steps.map((s, i) => html`<li class="${i <= at ? 'on' : ''}" ${i === at ? raw('aria-current="step"') : ''}>${t(`st_${s}`)}</li>`)}</ol>${TEXT[`ex_${m.status}`] ? html`<p class="gap">${t(`ex_${m.status}`)}</p>` : ''}</section>
+  ${o ? html`<section class="card goes"><h2>${t('offer_h')}</h2><div class="big gap">${eur(o.cents / 100, true)}</div><p>${t('offer_by', { mover: o.mover, city: o.city, day: day(o.day, { weekday: 'long', day: 'numeric', month: 'long' }) })}</p><p class="soft">${o.loads > 1 ? t('offer_loads', { n: o.loads }) : t('offer_solo')}</p><p class="note ${o.insured ? '' : 'warn'} gap">${t(o.insured ? 'insured_y' : 'insured_n')}</p>${o.note ? html`<p class="gap">${o.note}</p>` : ''}${m.status === 'offered' ? html`<div class="row gap"><button class="btn main" id="yes">${t('accept')}</button><button class="btn" id="no">${t('decline')}</button></div>` : ''}</section>` : ''}
+  ${m.handover ? html`<section class="card keep"><h2>${t('hand_h', { mover: o.mover })}</h2><p class="soft gap">${t('hand_p')}</p><form class="grid gap" id="priv">${field(t('p_name'), html`<input name="name" autocomplete="name" value="${m.private.name}">`)}${field(t('p_phone'), html`<input name="phone" autocomplete="tel" value="${m.private.phone}">`)}${['from', 'to'].map((s) => html`<h3 class="all">${t(`p_${s}`)}</h3>${field(t('p_street'), html`<input name="${s}_street" value="${m.private[`${s}_street`]}">`)}${field(t('p_extra'), html`<input name="${s}_extra" value="${m.private[`${s}_extra`]}">`)}${field(t('p_plz'), html`<input name="${s}_plz" inputmode="numeric" value="${m.private[`${s}_plz`]}">`)}${field(t('p_city'), html`<input name="${s}_city" value="${m.private[`${s}_city`]}">`)}`)}<div class="all"><button class="btn">${t('save')}</button></div></form>
+    ${m.handover_missing.length ? '' : html`<pre class="mail gap">${m.handover.body}</pre><div class="row gap">${o.contact.email ? html`<a class="btn main" href="${mailto(o.contact.email, m.handover.subject, m.handover.body)}">${t('hand_mail')}</a>` : html`<span>${t('hand_nomail', { phone: o.contact.phone || o.contact.website })}</span>`}<button class="btn" id="cp">${t('copy')}</button></div>`}</section>` : ''}
+  </div><aside><section class="card">${van([{ m3: m.brief.volume_m3 }], conf.van_m3)}<div class="gap">${briefList(m.brief)}</div></section><button class="btn quiet danger wide gap" id="del">${t('del_move')}</button></aside></div>`);
+  bindDelete(id);
+  $('#ref').onclick = (e) => busy(e.target, async () => { const n = await api('GET', `/moves/${id}?refresh=1`); if (n.status === 'open' && ['offered', 'accepted', 'bundled'].includes(m.status)) toast(t('reopened')); await movePage(id); });
+  if ($('#yes')) $('#yes').onclick = (e) => { if (confirm(t('accept_sure', { eur: eur(o.cents / 100, true) }))) busy(e.target, async () => { await api('POST', `/moves/${id}/answer`, { accept: true }); await movePage(id); }); };
+  if ($('#no')) $('#no').onclick = (e) => busy(e.target, async () => { await api('POST', `/moves/${id}/answer`, { accept: false }); await movePage(id); });
+  if ($('#priv')) $('#priv').onsubmit = (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); busy(e.submitter, async () => { await api('PUT', `/moves/${id}`, { private: v }); toast(t('saved')); await movePage(id); }); };
+  if ($('#cp')) $('#cp').onclick = () => navigator.clipboard.writeText(m.handover.body).then(() => toast(t('copied')));
+}
+
+// ---- organising
+const count = (n) => (n === 1 ? t('load1') : t('loads', { n }));
+const path = (stops) => stops.map((s) => s.region).filter((r, i, a) => r !== a[i - 1]).join(' → ');
+async function bundlesPage() {
+  const d = await api('GET', '/bundles'), by = Object.fromEntries(d.briefs.map((b) => [b.id, b]));
+  frame('bundles');
+  const running = d.bundles.filter((b) => !['done', 'declined'].includes(b.status)), used = new Set(d.suggestions.flatMap((s) => s.members)), waiting = d.briefs.filter((b) => b.status === 'open' && !used.has(b.id));
+  const line = (b) => html`${van(b.members.map((id) => ({ m3: by[id]?.volume_m3 || 0 })), d.van_m3)}<p class="soft small num">${count(b.members.length)} · ${nr(b.volume)} m³ · ${span(b.date_from, b.date_to)}</p>`;
+  show(html`${head(t('bundles_h'), t('bundles_p'))}<div class="cols"><div class="stack"><section class="card"><h2>${t('sug_h')}</h2>${d.suggestions.length ? html`<ul class="list gap">${d.suggestions.map((s, i) => html`<li><div class="half"><div><b>${path(s.stops)}</b><p class="gap"><span class="pill ok">${t('saves', { a: nr(s.km, 0), b: nr(s.solo_km, 0) })}</span></p><button class="btn ${i ? '' : 'main'} gap" data-make="${s.members.join(',')}">${t('make')}</button></div><div>${line(s)}</div></div></li>`)}</ul>` : html`<p class="soft gap">${t('sug_none')}</p>`}</section>
+    ${running.length ? html`<section class="card"><h2>${t('running_h')}</h2><ul class="list gap">${running.map((b) => html`<li><div><a href="#bundle/${b.id}"><b>${t('bundle_n', { id: b.id })}: ${path(b.stops)}</b></a><div class="soft small num">${count(b.members.length)} · ${nr(b.volume)} m³ · ${span(b.date_from, b.date_to)}</div></div>${pill(b.status)}</li>`)}</ul></section>` : ''}
+    ${waiting.length ? html`<section class="card"><h2>${t('open_h')}</h2><ul class="list gap">${waiting.map((b) => html`<li><div><b>${route(b)}</b><div class="soft small num">${nr(b.volume_m3)} m³ · ${span(b.date_from, b.date_to)}</div></div><button class="btn sm" data-make="${b.id}">${t('alone')}</button></li>`)}</ul></section>` : ''}</div>
+    <aside class="side card">${map([...running.map((b) => ({ stops: b.stops, dim: true })), ...d.suggestions])}</aside></div>`);
+  on('[data-make]', 'click', (_, b) => busy(b, async () => { const n = await api('POST', '/bundles', { ids: b.dataset.make.split(',') }); location.hash = `#bundle/${n.id}`; }));
+}
+async function bundlePage(id) {
+  const b = await api('GET', `/bundles/${id}`);
+  frame('bundles');
+  const idx = Object.fromEntries(b.members.map((m, i) => [m.id, i])), asked = new Set(b.messages.filter((x) => x.kind === 'request' && x.status !== 'rejected').map((x) => x.mover_id)), openStep = ['planned', 'asking'].includes(b.status);
+  show(html`<a class="back" href="#bundles">← ${t('nav_bundles')}</a>${head(`${t('bundle_n', { id })}: ${path(b.stops)}`, `${span(b.date_from, b.date_to)} · ${t('saves', { a: nr(b.km, 0), b: nr(b.solo_km, 0) })}`, pill(b.status))}
+  <div class="cols"><div class="stack"><section class="card"><h2>${t('in_van')}</h2><div class="gap">${van(b.members.map((m) => ({ m3: m.volume_m3 })), b.van_m3)}</div><ul class="list gap">${b.members.map((m, i) => html`<li><div class="row">${dot(i)}<div><b>${route(m)}</b> <span class="soft small num">${m.id}</span><div class="soft small">${loadText(m)}</div></div></div>${['offered', 'accepted', 'confirmed', 'done'].includes(m.status) ? html`<div class="row"><span class="num">${m.offer ? eur(m.offer.cents / 100, true) : ''}</span>${pill(m.status)}</div>` : html`<span class="num">${nr(m.volume_m3)} m³</span>`}</li>`)}</ul></section>
+  ${b.quotes.length || b.status === 'asking' ? html`<section class="card"><h2>${t('quotes_h')}</h2>${b.quotes.length ? html`<div class="table gap"><table><thead><tr><th>${t('q_mover')}</th><th>${t('q_day')}</th><th>${t('q_total')}</th><th>${t('q_split')}</th><th></th></tr></thead><tbody>${b.quotes.map((q, i) => html`<tr><td><b>${q.name}</b><div class="soft small">${q.insured ? t('q_ins') : ''}</div></td><td>${day(q.day)}</td><td class="num"><b>${eur(q.cents / 100, true)}</b></td><td class="num small">${b.members.map((m) => html`<div class="row">${dot(idx[m.id])}${eur(q.shares[m.id] / 100, true)}</div>`)}</td><td>${b.status === 'asking' ? html`<button class="btn sm ${i ? '' : 'main'}" data-choose="${q.id}" data-eur="${eur(q.cents / 100, true)}">${t('choose')}</button>` : q.id === b.quote_id ? html`<span class="pill ok">${t('chosen')}</span>` : ''}</td></tr>`)}</tbody></table></div>` : ''}
+    ${openStep ? html`<details class="gap" ${b.quotes.length ? '' : raw('open')}><summary>${t('quote_add')}</summary><form class="grid" id="quote">${field(t('q_mover'), sel('mover_id', '', b.movers.map((m) => [m.id, m.name])))}${field(t('q_total'), html`<input name="euros" type="number" min="1" step="0.01" required>`)}${field(t('q_day'), html`<input name="day" type="date" min="${b.date_from}" max="${b.date_to}" value="${b.date_from}" required>`)}${field(t('q_note'), html`<input name="note" maxlength="300">`)}<label class="check all"><input type="checkbox" name="insured"><span>${t('q_ins')}</span></label><div class="all"><button class="btn">${t('save')}</button></div></form></details>` : ''}</section>` : ''}
+  ${openStep ? html`<section class="card"><h2>${t('ask_h')}</h2><p class="soft gap">${t('ask_p')}</p>${b.movers.length ? html`<ul class="list gap">${b.movers.slice(0, 12).map((m) => html`<li><label class="check"><input type="checkbox" value="${m.id}" name="ask" ${asked.has(m.id) ? raw('disabled') : ''}><span><b>${m.name}</b><span class="soft small"> ${m.city} · ${t('away', { n: m.km })}${m.licensed ? ` · ${t('m_lic')}` : ''}${m.insured ? ` · ${t('m_ins')}` : ''}</span></span></label>${asked.has(m.id) ? html`<span class="pill">${t('asked')}</span>` : ''}</li>`)}</ul>${b.movers.slice(0, 12).every((m) => asked.has(m.id)) ? '' : html`<button class="btn main gap" id="ask">${t('ask_btn')}</button>`}` : html`<p class="gap">${t('ask_none')} <a href="#movers">${t('ask_find')}</a></p>`}</section>` : ''}
+  <div class="row">${b.status === 'confirmed' ? html`<button class="btn main" id="done">${t('mark_done')}</button>` : ''}${['confirmed', 'done'].includes(b.status) ? '' : html`<button class="btn quiet danger" id="dis">${t('dissolve')}</button>`}</div></div>
+  <aside class="side stack"><section class="card">${map([b])}</section><section class="card"><h2>${t('route_h')}</h2><ol class="stops gap">${b.stops.map((s) => html`<li>${dot(idx[s.id])}<span>${t(s.type === 'pickup' ? 'load' : 'unload', { x: s.region })}</span></li>`)}</ol></section></aside></div>`);
+  const again = () => bundlePage(id);
+  on('[data-choose]', 'click', (_, x) => { if (confirm(t('choose_sure', { eur: x.dataset.eur }))) busy(x, async () => { await api('POST', `/quotes/${x.dataset.choose}/choose`, {}); await again(); }); });
+  if ($('#quote')) $('#quote').onsubmit = (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); busy(e.submitter, async () => { await api('POST', `/bundles/${id}/quotes`, { ...v, insured: v.insured === 'on' }); await again(); }); };
+  if ($('#ask')) $('#ask').onclick = (e) => busy(e.target, async () => { const movers = [...main.querySelectorAll('[name=ask]:checked')].map((x) => Number(x.value)); if (!movers.length) return; const r = await api('POST', `/bundles/${id}/ask`, { movers }); toast(t('written', { n: r.written })); location.hash = '#outbox'; });
+  if ($('#done')) $('#done').onclick = (e) => busy(e.target, async () => { await api('POST', `/bundles/${id}/done`, {}); await again(); });
+  if ($('#dis')) $('#dis').onclick = (e) => { if (confirm(t('dissolve_sure'))) busy(e.target, async () => { await api('DELETE', `/bundles/${id}`); location.hash = '#bundles'; }); };
+}
+async function moversPage(editing) {
+  const list = await api('GET', '/movers');
+  frame('movers');
+  const form = (m = {}) => html`<form class="grid gap" data-id="${m.id || ''}">${field(t('m_name'), html`<input name="name" required value="${m.name}">`)}${field(t('p_plz'), html`<input name="area" required inputmode="numeric" value="${m.area}">`)}${field(t('p_email'), html`<input name="email" type="email" value="${m.email}">`)}${field(t('p_phone'), html`<input name="phone" value="${m.phone}">`)}${field(t('m_web'), html`<input name="website" type="url" value="${m.website}">`)}${field(t('m_cap'), html`<input name="capacity" type="number" min="1" max="200" value="${m.capacity}">`)}<div class="all">${[['licensed', 'm_lic'], ['insured', 'm_ins'], ['no_contact', 'm_no']].map(([k, l]) => html`<label class="check"><input type="checkbox" name="${k}" ${m[k] ? raw('checked') : ''}><span>${t(l)}</span></label>`)}</div><div class="all row"><button class="btn main">${t('save')}</button>${m.id ? html`<button type="button" class="btn quiet danger" data-del="${m.id}">${t('remove')}</button>` : ''}</div></form>`;
+  show(html`${head(t('movers_h'), t('movers_p'))}<div class="half"><section class="card"><form id="near" class="row"><label class="f"><span>${t('find_near')}</span><input name="area" required inputmode="numeric" pattern="\\d{2,5}" placeholder="10437"></label><button class="btn main">${t('find')}</button></form><p class="soft small gap">${t('osm')}</p></section><section class="card"><details><summary>${t('m_add')}</summary>${form()}</details></section></div>
+  <section class="card gap">${list.length ? html`<ul class="list">${list.map((m) => (editing === m.id ? html`<li><div>${form(m)}</div></li>` : html`<li><div><b>${m.name}</b><div class="soft small">${[m.area, m.city].join(' ')}${m.capacity ? ` · ${nr(m.capacity)} m³` : ''}${m.email ? ` · ${m.email}` : m.phone ? ` · ${m.phone}` : ''}</div></div><div class="row">${m.no_contact ? html`<span class="pill wait">${t('m_no')}</span>` : ''}${m.licensed ? html`<span class="pill ok">${t('m_lic')}</span>` : ''}${m.insured ? html`<span class="pill ok">${t('m_ins')}</span>` : ''}<button class="btn sm" data-edit="${m.id}">${t('edit')}</button></div></li>`))}</ul>` : html`<div class="empty"><h2>${t('movers_none')}</h2></div>`}</section>`);
+  $('#near').onsubmit = (e) => { e.preventDefault(); busy(e.submitter, async () => { const r = await api('POST', '/movers/search', { area: e.target.area.value }); toast(t('found', { n: r.added })); await moversPage(); }); };
+  on('form[data-id]', 'submit', (e, f) => { e.preventDefault(); const v = Object.fromEntries(new FormData(f)); for (const k of ['licensed', 'insured', 'no_contact']) v[k] = v[k] === 'on'; busy(e.submitter, async () => { await api(f.dataset.id ? 'PUT' : 'POST', `/movers${f.dataset.id ? `/${f.dataset.id}` : ''}`, v); toast(t('saved')); await moversPage(); }); });
+  on('[data-edit]', 'click', (_, b) => moversPage(Number(b.dataset.edit)));
+  on('[data-del]', 'click', (_, b) => busy(b, async () => { await api('DELETE', `/movers/${b.dataset.del}`); await moversPage(); }));
+}
+async function outboxPage(editing) {
+  const list = await api('GET', '/messages'), waiting = list.filter((m) => ['draft', 'approved'].includes(m.status)), past = list.filter((m) => !['draft', 'approved'].includes(m.status));
+  frame('outbox', { outbox: waiting.length });
+  show(html`${head(t('outbox_h'), t('outbox_p'))}${waiting.length ? waiting.map((m) => html`<section class="card"><div class="between"><h2>${m.mover}</h2><span class="pill ${m.status === 'draft' ? 'wait' : 'ok'}">${t(`ms_${m.status}`)}</span></div>${editing === m.id ? html`<form class="stack gap" data-save="${m.id}">${field(t('subject'), html`<input name="subject" value="${m.subject}">`)}${field(t('text'), html`<textarea name="body" rows="16">${m.body}</textarea>`)}<button class="btn main">${t('save')}</button></form>` : html`<p class="gap"><b>${m.subject}</b></p><pre class="mail gap">${m.body}</pre><div class="row gap">${m.status === 'draft' ? html`<button class="btn main" data-to="approved" data-m="${m.id}">${t('approve')}</button><button class="btn" data-edit="${m.id}">${t('edit')}</button>` : html`${m.email ? html`<a class="btn main" href="${mailto(m.email, m.subject, m.body)}">${t('mail_open')}</a>` : html`<span>${t('no_mail', { x: m.phone || m.website || '–' })}</span>`}<button class="btn" data-copy="${m.id}">${t('copy')}</button><button class="btn" data-to="sent" data-m="${m.id}">${t('mark_sent')}</button>`}<button class="btn quiet danger" data-to="rejected" data-m="${m.id}">${t('reject')}</button></div>`}</section>`) : html`<div class="card empty"><h2>${t('outbox_none')}</h2></div>`}
+  ${past.length ? html`<section class="card"><ul class="list">${past.map((m) => html`<li><div><b>${m.mover}</b><div class="soft small">${m.subject}</div></div><span class="pill">${t(`ms_${m.status}`)}</span></li>`)}</ul></section>` : ''}`);
+  on('[data-to]', 'click', (_, b) => busy(b, async () => { await api('PUT', `/messages/${b.dataset.m}`, { status: b.dataset.to }); await outboxPage(); }));
+  on('[data-edit]', 'click', (_, b) => outboxPage(Number(b.dataset.edit)));
+  on('[data-copy]', 'click', (_, b) => navigator.clipboard.writeText(list.find((m) => m.id === Number(b.dataset.copy)).body).then(() => toast(t('copied'))));
+  on('[data-save]', 'submit', (e, f) => { e.preventDefault(); busy(e.submitter, async () => { await api('PUT', `/messages/${f.dataset.save}`, Object.fromEntries(new FormData(f))); await outboxPage(); }); });
+}
+function setupPage() {
+  frame('setup');
+  const c = conf, check = (k, l) => html`<label class="check"><input type="checkbox" name="${k}" ${c[k] ? raw('checked') : ''}><span>${l}</span></label>`;
+  show(html`${head(t('setup_h'))}<form class="stack" id="set"><section class="card"><h2>${t('s_hub')}</h2><p class="soft gap">${t('s_hub_p')}</p><div class="gap">${field('URL', html`<input name="hub_url" placeholder="https://" value="${c.hub_url}">`)}</div></section>
+  <section class="card"><h2>${t('s_ai')}</h2><p class="soft gap">${t('s_ai_p')}</p><div class="gap">${field('Claude / ChatGPT', sel('ai', c.ai, [['auto', t('ai_auto')], ['claude', 'Claude'], ['codex', 'ChatGPT (Codex)'], ['off', t('ai_off')]]))}</div><p class="small soft gap">${c.ai_ready ? t('ai_found', { x: c.ai_ready }) : t('ai_not')}</p></section>
+  <section class="card"><h2>${t('s_agent')}</h2><p class="soft gap">${t('s_agent_p')}</p></section>
+  <section class="card"><h2>${t('s_op')}</h2><p class="soft gap">${t('s_op_p')}</p><div class="gap">${check('operator', t('s_op_l'))}${check('accept_briefs', t('s_accept'))}</div><div class="grid gap">${field(t('s_van'), html`<input name="van_m3" type="number" min="3" max="100" value="${c.van_m3}">`)}${field(t('s_host'), html`<input name="public_host" placeholder="hub.example.com" value="${c.public_host}">`)}</div></section><button class="btn main">${t('save')}</button></form>`);
+  $('#set').onsubmit = (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); busy(e.submitter, async () => { conf = await api('PUT', '/settings', { ...v, operator: v.operator === 'on', accept_briefs: v.accept_briefs === 'on' }); toast(t('saved')); setupPage(); }); };
+}
+
+// ---- go
+const locked = () => { frame(''); show(html`<div class="card empty"><h1>${t('locked_h')}</h1><p class="gap">${t('locked_p')}</p></div>`); };
+let turn = 0;
+async function go() {
+  const mine = ++turn;
+  if (!token) return locked();
+  try {
+    cat ??= await api('GET', '/catalog'); conf ??= await api('GET', '/settings');
+    if (mine !== turn) return;
+    const [page, id] = location.hash.slice(1).split('/');
+    if (page === 'main') return;
+    await ({ new: fresh, move: () => movePage(id), send: () => sendPage(id), bundles: bundlesPage, bundle: () => bundlePage(id), movers: () => moversPage(), outbox: () => outboxPage(), setup: setupPage }[page] || today)();
+    document.title = `${$('h1')?.textContent || ''} · Bundlemove`;
+  } catch (e) { if (e.message === 'locked') return locked(); toast(errText(e)); if (e.message === 'not_found' && location.hash !== '#today') location.replace('#today'); }
+}
+let saved; try { saved = localStorage.getItem('language'); } catch { /* private mode */ }
+setLang(saved || (navigator.language?.startsWith('de') ? 'de' : 'en'));
+addEventListener('hashchange', () => { scrollTo(0, 0); go(); });
+go();

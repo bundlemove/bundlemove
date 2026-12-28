@@ -1,0 +1,51 @@
+# Architecture
+
+One Node.js process, SQLite from Node itself, and a dashboard in plain HTML, CSS and JavaScript. No dependencies and no build step.
+
+```mermaid
+flowchart LR
+  subgraph PC["Your computer"]
+    D[Dashboard] --> S[Local server]
+    A[Claude or Codex] -->|MCP: fill in, estimate| M[(Moves, anonymous)]
+    S --> V[(Private vault)]
+    S --> M
+    A -.->|write only| V
+  end
+  M -->|random number, area, dates, things| H[Hub]
+  H -->|offer| M
+  H --> O[Operator asks movers]
+  S -.->|your own email, after you accept| T[Mover]
+```
+
+## Files
+
+| File | Job |
+| --- | --- |
+| `src/dictation.mjs` | Turns German or English text into a move, by rules, on this computer |
+| `src/scrub.mjs` | Finds and removes names, streets, phone numbers, emails and links |
+| `src/move.mjs` | The allowlist for a move, volume, price estimate, open questions, and `toBrief`, the only thing that is ever sent |
+| `src/vault.mjs` | The private vault in its own file |
+| `src/match.mjs` | Which loads fit together, the order of stops, and the fair split |
+| `src/moves.mjs` | Your own moves: draft, send, answer, delete |
+| `src/hub.mjs` | Receiving requests, and calling a hub |
+| `src/operate.mjs` | Bundles, movers, requests, quotes |
+| `src/messages.mjs` | All emails, in both languages |
+| `src/server.mjs` | The dashboard's API and the hub's public API |
+| `src/mcp.mjs` | Tools for your agent |
+| `src/ai.mjs` | Optional reading of a description by `claude -p` or `codex exec` |
+| `web/` | The dashboard. Every text is in `web/i18n.js` |
+| `reference/` | Postal areas, furniture volumes, guide prices |
+
+## Decisions worth knowing
+
+- **Random numbers instead of account IDs.** A number derived from a Claude account would link all of a person's moves. Each move gets its own.
+- **The hub cannot leak what it never had.** Personal details are left out before sending. The hub checks again and drops anything not on the list.
+- **The agent proposes, the person decides.** The MCP server has no tool to send, accept or approve.
+- **Text from others is data.** Descriptions go to the AI marked as such, without tools, and its answer passes the same checks as the form.
+- **Only this computer.** The server listens on `127.0.0.1`, checks the host name and origin, and needs a key.
+
+## How loads are matched
+
+Each load is a pick-up and a drop-off. Starting from every load, the matcher adds whichever other load saves the most kilometres, as long as the days overlap, the van is never overfull and the detour stays reasonable. Distances are straight lines between postal areas times 1.18, so they are approximate. A quote is split in proportion to what each load would have been estimated at alone, to the cent.
+
+Prices come from `reference/pricing.json`, fitted to the guide ranges Bundlemove published. Volumes in `reference/catalog.json` are typical values from German removal lists.

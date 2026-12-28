@@ -1,0 +1,51 @@
+# Running a Bundlemove service
+
+A service, called a hub in the code, is the same app on a server. It collects anonymous requests, suggests bundles and passes offers back. The person running it asks the movers.
+
+## Set it up
+
+1. On a server with Node.js 22.13 or newer, clone the repository and run `node bin/bundlemove.mjs start --no-open`. Keep it running with systemd or a similar tool. It listens on `127.0.0.1:5252` only.
+2. Open the dashboard from your own computer through an SSH tunnel: `ssh -L 5252:127.0.0.1:5252 you@server`, then the link the server printed.
+3. Under **Settings**, switch on both options under **Organise vans** and enter the public host name, for example `hub.example.com`.
+4. Put an HTTPS proxy in front that passes on **only** `/hub/v1/`. With Caddy:
+
+   ```caddy
+   hub.example.com {
+     handle /hub/v1/* {
+       reverse_proxy 127.0.0.1:5252
+     }
+     respond 404
+   }
+   ```
+
+   The dashboard also refuses requests under a public host name, so it stays closed if the proxy is set up wrongly. The proxy must set `X-Forwarded-For`; Caddy does.
+5. Turn off or shorten the proxy's access log. Otherwise it keeps the IP addresses the app avoids storing.
+6. Senders enter `https://hub.example.com` under **Settings**. To make it the default for everyone, set `hub_url` in `src/settings.mjs`.
+
+Check it from outside: `curl https://hub.example.com/hub/v1/briefs/BM-AAAA-AAAA` should answer `{"error":"not_found"}`, and `https://hub.example.com/api/moves` should answer 404.
+
+## The daily work
+
+1. **Bundles** suggests loads that fit together. Create a bundle.
+2. Pick movers. Drafts appear in the **Outbox**. Approve them and send them from your mail app.
+3. Enter the quotes that come back and choose one. Each sender sees their share.
+4. If everyone accepts, the bundle is confirmed and a confirmation for the mover waits in the Outbox. If someone declines, the loads go back to waiting.
+
+Movers found on OpenStreetMap have not asked for your email. German law is strict about unsolicited advertising, to businesses as well (section 7 of the Act against Unfair Competition, UWG). Get advice before writing to companies you have no contact with, or call or sign up partners first.
+
+## The protocol
+
+All bodies are JSON. The sender's app makes a secret and sends only its SHA-256 hash as `key`. Later calls carry the secret as `Authorization: Bearer <secret>`.
+
+| Call | Purpose |
+| --- | --- |
+| `POST /hub/v1/briefs` with `{brief, key}` | Hand in a request |
+| `GET /hub/v1/briefs/:id` | Status and offer |
+| `POST /hub/v1/briefs/:id/answer` with `{accept}` | Accept or decline |
+| `DELETE /hub/v1/briefs/:id` | Withdraw |
+
+Fields outside the allowlist in `readBrief` (`src/move.mjs`) never get stored. Each address may make 60 calls a minute.
+
+## Before you open it to the public
+
+You need an imprint, a privacy notice, terms that say you only introduce people, and hosting in line with the GDPR. See [privacy](privacy.md). Back up `data/`, and treat it as confidential.

@@ -1,0 +1,31 @@
+// Everything that is not personal. Personal details live in vault.mjs.
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { ensureHome } from './core.mjs';
+
+let db;
+export function open() {
+  if (db) return db;
+  db = new DatabaseSync(path.join(ensureHome(), 'bundlemove.db'));
+  db.exec(`
+    PRAGMA busy_timeout=4000; PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON;
+    CREATE TABLE IF NOT EXISTS moves (id TEXT PRIMARY KEY, status TEXT NOT NULL, via TEXT, hub TEXT, secret TEXT, data TEXT NOT NULL, offer TEXT, created TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS briefs (id TEXT PRIMARY KEY, source TEXT NOT NULL, status TEXT NOT NULL, key_hash TEXT, data TEXT NOT NULL, offer TEXT, created TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS bundles (id INTEGER PRIMARY KEY, status TEXT NOT NULL, data TEXT NOT NULL, quote_id INTEGER, created TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS movers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, area TEXT NOT NULL, city TEXT, email TEXT, phone TEXT, website TEXT, capacity REAL, licensed INTEGER DEFAULT 0, insured INTEGER DEFAULT 0, no_contact INTEGER DEFAULT 0, source TEXT, source_id TEXT UNIQUE);
+    CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY, bundle_id INTEGER NOT NULL REFERENCES bundles(id) ON DELETE CASCADE, mover_id INTEGER NOT NULL REFERENCES movers(id) ON DELETE CASCADE, kind TEXT NOT NULL, language TEXT, subject TEXT, body TEXT, status TEXT NOT NULL, created TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS quotes (id INTEGER PRIMARY KEY, bundle_id INTEGER NOT NULL REFERENCES bundles(id) ON DELETE CASCADE, mover_id INTEGER NOT NULL REFERENCES movers(id) ON DELETE CASCADE, cents INTEGER NOT NULL, day TEXT NOT NULL, insured INTEGER, note TEXT, created TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, at TEXT NOT NULL, actor TEXT NOT NULL, kind TEXT NOT NULL, ref TEXT);
+  `);
+  return db;
+}
+export const all = (sql, ...a) => open().prepare(sql).all(...a);
+export const one = (sql, ...a) => open().prepare(sql).get(...a);
+export const run = (sql, ...a) => open().prepare(sql).run(...a);
+export const now = () => new Date().toISOString();
+export const log = (actor, kind, ref = '') => run('INSERT INTO events (at,actor,kind,ref) VALUES (?,?,?,?)', now(), actor, kind, String(ref));
+export function tx(fn) {
+  open().exec('BEGIN IMMEDIATE');
+  try { const r = fn(); open().exec('COMMIT'); return r; } catch (e) { open().exec('ROLLBACK'); throw e; }
+}
+export function closeDb() { db?.close(); db = undefined; }

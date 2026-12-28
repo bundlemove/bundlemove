@@ -1,0 +1,37 @@
+// Shared basics: where files live, reference data, errors, small helpers.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const home = () => process.env.BUNDLEMOVE_HOME || path.join(ROOT, 'data');
+export function ensureHome() { fs.mkdirSync(home(), { recursive: true, mode: 0o700 }); return home(); }
+
+const ref = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'reference', f), 'utf8'));
+export const catalog = ref('catalog.json');
+export const pricing = ref('pricing.json');
+export const { regions, cities } = ref('regions.json');
+export const itemById = new Map(catalog.items.map((i) => [i.id, i]));
+
+/** An error the user can act on. `code` is translated in the dashboard. */
+export class AppError extends Error {
+  constructor(code, status = 400, detail) { super(detail || code); this.code = code; this.status = status; }
+}
+
+// No I, L, O, U: easy to read out loud.
+const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const chars = (n) => Array.from(crypto.randomBytes(n), (b) => ALPHABET[b % 32]).join('');
+/** Random per move. Never derived from a name, an email or a Claude account, so two moves can't be linked. */
+export const newMoveId = () => `BM-${chars(4)}-${chars(4)}`;
+export const MOVE_ID = /^BM-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/;
+export const newSecret = () => crypto.randomBytes(32).toString('base64url');
+export const sha256 = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
+export function sameSecret(a, b) {
+  return crypto.timingSafeEqual(Buffer.from(sha256(a), 'hex'), Buffer.from(sha256(b), 'hex'));
+}
+export const round = (n, d = 2) => Math.round(n * 10 ** d) / 10 ** d;
+export const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s;
+export const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export const addDays = (day, n) => new Date(Date.parse(day) + n * 864e5).toISOString().slice(0, 10);
+export const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);

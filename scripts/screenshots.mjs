@@ -1,0 +1,97 @@
+// npm run screenshots: takes every picture in docs/images from the running demo.
+// All people, companies and prices in them are invented.
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { launch } from './chrome.mjs';
+
+const ROOT = path.resolve(import.meta.dirname, '..'), OUT = path.join(ROOT, 'docs/images'), PORT = 5263;
+const home = fs.mkdtempSync(path.join(os.tmpdir(), 'bm-shots-'));
+process.env.BUNDLEMOVE_HOME = path.join(home, 'agent');
+fs.mkdirSync(OUT, { recursive: true });
+const child = spawn(process.execPath, [path.join(ROOT, 'bin/bundlemove.mjs'), 'demo', '--no-open'], { env: { ...process.env, PORT, BUNDLEMOVE_DEMO_HOME: home }, stdio: ['ignore', 'pipe', 'inherit'] });
+await new Promise((r) => child.stdout.on('data', (d) => String(d).includes('Open:') && r()));
+const token = fs.readFileSync(path.join(home, 'dashboard-token'), 'utf8').trim(), base = `http://127.0.0.1:${PORT}`;
+const api = async (method, p, body) => { const r = await fetch(`${base}/api${p}`, { method, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: body && JSON.stringify(body) }); const j = await r.json(); if (!r.ok) throw new Error(`${p}: ${j.error}`); return j; };
+
+const SAY = {
+  de: 'Ich bin Jana Beispiel, 0151 23456789. Ein Sofa, ein Schreibtisch und zehn Kartons aus der Musterstraße 12, 10437 Berlin, dritter Stock ohne Aufzug, nach München, erster Stock mit kleinem Aufzug. Irgendwann zwischen dem 15. und 19. Januar.',
+  en: 'I am Jana Beispiel, 0151 23456789. A sofa, a desk and ten boxes from Musterstraße 12, 10437 Berlin, third floor without a lift, to Munich, first floor with a small lift. Any day between 15 and 19 January.',
+};
+const draft = {};
+for (const l of ['de', 'en']) { const u = await api('POST', '/understand', { text: SAY[l] }); const m = await api('POST', '/moves', { move: { ...u.move, language: l }, private: u.private }); if (m.missing.length) throw new Error(`demo text ${l} leaves gaps: ${m.missing}`); draft[l] = m.id; }
+
+const chrome = await launch();
+const jobs = [];
+async function session(l, scheme) {
+  const p = await chrome.page(); await p.size(1240, 900, 1.5); await p.scheme(scheme);
+  await p.goto(`${base}/#token=${token}`); await p.until("document.querySelector('h1')");
+  await p.run(`document.querySelector('.lang [lang=${l}]').click()`); await p.until(`document.documentElement.lang==='${l}'`);
+  return async (name, hash, { ready, before, max = 1100 } = {}) => {
+    await p.run(`location.hash='${hash}'`); await p.until(`document.querySelector('${ready}')`); await new Promise((r) => setTimeout(r, 150));
+    if (before) await p.run(before);
+    await p.run("document.activeElement?.blur()");
+    const height = Math.min(max, Math.ceil(await p.run("Math.max(...[...document.querySelectorAll('main .card, main .btn')].map(e=>e.getBoundingClientRect().bottom+scrollY))")) + 34);
+    const buf = await p.shot(null, { x: 0, y: 0, width: 1240, height });
+    jobs.push([`${name}-${l}-${scheme}`, buf, height]);
+  };
+}
+const each = (fn) => Promise.all(['de', 'en'].flatMap((l) => ['light', 'dark'].map(async (s) => fn(await session(l, s), l))));
+await each(async (snap, l) => {
+  await snap('bundles', '#bundles', { ready: '[data-make]' });
+  await snap('dictate', '#new', { ready: '#said', before: `document.querySelector('#said').value=${JSON.stringify(SAY[l])}` });
+  await snap('check', `#move/${draft[l]}`, { ready: '#sum', max: 1000 });
+  await snap('privacy', `#send/${draft[l]}`, { ready: '#c1' });
+  await snap('bundle', '#bundle/1', { ready: '.stops' });
+});
+// Now play the user's own move through to an offer.
+for (const l of ['de', 'en']) await api('DELETE', `/moves/${draft[l]}`);
+const { suggestions } = await api('GET', '/bundles'), mine = (await api('GET', '/moves')).find((m) => m.status === 'open');
+const s = suggestions.find((x) => x.members.includes(mine.id)), b = await api('POST', '/bundles', { ids: s.members }), mover = b.movers.find((m) => m.insured) || b.movers[0];
+await api('POST', `/bundles/${b.id}/ask`, { movers: [mover.id] });
+const q = await api('POST', `/bundles/${b.id}/quotes`, { mover_id: mover.id, euros: 720, day: b.date_from, insured: true });
+await api('POST', `/quotes/${q.quotes[0].id}/choose`, {}); await api('GET', `/moves/${mine.id}?refresh=1`);
+await each((snap) => snap('offer', `#move/${mine.id}`, { ready: '#yes' }));
+
+// What the agent sees, built from the MCP server's real answer.
+const { handle } = await import('../src/mcp.mjs');
+const agent = {};
+for (const l of ['de', 'en']) agent[l] = JSON.parse(handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'start_move', arguments: { said: l === 'de' ? 'Ich muss ein Sofa und sechs Kartons von Berlin nach München bringen, dritter Stock ohne Aufzug, irgendwann zwischen dem 15. und 19. Januar.' : 'I need to get a sofa and six boxes from Berlin to Munich, third floor without a lift, any day between 15 and 19 January.' } } }).result.content[0].text);
+
+const free = await Promise.all([1, 2, 3, 4].map(async () => { const f = await chrome.page(); await f.goto('about:blank'); await f.clear(); return f; }));
+const drawing = [], waiting = [];
+const take = () => (free.length ? free.pop() : new Promise((r) => waiting.push(r)));
+const give = (f) => (waiting.length ? waiting.shift()(f) : free.push(f));
+const b64 = (buf) => `data:image/png;base64,${buf.toString('base64')}`;
+const font = 'font-family:system-ui,Segoe UI,Roboto,sans-serif';
+const draw = (...a) => drawing.push(drawOne(...a));
+const drawOne = async (file, w, h, markup, bg) => {
+  const f = await take();
+  await f.size(w, h, 1.5);
+  await f.run(`document.documentElement.style.background=${JSON.stringify(bg || 'transparent')};document.body.style.margin=0;document.body.innerHTML=${JSON.stringify(markup)}`);
+  await f.until('[...document.images].every(i=>i.complete&&i.naturalWidth)');
+  await f.shot(path.join(OUT, file));
+  give(f);
+};
+for (const [name, buf, h] of jobs) {
+  const dark = name.endsWith('dark'), bar = dark ? '#2a1e40' : '#e9e3f1', ink = dark ? '#b3a9c7' : '#5d5873';
+  draw(`${name}.png`, 1320, h + 124, `<div style="margin:30px 40px 50px;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px #1b123040,0 0 0 1px ${dark ? '#4a3a66' : '#cfc6de'}"><div style="height:44px;background:${bar};display:flex;align-items:center;gap:8px;padding:0 16px;${font};font-size:13px;color:${ink}">${'<i style="width:12px;height:12px;border-radius:50%;background:#a99bc2"></i>'.repeat(3)}<span style="margin:auto;padding:4px 60px;border-radius:7px;background:${dark ? '#150f22' : '#fff'}">127.0.0.1:5252</span><span style="width:52px"></span></div><img src="${b64(buf)}" style="display:block;width:1240px;height:${h}px"></div>`);
+}
+const TALK = {
+  de: ['Ich muss ein Sofa und sechs Kartons von Berlin nach München bringen, dritter Stock ohne Aufzug, irgendwann zwischen dem 15. und 19. Januar.', (e) => `Notiert: Sofa und 6 Kartons, ${String(e.volume_m3).replace('.', ',')} m³, Berlin – München, 15. bis 19. Januar.<br>Geteilt kostet das nach Richtpreisen etwa <b>${e.low} bis ${e.high} €</b>, ein eigener Transporter ab etwa ${e.own_van_from} €.`, 'Noch zwei Fragen: In welchem Stock ist die neue Wohnung in München, und gibt es dort einen Aufzug?', 'Schreiben Sie Claude …'],
+  en: ['I need to get a sofa and six boxes from Berlin to Munich, third floor without a lift, any day between 15 and 19 January.', (e) => `Got it: a sofa and 6 boxes, ${e.volume_m3} m³, Berlin to Munich, 15 to 19 January.<br>By guide prices, sharing a van costs about <b>€${e.low} to €${e.high}</b>. A van of your own starts at about €${e.own_van_from}.`, 'Two more questions: which floor is the new flat in Munich on, and is there a lift?', 'Message Claude …'],
+};
+for (const l of ['de', 'en']) for (const dark of [false, true]) {
+  const [said, got, ask, ph] = TALK[l], c = dark ? { bg: '#262624', card: '#30302e', user: '#141413', ink: '#f5f4ee', soft: '#a6a49b', line: '#45443f' } : { bg: '#faf9f5', card: '#fff', user: '#efece2', ink: '#1f1e1b', soft: '#75736a', line: '#dedbd0' };
+  draw(`agent-${l}-${dark ? 'dark' : 'light'}.png`, 1000, 520, `<div style="margin:24px 34px;height:462px;box-sizing:border-box;border-radius:14px;box-shadow:0 14px 32px #1b123035,0 0 0 1px ${c.line};background:${c.bg};color:${c.ink};${font};font-size:17px;line-height:1.5;padding:30px 44px;display:flex;flex-direction:column"><div style="align-self:end;max-width:560px;background:${c.user};border-radius:16px;padding:12px 18px">${said}</div><div style="margin:20px 0 12px;font-size:14px;color:${c.soft};border:1px solid ${c.line};border-radius:9px;padding:6px 12px;align-self:start">bundlemove · start_move</div><div>${got(agent[l].estimate_eur)}</div><div style="margin-top:10px">${ask}</div><div style="margin-top:auto;border:1px solid ${c.line};background:${c.card};border-radius:14px;padding:12px 18px;color:${c.soft}">${ph}</div></div>`);
+}
+const logo = `data:image/svg+xml;base64,${fs.readFileSync(path.join(ROOT, 'web/logo.svg')).toString('base64')}`;
+const hero = (l) => b64(jobs.find(([n]) => n === `bundles-${l}-light`)[1]);
+for (const [l, h, p] of [['en', 'Share the van.<br>Split the cost.', 'Open-source Beiladung for Germany. Your name and address stay on your computer.'], ['de', 'Transporter teilen.<br>Kosten teilen.', 'Beiladung für Deutschland, Open Source. Name und Adresse bleiben auf Ihrem Computer.']])
+  draw(`social-${l}.png`, 1280, 640, `<div style="width:1280px;height:640px;background:#401966;color:#fff;${font};position:relative;overflow:hidden"><div style="position:absolute;left:70px;top:70px;width:490px"><div style="display:flex;align-items:center;gap:16px;font-size:34px;font-weight:700"><img src="${logo}" style="width:76px">Bundlemove</div><div style="font-size:58px;line-height:1.1;font-weight:750;letter-spacing:-1.5px;margin-top:76px">${h}</div><div style="font-size:25px;line-height:1.4;margin-top:28px;color:#e4d8f3">${p}</div></div><img src="${hero(l)}" style="position:absolute;left:620px;top:80px;width:1000px;border-radius:14px;box-shadow:0 20px 60px #0008"></div>`, '#401966');
+await Promise.all(drawing);
+await chrome.close(); child.kill(); await new Promise((r) => (child.exitCode !== null || child.signalCode ? r() : child.once('exit', r)));
+(await import('../src/db.mjs')).closeDb(); (await import('../src/vault.mjs')).closeVault();
+fs.rmSync(home, { recursive: true, force: true });
+console.log(`${fs.readdirSync(OUT).length} pictures in docs/images`);

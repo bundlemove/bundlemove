@@ -1,0 +1,35 @@
+// One source for the FAQ and the price table. scripts/build-site.mjs puts them
+// into both READMEs and the website, so they can never disagree.
+import { cleanMove, estimate } from '../src/move.mjs';
+import { areaOfCity } from '../src/geo.mjs';
+
+const ROUTES = [['Berlin', 'Berlin'], ['Berlin', 'Hamburg'], ['Berlin', 'München'], ['Köln', 'Berlin'], ['Berlin', 'Leipzig'], ['Hamburg', 'Frankfurt'], ['Stuttgart', 'München']];
+export const VOLUMES = [3, 5, 10];
+/** Boxes are 0.1 m³ each, so the volume is exact. */
+export const prices = ROUTES.map(([a, b]) => ({ a, b, cells: VOLUMES.map((v) => { const e = estimate(cleanMove({ from: { area: areaOfCity(a) }, to: { area: areaOfCity(b) }, boxes: v * 10 })); return { low: e.low, high: e.high, km: e.km }; }) }));
+const [town, , far] = prices.map((p) => p.cells);
+
+export const faq = {
+  en: [
+    ['What is Beiladung?', 'Beiladung is the German word for sending your furniture as a part load: a van that is already going your way takes your things along, and everyone pays only for a share of the trip. It suits single pieces, student rooms and small flats. The price of sharing is some flexibility about the day.'],
+    ['What does Bundlemove do?', 'Bundlemove is a free, open-source app for small furniture transports within Germany. You describe your move in your own words, it fills in the form, finds other loads on the same route and days, and splits a mover\'s quote fairly between them.'],
+    ['How much does a shared furniture transport in Germany cost?', `As a guide, 3 to 5 m³ of furniture cost about €${town[0].low} to €${town[1].high} within a city and about €${far[0].low} to €${far[1].high} between Berlin and Munich. Volume and distance decide the price. These are estimates from Bundlemove\'s guide prices, not offers; the mover sets the final price.`],
+    ['Does Bundlemove see my name and address?', 'No. Your name, phone number, email and addresses are stored only on your computer. Bundlemove receives a random number, the first two or three digits of each postal code, floors, dates and the list of things. You send your address to the mover yourself after you accept an offer.'],
+    ['Do I need a Claude or ChatGPT subscription?', 'No. The app works without AI, dictation included. If you have a Claude or ChatGPT plan, you can also use Bundlemove inside Claude Code, Claude desktop or Codex, or let them read your description. No API key is needed.'],
+    ['Can I use it in the ChatGPT or claude.ai website?', 'Not yet. Those websites cannot reach an app on your own computer. Use Claude Code, Claude desktop or Codex, or simply the dashboard.'],
+    ['Who is liable if something breaks?', 'The moving company you make the contract with. Bundlemove only introduces you. For removal goods, German law limits the carrier\'s liability to €620 per cubic metre (section 451e of the Commercial Code, HGB). Ask about extra cover for valuable things, and report visible damage no later than the day after delivery.'],
+    ['How much can I send?', 'Bundlemove is made for loads of up to about 15 m³, roughly the contents of a small flat. Above that, a van of your own is often the better choice, and the app tells you so.'],
+    ['Does it work outside Germany?', 'No. Pick-up and delivery must both be in Germany. Prices, postal codes and the legal notes are German.'],
+  ],
+  de: [
+    ['Was ist eine Beiladung?', 'Bei einer Beiladung nimmt ein Transporter, der ohnehin in Ihre Richtung fährt, Ihre Möbel mit. Alle zahlen nur ihren Anteil an der Fahrt. Das eignet sich für Einzelstücke, WG-Zimmer und kleine Wohnungen. Dafür sollten Sie beim Termin etwas flexibel sein.'],
+    ['Was macht Bundlemove?', 'Bundlemove ist eine kostenlose Open-Source-App für kleine Möbeltransporte innerhalb Deutschlands. Sie erzählen, was wohin soll, die App füllt das Formular aus, findet andere Ladungen mit derselben Strecke und denselben Tagen und teilt das Angebot des Transporteurs fair auf.'],
+    ['Was kostet eine Beiladung in Deutschland?', `Als Richtwert kosten 3 bis 5 m³ Möbel innerhalb einer Stadt etwa ${town[0].low} bis ${town[1].high} € und zwischen Berlin und München etwa ${far[0].low} bis ${far[1].high} €. Entscheidend sind Volumen und Strecke. Das sind Schätzungen nach den Richtpreisen von Bundlemove, keine Angebote. Den endgültigen Preis nennt der Transporteur.`],
+    ['Sieht Bundlemove meinen Namen und meine Adresse?', 'Nein. Name, Telefonnummer, E-Mail und Adressen liegen nur auf Ihrem Computer. Bundlemove erhält eine Zufallsnummer, die ersten zwei oder drei Ziffern der Postleitzahlen, Stockwerke, Termine und die Möbelliste. Ihre Adresse schicken Sie dem Transporteur selbst, nachdem Sie ein Angebot angenommen haben.'],
+    ['Brauche ich ein Abo von Claude oder ChatGPT?', 'Nein. Die App funktioniert ohne KI, auch das Diktieren. Mit einem Claude- oder ChatGPT-Tarif können Sie Bundlemove zusätzlich in Claude Code, Claude Desktop oder Codex nutzen oder Ihre Beschreibung dort auswerten lassen. Ein API-Schlüssel ist nicht nötig.'],
+    ['Geht das auch auf der Website von ChatGPT oder claude.ai?', 'Noch nicht. Diese Websites erreichen keine App auf Ihrem eigenen Computer. Nutzen Sie Claude Code, Claude Desktop oder Codex oder einfach das Dashboard.'],
+    ['Wer haftet, wenn etwas kaputtgeht?', 'Das Transportunternehmen, mit dem Sie den Vertrag schließen. Bundlemove vermittelt nur. Bei Umzugsgut ist die Haftung gesetzlich auf 620 € je Kubikmeter begrenzt (§ 451e HGB). Fragen Sie bei wertvollen Stücken nach zusätzlichem Schutz und melden Sie sichtbare Schäden spätestens am Tag nach der Lieferung.'],
+    ['Wie viel kann ich mitgeben?', 'Bundlemove ist für Ladungen bis etwa 15 m³ gedacht, also ungefähr den Inhalt einer kleinen Wohnung. Darüber ist ein eigener Transporter oft die bessere Wahl. Die App weist Sie darauf hin.'],
+    ['Funktioniert das auch außerhalb Deutschlands?', 'Nein. Abholung und Lieferung müssen in Deutschland liegen. Preise, Postleitzahlen und rechtliche Hinweise gelten für Deutschland.'],
+  ],
+};

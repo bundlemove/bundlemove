@@ -1,0 +1,74 @@
+// Two separate Bundlemoves talking over HTTP: one person's, and one acting as the hub.
+import { instance, aMove, onDisk, soon } from './setup.mjs';
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+
+let me, hub;
+before(async () => { [me, hub] = await Promise.all([instance(5461), instance(5462)]); });
+after(() => Promise.all([me.stop(), hub.stop()]));
+const rawGet = (port, path, headers) => new Promise((ok, bad) => http.get({ port, host: '127.0.0.1', path, headers }, (r) => { r.resume(); ok(r.statusCode); }).on('error', bad));
+
+test('the dashboard is closed to other sites and without the key', async () => {
+  assert.equal((await fetch(`${me.base}/api/moves`)).status, 401);
+  assert.equal((await fetch(`${me.base}/api/moves`, { headers: { authorization: 'Bearer wrong' } })).status, 401);
+  assert.equal(await rawGet(5461, '/api/moves', { host: 'evil.example', authorization: `Bearer ${me.token}` }), 404);
+  assert.equal(await rawGet(5461, '/api/moves', { origin: 'https://evil.example', authorization: `Bearer ${me.token}` }), 403);
+  for (const p of ['/..%2fpackage.json', '/../package.json', '/%2e%2e/data', '/.env']) assert.equal(await rawGet(5461, p), 404, p);
+  assert.match((await fetch(me.base)).headers.get('content-security-policy'), /script-src 'self'/);
+});
+test('the hub is off until switched on', async () => {
+  assert.equal((await fetch(`${hub.base}/hub/v1/briefs/BM-AAAA-AAAA`)).status, 404);
+  assert.equal((await hub.api('GET', '/bundles')).error, 'operator_off');
+  assert.equal((await me.api('PUT', '/settings', { hub_url: 'http://example.com' })).error, 'bad_hub');
+});
+test('from request to confirmed van, without personal details at the hub', async () => {
+  await hub.api('PUT', '/settings', { operator: true, accept_briefs: true });
+  await me.api('PUT', '/settings', { hub_url: hub.base });
+  const priv = { name: 'Zora Zitrone', phone: '01701234567', email: 'zora@example.com', from_street: 'Geheimgasse 7', from_plz: '10437', from_city: 'Berlin', to_street: 'Stillweg 1', to_plz: '80331', to_city: 'München' };
+  const one = await me.api('POST', '/moves', { move: aMove(), private: priv }), two = await me.api('POST', '/moves', { move: aMove({ from: { area: '04109', floor: 0, lift: 'none' } }) });
+  assert.equal((await me.api('POST', `/moves/${one.id}/send`, { via: 'hub', consent: { share: true } })).error, 'consent');
+  for (const m of [one, two]) assert.equal((await me.api('POST', `/moves/${m.id}/send`, { via: 'hub', consent: { share: true, broker: true } })).status, 'open');
+  assert.equal((await fetch(`${hub.base}/hub/v1/briefs/${one.id}`)).status, 404, 'the number alone opens nothing');
+
+  const { suggestions } = await hub.api('GET', '/bundles'); assert.equal(suggestions.length, 1);
+  const b = await hub.api('POST', '/bundles', { ids: suggestions[0].members });
+  const mover = await hub.api('POST', '/movers', { name: 'Beispiel Umzüge', area: '10115', email: 'mover@example.com' });
+  assert.equal((await hub.api('POST', `/bundles/${b.id}/ask`, { movers: [mover.id] })).written, 1);
+  const { list: [msg] } = await hub.api('GET', '/messages'); assert.equal(msg.status, 'draft');
+  await hub.api('PUT', `/messages/${msg.id}`, { status: 'approved' }); await hub.api('PUT', `/messages/${msg.id}`, { status: 'sent' });
+  assert.equal((await hub.api('POST', `/bundles/${b.id}/quotes`, { mover_id: mover.id, euros: 500, day: soon(60) })).error, 'quote_day');
+  const q = await hub.api('POST', `/bundles/${b.id}/quotes`, { mover_id: mover.id, euros: 499.99, day: soon(11), insured: true });
+  await hub.api('POST', `/quotes/${q.quotes[0].id}/choose`, {});
+
+  const o1 = await me.api('GET', `/moves/${one.id}?refresh=1`), o2 = await me.api('GET', `/moves/${two.id}?refresh=1`);
+  assert.equal(o1.offer.cents + o2.offer.cents, 49999); assert.equal(o1.offer.contact, undefined, 'no contact before everyone accepted');
+  await me.api('POST', `/moves/${one.id}/answer`, { accept: true }); await me.api('POST', `/moves/${two.id}/answer`, { accept: true });
+  const done = await me.api('GET', `/moves/${one.id}?refresh=1`);
+  assert.equal(done.offer.contact.email, 'mover@example.com'); assert.match(done.handover.body, /Geheimgasse 7/); assert.deepEqual(done.handover_missing, []);
+
+  const seen = onDisk(hub.home);
+  for (const c of ['Zitrone', 'Geheimgasse', 'Stillweg', '01701234567', 'zora@', '10437', '80331']) assert.ok(!seen.includes(c), `${c} reached the hub`);
+  assert.equal((await me.api('DELETE', `/moves/${one.id}`)).error, 'already_confirmed');
+  assert.equal((await me.api('DELETE', `/moves/${one.id}?here=1`)).ok, true);
+  assert.equal((await me.api('GET', `/moves/${one.id}`)).error, 'not_found');
+});
+test('deleting a waiting move withdraws it at the hub', async () => {
+  const m = await me.api('POST', '/moves', { move: aMove() });
+  await me.api('POST', `/moves/${m.id}/send`, { via: 'hub', consent: { share: true, broker: true } });
+  assert.ok((await hub.api('GET', '/bundles')).briefs.some((x) => x.id === m.id));
+  await me.api('DELETE', `/moves/${m.id}`);
+  assert.ok(!(await hub.api('GET', '/bundles')).briefs.some((x) => x.id === m.id));
+});
+test('a withdrawn load takes the requests about it along', async () => {
+  const m = await me.api('POST', '/moves', { move: aMove({ from: { area: '24103', floor: 0, lift: 'none' } }) });
+  await me.api('POST', `/moves/${m.id}/send`, { via: 'hub', consent: { share: true, broker: true } });
+  const b = await hub.api('POST', '/bundles', { ids: [m.id] }), { list: [mover] } = await hub.api('GET', '/movers');
+  await hub.api('POST', `/bundles/${b.id}/ask`, { movers: [mover.id] });
+  await me.api('DELETE', `/moves/${m.id}`);
+  assert.ok(!(await hub.api('GET', '/messages')).list.some((x) => x.body.includes(m.id)));
+});
+test('the hub slows down floods', async () => {
+  const codes = await Promise.all(Array.from({ length: 80 }, () => fetch(`${hub.base}/hub/v1/briefs/BM-AAAA-AAAA`).then((r) => r.status)));
+  assert.ok(codes.includes(429));
+});

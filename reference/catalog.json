@@ -1,0 +1,757 @@
+{
+ "note": "Loading volumes in m3, rounded, in the range German removal inventories (Umzugsgutliste) use. Edit freely.",
+ "box_m3": 0.1,
+ "small_m3": 0.15,
+ "rooms": {
+  "living": [
+   "Living room",
+   "Wohnzimmer"
+  ],
+  "dining": [
+   "Dining room",
+   "Esszimmer"
+  ],
+  "bedroom": [
+   "Bedroom",
+   "Schlafzimmer"
+  ],
+  "office": [
+   "Office",
+   "Büro"
+  ],
+  "kitchen": [
+   "Kitchen",
+   "Küche"
+  ],
+  "laundry": [
+   "Laundry",
+   "Waschküche"
+  ],
+  "personal": [
+   "Personal items",
+   "Persönliches"
+  ],
+  "decor": [
+   "Decor",
+   "Dekoration"
+  ],
+  "outdoor": [
+   "Outdoor",
+   "Außenbereich"
+  ],
+  "sport": [
+   "Sport",
+   "Sport"
+  ],
+  "kids": [
+   "Baby & kids",
+   "Baby & Kinder"
+  ],
+  "pets": [
+   "Pets",
+   "Haustiere"
+  ],
+  "music": [
+   "Music",
+   "Musik"
+  ]
+ },
+ "items": [
+  {
+   "id": "sofa3",
+   "room": "living",
+   "en": "Sofa (3-seater)",
+   "de": "Sofa (3-Sitzer)",
+   "m3": 1.8,
+   "syn": [
+    "sofa",
+    "couch",
+    "3-seater",
+    "dreisitzer",
+    "3-sitzer",
+    "3-seater sofa",
+    "three-seater sofa",
+    "three-seater",
+    "3-sitzer-sofa"
+   ]
+  },
+  {
+   "id": "sofa2",
+   "room": "living",
+   "en": "Sofa (2-seater)",
+   "de": "Sofa (2-Sitzer)",
+   "m3": 1.2,
+   "syn": [
+    "2-seater",
+    "zweisitzer",
+    "2-sitzer",
+    "loveseat",
+    "two-seater",
+    "2-seater sofa",
+    "two-seater sofa",
+    "2-sitzer-sofa"
+   ]
+  },
+  {
+   "id": "armchair",
+   "room": "living",
+   "en": "Armchair",
+   "de": "Sessel",
+   "m3": 0.8,
+   "syn": [
+    "armchair",
+    "sessel"
+   ]
+  },
+  {
+   "id": "coffee_table",
+   "room": "living",
+   "en": "Coffee table",
+   "de": "Couchtisch",
+   "m3": 0.4,
+   "syn": [
+    "coffee table",
+    "couchtisch",
+    "wohnzimmertisch"
+   ]
+  },
+  {
+   "id": "tv",
+   "room": "living",
+   "en": "TV (up to 55\")",
+   "de": "Fernseher (bis 55\")",
+   "m3": 0.3,
+   "syn": [
+    "tv",
+    "television",
+    "fernseher"
+   ]
+  },
+  {
+   "id": "tv_stand",
+   "room": "living",
+   "en": "TV stand",
+   "de": "TV-Schrank",
+   "m3": 0.5,
+   "syn": [
+    "tv stand",
+    "tv-schrank",
+    "lowboard",
+    "tv bench"
+   ]
+  },
+  {
+   "id": "bookcase",
+   "room": "living",
+   "en": "Bookcase",
+   "de": "Bücherregal",
+   "m3": 0.7,
+   "syn": [
+    "bookcase",
+    "bookshelf",
+    "bücherregal",
+    "regal",
+    "shelf",
+    "billy",
+    "kallax"
+   ]
+  },
+  {
+   "id": "floor_lamp",
+   "room": "living",
+   "en": "Standing lamp",
+   "de": "Stehlampe",
+   "m3": 0.2,
+   "syn": [
+    "standing lamp",
+    "floor lamp",
+    "stehlampe",
+    "lampe",
+    "lamp"
+   ]
+  },
+  {
+   "id": "rug",
+   "room": "living",
+   "en": "Rug (medium)",
+   "de": "Teppich (mittel)",
+   "m3": 0.2,
+   "syn": [
+    "rug",
+    "carpet",
+    "teppich"
+   ]
+  },
+  {
+   "id": "sound",
+   "room": "living",
+   "en": "Sound system",
+   "de": "Soundsystem",
+   "m3": 0.2,
+   "syn": [
+    "sound system",
+    "soundsystem",
+    "stereo",
+    "stereoanlage",
+    "speaker",
+    "lautsprecher"
+   ]
+  },
+  {
+   "id": "dining_table",
+   "room": "dining",
+   "en": "Dining table",
+   "de": "Esstisch",
+   "m3": 0.8,
+   "syn": [
+    "dining table",
+    "esstisch",
+    "table",
+    "tisch"
+   ]
+  },
+  {
+   "id": "dining_chair",
+   "room": "dining",
+   "en": "Dining chair",
+   "de": "Esszimmerstuhl",
+   "m3": 0.2,
+   "syn": [
+    "dining chair",
+    "chair",
+    "stuhl",
+    "stühle",
+    "chairs"
+   ]
+  },
+  {
+   "id": "bed",
+   "room": "bedroom",
+   "en": "Bed frame",
+   "de": "Bettgestell",
+   "m3": 1.5,
+   "syn": [
+    "bed frame",
+    "bettgestell",
+    "bed",
+    "bett",
+    "doppelbett",
+    "double bed",
+    "einzelbett",
+    "single bed"
+   ]
+  },
+  {
+   "id": "mattress",
+   "room": "bedroom",
+   "en": "Mattress",
+   "de": "Matratze",
+   "m3": 0.6,
+   "syn": [
+    "mattress",
+    "matratze"
+   ]
+  },
+  {
+   "id": "bedside",
+   "room": "bedroom",
+   "en": "Bedside table",
+   "de": "Nachttisch",
+   "m3": 0.15,
+   "syn": [
+    "bedside table",
+    "nightstand",
+    "nachttisch"
+   ]
+  },
+  {
+   "id": "wardrobe_l",
+   "room": "bedroom",
+   "en": "Wardrobe (large)",
+   "de": "Kleiderschrank (groß)",
+   "m3": 2.4,
+   "syn": [
+    "large wardrobe",
+    "großer kleiderschrank",
+    "großen kleiderschrank",
+    "pax"
+   ]
+  },
+  {
+   "id": "wardrobe_s",
+   "room": "bedroom",
+   "en": "Wardrobe (small)",
+   "de": "Kleiderschrank (klein)",
+   "m3": 1.2,
+   "syn": [
+    "wardrobe",
+    "kleiderschrank",
+    "small wardrobe",
+    "schrank",
+    "closet"
+   ]
+  },
+  {
+   "id": "drawers",
+   "room": "bedroom",
+   "en": "Chest of drawers",
+   "de": "Kommode",
+   "m3": 0.7,
+   "syn": [
+    "chest of drawers",
+    "kommode",
+    "drawers",
+    "malm",
+    "dresser"
+   ]
+  },
+  {
+   "id": "vanity",
+   "room": "bedroom",
+   "en": "Vanity table",
+   "de": "Schminktisch",
+   "m3": 0.6,
+   "syn": [
+    "vanity",
+    "frisiertisch",
+    "schminktisch"
+   ]
+  },
+  {
+   "id": "mirror",
+   "room": "bedroom",
+   "en": "Mirror (large)",
+   "de": "Spiegel (groß)",
+   "m3": 0.2,
+   "syn": [
+    "mirror",
+    "spiegel"
+   ]
+  },
+  {
+   "id": "desk",
+   "room": "office",
+   "en": "Office desk",
+   "de": "Schreibtisch",
+   "m3": 0.8,
+   "syn": [
+    "desk",
+    "schreibtisch"
+   ]
+  },
+  {
+   "id": "office_chair",
+   "room": "office",
+   "en": "Office chair",
+   "de": "Bürostuhl",
+   "m3": 0.4,
+   "syn": [
+    "office chair",
+    "bürostuhl",
+    "schreibtischstuhl",
+    "desk chair"
+   ]
+  },
+  {
+   "id": "computer",
+   "room": "office",
+   "en": "Computer / monitor",
+   "de": "Computer / Monitor",
+   "m3": 0.15,
+   "syn": [
+    "computer",
+    "monitor",
+    "bildschirm",
+    "pc"
+   ]
+  },
+  {
+   "id": "printer",
+   "room": "office",
+   "en": "Printer",
+   "de": "Drucker",
+   "m3": 0.1,
+   "syn": [
+    "printer",
+    "drucker"
+   ]
+  },
+  {
+   "id": "filing",
+   "room": "office",
+   "en": "Filing cabinet",
+   "de": "Aktenschrank",
+   "m3": 0.5,
+   "syn": [
+    "filing cabinet",
+    "aktenschrank"
+   ]
+  },
+  {
+   "id": "kitchen_table",
+   "room": "kitchen",
+   "en": "Kitchen table (small)",
+   "de": "Küchentisch (klein)",
+   "m3": 0.5,
+   "syn": [
+    "kitchen table",
+    "küchentisch"
+   ]
+  },
+  {
+   "id": "fridge",
+   "room": "kitchen",
+   "en": "Refrigerator",
+   "de": "Kühlschrank",
+   "m3": 0.9,
+   "syn": [
+    "refrigerator",
+    "fridge",
+    "kühlschrank"
+   ]
+  },
+  {
+   "id": "freezer",
+   "room": "kitchen",
+   "en": "Freezer",
+   "de": "Gefrierschrank",
+   "m3": 0.7,
+   "syn": [
+    "freezer",
+    "gefrierschrank",
+    "gefriertruhe"
+   ]
+  },
+  {
+   "id": "dishwasher",
+   "room": "kitchen",
+   "en": "Dishwasher",
+   "de": "Geschirrspüler",
+   "m3": 0.5,
+   "syn": [
+    "dishwasher",
+    "geschirrspüler",
+    "spülmaschine"
+   ]
+  },
+  {
+   "id": "microwave",
+   "room": "kitchen",
+   "en": "Microwave",
+   "de": "Mikrowelle",
+   "m3": 0.1,
+   "syn": [
+    "microwave",
+    "mikrowelle"
+   ]
+  },
+  {
+   "id": "coffee_machine",
+   "room": "kitchen",
+   "en": "Coffee machine",
+   "de": "Kaffeemaschine",
+   "m3": 0.05,
+   "syn": [
+    "coffee machine",
+    "kaffeemaschine"
+   ]
+  },
+  {
+   "id": "oven",
+   "room": "kitchen",
+   "en": "Oven / cooker",
+   "de": "Herd / Backofen",
+   "m3": 0.5,
+   "syn": [
+    "oven",
+    "cooker",
+    "stove",
+    "herd",
+    "backofen"
+   ]
+  },
+  {
+   "id": "washer",
+   "room": "laundry",
+   "en": "Washing machine",
+   "de": "Waschmaschine",
+   "m3": 0.5,
+   "syn": [
+    "washing machine",
+    "washer",
+    "waschmaschine"
+   ]
+  },
+  {
+   "id": "dryer",
+   "room": "laundry",
+   "en": "Dryer",
+   "de": "Trockner",
+   "m3": 0.5,
+   "syn": [
+    "dryer",
+    "tumble dryer",
+    "trockner",
+    "wäschetrockner"
+   ]
+  },
+  {
+   "id": "vacuum",
+   "room": "laundry",
+   "en": "Vacuum cleaner",
+   "de": "Staubsauger",
+   "m3": 0.1,
+   "syn": [
+    "vacuum",
+    "vacuum cleaner",
+    "staubsauger"
+   ]
+  },
+  {
+   "id": "ironing",
+   "room": "laundry",
+   "en": "Ironing board",
+   "de": "Bügelbrett",
+   "m3": 0.1,
+   "syn": [
+    "ironing board",
+    "bügelbrett"
+   ]
+  },
+  {
+   "id": "shoe_rack",
+   "room": "personal",
+   "en": "Shoe rack",
+   "de": "Schuhregal",
+   "m3": 0.2,
+   "syn": [
+    "shoe rack",
+    "schuhregal",
+    "schuhschrank"
+   ]
+  },
+  {
+   "id": "suitcase",
+   "room": "personal",
+   "en": "Large suitcase",
+   "de": "Großer Koffer",
+   "m3": 0.15,
+   "syn": [
+    "suitcase",
+    "koffer"
+   ]
+  },
+  {
+   "id": "bags",
+   "room": "personal",
+   "en": "Luggage / bags",
+   "de": "Gepäck / Taschen",
+   "m3": 0.1,
+   "syn": [
+    "bag",
+    "bags",
+    "tasche",
+    "taschen"
+   ]
+  },
+  {
+   "id": "artwork",
+   "room": "decor",
+   "en": "Artwork / frames",
+   "de": "Kunstwerke / Rahmen",
+   "m3": 0.1,
+   "syn": [
+    "artwork",
+    "picture frame",
+    "bilder",
+    "gemälde",
+    "painting"
+   ]
+  },
+  {
+   "id": "plant",
+   "room": "decor",
+   "en": "Plant (medium)",
+   "de": "Pflanze (mittel)",
+   "m3": 0.2,
+   "syn": [
+    "plant",
+    "plants",
+    "pflanze",
+    "pflanzen"
+   ]
+  },
+  {
+   "id": "bicycle",
+   "room": "outdoor",
+   "en": "Bicycle",
+   "de": "Fahrrad",
+   "m3": 0.6,
+   "syn": [
+    "bicycle",
+    "bike",
+    "bikes",
+    "fahrrad",
+    "fahrräder"
+   ]
+  },
+  {
+   "id": "garden_tools",
+   "room": "outdoor",
+   "en": "Garden tools",
+   "de": "Gartengeräte",
+   "m3": 0.2,
+   "syn": [
+    "garden tools",
+    "gartengeräte"
+   ]
+  },
+  {
+   "id": "mower",
+   "room": "outdoor",
+   "en": "Lawn mower",
+   "de": "Rasenmäher",
+   "m3": 0.4,
+   "syn": [
+    "lawn mower",
+    "rasenmäher"
+   ]
+  },
+  {
+   "id": "bbq",
+   "room": "outdoor",
+   "en": "BBQ grill",
+   "de": "Grill",
+   "m3": 0.5,
+   "syn": [
+    "bbq",
+    "barbecue",
+    "grill"
+   ]
+  },
+  {
+   "id": "garden_table",
+   "room": "outdoor",
+   "en": "Outdoor table",
+   "de": "Gartentisch",
+   "m3": 0.6,
+   "syn": [
+    "outdoor table",
+    "garden table",
+    "gartentisch"
+   ]
+  },
+  {
+   "id": "garden_chair",
+   "room": "outdoor",
+   "en": "Outdoor chair",
+   "de": "Gartenstuhl",
+   "m3": 0.15,
+   "syn": [
+    "outdoor chair",
+    "garden chair",
+    "gartenstuhl",
+    "gartenstühle"
+   ]
+  },
+  {
+   "id": "treadmill",
+   "room": "sport",
+   "en": "Treadmill",
+   "de": "Laufband",
+   "m3": 1,
+   "syn": [
+    "treadmill",
+    "laufband"
+   ]
+  },
+  {
+   "id": "weights",
+   "room": "sport",
+   "en": "Weights / dumbbells",
+   "de": "Gewichte / Hanteln",
+   "m3": 0.1,
+   "syn": [
+    "weights",
+    "dumbbells",
+    "hanteln",
+    "gewichte"
+   ]
+  },
+  {
+   "id": "cot",
+   "room": "kids",
+   "en": "Baby cot",
+   "de": "Babybett",
+   "m3": 0.5,
+   "syn": [
+    "cot",
+    "crib",
+    "baby bed",
+    "babybett",
+    "kinderbett",
+    "gitterbett"
+   ]
+  },
+  {
+   "id": "stroller",
+   "room": "kids",
+   "en": "Stroller",
+   "de": "Kinderwagen",
+   "m3": 0.4,
+   "syn": [
+    "stroller",
+    "pram",
+    "buggy",
+    "kinderwagen"
+   ]
+  },
+  {
+   "id": "toys",
+   "room": "kids",
+   "en": "Toys (box)",
+   "de": "Spielzeug (Kiste)",
+   "m3": 0.1,
+   "syn": [
+    "toys",
+    "spielzeug"
+   ]
+  },
+  {
+   "id": "pet_cage",
+   "room": "pets",
+   "en": "Pet cage",
+   "de": "Haustierkäfig",
+   "m3": 0.2,
+   "syn": [
+    "pet cage",
+    "cage",
+    "käfig"
+   ]
+  },
+  {
+   "id": "guitar",
+   "room": "music",
+   "en": "Guitar",
+   "de": "Gitarre",
+   "m3": 0.1,
+   "syn": [
+    "guitar",
+    "gitarre"
+   ]
+  },
+  {
+   "id": "piano",
+   "room": "music",
+   "en": "Piano",
+   "de": "Klavier",
+   "m3": 1.5,
+   "syn": [
+    "piano",
+    "klavier",
+    "grand piano",
+    "flügel"
+   ]
+  }
+ ]
+}
