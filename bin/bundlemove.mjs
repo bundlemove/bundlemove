@@ -39,7 +39,7 @@ else if (cmd === 'demo') {
   await start(port);
 } else if (cmd === 'mcp') (await import('../src/mcp.mjs')).serve();
 else if (cmd === 'connect') {
-  const j = (s) => JSON.stringify(s);
+  const j = (s) => JSON.stringify(s.replaceAll('\\', '/')); // works in every shell, JSON and TOML
   console.log(`Connect Bundlemove to your agent. Nothing is changed by this command; copy what you need.
 
 Claude Code
