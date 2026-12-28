@@ -121,7 +121,7 @@ They are estimated from volume and distance and are not offers.
   <img src="docs/images/requests-en-light.png" alt="All requests in one table with stage, days left and whether the person has been told">
 </picture>
 
-If you run a moving business, a student group or a Bundlemove service, switch on **Organise vans** in the settings:
+If you run a moving business, a student group or a Bundlemove service, switch on **Organise vans** in the settings. A **Customer | Owner** switch then appears at the top. The demo has it too: send a move as the customer, switch, and find it under **Requests**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/bundle-en-dark.png">

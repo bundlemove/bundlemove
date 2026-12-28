@@ -39,7 +39,8 @@ const full = (m) => {
   const text = m.offer?.contact ? handover(m.id, m.move, priv, m.offer, lang) : null;
   return { ...m, private: priv, handover: text, handover_missing: text ? ['name', 'phone', 'from_street', 'from_plz', 'from_city', 'to_street', 'to_plz', 'to_city'].filter((k) => !priv[k]) : [] };
 };
-const publicSettings = () => { const p = provider(); return { ...settings(), ai_ready: p?.name || null }; };
+let demo = false;
+const publicSettings = () => { const p = provider(); return { ...settings(), ai_ready: p?.name || null, demo }; };
 
 function overview() {
   const s = settings(), mine = moves.listMoves(), needs = [];
@@ -62,7 +63,7 @@ function overview() {
   const pool = s.operator ? ops.briefs() : [];
   return { needs, moves: mine, pool: { open: pool.filter((b) => b.status === 'open').length, total: pool.length },
     saved_km: ops.bundles().filter((b) => ['confirmed', 'done'].includes(b.status)).reduce((a, b) => a + b.saved_km, 0),
-    events: all('SELECT * FROM events ORDER BY id DESC LIMIT 12') };
+    events: all('SELECT * FROM events ORDER BY id DESC LIMIT 60') };
 }
 
 const need = (s) => { if (!settings()[s]) throw new AppError('operator_off', 403); };
@@ -129,6 +130,7 @@ function limited(req) {
 
 /** `open` drops the key, for the demo and its invented data. The host and origin checks stay. */
 export function createServer({ token = dashboardToken(), open = false } = {}) {
+  demo = open;
   return http.createServer(async (req, res) => {
     const reply = (status, body) => { res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }); res.end(JSON.stringify(body)); };
     try {

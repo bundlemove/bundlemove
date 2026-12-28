@@ -1,6 +1,7 @@
 // Every text in the dashboard: [English, German]. tests/i18n.test.mjs checks both are there.
 export const TEXT = {
   skip: ['Skip to content', 'Zum Inhalt'],
+  view: ['View', 'Ansicht'], view_customer: ['Customer', 'Kundensicht'], view_owner: ['Owner', 'Betreibersicht'], self_p: ['You are looking for a van yourself. Bundle this load and ask movers on the owner side.', 'Sie suchen selbst einen Transporter. In der Betreibersicht bündeln Sie die Ladung und fragen Transporteure an.'], self_go: ['Go to the owner side', 'Zur Betreibersicht'],
   nav_today: ['Today', 'Heute'], nav_new: ['New move', 'Neuer Transport'], nav_requests: ['Requests', 'Anfragen'], nav_bundles: ['Bundles', 'Bündel'], nav_movers: ['Movers', 'Transporteure'], nav_outbox: ['Outbox', 'Postausgang'], nav_setup: ['Settings', 'Einstellungen'],
   locked_h: ['This dashboard is locked', 'Dieses Dashboard ist gesperrt'], locked_p: ['Your addresses are in here, so it only opens with your key. Run "npm start" in the Bundlemove folder again: it opens the dashboard with the key.', 'Hier liegen Ihre Adressen, deshalb öffnet es sich nur mit Ihrem Schlüssel. Starten Sie im Bundlemove-Ordner noch einmal „npm start“: Das öffnet das Dashboard mit dem Schlüssel.'],
   back: ['Back', 'Zurück'], save: ['Save', 'Speichern'], saved: ['Saved', 'Gespeichert'], cancel: ['Cancel', 'Abbrechen'], open: ['Open', 'Öffnen'], remove: ['Remove', 'Entfernen'], copy: ['Copy text', 'Text kopieren'], copied: ['Copied', 'Kopiert'], edit: ['Edit', 'Bearbeiten'],

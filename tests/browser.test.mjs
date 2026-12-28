@@ -1,5 +1,7 @@
 // Clicks through the whole thing in a real Chrome, the way a person would. Skipped where no Chrome is installed.
-import { instance, aMove, onDisk, soon } from './setup.mjs';
+import { instance, aMove, onDisk, soon, tmp, ROOT } from './setup.mjs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { launch } from '../scripts/chrome.mjs';
@@ -74,5 +76,29 @@ test('dictate, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
     // The browser logs every refused answer; those are expected (no consent, page not for this user). Script errors are not.
     assert.deepEqual(p.errors.filter((e) => !/Failed to load resource/.test(e)), []);
   } finally { await Promise.all([me.stop(), hub.stop()]); }
+});
+test('in the demo, what the customer sends arrives on the owner side', { skip: !chrome && 'no Chrome', timeout: 60_000 }, async () => {
+  const child = spawn(process.execPath, [path.join(ROOT, 'bin/bundlemove.mjs'), 'demo', '--no-open'], { env: { ...process.env, PORT: 5473, BUNDLEMOVE_DEMO_HOME: tmp() } });
+  await new Promise((ok) => child.stdout.on('data', (d) => String(d).includes('Stop:') && ok()));
+  try {
+    const p = await chrome.page(); await p.size(1240, 900, 1); await p.goto('http://localhost:5473/');
+    const click = async (s) => { await p.until(`document.querySelector(${JSON.stringify(s)})`); await p.run(`document.querySelector(${JSON.stringify(s)}).click()`); };
+    await click('.lang [lang=en]'); await new Promise((r) => setTimeout(r, 400));
+    const nav = () => p.run("[...document.querySelectorAll('nav a')].map(a=>a.getAttribute('href')).join(' ')");
+    assert.equal(await nav(), '#today #new #setup'); assert.ok(!(await p.run("document.querySelector('main').innerText")).includes('possible bundles'));
+    await p.run("location.hash='#new'"); await p.until("document.querySelector('#said')");
+    await p.run("document.querySelector('#said').value='I am Zora Zitrone. A sofa from Geheimgasse 7, 28195 Bremen, ground floor, to Dresden, ground floor, on " + soon(40) + "'");
+    await click('#fill'); await p.until("document.querySelector('#next')"); await p.run("(()=>{for(const [n,v] of [['date_from','" + soon(40) + "'],['date_to','" + soon(44) + "']]){const e=document.querySelector('[name='+n+']');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}})()");
+    await p.until("document.querySelector('#next').classList.contains('main')"); await click('#next'); await click('#c1'); await click('#c2');
+    assert.match(await p.run("document.querySelector('[data-via]').textContent"), /Let Bundlemove/);
+    await click('[data-via]'); await p.until("document.querySelector('.track')"); const id = await p.run("location.hash.split('/')[1]");
+    await click('[data-view=owner]'); await p.until("document.querySelector('nav a[href=\"#requests\"]')");
+    assert.equal(await nav(), '#today #requests #bundles #movers #outbox #setup');
+    await click('nav a[href="#requests"]'); await p.until("document.querySelector('#rows tr')");
+    const seen = await p.run("document.querySelector('main').textContent"); assert.ok(seen.includes(id)); assert.match(seen, /Bremen – Dresden/); for (const c of ['Zitrone', 'Geheimgasse', '28195']) assert.ok(!seen.includes(c), c);
+    await click('[data-view=customer]'); await p.until("document.querySelector('nav a[href=\"#new\"]')"); assert.match(await p.run("document.querySelector('main').innerText"), /Your moves/);
+    await p.size(375, 800, 1); await new Promise((r) => setTimeout(r, 100)); assert.ok((await p.run('document.documentElement.scrollWidth')) <= 375);
+    assert.deepEqual(p.errors.filter((e) => !/Failed to load resource/.test(e)), []);
+  } finally { child.kill(); }
 });
 test('close', { skip: !chrome }, () => chrome.close());

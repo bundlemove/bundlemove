@@ -121,7 +121,7 @@ Geschätzt nach Volumen und Strecke, kein Angebot.
   <img src="docs/images/requests-de-light.png" alt="Alle Anfragen in einer Tabelle mit Stand, verbleibenden Tagen und Hinweis, ob die Person informiert ist">
 </picture>
 
-Für Umzugsfirmen, Studierendengruppen oder den Betrieb eines Bundlemove-Dienstes schalten Sie in den Einstellungen **Transporte organisieren** ein:
+Für Umzugsfirmen, Studierendengruppen oder den Betrieb eines Bundlemove-Dienstes schalten Sie in den Einstellungen **Transporte organisieren** ein. Oben erscheint dann der Schalter **Kundensicht | Betreibersicht**. In der Demo ist er schon da: Schicken Sie einen Transport in der Kundensicht ab, schalten Sie um, und er steht unter **Anfragen**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/bundle-de-dark.png">

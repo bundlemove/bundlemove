@@ -66,11 +66,20 @@ function map(routes) {
 const dot = (i) => html`<svg class="dot" viewBox="0 0 12 12" aria-hidden="true"><rect class="c${i % 6}" width="12" height="12" rx="3"/></svg>`;
 
 // ---- frame
+// Two sides of one app: the person who moves, and whoever organises the vans.
+// The switch shows only where organising is on. A page always opens on its own side.
+const SIDE = { new: 'customer', move: 'customer', send: 'customer', requests: 'owner', bundles: 'owner', bundle: 'owner', movers: 'owner', outbox: 'owner' };
+let view = 'customer'; try { view = localStorage.getItem('view') === 'owner' ? 'owner' : 'customer'; } catch { /* private mode */ }
+const setView = (v) => { view = v; try { localStorage.setItem('view', v); } catch { /* private mode */ } };
+const OWNER_NEEDS = ['deadline', 'bundles', 'approve', 'mail', 'quotes'];
+const CUSTOMER_EVENTS = ['move_created', 'move_updated', 'move_deleted', 'move_reopened', 'sent_hub', 'sent_self', 'offer_accepted', 'offer_declined'];
 function frame(active, n = {}) {
   document.documentElement.lang = getLang(); $('#skip').textContent = t('skip');
-  const links = [['today', n.needs], ['new'], ...(conf?.operator ? [['requests'], ['bundles'], ['movers'], ['outbox', n.outbox]] : []), ['setup']];
-  $('#top').innerHTML = html`<div class="bar"><a class="brand" href="#today"><img src="logo.svg" alt="">Bundlemove</a><nav>${unlocked ? links.map(([k, c]) => html`<a href="#${k}" ${k === active ? raw('aria-current="page"') : ''}>${t(`nav_${k}`)}${c ? html`<span class="n">${c}</span>` : ''}</a>`) : ''}</nav><div class="lang" role="group" aria-label="Sprache / Language">${['de', 'en'].map((l) => html`<button lang="${l}" aria-pressed="${getLang() === l}">${l.toUpperCase()}</button>`)}</div></div>`.s;
-  on('.lang button', 'click', (_, b) => { setLang(b.lang); try { localStorage.setItem('language', b.lang); } catch { /* private mode */ } go(); }, $('#top'));
+  const owner = view === 'owner';
+  const links = [['today', n.needs], ...(owner ? [['requests'], ['bundles'], ['movers'], ['outbox', n.outbox]] : [['new']]), ['setup']];
+  $('#top').innerHTML = html`<div class="bar"><a class="brand" href="#today"><img src="logo.svg" alt="">Bundlemove</a><nav>${unlocked ? links.map(([k, c]) => html`<a href="#${k}" ${k === active ? raw('aria-current="page"') : ''}>${t(`nav_${k}`)}${c ? html`<span class="n">${c}</span>` : ''}</a>`) : ''}</nav>${unlocked && conf?.operator ? html`<div class="lang view" role="group" aria-label="${t('view')}">${['customer', 'owner'].map((v) => html`<button data-view="${v}" aria-pressed="${view === v}">${t(`view_${v}`)}</button>`)}</div>` : ''}<div class="lang" role="group" aria-label="Sprache / Language">${['de', 'en'].map((l) => html`<button lang="${l}" aria-pressed="${getLang() === l}">${l.toUpperCase()}</button>`)}</div></div>`.s;
+  on('[data-view]', 'click', (_, b) => { setView(b.dataset.view); if (['', '#today'].includes(location.hash)) go(); else location.hash = '#today'; }, $('#top'));
+  on('.lang button[lang]', 'click', (_, b) => { setLang(b.lang); try { localStorage.setItem('language', b.lang); } catch { /* private mode */ } go(); }, $('#top'));
 }
 const show = (h) => { main.innerHTML = put(h); };
 const head = (h, p, right) => html`<div class="head"><div><h1>${h}</h1>${p ? html`<p>${p}</p>` : ''}</div>${right || ''}</div>`;
@@ -79,15 +88,17 @@ const head = (h, p, right) => html`<div class="head"><div><h1>${h}</h1>${p ? htm
 const needText = (x) => { const v = { route: x.move && route(x.move.move), n: x.count, km: nr(x.saved || 0, 0), id: x.id }; return t(x.count === 1 && TEXT[`n_${x.kind}1`] ? `n_${x.kind}1` : `n_${x.kind}`, v); };
 const needLink = (x) => ({ finish: `#move/${x.id}`, send: `#send/${x.id}`, offer: `#move/${x.id}`, handover: `#move/${x.id}`, notfound: `#move/${x.id}`, deadline: '#requests/soon', bundles: '#bundles', approve: '#outbox', mail: '#outbox', quotes: `#bundle/${x.id}` }[x.kind]);
 async function today() {
-  const o = await api('GET', '/overview');
+  const o = await api('GET', '/overview'), owner = view === 'owner';
+  o.needs = o.needs.filter((x) => OWNER_NEEDS.includes(x.kind) === owner);
+  o.events = o.events.filter((e) => CUSTOMER_EVENTS.includes(e.kind) !== owner);
   frame('today', { needs: o.needs.length });
-  if (!o.moves.length && !conf.operator) { show(html`${head(t('hello_h'), t('hello_p'))}${sayBox()}`); return bindSay(); }
-  show(html`${head(o.needs.length === 0 ? t('today_quiet') : o.needs.length === 1 ? t('today_need1') : t('today_needs', { n: o.needs.length }), '', html`<a class="btn main" href="#new">${t('nav_new')}</a>`)}
+  if (!o.moves.length && !owner) { show(html`${head(t('hello_h'), t('hello_p'))}${sayBox()}`); return bindSay(); }
+  show(html`${head(o.needs.length === 0 ? t('today_quiet') : o.needs.length === 1 ? t('today_need1') : t('today_needs', { n: o.needs.length }), '', owner ? html`<a class="btn main" href="#requests">${t('rq_h')}</a>` : html`<a class="btn main" href="#new">${t('nav_new')}</a>`)}
   <div class="cols"><div class="stack">
     ${o.needs.length ? html`<section class="card"><h2>${t('needs_h')}</h2><ul class="list gap">${o.needs.map((x, i) => html`<li><b>${needText(x)}</b><a class="btn sm ${i ? '' : 'main'}" href="${needLink(x)}">${t('open')}</a></li>`)}</ul></section>` : ''}
-    ${o.moves.length ? html`<section class="card"><h2>${t('moves_h')}</h2><ul class="list gap">${o.moves.map((m) => html`<li><div><a href="#move/${m.id}"><b>${route(m.move)}</b></a><div class="soft small">${span(m.move.date_from, m.move.date_to)} · ${nr(m.brief.volume_m3)} m³${m.offer ? ` · ${eur(m.offer.cents / 100, true)}` : m.estimate ? ` · ${eur(m.estimate.low)} – ${eur(m.estimate.high)}` : ''}</div></div>${pill(m.status)}</li>`)}</ul></section>` : ''}
+    ${o.moves.length && !owner ? html`<section class="card"><h2>${t('moves_h')}</h2><ul class="list gap">${o.moves.map((m) => html`<li><div><a href="#move/${m.id}"><b>${route(m.move)}</b></a><div class="soft small">${span(m.move.date_from, m.move.date_to)} · ${nr(m.brief.volume_m3)} m³${m.offer ? ` · ${eur(m.offer.cents / 100, true)}` : m.estimate ? ` · ${eur(m.estimate.low)} – ${eur(m.estimate.high)}` : ''}</div></div>${pill(m.status)}</li>`)}</ul></section>` : ''}
   </div><aside class="stack">
-    ${conf.operator ? html`<section class="card"><div class="big">${o.pool.open}</div><div class="soft">${t('stat_open')}</div><div class="big gap">${nr(o.saved_km, 0)} km</div><div class="soft">${t('stat_saved')}</div></section>` : ''}
+    ${owner ? html`<section class="card"><div class="big">${o.pool.open}</div><div class="soft">${t('stat_open')}</div><div class="big gap">${nr(o.saved_km, 0)} km</div><div class="soft">${t('stat_saved')}</div></section>` : ''}
     <section class="card"><h2>${t('events_h')}</h2><ul class="list gap small">${o.events.slice(0, 7).map((e) => html`<li><span>${t(`ev_${e.kind}`)}</span><span class="soft">${new Intl.DateTimeFormat(loc(), { day: 'numeric', month: 'short' }).format(new Date(e.at))}</span></li>`)}</ul></section>
   </aside></div>`);
 }
@@ -223,7 +234,7 @@ async function sendPage(id) {
     <div class="half"><section class="card keep"><h2>${t('keep_h')}</h2><p class="soft small gap">${t('keep_p')}</p><dl class="kv gap"><dt>${t('p_name')}</dt><dd>${p.name || empty}</dd><dt>${t('p_phone')}</dt><dd>${p.phone || empty}</dd><dt>${t('p_email')}</dt><dd>${p.email || empty}</dd><dt>${t('p_from')}</dt><dd>${addr('from')}</dd><dt>${t('p_to')}</dt><dd>${addr('to')}</dd></dl></section>
     <section class="card goes"><h2>${t('goes_h')}</h2><p class="soft small gap">${t('goes_p')}</p><div class="gap">${briefList(m.brief)}</div></section></div>
     <section class="card"><label class="check"><input type="checkbox" id="c1"><span>${t('c_share')}</span></label><label class="check"><input type="checkbox" id="c2"><span>${t('c_broker')}</span></label>
-    ${daysTo(m.move.date_from) < 14 ? html`<p class="note warn gap">${t('wt_short')}</p>` : ''}${conf.hub_url ? '' : html`<p class="note gap">${t('send_nohub')}</p>`}<div class="row gap">${conf.hub_url ? html`<button class="btn main" data-via="hub">${t('send_hub')}</button>` : ''}<button class="btn ${conf.hub_url ? '' : 'main'}" data-via="self">${t('send_self')}</button></div></section>`);
+    ${daysTo(m.move.date_from) < 14 ? html`<p class="note warn gap">${t('wt_short')}</p>` : ''}${conf.hub_url || conf.demo ? '' : html`<p class="note gap">${t('send_nohub')}</p>`}<div class="row gap">${conf.hub_url ? html`<button class="btn main" data-via="hub">${t('send_hub')}</button>` : ''}<button class="btn ${conf.hub_url ? '' : 'main'}" data-via="self">${t(conf.demo && !conf.hub_url ? 'send_hub' : 'send_self')}</button></div></section>`);
   on('[data-via]', 'click', (_, b) => busy(b, async () => {
     await api('POST', `/moves/${id}/send`, { via: b.dataset.via, consent: { share: $('#c1').checked, broker: $('#c2').checked } });
     if (b.dataset.via === 'self' && !conf.operator) conf = await api('PUT', '/settings', { operator: true });
@@ -239,7 +250,7 @@ async function movePage(id) {
   const steps = ['open', 'bundled', 'offered', 'accepted', 'confirmed'], at = m.status === 'done' ? 5 : steps.indexOf(m.status), o = m.offer;
   show(html`<a class="back" href="#today">← ${t('back')}</a>${head(route(m.move), `${m.id} · ${span(m.move.date_from, m.move.date_to)}`, html`<button class="btn" id="ref">${t('refresh')}</button>`)}
   <div class="cols"><div class="stack"><section class="card"><h2>${t('track_h')}</h2><ol class="track gap">${steps.map((s, i) => html`<li class="${i <= at ? 'on' : ''}" ${i === at ? raw('aria-current="step"') : ''}>${t(`st_${s}`)}</li>`)}</ol>${TEXT[`ex_${m.status}`] ? html`<p class="gap">${t(`ex_${m.status}`)}</p>` : ''}</section>
-  ${noticeCard(m)}
+  ${m.via === 'self' && !conf.demo && m.status === 'open' ? html`<section class="card"><p>${t('self_p')}</p><a class="btn gap" href="#requests">${t('self_go')}</a></section>` : ''}${noticeCard(m)}
   ${o ? html`<section class="card goes"><h2>${t('offer_h')}</h2><div class="big gap">${eur(o.cents / 100, true)}</div><p>${t('offer_by', { mover: o.mover, city: o.city, day: day(o.day, { weekday: 'long', day: 'numeric', month: 'long' }) })}</p><p class="soft">${o.loads > 1 ? t('offer_loads', { n: o.loads }) : t('offer_solo')}</p><p class="note ${o.insured ? '' : 'warn'} gap">${t(o.insured ? 'insured_y' : 'insured_n')}</p>${o.note ? html`<p class="gap">${o.note}</p>` : ''}${m.status === 'offered' ? html`<div class="row gap"><button class="btn main" id="yes">${t('accept')}</button><button class="btn" id="no">${t('decline')}</button></div>` : ''}</section>` : ''}
   ${m.handover ? html`<section class="card keep"><h2>${t('hand_h', { mover: o.mover })}</h2><p class="soft gap">${t('hand_p')}</p><form class="grid gap" id="priv">${field(t('p_name'), html`<input name="name" autocomplete="name" value="${m.private.name}">`)}${field(t('p_phone'), html`<input name="phone" autocomplete="tel" value="${m.private.phone}">`)}${['from', 'to'].map((s) => html`<h3 class="all">${t(`p_${s}`)}</h3>${field(t('p_street'), html`<input name="${s}_street" value="${m.private[`${s}_street`]}">`)}${field(t('p_extra'), html`<input name="${s}_extra" value="${m.private[`${s}_extra`]}">`)}${field(t('p_plz'), html`<input name="${s}_plz" inputmode="numeric" value="${m.private[`${s}_plz`]}">`)}${field(t('p_city'), html`<input name="${s}_city" value="${m.private[`${s}_city`]}">`)}`)}<div class="all"><button class="btn">${t('save')}</button></div></form>
     ${m.handover_missing.length ? '' : html`<pre class="mail gap">${m.handover.body}</pre><div class="row gap">${o.contact.email ? html`<a class="btn main" href="${mailto(o.contact.email, m.handover.subject, m.handover.body)}">${t('hand_mail')}</a>` : html`<span>${t('hand_nomail', { phone: o.contact.phone || o.contact.website })}</span>`}<button class="btn" id="cp">${t('copy')}</button></div>`}</section>` : ''}
@@ -393,6 +404,7 @@ async function draw() {
     cat ??= await api('GET', '/catalog'); conf ??= await api('GET', '/settings'); unlocked = true;
     const [page, id] = location.hash.slice(1).split('/');
     if (page === 'main') return;
+    if (!conf.operator) view = 'customer'; else if (SIDE[page] && SIDE[page] !== view) setView(SIDE[page]);
     await ({ new: fresh, requests: () => requestsPage(id), move: () => movePage(id), send: () => sendPage(id), bundles: bundlesPage, bundle: () => bundlePage(id), movers: () => moversPage(), outbox: () => outboxPage(), setup: setupPage }[page] || today)();
     document.title = `${$('h1')?.textContent || ''} · Bundlemove`;
   } catch (e) { if (e.message === 'locked') return locked(); toast(errText(e)); if (e.message === 'not_found' && location.hash !== '#today') location.replace('#today'); }
