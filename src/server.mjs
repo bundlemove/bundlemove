@@ -127,7 +127,8 @@ function limited(req) {
   return n > 60;
 }
 
-export function createServer({ token = dashboardToken() } = {}) {
+/** `open` drops the key, for the demo and its invented data. The host and origin checks stay. */
+export function createServer({ token = dashboardToken(), open = false } = {}) {
   return http.createServer(async (req, res) => {
     const reply = (status, body) => { res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }); res.end(JSON.stringify(body)); };
     try {
@@ -150,7 +151,7 @@ export function createServer({ token = dashboardToken() } = {}) {
       if (req.headers.origin && req.headers.origin !== `http://${req.headers.host}`) throw new AppError('not_allowed', 403);
 
       if (url.pathname.startsWith('/api/')) {
-        if (!bearer || !sameSecret(bearer, token)) throw new AppError('locked', 401);
+        if (!open && (!bearer || !sameSecret(bearer, token))) throw new AppError('locked', 401);
         const hit = find(routes, req.method, url.pathname.slice(4));
         if (!hit) throw new AppError('not_found', 404);
         const body = ['POST', 'PUT'].includes(req.method) ? await readJson(req) : {};

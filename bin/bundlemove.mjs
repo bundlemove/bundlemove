@@ -18,17 +18,21 @@ const openBrowser = (url) => {
   const [bin, a] = process.platform === 'win32' ? ['rundll32', ['url.dll,FileProtocolHandler', url]] : process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
   spawn(bin, a, { stdio: 'ignore', detached: true }).on('error', () => {}).unref();
 };
+const link = (port, token) => `http://127.0.0.1:${port}/${cmd === 'demo' ? '' : `#token=${token}`}`;
 async function start(port) {
   const { createServer, listen, dashboardToken } = await import('../src/server.mjs');
   const { purge } = await import('../src/operate.mjs');
   purge(); setInterval(() => purge(), 864e5).unref();
-  try { await listen(createServer(), port); } catch (e) {
+  try { await listen(createServer({ open: cmd === 'demo' }), port); } catch (e) {
     if (e.code !== 'EADDRINUSE') throw e;
+    // Already running? Then just open it again.
+    const mine = await fetch(`http://127.0.0.1:${port}/api/catalog`, { headers: { authorization: `Bearer ${dashboardToken()}` } }).then((r) => r.ok, () => false);
+    if (mine) { const url = link(port, dashboardToken()); console.log(`\n  Bundlemove is already running.\n\n  Open:  ${url}\n`); if (!flag('no-open')) openBrowser(url); return; }
     console.error(`Port ${port} is in use. Bundlemove may already be running. To use another one: PORT=${port + 1}`); process.exit(1);
   }
   const { refreshAll } = await import('../src/moves.mjs');
   refreshAll(); setInterval(refreshAll, 36e5).unref();
-  const url = `http://127.0.0.1:${port}/#token=${dashboardToken()}`;
+  const url = link(port, dashboardToken());
   console.log(`\n  Bundlemove is running on this computer.\n\n  Open:  ${url}\n  Stop:  Ctrl+C\n`);
   if (!flag('no-open')) openBrowser(url);
 }

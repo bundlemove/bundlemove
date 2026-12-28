@@ -54,7 +54,7 @@ table .row.end{flex-wrap:nowrap}td.num{white-space:nowrap}table .btn{white-space
 pre.mail{white-space:pre-wrap;font:inherit;font-size:.95rem;background:var(--tint);border-radius:12px;padding:16px;margin:0;overflow-wrap:anywhere;max-height:420px;overflow:auto}
 .table{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.96rem}th{font-weight:600;color:var(--soft);text-align:left;font-size:.86rem}td,th{padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:middle}thead th{border:0}
 details summary{cursor:pointer;font-weight:620}details[open] summary{margin-bottom:14px}
-.empty{text-align:center;padding:44px 20px;color:var(--soft)}.empty h2{color:var(--ink);margin-bottom:6px}.empty .btn{margin-top:16px}
+.empty{text-align:center;padding:44px 20px;color:var(--soft)}.empty h1{margin-inline:auto}.empty h2{color:var(--ink);margin-bottom:6px}.empty .btn{margin-top:16px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 18px;font-weight:560;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}#toast.show{opacity:1}
 @media (max-width:860px){.cols,.half{grid-template-columns:minmax(0,1fr)}.side{position:static}.bar{flex-wrap:wrap;gap:6px 14px;padding-top:10px;padding-bottom:8px}nav{order:3;flex-basis:100%}.lang{margin-left:auto}main{padding-top:24px}}
 @media (max-width:560px){.grid.four{grid-template-columns:1fr 1fr}.track{grid-template-columns:1fr}.list>li{flex-wrap:wrap}.card{padding:18px}}

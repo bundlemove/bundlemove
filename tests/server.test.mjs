@@ -1,5 +1,7 @@
 // Two separate Bundlemoves talking over HTTP: one person's, and one acting as the hub.
-import { instance, aMove, onDisk, soon } from './setup.mjs';
+import { instance, aMove, onDisk, soon, tmp, ROOT } from './setup.mjs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -16,6 +18,19 @@ test('the dashboard is closed to other sites and without the key', async () => {
   assert.equal(await rawGet(5461, '/api/moves', { origin: 'https://evil.example', authorization: `Bearer ${me.token}` }), 403);
   for (const p of ['/..%2fpackage.json', '/../package.json', '/%2e%2e/data', '/.env']) assert.equal(await rawGet(5461, p), 404, p);
   assert.match((await fetch(me.base)).headers.get('content-security-policy'), /script-src 'self'/);
+});
+test('the demo opens without a key, starting twice opens it again, and other sites stay out', async () => {
+  const env = { ...process.env, PORT: 5463, BUNDLEMOVE_DEMO_HOME: tmp() }, run = (cmd, e = env) => spawn(process.execPath, [path.join(ROOT, 'bin/bundlemove.mjs'), cmd, '--no-open'], { env: e });
+  const says = (c, s) => new Promise((ok, bad) => { let o = ''; c.stdout.on('data', (d) => { o += d; if (o.includes(s)) ok(o); }); c.on('exit', () => setTimeout(() => bad(new Error(o)), 50)); });
+  const demo = run('demo');
+  try {
+    assert.ok(!(await says(demo, 'Stop:')).includes('token'));
+    assert.equal((await fetch('http://127.0.0.1:5463/api/moves')).status, 200);
+    assert.equal(await rawGet(5463, '/api/moves', { origin: 'https://evil.example' }), 403);
+    assert.equal(await rawGet(5463, '/api/moves', { host: 'evil.example' }), 404);
+    await says(run('demo'), 'already running');
+    assert.match(await says(run('start', { ...process.env, PORT: 5461, BUNDLEMOVE_HOME: me.home }), 'already running'), /#token=/);
+  } finally { demo.kill(); }
 });
 test('the hub is off until switched on', async () => {
   assert.equal((await fetch(`${hub.base}/hub/v1/briefs/BM-AAAA-AAAA`)).status, 404);

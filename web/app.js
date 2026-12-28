@@ -13,7 +13,8 @@ const html = (s, ...v) => raw(s.reduce((a, x, i) => a + x + (i < v.length ? put(
 const hashToken = /^#token=([\w-]+)$/.exec(location.hash)?.[1];
 // Kept for this address only, so a link your agent gives you opens without the key in it.
 if (hashToken) { localStorage.setItem('token', hashToken); history.replaceState(null, '', location.pathname); }
-const token = localStorage.getItem('token');
+const token = localStorage.getItem('token') || '';
+let unlocked = false;
 
 async function api(method, path, body) {
   let res, data;
@@ -68,7 +69,7 @@ const dot = (i) => html`<svg class="dot" viewBox="0 0 12 12" aria-hidden="true">
 function frame(active, n = {}) {
   document.documentElement.lang = getLang(); $('#skip').textContent = t('skip');
   const links = [['today', n.needs], ['new'], ...(conf?.operator ? [['requests'], ['bundles'], ['movers'], ['outbox', n.outbox]] : []), ['setup']];
-  $('#top').innerHTML = html`<div class="bar"><a class="brand" href="#today"><img src="logo.svg" alt="">Bundlemove</a><nav>${token ? links.map(([k, c]) => html`<a href="#${k}" ${k === active ? raw('aria-current="page"') : ''}>${t(`nav_${k}`)}${c ? html`<span class="n">${c}</span>` : ''}</a>`) : ''}</nav><div class="lang" role="group" aria-label="Sprache / Language">${['de', 'en'].map((l) => html`<button lang="${l}" aria-pressed="${getLang() === l}">${l.toUpperCase()}</button>`)}</div></div>`.s;
+  $('#top').innerHTML = html`<div class="bar"><a class="brand" href="#today"><img src="logo.svg" alt="">Bundlemove</a><nav>${unlocked ? links.map(([k, c]) => html`<a href="#${k}" ${k === active ? raw('aria-current="page"') : ''}>${t(`nav_${k}`)}${c ? html`<span class="n">${c}</span>` : ''}</a>`) : ''}</nav><div class="lang" role="group" aria-label="Sprache / Language">${['de', 'en'].map((l) => html`<button lang="${l}" aria-pressed="${getLang() === l}">${l.toUpperCase()}</button>`)}</div></div>`.s;
   on('.lang button', 'click', (_, b) => { setLang(b.lang); try { localStorage.setItem('language', b.lang); } catch { /* private mode */ } go(); }, $('#top'));
 }
 const show = (h) => { main.innerHTML = put(h); };
@@ -276,7 +277,7 @@ function calendar(m) {
 }
 /** While the page is open: looks for news and shows a notification once for each. */
 async function watch() {
-  if (!token || !cat || !canPush() || Notification.permission !== 'granted') return;
+  if (!unlocked || !canPush() || Notification.permission !== 'granted') return;
   try {
     const seen = new Set(JSON.parse(localStorage.getItem('notified') || '[]'));
     for (const x of (await api('GET', '/overview')).needs) {
@@ -383,14 +384,13 @@ function setupPage() {
 }
 
 // ---- go
-const locked = () => { frame(''); show(html`<div class="card empty"><h1>${t('locked_h')}</h1><p class="gap">${t('locked_p')}</p></div>`); };
+const locked = () => { unlocked = false; frame(''); show(html`<div class="card empty"><h1>${t('locked_h')}</h1><p class="gap">${t('locked_p')}</p></div>`); };
 // One page is drawn at a time, and only the latest click counts, so a slow page never lands on top of a newer one.
 let turn = 0, drawing = Promise.resolve();
 function go() { const mine = ++turn; return (drawing = drawing.then(() => (mine === turn ? draw() : undefined))); }
 async function draw() {
-  if (!token) return locked();
   try {
-    cat ??= await api('GET', '/catalog'); conf ??= await api('GET', '/settings');
+    cat ??= await api('GET', '/catalog'); conf ??= await api('GET', '/settings'); unlocked = true;
     const [page, id] = location.hash.slice(1).split('/');
     if (page === 'main') return;
     await ({ new: fresh, requests: () => requestsPage(id), move: () => movePage(id), send: () => sendPage(id), bundles: bundlesPage, bundle: () => bundlePage(id), movers: () => moversPage(), outbox: () => outboxPage(), setup: setupPage }[page] || today)();

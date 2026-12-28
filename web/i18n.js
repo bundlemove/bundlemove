@@ -2,7 +2,7 @@
 export const TEXT = {
   skip: ['Skip to content', 'Zum Inhalt'],
   nav_today: ['Today', 'Heute'], nav_new: ['New move', 'Neuer Transport'], nav_requests: ['Requests', 'Anfragen'], nav_bundles: ['Bundles', 'Bündel'], nav_movers: ['Movers', 'Transporteure'], nav_outbox: ['Outbox', 'Postausgang'], nav_setup: ['Settings', 'Einstellungen'],
-  locked_h: ['This dashboard is locked', 'Dieses Dashboard ist gesperrt'], locked_p: ['Open the link shown in the window where you started Bundlemove. It contains your key.', 'Öffnen Sie den Link aus dem Fenster, in dem Sie Bundlemove gestartet haben. Er enthält Ihren Schlüssel.'],
+  locked_h: ['This dashboard is locked', 'Dieses Dashboard ist gesperrt'], locked_p: ['Your addresses are in here, so it only opens with your key. Run "npm start" in the Bundlemove folder again: it opens the dashboard with the key.', 'Hier liegen Ihre Adressen, deshalb öffnet es sich nur mit Ihrem Schlüssel. Starten Sie im Bundlemove-Ordner noch einmal „npm start“: Das öffnet das Dashboard mit dem Schlüssel.'],
   back: ['Back', 'Zurück'], save: ['Save', 'Speichern'], saved: ['Saved', 'Gespeichert'], cancel: ['Cancel', 'Abbrechen'], open: ['Open', 'Öffnen'], remove: ['Remove', 'Entfernen'], copy: ['Copy text', 'Text kopieren'], copied: ['Copied', 'Kopiert'], edit: ['Edit', 'Bearbeiten'],
 
   hello_h: ['Moving a few things? Share the van.', 'Nur ein paar Möbel? Teilen Sie sich den Transporter.'],
