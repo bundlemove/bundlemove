@@ -22,6 +22,7 @@ const SAY = {
 const draft = {};
 for (const l of ['de', 'en']) { const u = await api('POST', '/understand', { text: SAY[l] }); const m = await api('POST', '/moves', { move: { ...u.move, language: l }, private: u.private }); if (m.missing.length) throw new Error(`demo text ${l} leaves gaps: ${m.missing}`); draft[l] = m.id; }
 
+const late = (await api('GET', '/moves')).find((m) => m.notice?.due);
 const chrome = await launch();
 const jobs = [];
 async function session(l, scheme) {
@@ -43,11 +44,13 @@ await each(async (snap, l) => {
   await snap('dictate', '#new', { ready: '#said', before: `document.querySelector('#said').value=${JSON.stringify(SAY[l])}` });
   await snap('check', `#move/${draft[l]}`, { ready: '#sum', max: 1000 });
   await snap('privacy', `#send/${draft[l]}`, { ready: '#c1' });
+  await snap('requests', '#requests', { ready: '#rows tr' });
+  await snap('notice', `#move/${late.id}`, { ready: '#keep' });
   await snap('bundle', '#bundle/1', { ready: '.stops' });
 });
 // Now play the user's own move through to an offer.
 for (const l of ['de', 'en']) await api('DELETE', `/moves/${draft[l]}`);
-const { suggestions } = await api('GET', '/bundles'), mine = (await api('GET', '/moves')).find((m) => m.status === 'open');
+const { suggestions } = await api('GET', '/bundles'), mine = (await api('GET', '/moves')).find((m) => m.status === 'open' && !m.notice.due);
 const s = suggestions.find((x) => x.members.includes(mine.id)), b = await api('POST', '/bundles', { ids: s.members }), mover = b.movers.find((m) => m.insured) || b.movers[0];
 await api('POST', `/bundles/${b.id}/ask`, { movers: [mover.id] });
 const q = await api('POST', `/bundles/${b.id}/quotes`, { mover_id: mover.id, euros: 720, day: b.date_from, insured: true });

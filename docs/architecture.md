@@ -27,6 +27,7 @@ flowchart LR
 | `src/vault.mjs` | The private vault in its own file |
 | `src/match.mjs` | Which loads fit together, the order of stops, and the fair split |
 | `src/moves.mjs` | Your own moves: draft, send, answer, delete |
+| `src/notice.mjs` | The 14-day rule, worked out the same way on both sides |
 | `src/hub.mjs` | Receiving requests, and calling a hub |
 | `src/operate.mjs` | Bundles, movers, requests, quotes |
 | `src/messages.mjs` | All emails, in both languages |

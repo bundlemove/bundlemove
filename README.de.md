@@ -57,6 +57,17 @@ Passende Ladungen kommen in ein Bündel. Transporteure nennen einen Preis für d
   <img src="docs/images/offer-de-light.png" alt="Ein Angebot: Preis für den eigenen Anteil, Transporteur, Tag und Knöpfe zum Annehmen oder Ablehnen">
 </picture>
 
+### Wenn sich kein Transporter findet
+
+Gibt es 14 Tage vor dem Termin noch kein Angebot, sagt Ihnen die App Bescheid, solange noch Zeit zum Planen ist. Sie können den Termin ändern, weiter suchen oder einen eigenen Transporter buchen.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/notice-de-dark.png">
+  <img src="docs/images/notice-de-light.png" alt="Hinweis, dass noch kein Transporter gefunden wurde, mit drei Möglichkeiten">
+</picture>
+
+Bundlemove kann Ihnen nicht schreiben, weil es nicht weiß, wer Sie sind. Die App muss offen sein, um Sie zu informieren. Deshalb bietet sie auch eine Erinnerung für Ihren Kalender an.
+
 ## Ausprobieren
 
 Sie brauchen [Node.js](https://nodejs.org) ab Version 22.13, sonst nichts.
@@ -105,6 +116,11 @@ Geschätzt nach Volumen und Strecke, kein Angebot.
 
 ## Selbst Transporte organisieren
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/requests-de-dark.png">
+  <img src="docs/images/requests-de-light.png" alt="Alle Anfragen in einer Tabelle mit Stand, verbleibenden Tagen und Hinweis, ob die Person informiert ist">
+</picture>
+
 Für Umzugsfirmen, Studierendengruppen oder den Betrieb eines Bundlemove-Dienstes schalten Sie in den Einstellungen **Transporte organisieren** ein:
 
 <picture>
@@ -112,9 +128,10 @@ Für Umzugsfirmen, Studierendengruppen oder den Betrieb eines Bundlemove-Dienste
   <img src="docs/images/bundle-de-light.png" alt="Ein Bündel mit zwei Ladungen, zwei Angeboten und dem Anteil jeder Ladung am Preis">
 </picture>
 
+- **Anfragen** zeigt alles, was eingegangen ist, das Dringendste zuerst: wer vor der 14-Tage-Grenze noch ein Angebot braucht und ob die Nachricht in der App der Person angekommen ist.
 - **Bündel** werden nach Strecke, Termin und Platz vorgeschlagen, samt gesparter Kilometer.
 - **Transporteure** kommen aus einer kostenlosen Suche in OpenStreetMap, oder Sie tragen eigene ein.
-- **Anfragen** schreibt die App vor. Ohne Ihre Freigabe geht nichts raus, und gesendet wird aus Ihrem eigenen Mailprogramm.
+- **E-Mails an Transporteure** schreibt die App vor. Ohne Ihre Freigabe geht nichts raus, und gesendet wird aus Ihrem eigenen Mailprogramm.
 - **Angebote** stehen nebeneinander und werden auf den Cent genau aufgeteilt.
 
 ## Häufige Fragen
@@ -135,6 +152,10 @@ Als Richtwert kosten 3 bis 5 m³ Möbel innerhalb einer Stadt etwa 150 bis 175 �
 ### Sieht Bundlemove meinen Namen und meine Adresse?
 
 Nein. Name, Telefonnummer, E-Mail und Adressen liegen nur auf Ihrem Computer. Bundlemove erhält eine Zufallsnummer, die ersten zwei oder drei Ziffern der Postleitzahlen, Stockwerke, Termine und die Möbelliste. Ihre Adresse schicken Sie dem Transporteur selbst, nachdem Sie ein Angebot angenommen haben.
+
+### Was passiert, wenn kein Transporter gefunden wird?
+
+Gibt es 14 Tage vor dem Termin noch kein Angebot, informiert Sie Ihre App. Sie können dann den Termin ändern, weiter suchen oder einen eigenen Transporter buchen. Schicken Sie die Anfrage weniger als 14 Tage vorher ab, erfahren Sie es am nächsten Tag. Dafür muss die App offen sein. Deshalb bietet sie auch eine Kalendererinnerung an.
 
 ### Brauche ich ein Abo von Claude oder ChatGPT?
 

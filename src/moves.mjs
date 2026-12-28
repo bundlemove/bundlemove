@@ -4,9 +4,10 @@ import { AppError, newMoveId, newSecret, sha256 } from './core.mjs';
 import { all, one, run, now, log } from './db.mjs';
 import { cleanMove, missing, estimate, toBrief } from './move.mjs';
 import { settings } from './settings.mjs';
+import { notice } from './notice.mjs';
 import * as hub from './hub.mjs';
 
-const parse = (r) => { const move = JSON.parse(r.data); return { id: r.id, status: r.status, via: r.via, created: r.created, move, offer: r.offer ? JSON.parse(r.offer) : null, missing: missing(move), estimate: estimate(move), brief: toBrief(r.id, move) }; };
+const parse = (r) => { const move = JSON.parse(r.data); return { id: r.id, status: r.status, via: r.via, created: r.created, move, offer: r.offer ? JSON.parse(r.offer) : null, missing: missing(move), estimate: estimate(move), brief: toBrief(r.id, move), notice: r.status === 'draft' ? null : { ...notice({ status: r.status, date_from: move.date_from, sent: r.sent || r.created, early: r.notice_early }), acked: !!r.notice_ack } }; };
 const row = (id) => { const r = one('SELECT * FROM moves WHERE id=?', id); if (!r) throw new AppError('not_found', 404); return r; };
 export const listMoves = () => all('SELECT * FROM moves ORDER BY created DESC').map(parse);
 export const getMove = (id) => parse(row(id));
@@ -38,7 +39,7 @@ export async function send(id, { via, consent } = {}) {
     await hub.callHub(base, 'POST', '/briefs', { body });
   } else if (via === 'self') hub.receive(body, 'local');
   else throw new AppError('bad_request');
-  run("UPDATE moves SET status='open', via=?, hub=? WHERE id=?", via, base, id);
+  run("UPDATE moves SET status='open', via=?, hub=?, sent=? WHERE id=?", via, base, now(), id);
   log('you', `sent_${via}`, id);
   return getMove(id);
 }
@@ -53,7 +54,9 @@ function cleanOffer(o) {
 }
 function store(id, p) {
   if (!STATES.includes(p.status)) throw new AppError('hub_unreachable', 502);
-  run('UPDATE moves SET status=?, offer=? WHERE id=?', p.status, p.offer ? JSON.stringify(cleanOffer(p.offer)) : null, id);
+  run('UPDATE moves SET status=?, offer=?, notice_early=? WHERE id=?', p.status, p.offer ? JSON.stringify(cleanOffer(p.offer)) : null, p.notice === true ? 'yes' : null, id);
+  // Once there was an offer, a later "nothing found" is news again.
+  if (!['open', 'bundled'].includes(p.status)) run('UPDATE moves SET notice_ack=NULL WHERE id=?', id);
 }
 export async function refresh(id) {
   const r = row(id);
@@ -64,6 +67,25 @@ export async function answer(id, accept) {
   const r = row(id);
   store(id, await talk(r, 'POST', '/answer', { accept }, () => hub.answer(id, r.secret, accept)));
   log('you', accept ? 'offer_accepted' : 'offer_declined', id);
+  return getMove(id);
+}
+/** Asks after every request that is still running. Runs hourly; a hub that is down is simply asked again later. */
+export async function refreshAll() {
+  for (const { id } of all("SELECT id FROM moves WHERE status IN ('open','bundled','offered','accepted')")) await refresh(id).catch(() => {});
+}
+/** "Keep looking": the person has read the notice. */
+export function keepLooking(id) {
+  if (!getMove(id).notice?.due) throw new AppError('wrong_step', 409);
+  run('UPDATE moves SET notice_ack=? WHERE id=?', now(), id);
+  return getMove(id);
+}
+/** Takes the request back and makes it a draft again, to change the dates and send it once more. */
+export async function reopen(id) {
+  const r = row(id);
+  if (!['open', 'bundled'].includes(r.status)) throw new AppError('wrong_step', 409);
+  try { await talk(r, 'DELETE', '', undefined, () => hub.withdraw(id, r.secret)); } catch (e) { if (!['not_found', 'hub_not_found'].includes(e.code)) throw e; }
+  run("UPDATE moves SET status='draft', offer=NULL, sent=NULL, notice_early=NULL, notice_ack=NULL WHERE id=?", id);
+  log('you', 'move_reopened', id);
   return getMove(id);
 }
 /** Deletes the move here and, if it was sent, the brief at the hub too. `hereOnly` skips the hub: your own data must be deletable even if the hub is gone. */

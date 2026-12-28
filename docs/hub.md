@@ -26,6 +26,8 @@ Check it from outside: `curl https://hub.example.com/hub/v1/briefs/BM-AAAA-AAAA`
 
 ## The daily work
 
+Start with **Requests**. It lists everything with its deadline, 14 days before the earliest moving day. A week before the deadline a request shows up under *Today*. If there is still no offer on that day, the notice goes out by itself; *Tell them now* sends it sooner. You cannot reach people directly, because you don't know who they are: their app asks the hub once an hour while it runs. The table shows whether it has picked the notice up.
+
 1. **Bundles** suggests loads that fit together. Create a bundle.
 2. Pick movers. Drafts appear in the **Outbox**. Approve them and send them from your mail app.
 3. Enter the quotes that come back and choose one. Each sender sees their share.
@@ -40,7 +42,7 @@ All bodies are JSON. The sender's app makes a secret and sends only its SHA-256 
 | Call | Purpose |
 | --- | --- |
 | `POST /hub/v1/briefs` with `{brief, key}` | Hand in a request |
-| `GET /hub/v1/briefs/:id` | Status and offer |
+| `GET /hub/v1/briefs/:id` | Status, offer, and `notice: true` once no van was found in time |
 | `POST /hub/v1/briefs/:id/answer` with `{accept}` | Accept or decline |
 | `DELETE /hub/v1/briefs/:id` | Withdraw |
 

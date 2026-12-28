@@ -26,6 +26,8 @@ async function start(port) {
     if (e.code !== 'EADDRINUSE') throw e;
     console.error(`Port ${port} is in use. Bundlemove may already be running. To use another one: PORT=${port + 1}`); process.exit(1);
   }
+  const { refreshAll } = await import('../src/moves.mjs');
+  refreshAll(); setInterval(refreshAll, 36e5).unref();
   const url = `http://127.0.0.1:${port}/#token=${dashboardToken()}`;
   console.log(`\n  Bundlemove is running on this computer.\n\n  Open:  ${url}\n  Stop:  Ctrl+C\n`);
   if (!flag('no-open')) openBrowser(url);

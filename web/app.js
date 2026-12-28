@@ -67,7 +67,7 @@ const dot = (i) => html`<svg class="dot" viewBox="0 0 12 12" aria-hidden="true">
 // ---- frame
 function frame(active, n = {}) {
   document.documentElement.lang = getLang(); $('#skip').textContent = t('skip');
-  const links = [['today', n.needs], ['new'], ...(conf?.operator ? [['bundles'], ['movers'], ['outbox', n.outbox]] : []), ['setup']];
+  const links = [['today', n.needs], ['new'], ...(conf?.operator ? [['requests'], ['bundles'], ['movers'], ['outbox', n.outbox]] : []), ['setup']];
   $('#top').innerHTML = html`<div class="bar"><a class="brand" href="#today"><img src="logo.svg" alt="">Bundlemove</a><nav>${token ? links.map(([k, c]) => html`<a href="#${k}" ${k === active ? raw('aria-current="page"') : ''}>${t(`nav_${k}`)}${c ? html`<span class="n">${c}</span>` : ''}</a>`) : ''}</nav><div class="lang" role="group" aria-label="Sprache / Language">${['de', 'en'].map((l) => html`<button lang="${l}" aria-pressed="${getLang() === l}">${l.toUpperCase()}</button>`)}</div></div>`.s;
   on('.lang button', 'click', (_, b) => { setLang(b.lang); try { localStorage.setItem('language', b.lang); } catch { /* private mode */ } go(); }, $('#top'));
 }
@@ -75,15 +75,15 @@ const show = (h) => { main.innerHTML = put(h); };
 const head = (h, p, right) => html`<div class="head"><div><h1>${h}</h1>${p ? html`<p>${p}</p>` : ''}</div>${right || ''}</div>`;
 
 // ---- today
+const needText = (x) => { const v = { route: x.move && route(x.move.move), n: x.count, km: nr(x.saved || 0, 0), id: x.id }; return t(x.count === 1 && TEXT[`n_${x.kind}1`] ? `n_${x.kind}1` : `n_${x.kind}`, v); };
+const needLink = (x) => ({ finish: `#move/${x.id}`, send: `#send/${x.id}`, offer: `#move/${x.id}`, handover: `#move/${x.id}`, notfound: `#move/${x.id}`, deadline: '#requests/soon', bundles: '#bundles', approve: '#outbox', mail: '#outbox', quotes: `#bundle/${x.id}` }[x.kind]);
 async function today() {
   const o = await api('GET', '/overview');
   frame('today', { needs: o.needs.length });
   if (!o.moves.length && !conf.operator) { show(html`${head(t('hello_h'), t('hello_p'))}${sayBox()}`); return bindSay(); }
-  const needText = (x) => { const v = { route: x.move && route(x.move.move), n: x.count, km: nr(x.saved || 0, 0), id: x.id }; return t(x.count === 1 && TEXT[`n_${x.kind}1`] ? `n_${x.kind}1` : `n_${x.kind}`, v); };
-  const link = (x) => ({ finish: `#move/${x.id}`, send: `#send/${x.id}`, offer: `#move/${x.id}`, handover: `#move/${x.id}`, bundles: '#bundles', approve: '#outbox', mail: '#outbox', quotes: `#bundle/${x.id}` }[x.kind]);
   show(html`${head(o.needs.length === 0 ? t('today_quiet') : o.needs.length === 1 ? t('today_need1') : t('today_needs', { n: o.needs.length }), '', html`<a class="btn main" href="#new">${t('nav_new')}</a>`)}
   <div class="cols"><div class="stack">
-    ${o.needs.length ? html`<section class="card"><h2>${t('needs_h')}</h2><ul class="list gap">${o.needs.map((x, i) => html`<li><b>${needText(x)}</b><a class="btn sm ${i ? '' : 'main'}" href="${link(x)}">${t('open')}</a></li>`)}</ul></section>` : ''}
+    ${o.needs.length ? html`<section class="card"><h2>${t('needs_h')}</h2><ul class="list gap">${o.needs.map((x, i) => html`<li><b>${needText(x)}</b><a class="btn sm ${i ? '' : 'main'}" href="${needLink(x)}">${t('open')}</a></li>`)}</ul></section>` : ''}
     ${o.moves.length ? html`<section class="card"><h2>${t('moves_h')}</h2><ul class="list gap">${o.moves.map((m) => html`<li><div><a href="#move/${m.id}"><b>${route(m.move)}</b></a><div class="soft small">${span(m.move.date_from, m.move.date_to)} · ${nr(m.brief.volume_m3)} m³${m.offer ? ` · ${eur(m.offer.cents / 100, true)}` : m.estimate ? ` · ${eur(m.estimate.low)} – ${eur(m.estimate.high)}` : ''}</div></div>${pill(m.status)}</li>`)}</ul></section>` : ''}
   </div><aside class="stack">
     ${conf.operator ? html`<section class="card"><div class="big">${o.pool.open}</div><div class="soft">${t('stat_open')}</div><div class="big gap">${nr(o.saved_km, 0)} km</div><div class="soft">${t('stat_saved')}</div></section>` : ''}
@@ -222,7 +222,7 @@ async function sendPage(id) {
     <div class="half"><section class="card keep"><h2>${t('keep_h')}</h2><p class="soft small gap">${t('keep_p')}</p><dl class="kv gap"><dt>${t('p_name')}</dt><dd>${p.name || empty}</dd><dt>${t('p_phone')}</dt><dd>${p.phone || empty}</dd><dt>${t('p_email')}</dt><dd>${p.email || empty}</dd><dt>${t('p_from')}</dt><dd>${addr('from')}</dd><dt>${t('p_to')}</dt><dd>${addr('to')}</dd></dl></section>
     <section class="card goes"><h2>${t('goes_h')}</h2><p class="soft small gap">${t('goes_p')}</p><div class="gap">${briefList(m.brief)}</div></section></div>
     <section class="card"><label class="check"><input type="checkbox" id="c1"><span>${t('c_share')}</span></label><label class="check"><input type="checkbox" id="c2"><span>${t('c_broker')}</span></label>
-    ${conf.hub_url ? '' : html`<p class="note gap">${t('send_nohub')}</p>`}<div class="row gap">${conf.hub_url ? html`<button class="btn main" data-via="hub">${t('send_hub')}</button>` : ''}<button class="btn ${conf.hub_url ? '' : 'main'}" data-via="self">${t('send_self')}</button></div></section>`);
+    ${daysTo(m.move.date_from) < 14 ? html`<p class="note warn gap">${t('wt_short')}</p>` : ''}${conf.hub_url ? '' : html`<p class="note gap">${t('send_nohub')}</p>`}<div class="row gap">${conf.hub_url ? html`<button class="btn main" data-via="hub">${t('send_hub')}</button>` : ''}<button class="btn ${conf.hub_url ? '' : 'main'}" data-via="self">${t('send_self')}</button></div></section>`);
   on('[data-via]', 'click', (_, b) => busy(b, async () => {
     await api('POST', `/moves/${id}/send`, { via: b.dataset.via, consent: { share: $('#c1').checked, broker: $('#c2').checked } });
     if (b.dataset.via === 'self' && !conf.operator) conf = await api('PUT', '/settings', { operator: true });
@@ -238,19 +238,88 @@ async function movePage(id) {
   const steps = ['open', 'bundled', 'offered', 'accepted', 'confirmed'], at = m.status === 'done' ? 5 : steps.indexOf(m.status), o = m.offer;
   show(html`<a class="back" href="#today">← ${t('back')}</a>${head(route(m.move), `${m.id} · ${span(m.move.date_from, m.move.date_to)}`, html`<button class="btn" id="ref">${t('refresh')}</button>`)}
   <div class="cols"><div class="stack"><section class="card"><h2>${t('track_h')}</h2><ol class="track gap">${steps.map((s, i) => html`<li class="${i <= at ? 'on' : ''}" ${i === at ? raw('aria-current="step"') : ''}>${t(`st_${s}`)}</li>`)}</ol>${TEXT[`ex_${m.status}`] ? html`<p class="gap">${t(`ex_${m.status}`)}</p>` : ''}</section>
+  ${noticeCard(m)}
   ${o ? html`<section class="card goes"><h2>${t('offer_h')}</h2><div class="big gap">${eur(o.cents / 100, true)}</div><p>${t('offer_by', { mover: o.mover, city: o.city, day: day(o.day, { weekday: 'long', day: 'numeric', month: 'long' }) })}</p><p class="soft">${o.loads > 1 ? t('offer_loads', { n: o.loads }) : t('offer_solo')}</p><p class="note ${o.insured ? '' : 'warn'} gap">${t(o.insured ? 'insured_y' : 'insured_n')}</p>${o.note ? html`<p class="gap">${o.note}</p>` : ''}${m.status === 'offered' ? html`<div class="row gap"><button class="btn main" id="yes">${t('accept')}</button><button class="btn" id="no">${t('decline')}</button></div>` : ''}</section>` : ''}
   ${m.handover ? html`<section class="card keep"><h2>${t('hand_h', { mover: o.mover })}</h2><p class="soft gap">${t('hand_p')}</p><form class="grid gap" id="priv">${field(t('p_name'), html`<input name="name" autocomplete="name" value="${m.private.name}">`)}${field(t('p_phone'), html`<input name="phone" autocomplete="tel" value="${m.private.phone}">`)}${['from', 'to'].map((s) => html`<h3 class="all">${t(`p_${s}`)}</h3>${field(t('p_street'), html`<input name="${s}_street" value="${m.private[`${s}_street`]}">`)}${field(t('p_extra'), html`<input name="${s}_extra" value="${m.private[`${s}_extra`]}">`)}${field(t('p_plz'), html`<input name="${s}_plz" inputmode="numeric" value="${m.private[`${s}_plz`]}">`)}${field(t('p_city'), html`<input name="${s}_city" value="${m.private[`${s}_city`]}">`)}`)}<div class="all"><button class="btn">${t('save')}</button></div></form>
     ${m.handover_missing.length ? '' : html`<pre class="mail gap">${m.handover.body}</pre><div class="row gap">${o.contact.email ? html`<a class="btn main" href="${mailto(o.contact.email, m.handover.subject, m.handover.body)}">${t('hand_mail')}</a>` : html`<span>${t('hand_nomail', { phone: o.contact.phone || o.contact.website })}</span>`}<button class="btn" id="cp">${t('copy')}</button></div>`}</section>` : ''}
   </div><aside><section class="card">${van([{ m3: m.brief.volume_m3 }], conf.van_m3)}<div class="gap">${briefList(m.brief)}</div></section><button class="btn quiet danger wide gap" id="del">${t('del_move')}</button></aside></div>`);
   bindDelete(id);
   $('#ref').onclick = (e) => busy(e.target, async () => { const n = await api('GET', `/moves/${id}?refresh=1`); if (n.status === 'open' && ['offered', 'accepted', 'bundled'].includes(m.status)) toast(t('reopened')); await movePage(id); });
+  bindNotice(m);
   if ($('#yes')) $('#yes').onclick = (e) => { if (confirm(t('accept_sure', { eur: eur(o.cents / 100, true) }))) busy(e.target, async () => { await api('POST', `/moves/${id}/answer`, { accept: true }); await movePage(id); }); };
   if ($('#no')) $('#no').onclick = (e) => busy(e.target, async () => { await api('POST', `/moves/${id}/answer`, { accept: false }); await movePage(id); });
   if ($('#priv')) $('#priv').onsubmit = (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); busy(e.submitter, async () => { await api('PUT', `/moves/${id}`, { private: v }); toast(t('saved')); await movePage(id); }); };
   if ($('#cp')) $('#cp').onclick = () => navigator.clipboard.writeText(m.handover.body).then(() => toast(t('copied')));
 }
 
+// ---- the 14-day notice, as the person sees it
+const longDay = (d) => day(d, { weekday: 'long', day: 'numeric', month: 'long' });
+const daysTo = (d) => Math.round((Date.parse(d) - Date.parse(cat.today)) / 864e5);
+const canPush = () => 'Notification' in window;
+function noticeCard(m) {
+  const n = m.notice;
+  if (!['open', 'bundled'].includes(m.status) || !n) return '';
+  if (n.due && !n.acked) return html`<section class="card alert"><h2>${t('nf_h')}</h2><p class="gap">${t('nf_p', { day: longDay(m.move.date_from) })}</p><ul class="list gap"><li><div><b>${t('nf_dates_p')}</b></div><button class="btn main" id="reopen">${t('nf_dates')}</button></li>${m.estimate ? html`<li><div><b>${t('nf_own', { eur: eur(m.estimate.dedicated) })}</b></div></li>` : ''}<li><div><b>${t('ex_open')}</b></div><button class="btn" id="keep">${t('nf_keep')}</button></li></ul></section>`;
+  if (n.due) return html`<section class="card"><p>${t('nf_kept')}</p><button class="btn gap" id="reopen">${t('nf_dates')}</button></section>`;
+  return html`<section class="card"><p>${n.short ? t('wt_short') : html`<b>${t('wt_p', { day: longDay(n.day) })}</b>`}</p><p class="soft small gap">${t('wt_note')}</p><div class="row gap">${n.short ? '' : html`<button class="btn" id="cal">${t('wt_cal')}</button>`}${canPush() && Notification.permission !== 'granted' ? html`<button class="btn" id="push">${t('wt_push')}</button>` : ''}</div>${canPush() && Notification.permission === 'granted' ? html`<p class="small gap">${t('wt_push_ok')}</p>` : ''}</section>`;
+}
+function bindNotice(m) {
+  const act = (id, fn) => { const b = $(id); if (b) b.onclick = () => busy(b, fn); };
+  act('#keep', async () => { await api('POST', `/moves/${m.id}/keep`, {}); await movePage(m.id); });
+  act('#reopen', async () => { if (!confirm(t('nf_sure'))) return; await api('POST', `/moves/${m.id}/reopen`, {}); await movePage(m.id); });
+  act('#push', async () => { if (await Notification.requestPermission() === 'granted') await movePage(m.id); else toast(t('wt_push_no')); });
+  act('#cal', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([calendar(m)], { type: 'text/calendar' })); a.download = `bundlemove-${m.id}.ics`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });
+}
+function calendar(m) {
+  const d = (x) => x.replace(/-/g, ''), txt = (x) => x.replace(/[\\;,]/g, '\\$&'), next = new Date(Date.parse(m.notice.day) + 864e5).toISOString().slice(0, 10);
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bundlemove//EN', 'BEGIN:VEVENT', `UID:${m.id}@bundlemove`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${d(m.notice.day)}`, `DTEND;VALUE=DATE:${d(next)}`, `SUMMARY:${txt(t('cal_title', { route: route(m.move) }))}`, `DESCRIPTION:${txt(t('cal_text', { id: m.id }))}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Bundlemove', 'TRIGGER;RELATED=START:PT9H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+}
+/** While the page is open: looks for news and shows a notification once for each. */
+async function watch() {
+  if (!token || !cat || !canPush() || Notification.permission !== 'granted') return;
+  try {
+    const seen = new Set(JSON.parse(localStorage.getItem('notified') || '[]'));
+    for (const x of (await api('GET', '/overview')).needs) {
+      if (!['notfound', 'offer', 'handover', 'deadline'].includes(x.kind)) continue;
+      const key = `${x.kind}:${x.id || cat.today}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const n = new Notification('Bundlemove', { body: needText(x), icon: 'logo.svg', tag: key });
+      n.onclick = () => { focus(); location.hash = needLink(x); };
+    }
+    localStorage.setItem('notified', JSON.stringify([...seen].slice(-200)));
+  } catch { /* the next round tries again */ }
+}
+setInterval(watch, 300_000);
+
 // ---- organising
+const GROUPS = { all: () => true, soon: (r) => r.notice.soon && !r.expired, told: (r) => r.notice.due && !r.expired, waiting: (r) => ['open', 'bundled'].includes(r.status) && !r.expired, offered: (r) => ['offered', 'accepted'].includes(r.status), confirmed: (r) => r.status === 'confirmed', past: (r) => r.expired || r.status === 'done' };
+async function requestsPage(group) {
+  const { requests } = await api('GET', '/requests');
+  frame('requests');
+  if (!requests.length) return show(html`${head(t('rq_h'), t('rq_p'))}<div class="card empty"><h2>${t('rq_none')}</h2><p>${t('rq_none_p')}</p></div>`);
+  let g = GROUPS[group] ? group : 'all', q = '';
+  const told = (r) => {
+    const n = r.notice;
+    if (r.expired || !['open', 'bundled'].includes(r.status)) return html`<span class="soft">${t('nt_none')}</span>`;
+    if (n.due) return html`<span class="pill ${n.seen ? 'ok' : 'late'}">${t(n.seen ? 'nt_got' : 'nt_not')}</span>${n.short ? html`<div class="soft small">${t('nt_short')}</div>` : ''}`;
+    return html`<div>${t('nt_by', { day: day(n.day) })}</div><span class="${n.soon ? 'pill wait' : 'soft small'}">${n.days_left === 1 ? t('nt_left1') : t('nt_left', { n: n.days_left })}</span>`;
+  };
+  const act = (r) => (r.bundle_id ? html`<a class="btn sm" href="#bundle/${r.bundle_id}">${t('rq_bundle', { id: r.bundle_id })}</a>` : r.status !== 'open' || r.expired ? '' : r.fits ? html`<a class="btn sm" href="#bundles">${t('rq_fits')}</a>` : html`<button class="btn sm" data-make="${r.id}">${t('alone')}</button>`);
+  const row = (r) => html`<tr><td><b>${route(r)}</b><div class="soft small num">${r.id}</div></td><td class="num">${span(r.date_from, r.date_to)}</td><td class="num">${nr(r.volume_m3)} m³</td><td>${r.expired ? html`<span class="pill">${t('rq_expired')}</span>` : r.status === 'open' ? html`<span class="pill">${t('rq_waiting')}</span>` : pill(r.status)}</td><td>${told(r)}</td><td><div class="row end">${act(r)}<button class="btn sm quiet" data-more="${r.id}" aria-expanded="false">${t('rq_details')}</button></div></td></tr>
+    <tr class="more" id="more-${r.id}" hidden><td colspan="6"><div class="half">${briefList(r)}<div>${r.offer ? html`<p><b>${eur(r.offer.cents / 100, true)}</b> · ${r.offer.mover}, ${day(r.offer.day)}</p>` : ''}${['open', 'bundled'].includes(r.status) && !r.notice.due && !r.expired ? html`<button class="btn" data-tell="${r.id}">${t('tell')}</button>` : ''}</div></div></td></tr>`;
+  const list = () => {
+    const hits = requests.filter(GROUPS[g]).filter((r) => `${r.id} ${route(r)}`.toLowerCase().includes(q));
+    $('#rows').innerHTML = put(hits.length ? html`<div class="table"><table><thead><tr>${['rq_req', 'rq_dates', 'b_vol', 'rq_stage', 'rq_notice'].map((k) => html`<th>${t(k)}</th>`)}<th></th></tr></thead><tbody>${hits.map(row)}</tbody></table></div>` : html`<p class="soft">${t('rq_nomatch')}</p>`);
+    on('[data-more]', 'click', (_, b) => { const el = $(`#more-${b.dataset.more}`); el.hidden = !el.hidden; b.setAttribute('aria-expanded', !el.hidden); });
+    on('[data-make]', 'click', (_, b) => busy(b, async () => { const n = await api('POST', '/bundles', { ids: [b.dataset.make] }); location.hash = `#bundle/${n.id}`; }));
+    on('[data-tell]', 'click', (_, b) => { if (confirm(t('tell_sure'))) busy(b, async () => { await api('POST', `/requests/${b.dataset.tell}/tell`, {}); toast(t('told_ok')); await requestsPage(g); }); });
+  };
+  show(html`${head(t('rq_h'), t('rq_p'))}<section class="card"><div class="between wrap"><div role="group" aria-label="${t('rq_stage')}">${chips('group', Object.keys(GROUPS).map((k) => [k, `${t(`rf_${k}`)} ${requests.filter(GROUPS[k]).length}`]), [g], 'radio')}</div><input id="find" type="search" aria-label="${t('rq_find')}" placeholder="${t('rq_find')}"></div><div id="rows" class="gap"></div></section>`);
+  list();
+  on('[name=group]', 'change', (_, el) => { g = el.value; list(); });
+  $('#find').oninput = (e) => { q = e.target.value.trim().toLowerCase(); list(); };
+}
 const count = (n) => (n === 1 ? t('load1') : t('loads', { n }));
 const path = (stops) => stops.map((s) => s.region).filter((r, i, a) => r !== a[i - 1]).join(' → ');
 async function bundlesPage() {
@@ -324,11 +393,11 @@ async function go() {
     if (mine !== turn) return;
     const [page, id] = location.hash.slice(1).split('/');
     if (page === 'main') return;
-    await ({ new: fresh, move: () => movePage(id), send: () => sendPage(id), bundles: bundlesPage, bundle: () => bundlePage(id), movers: () => moversPage(), outbox: () => outboxPage(), setup: setupPage }[page] || today)();
+    await ({ new: fresh, requests: () => requestsPage(id), move: () => movePage(id), send: () => sendPage(id), bundles: bundlesPage, bundle: () => bundlePage(id), movers: () => moversPage(), outbox: () => outboxPage(), setup: setupPage }[page] || today)();
     document.title = `${$('h1')?.textContent || ''} · Bundlemove`;
   } catch (e) { if (e.message === 'locked') return locked(); toast(errText(e)); if (e.message === 'not_found' && location.hash !== '#today') location.replace('#today'); }
 }
 let saved; try { saved = localStorage.getItem('language'); } catch { /* private mode */ }
 setLang(saved || (navigator.language?.startsWith('de') ? 'de' : 'en'));
 addEventListener('hashchange', () => { scrollTo(0, 0); go(); });
-go();
+go().then(watch);

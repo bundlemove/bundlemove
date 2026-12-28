@@ -4,6 +4,7 @@
 import { AppError, sameSecret, sha256, MOVE_ID } from './core.mjs';
 import { readBrief } from './move.mjs';
 import { all, one, run, now, log, tx } from './db.mjs';
+import { notice } from './notice.mjs';
 import { answerOffer, eraseBundle } from './operate.mjs';
 
 const get = (id) => one('SELECT * FROM briefs WHERE id=?', id);
@@ -23,7 +24,7 @@ export function receive(body, source = 'hub') {
       if (!sameSecret(known.key_hash || '', key)) throw new AppError('id_taken', 409);
       return { id: brief.id, status: known.status };
     }
-    run('INSERT INTO briefs VALUES (?,?,?,?,?,?,?)', brief.id, source, 'open', key, JSON.stringify(brief), null, now());
+    run('INSERT INTO briefs (id,source,status,key_hash,data,offer,created) VALUES (?,?,?,?,?,?,?)', brief.id, source, 'open', key, JSON.stringify(brief), null, now());
     log(source, 'brief_received', brief.id);
     return { id: brief.id, status: 'open' };
   });
@@ -34,7 +35,9 @@ export function progress(id, secret) {
   const row = authed(id, secret);
   const offer = row.offer ? JSON.parse(row.offer) : null;
   if (offer && row.status !== 'confirmed') delete offer.contact;
-  return { id, status: row.status, offer };
+  const told = !!notice({ status: row.status, date_from: JSON.parse(row.data).date_from, sent: row.created, early: row.notice_early })?.due;
+  if (told && !row.notice_seen) run('UPDATE briefs SET notice_seen=? WHERE id=?', now(), id);
+  return { id, status: row.status, offer, notice: told };
 }
 export function answer(id, secret, accept) { authed(id, secret); answerOffer(id, accept === true); return progress(id, secret); }
 export function withdraw(id, secret) {

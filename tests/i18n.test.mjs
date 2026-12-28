@@ -12,6 +12,8 @@ test('every text exists in English and German with the same blanks', () => {
 test('every text the dashboard asks for exists', () => {
   const app = fs.readFileSync(path.join(ROOT, 'web/app.js'), 'utf8');
   for (const [, k] of app.matchAll(/\bt\('(\w+)'/g)) assert.ok(TEXT[k], k);
+  const kinds = [...fs.readFileSync(path.join(ROOT, 'src/server.mjs'), 'utf8').matchAll(/kind: '(\w+)'/g)].map((m) => m[1]);
+  assert.ok(kinds.length > 6); for (const k of kinds) assert.ok(TEXT[`n_${k}`], `n_${k}`);
 });
 test('every logged event has a text', () => {
   const kinds = new Set();

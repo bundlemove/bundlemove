@@ -5,6 +5,7 @@ import { all, one, run, now, log, tx } from './db.mjs';
 import { findBundles, planBundle, split } from './match.mjs';
 import { km, regionOf, isGermanArea } from './geo.mjs';
 import { settings } from './settings.mjs';
+import { notice } from './notice.mjs';
 import { quoteRequest, confirmation } from './messages.mjs';
 
 const parse = (r) => (r ? { ...r, data: JSON.parse(r.data), offer: r.offer ? JSON.parse(r.offer) : null } : null);
@@ -13,6 +14,26 @@ export const briefs = () => all('SELECT * FROM briefs ORDER BY created DESC').ma
 const openBriefs = () => briefs().filter((b) => b.status === 'open' && b.date_to >= localDay());
 
 export function suggestions() { return findBundles(openBriefs(), settings().van_m3); }
+
+/** Every request with its stage and its 14-day deadline, the most pressing first. */
+export function requests(today = localDay()) {
+  const fits = new Set(suggestions().flatMap((s) => s.members)), inBundle = new Map();
+  for (const b of bundles()) if (b.status !== 'declined') for (const m of b.members) inBundle.set(m, b.id);
+  const marks = new Map(all('SELECT id,notice_early,notice_seen FROM briefs').map((r) => [r.id, r]));
+  const rank = (r) => (r.expired ? 4 : r.notice.due ? 0 : r.notice.soon ? 1 : ['open', 'bundled'].includes(r.status) ? 2 : 3);
+  return briefs().map((b) => {
+    const k = marks.get(b.id), expired = ['open', 'bundled'].includes(b.status) && b.date_to < today;
+    const n = notice({ status: b.status, date_from: b.date_from, sent: b.created, early: k.notice_early }, today);
+    return { ...b, expired, notice: { ...n, early: k.notice_early, seen: k.notice_seen }, bundle_id: inBundle.get(b.id) || null, fits: fits.has(b.id) };
+  }).sort((a, b) => rank(a) - rank(b) || a.date_from.localeCompare(b.date_from));
+}
+/** Tells someone sooner that nothing was found. Their app picks it up the next time it asks. */
+export function tellNow(id) {
+  const b = brief(id);
+  if (!b) throw new AppError('not_found', 404);
+  if (!['open', 'bundled'].includes(b.status)) throw new AppError('wrong_step', 409);
+  if (!b.notice_early) { run('UPDATE briefs SET notice_early=?, notice_seen=NULL WHERE id=?', now(), id); log('you', 'notice_given', id); }
+}
 
 export function createBundle(ids) {
   const uniq = [...new Set(Array.isArray(ids) ? ids : [])];
@@ -145,7 +166,7 @@ export function chooseQuote(quoteId) {
   if (b.status !== 'asking') throw new AppError('wrong_step', 409);
   const m = one('SELECT * FROM movers WHERE id=?', q.mover_id), shares = split(q.cents, b.members);
   tx(() => {
-    for (const x of b.members) run("UPDATE briefs SET status='offered', offer=? WHERE id=?", JSON.stringify({ cents: shares[x.id], day: q.day, mover: m.name, city: m.city, insured: !!q.insured, licensed: !!m.licensed, loads: b.members.length, note: q.note || '', contact: { email: m.email || '', phone: m.phone || '', website: m.website || '' } }), x.id);
+    for (const x of b.members) run("UPDATE briefs SET status='offered', offer=?, notice_early=NULL, notice_seen=NULL WHERE id=?", JSON.stringify({ cents: shares[x.id], day: q.day, mover: m.name, city: m.city, insured: !!q.insured, licensed: !!m.licensed, loads: b.members.length, note: q.note || '', contact: { email: m.email || '', phone: m.phone || '', website: m.website || '' } }), x.id);
     run("UPDATE bundles SET status='offered', quote_id=? WHERE id=?", q.id, b.id);
     log('you', 'offers_made', b.id);
   });

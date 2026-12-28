@@ -46,11 +46,14 @@ function overview() {
   for (const m of mine) {
     if (m.status === 'draft') needs.push({ kind: m.missing.length ? 'finish' : 'send', id: m.id, count: m.missing.length, move: m });
     if (m.status === 'offered') needs.push({ kind: 'offer', id: m.id, move: m });
+    if (m.notice?.due && !m.notice.acked) needs.push({ kind: 'notfound', id: m.id, move: m });
     if (m.status === 'confirmed') needs.push({ kind: 'handover', id: m.id, move: m });
   }
   if (s.operator) {
     const drafts = one("SELECT count(*) n FROM messages WHERE status='draft'").n, ready = one("SELECT count(*) n FROM messages WHERE status='approved'").n;
     const sug = ops.suggestions();
+    const soon = ops.requests().filter((r) => r.notice.soon && !r.expired).length;
+    if (soon) needs.push({ kind: 'deadline', count: soon });
     if (sug.length) needs.push({ kind: 'bundles', count: sug.length, saved: sug.reduce((a, b) => a + b.saved_km, 0) });
     if (drafts) needs.push({ kind: 'approve', count: drafts });
     if (ready) needs.push({ kind: 'mail', count: ready });
@@ -77,6 +80,10 @@ const routes = [
   ['DELETE', '/moves/:id', async ([id], _, q) => { await moves.remove(id, { hereOnly: q.get('here') === '1' }); forgetPrivate(id); return { ok: true }; }],
   ['POST', '/moves/:id/send', async ([id], b) => full(await moves.send(id, b))],
   ['POST', '/moves/:id/answer', async ([id], b) => full(await moves.answer(id, b.accept === true))],
+  ['POST', '/moves/:id/keep', ([id]) => full(moves.keepLooking(id))],
+  ['POST', '/moves/:id/reopen', async ([id]) => full(await moves.reopen(id))],
+  ['GET', '/requests', () => { need('operator'); return { requests: ops.requests(), van_m3: settings().van_m3 }; }],
+  ['POST', '/requests/:id/tell', ([id]) => { need('operator'); ops.tellNow(id); return { ok: true }; }],
   ['GET', '/bundles', () => { need('operator'); return { bundles: ops.bundles(), suggestions: ops.suggestions(), briefs: ops.briefs(), van_m3: settings().van_m3 }; }],
   ['POST', '/bundles', (_, b) => { need('operator'); return ops.bundle(ops.createBundle(b.ids)); }],
   ['GET', '/bundles/:id', ([id]) => { need('operator'); return { ...ops.bundle(id), van_m3: settings().van_m3 }; }],

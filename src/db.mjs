@@ -17,6 +17,9 @@ export function open() {
     CREATE TABLE IF NOT EXISTS quotes (id INTEGER PRIMARY KEY, bundle_id INTEGER NOT NULL REFERENCES bundles(id) ON DELETE CASCADE, mover_id INTEGER NOT NULL REFERENCES movers(id) ON DELETE CASCADE, cents INTEGER NOT NULL, day TEXT NOT NULL, insured INTEGER, note TEXT, created TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, at TEXT NOT NULL, actor TEXT NOT NULL, kind TEXT NOT NULL, ref TEXT);
   `);
+  // Columns added after 0.1.0's first tables, for data folders that already exist.
+  for (const [table, col] of [['moves', 'sent'], ['moves', 'notice_early'], ['moves', 'notice_ack'], ['briefs', 'notice_early'], ['briefs', 'notice_seen']])
+    if (!db.prepare(`PRAGMA table_info(${table})`).all().some((c) => c.name === col)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} TEXT`);
   return db;
 }
 export const all = (sql, ...a) => open().prepare(sql).all(...a);

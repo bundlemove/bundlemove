@@ -20,7 +20,7 @@ test('dictate, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
     await click('#fill'); await h1('Check your move');
     assert.equal(await p.run("document.querySelector('[data-end=from] [name=floor]').value"), '3');
     assert.equal(await p.run("document.querySelector('[data-end=from] [name=area]').value"), '10437');
-    await type('[name=date_from]', soon(10)); await type('[name=date_to]', soon(14)); await type('[data-end=to] [name=lift]', 'small');
+    await type('[name=date_from]', soon(20)); await type('[name=date_to]', soon(24)); await type('[data-end=to] [name=lift]', 'small');
     await click('[data-step=boxes][data-by="1"]');
     await type('#add', 'bicyc'); await click('#opts [data-id]');
     await p.until("document.querySelector('#next').classList.contains('main')"); await new Promise((r) => setTimeout(r, 400));
@@ -30,8 +30,11 @@ test('dictate, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
     assert.match(goes, /11× Moving boxes/); assert.match(goes, /Bicycle/);
     await click('[data-via=hub]'); await p.until("document.querySelector('#toast').textContent.includes('tick both')");
     await click('#c1'); await click('#c2'); await click('[data-via=hub]'); await h1('Berlin – München');
+    await p.run("window.__ics=null;URL.createObjectURL=(b)=>{b.text().then(x=>window.__ics=x);return '#'};HTMLAnchorElement.prototype.click=()=>{}");
+    if (await p.run("!!document.querySelector('#cal')")) { await click('#cal'); await p.until('window.__ics'); assert.match(await p.run('window.__ics'), /DTSTART;VALUE=DATE:\d{8}\r\n[\s\S]*Berlin – München/); }
+    else assert.match(await p.run("document.querySelector('main').innerText"), /less than 14 days/);
 
-    const two = await me.api('POST', '/moves', { move: aMove({ from: { area: '04109', floor: 0, lift: 'none' } }) });
+    const two = await me.api('POST', '/moves', { move: aMove({ from: { area: '04109', floor: 0, lift: 'none' }, date_from: soon(20), date_to: soon(24) }) });
     await me.api('POST', `/moves/${two.id}/send`, { via: 'hub', consent: { share: true, broker: true } });
     await hub.api('POST', '/movers', { name: 'Beispiel Umzüge', area: '10115', email: 'mover@example.com' });
 
@@ -57,7 +60,7 @@ test('dictate, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
     // No page may scroll sideways on a phone, in either language.
     for (const [pg, l] of [[p, 'de'], [o, 'de'], [o, 'en']]) {
       await pg.size(375, 800, 1); await pg.run(`document.querySelector('.lang [lang=${l}]').click()`);
-      for (const h of ['today', 'new', `move/${two.id}`, 'bundles', 'bundle/1', 'movers', 'outbox', 'setup']) {
+      for (const h of ['today', 'new', `move/${two.id}`, 'requests', 'bundles', 'bundle/1', 'movers', 'outbox', 'setup']) {
         await pg.run(`location.hash='#${h}'`); await new Promise((r) => setTimeout(r, 180));
         const wide = await pg.run("[...document.querySelectorAll('main *')].filter(e=>!e.closest('.table')&&!e.closest('svg')&&e.getBoundingClientRect().right>innerWidth+1).map(e=>e.className||e.tagName).slice(0,4).join()");
         assert.equal(wide, '', `${h} ${l}`); assert.ok((await pg.run('document.documentElement.scrollWidth')) <= 375, `${h} ${l} scrolls`);

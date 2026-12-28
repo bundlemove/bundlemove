@@ -17,6 +17,8 @@ Name, Telefonnummer, E-Mail-Adresse, Straßen, vollständige Postleitzahlen und 
 
 Die App zeigt Ihnen diese Liste vor dem Abschicken und bittet um Ihre Einwilligung. Erkannte Namen, Straßen, E-Mail-Adressen, Telefonnummern und Links werden aus dem Hinweis entfernt. Alles erkennt die App nicht. Lesen Sie den Hinweis deshalb noch einmal durch.
 
+Außerdem vermerkt der Dienst, wann Ihre App die Nachricht abgeholt hat, dass kein Transporter gefunden wurde.
+
 Der Dienst speichert keine IP-Adressen. Gegen Massenanfragen zählt er eine Minute lang im Arbeitsspeicher mit, wie oft eine Adresse anfragt.
 
 ## Wann ein Transporteur erfährt, wer Sie sind

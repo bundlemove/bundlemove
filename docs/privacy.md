@@ -17,6 +17,8 @@ Your name, phone number, email address, streets, full postal codes and cities ar
 
 The app shows this list before you send it, and asks for your consent. Names, streets, emails, phone numbers and links it recognises are removed from your note. It cannot recognise every one, so read the note once more.
 
+The service also notes when your app picked up the message that no van was found.
+
 The service stores no IP addresses. To limit floods, it counts requests per address in memory for one minute.
 
 ## When a mover learns who you are

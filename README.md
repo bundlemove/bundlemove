@@ -57,6 +57,17 @@ Loads that fit together go into one bundle. Movers quote for the whole van, and 
   <img src="docs/images/offer-en-light.png" alt="An offer: the price for your part of the van, the mover, the day, and buttons to accept or decline">
 </picture>
 
+### If no van turns up
+
+If there is no offer 14 days before your move, the app tells you, while there is still time to plan. You can change the dates, keep looking or book a van of your own.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/notice-en-dark.png">
+  <img src="docs/images/notice-en-light.png" alt="The notice that no van has been found yet, with three choices">
+</picture>
+
+Bundlemove has no way to write to you, because it doesn't know who you are. Your app has to be open to tell you, so it also offers a reminder for your calendar.
+
 ## Try it
 
 You need [Node.js](https://nodejs.org) 22.13 or newer. There is nothing else to install.
@@ -105,6 +116,11 @@ They are estimated from volume and distance and are not offers.
 
 ## Organise vans yourself
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/requests-en-dark.png">
+  <img src="docs/images/requests-en-light.png" alt="All requests in one table with stage, days left and whether the person has been told">
+</picture>
+
 If you run a moving business, a student group or a Bundlemove service, switch on **Organise vans** in the settings:
 
 <picture>
@@ -112,9 +128,10 @@ If you run a moving business, a student group or a Bundlemove service, switch on
   <img src="docs/images/bundle-en-light.png" alt="A bundle with two loads in a van, two quotes and each load's share of the price">
 </picture>
 
+- **Requests** shows everything that came in, the most pressing first, who still needs an offer before the 14-day limit, and whether the notice has reached the person's app.
 - **Bundles** are suggested from route, dates and space, with the kilometres they save.
 - **Movers** come from a free OpenStreetMap search, or you add your own.
-- **Requests** are written for you in German. Nothing goes out until you approve it and send it from your own mail app.
+- **Emails to movers** are written for you in German. Nothing goes out until you approve it and send it from your own mail app.
 - **Quotes** are compared side by side and split to the cent.
 
 ## Questions and answers
@@ -135,6 +152,10 @@ As a guide, 3 to 5 m³ of furniture cost about €150 to €175 within a city an
 ### Does Bundlemove see my name and address?
 
 No. Your name, phone number, email and addresses are stored only on your computer. Bundlemove receives a random number, the first two or three digits of each postal code, floors, dates and the list of things. You send your address to the mover yourself after you accept an offer.
+
+### What happens if no van is found?
+
+If there is no offer 14 days before your move, your app tells you. You can then change the dates, keep looking or book a van of your own. If you send the request less than 14 days ahead, you hear the next day. The app has to be open for this, so it also offers a calendar reminder.
 
 ### Do I need a Claude or ChatGPT subscription?
 
