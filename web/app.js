@@ -384,13 +384,13 @@ function setupPage() {
 
 // ---- go
 const locked = () => { frame(''); show(html`<div class="card empty"><h1>${t('locked_h')}</h1><p class="gap">${t('locked_p')}</p></div>`); };
-let turn = 0;
-async function go() {
-  const mine = ++turn;
+// One page is drawn at a time, and only the latest click counts, so a slow page never lands on top of a newer one.
+let turn = 0, drawing = Promise.resolve();
+function go() { const mine = ++turn; return (drawing = drawing.then(() => (mine === turn ? draw() : undefined))); }
+async function draw() {
   if (!token) return locked();
   try {
     cat ??= await api('GET', '/catalog'); conf ??= await api('GET', '/settings');
-    if (mine !== turn) return;
     const [page, id] = location.hash.slice(1).split('/');
     if (page === 'main') return;
     await ({ new: fresh, requests: () => requestsPage(id), move: () => movePage(id), send: () => sendPage(id), bundles: bundlesPage, bundle: () => bundlePage(id), movers: () => moversPage(), outbox: () => outboxPage(), setup: setupPage }[page] || today)();

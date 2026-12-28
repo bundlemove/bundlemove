@@ -57,6 +57,11 @@ test('dictate, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
 
     const seen = onDisk(hub.home); for (const c of ['Zitrone', 'Geheimgasse', 'Stillweg', '1234567', '10437', '80331']) assert.ok(!seen.includes(c), `${c} reached the hub`);
 
+    // Clicking on while a slow page still loads must not bring the slow page back.
+    await o.run("window.__f=fetch;window.fetch=async(u,x)=>{if(String(u).includes('overview'))await new Promise(r=>setTimeout(r,400));return window.__f(u,x)};location.hash='#today'");
+    await new Promise((r) => setTimeout(r, 80)); await o.run("location.hash='#movers'"); await new Promise((r) => setTimeout(r, 900));
+    assert.ok(await o.run("!!document.querySelector('#near')"), 'the slow page came back'); await o.run('window.fetch=window.__f');
+
     // No page may scroll sideways on a phone, in either language.
     for (const [pg, l] of [[p, 'de'], [o, 'de'], [o, 'en']]) {
       await pg.size(375, 800, 1); await pg.run(`document.querySelector('.lang [lang=${l}]').click()`);
