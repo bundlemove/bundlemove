@@ -1,7 +1,7 @@
 // Finds loads that fit in one van. Plain arithmetic, no AI: same dates, enough
 // space, and a shared trip that is clearly shorter than separate ones.
 import { hop, tripKm } from './geo.mjs';
-import { estimate } from './move.mjs';
+import { weight } from './move.mjs';
 import { round } from './core.mjs';
 
 const MIN_SAVING = 0.35;  // each load must save this share of its own trip
@@ -89,7 +89,7 @@ export function findBundles(briefs, van = 20) {
 
 /** Splits a mover's price in proportion to what each load would cost alone. Adds up to the cent. */
 export function split(cents, briefs) {
-  const w = briefs.map((b) => estimate(b)?.mid || 1);
+  const w = briefs.map(weight);
   const sum = w.reduce((a, b) => a + b, 0);
   const raw = w.map((x) => (cents * x) / sum);
   const out = raw.map(Math.floor);

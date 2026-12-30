@@ -1,5 +1,5 @@
 {
- "note": "Fitted to the guide ranges published by Bundlemove for 5-15 m3 (city 150-350 EUR, Berlin-Hamburg 250-550, Berlin-Munich 300-700). An estimate, never an offer.",
+ "note": "Fitted to the guide ranges published by Bundlemove for 5-15 m3 (city 150-350 EUR, Berlin-Hamburg 250-550, Berlin-Munich 300-700). An estimate, never an offer. Outside Germany the sum is moved to the price level and currency of the country (countries.json) and gets a wider range, spread_rough.",
  "minimum_eur": 150,
  "base_eur": 50,
  "base_per_km": 0.17,
@@ -7,6 +7,7 @@
  "per_m3_eur": 20,
  "per_m3_km_eur": 0.035,
  "spread": 0.12,
+ "spread_rough": 0.25,
  "dedicated_multiplier": 2,
  "road_factor": 1.18,
  "small_load_max_m3": 15

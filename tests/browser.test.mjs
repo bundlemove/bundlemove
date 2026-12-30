@@ -16,6 +16,7 @@ test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
     const p = await chrome.page(); await p.size(1240, 900, 1);
     const click = (s) => p.run(`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)throw Error('no ${s.replace(/['"]/g, '')}');e.click()})()`);
     const type = (s, v) => p.run(`(()=>{const e=document.querySelector(${JSON.stringify(s)});e.value=${JSON.stringify(v)};e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+    const pick = (s, cc) => p.run(`(()=>{const e=document.querySelector('[data-end=${s}] [name=country]');e.value='${cc}';e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
     const h1 = (s) => p.until(`document.querySelector('h1')?.textContent.includes(${JSON.stringify(s)})`);
 
     await p.goto(`${me.base}/#token=${me.token}`); await p.until("document.querySelector('#lang')"); await h1(''); await p.run(tongue('en')); await new Promise((r) => setTimeout(r, 300));
@@ -27,8 +28,8 @@ test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
     assert.equal(await p.run('document.activeElement.tagName'), 'H1', 'a new page starts at its heading');
     assert.equal((await me.api('GET', '/moves')).list.length, 0, 'opening the form stores nothing');
     // A place nobody knows is named at its field, and Continue leads to the first gap.
-    const err = "document.querySelector('[data-end=from] label.all .err')?.textContent";
-    await type('[data-end=from] [name=area]', 'Wien'); await click('#next'); await p.until(`${err}?.includes('Wien')`);
+    const err = "document.querySelector('[data-end=from] .add .err')?.textContent";
+    await pick('from', 'DE'); await type('[data-end=from] [name=area]', 'Wien'); await click('#next'); await p.until(`${err}?.includes('Wien')`);
     assert.equal(await p.run("document.activeElement.name+document.activeElement.getAttribute('aria-invalid')"), 'areatrue');
     await type('[data-end=from] [name=area]', '10437'); await p.until(`!${err}`); await type('[data-end=from] [name=floor]', '3'); await type('[data-end=from] [name=lift]', 'none');
     await type('[data-end=to] [name=area]', 'München'); await type('[data-end=to] [name=floor]', '1');
@@ -48,9 +49,9 @@ test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
     for (const c of ['Zora', 'Geheimgasse', '1234567', '10437']) { assert.ok(!goes.includes(c), `${c} would leave`); assert.ok(keep.includes(c), `${c} missing on the left: ${keep}`); }
     assert.match(goes, /11× Moving boxes/); assert.match(goes, /Bicycle/);
     await click('[data-via=hub]'); await p.until("document.querySelector('#toast').textContent.includes('tick both')");
-    await click('#c1'); await click('#c2'); await click('[data-via=hub]'); await h1('Berlin – München');
+    await click('#c1'); await click('#c2'); await click('[data-via=hub]'); await h1('Berlin – Munich');
     await p.run("window.__ics=null;URL.createObjectURL=(b)=>{b.text().then(x=>window.__ics=x);return '#'};HTMLAnchorElement.prototype.click=()=>{}");
-    if (await p.run("!!document.querySelector('#cal')")) { await click('#cal'); await p.until('window.__ics'); assert.match(await p.run('window.__ics'), /DTSTART;VALUE=DATE:\d{8}\r\n[\s\S]*Berlin – München/); }
+    if (await p.run("!!document.querySelector('#cal')")) { await click('#cal'); await p.until('window.__ics'); assert.match(await p.run('window.__ics'), /DTSTART;VALUE=DATE:\d{8}\r\n[\s\S]*Berlin – Munich/); }
     else assert.match(await p.run("document.querySelector('main').innerText"), /less than 14 days/);
 
     const two = await me.api('POST', '/moves', { move: aMove({ from: { area: '04109', floor: 0, lift: 'none' }, date_from: soon(20), date_to: soon(24) }) });
@@ -110,10 +111,11 @@ test('demo: the customer starts empty, edits and deletes; only the owner sees th
     await p.run("location.hash='#requests'"); await new Promise((r) => setTimeout(r, 400)); assert.ok(!(await text(p)).includes('Düsseldorf'), 'typing the address does not help');
 
     await p.run("location.hash='#new'"); await p.until("document.querySelector('form')");
+    await set('[data-end=from] [name=country]', 'DE');
     for (const s of ['from', 'to']) { await set(`[data-end=${s}] [name=area]`, s === 'from' ? '28195' : 'Dresden'); await set(`[data-end=${s}] [name=floor]`, '0'); }
     await set('[name=date_from]', soon(40)); await set('[name=date_to]', soon(44)); await click(p, '[data-step=boxes][data-by="1"]');
     // Straight to Today after the last click: it is already counted there.
-    await p.run("location.hash='#today'"); await p.until("document.querySelector('main .van')"); assert.match(await text(p), /0\.1 of 20 m³[\s\S]*Estimated price, shared\s+€/); await click(p, '[data-edit]'); await p.until("document.querySelector('form')");
+    await p.run("location.hash='#today'"); await p.until("document.querySelector('main .van')"); assert.match(await text(p), /0\.1 m³ of 20 m³[\s\S]*Estimated price, shared\s+€/); await click(p, '[data-edit]'); await p.until("document.querySelector('form')");
     const send = async () => { await p.until("document.querySelector('#next')"); await click(p, '#next'); await click(p, '#c1'); await click(p, '#c2'); await click(p, '[data-via]'); await p.until("document.querySelector('.track')"); };
     await send(); const id = await p.run("location.hash.split('/')[1]");
 
@@ -131,7 +133,7 @@ test('demo: the customer starts empty, edits and deletes; only the owner sees th
     // Save everything, use the move again with typed boxes, delete everything, load it back.
     await p.run(keep); await p.run("location.hash='#today'"); await click(p, '#out'); await p.until('window.__f'); const file = await p.run('window.__f'); assert.ok(JSON.parse(file).moves.some((m) => m.id === id));
     await p.run(`location.hash='#move/${id}'`); await click(p, '#again'); await p.until("document.querySelector('form')"); assert.equal(await p.run('document.querySelector("[name=date_from]").value'), '');
-    await set('[data-qty=boxes]', '40'); await p.run("location.hash='#today'"); await p.until("document.querySelectorAll('[data-del]').length===2"); assert.match(await text(p), /3\.\d of 20|[2-9](\.\d)? of 20/);
+    await set('[data-qty=boxes]', '40'); await p.run("location.hash='#today'"); await p.until("document.querySelectorAll('[data-del]').length===2"); assert.match(await text(p), /(3\.\d|[2-9](\.\d)?) m³ of 20/);
     await click(p, '#wipe'); await p.until("document.querySelector('main').innerText.includes('No moves yet')"); assert.ok(!(await requests()).includes(id), 'withdrawn too');
     await p.run(`(()=>{const d=new DataTransfer();d.items.add(new File([${JSON.stringify(file)}],'x.json'));const f=document.querySelector('#file');f.files=d.files;f.dispatchEvent(new Event('change'))})()`);
     await p.until("document.querySelector('[data-edit]')"); assert.match(await p.run("document.querySelector('#toast').textContent"), /Moves loaded: 1/); assert.equal(await p.run("document.querySelector('.pill').textContent"), 'Draft', 'a search of one\'s own starts again');

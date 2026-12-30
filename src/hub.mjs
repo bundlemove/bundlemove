@@ -5,6 +5,7 @@ import { AppError, sameSecret, sha256, daysBetween, localDay, MOVE_ID } from './
 import { readBrief } from './move.mjs';
 import { all, one, run, now, log, tx } from './db.mjs';
 import { notice } from './notice.mjs';
+import { regionOf, countryAt } from './geo.mjs';
 import { answerOffer, eraseBundle } from './operate.mjs';
 
 const get = (id) => one('SELECT * FROM briefs WHERE id=?', id);
@@ -48,15 +49,16 @@ export function withdraw(id, secret) {
   return { id, status: 'withdrawn' };
 }
 /** For the map on the website. Only requests whose sender agreed to it, and only what a passer-by may know:
- *  two digits of the postal code, whole cubic metres, how many days would suit, the stage. No number, no date, no list. */
+ *  two digits of the postal code or the name of a town with 50,000 people or more, whole cubic metres, how many days would suit, the stage. No number, no date, no list. */
 export function publicMap(today = localDay()) {
   const vans = new Map(), van = {};
   for (const b of all("SELECT id,data FROM bundles WHERE status<>'declined'")) for (const m of JSON.parse(b.data).members) van[m] = b.id;
   const rows = all("SELECT id,status,data FROM briefs WHERE on_map='yes' AND status<>'done'").map((r) => ({ id: r.id, status: r.status, ...JSON.parse(r.data) })).filter((r) => r.date_to >= today);
-  return { requests: rows.map((r) => {
+  const spot = (area) => { const p = regionOf(area); return countryAt(area) === 'DE' ? area.slice(0, 2) : p.pop >= 50_000 ? { country: p.cc, town: p.name, at: [p.lat, p.lon] } : null; };
+  return { requests: rows.filter((r) => spot(r.from.area) && spot(r.to.area)).map((r) => {
     if (van[r.id] && !vans.has(van[r.id])) vans.set(van[r.id], vans.size + 1);
-    return { from: r.from.area.slice(0, 2), to: r.to.area.slice(0, 2), m3: Math.max(1, Math.round(r.volume_m3)), days: daysBetween(r.date_from, r.date_to) + 1, stage: r.status === 'confirmed' ? 'confirmed' : r.status === 'open' ? 'open' : 'bundled', van: vans.get(van[r.id]) || null };
-  }).sort((a, b) => `${a.from}${a.to}${a.m3}`.localeCompare(`${b.from}${b.to}${b.m3}`)).slice(0, 60) };
+    return { from: spot(r.from.area), to: spot(r.to.area), m3: Math.max(1, Math.round(r.volume_m3)), days: daysBetween(r.date_from, r.date_to) + 1, stage: r.status === 'confirmed' ? 'confirmed' : r.status === 'open' ? 'open' : 'bundled', van: vans.get(van[r.id]) || null };
+  }).sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))).slice(0, 60) };
 }
 function dropFromBundles(id) {
   for (const b of all("SELECT id,data FROM bundles WHERE status NOT IN ('confirmed','done','declined')")) {

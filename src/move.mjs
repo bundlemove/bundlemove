@@ -1,7 +1,7 @@
 // The move itself. `cleanMove` is the only way data gets in and `toBrief` the
 // only way it gets out: both are allowlists, so a field nobody listed is dropped.
 import { AppError, catalog, itemById, pricing, round, isDate, daysBetween, localDay, MOVE_ID } from './core.mjs';
-import { isGermanArea, regionOf, tripKm, coarse, areaOfCity } from './geo.mjs';
+import { regionOf, tripKm, coarse, findArea, drivable, customs, currency, priceFactor, countryAt } from './geo.mjs';
 import { scrub } from './scrub.mjs';
 
 export const BUILDINGS = ['front', 'back', 'side', 'house'];
@@ -17,7 +17,8 @@ const int = (v, max) => { const n = Math.floor(Number(v)); return Number.isFinit
 const text = (v, max) => scrub(String(v ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max)).trim();
 
 function cleanEnd(e = {}) {
-  const area = coarse(isGermanArea(e.area) ? e.area : areaOfCity(e.area));
+  // `country` only helps to read what was typed; the area itself says which country it is in.
+  const area = coarse(findArea(e.area, { country: e.country }));
   return {
     area,
     region: area ? regionOf(area).name : '',
@@ -61,7 +62,7 @@ export function cleanMove(m = {}) {
     special: SPECIAL.filter((s) => m.special?.includes?.(s)),
     services: SERVICES.filter((s) => m.services?.includes?.(s)),
     note: text(m.note, 500),
-    language: pick(m.language, LANGUAGES, 'de'),
+    language: pick(m.language, LANGUAGES, 'en'),
   };
 }
 
@@ -73,17 +74,24 @@ export const itemVolume = (i) => {
 export const volume = (m) => round(
   m.items.reduce((s, i) => s + itemVolume(i) * i.qty, 0) + m.boxes * catalog.box_m3 + m.small * catalog.small_m3, 2);
 
+/** Round figures in any currency: steps of 5 euros in Germany, of 5 dollars, 10 dinars or 5,000 rupiah elsewhere. */
+function stepFor(factor) { const x = 5 * factor, ten = 10 ** Math.floor(Math.log10(x) + 1e-9); return [1, 2, 5, 10].map((n) => n * ten).sort((a, b) => Math.abs(Math.log(a / x)) - Math.abs(Math.log(b / x)))[0]; }
+
+/** In Germany from checked guide prices. Everywhere else the same sum, moved to the price level and currency of the country: `rough`. */
 export function estimate(m) {
   const v = volume(m), d = tripKm(m.from.area, m.to.area);
   if (!v || !d) return null;
-  const p = pricing;
-  const mid = Math.max(p.minimum_eur, p.base_eur + p.base_per_km * Math.min(d, p.base_km_cap) + v * (p.per_m3_eur + p.per_m3_km_eur * d));
-  const five = (n) => Math.round(n / 5) * 5;
-  return {
-    km: d, volume: v, mid: five(mid),
-    low: Math.max(p.minimum_eur, five(mid * (1 - p.spread))), high: five(mid * (1 + p.spread)),
-    dedicated: five(mid * p.dedicated_multiplier), large: v > p.small_load_max_m3,
-  };
+  const p = pricing, mid = weight(m);
+  const rough = countryAt(m.from.area) !== 'DE' || countryAt(m.to.area) !== 'DE', f = rough ? priceFactor(m.from.area, m.to.area) : 1;
+  const base = { km: d, volume: v, large: v > p.small_load_max_m3, rough, cur: currency(m.from.area) };
+  if (!f || !drivable(m.from.area, m.to.area)) return null;
+  const step = rough ? stepFor(f) : 5, to = (n) => Math.round((n * f) / step) * step, spread = rough ? p.spread_rough : p.spread;
+  return { ...base, mid: to(mid), low: Math.max(to(p.minimum_eur), to(mid * (1 - spread))), high: to(mid * (1 + spread)), dedicated: to(mid * p.dedicated_multiplier) };
+}
+/** What a load would cost alone, in one unit for every country. Only for sharing a bill. */
+export function weight(m) {
+  const v = volume(m), d = tripKm(m.from.area, m.to.area), p = pricing;
+  return v && d ? Math.max(p.minimum_eur, p.base_eur + p.base_per_km * Math.min(d, p.base_km_cap) + v * (p.per_m3_eur + p.per_m3_km_eur * d)) : 1;
 }
 
 /** What still has to be answered, in the order a person would be asked. */
@@ -91,6 +99,7 @@ export function missing(m, today = localDay()) {
   const out = [];
   if (!m.from.area) out.push('from.area');
   if (!m.to.area) out.push('to.area');
+  if (m.from.area && m.to.area && !drivable(m.from.area, m.to.area)) out.push('no_road');
   if (!m.date_from) out.push('date');
   else if (m.date_from < today) out.push('date_past');
   else if (daysBetween(m.date_from, m.date_to) > MAX_WINDOW_DAYS) out.push('date_long');
@@ -105,12 +114,12 @@ export function missing(m, today = localDay()) {
 /** The anonymous brief: everything Bundlemove or a mover gets before you accept an offer. */
 export function toBrief(id, move) {
   const m = cleanMove(move);
-  return { v: 1, id, ...m, volume_m3: volume(m), distance_km: tripKm(m.from.area, m.to.area) };
+  return { v: 1, id, ...m, volume_m3: volume(m), distance_km: tripKm(m.from.area, m.to.area), ...(m.from.area && m.to.area && customs(m.from.area, m.to.area) ? { customs: true } : {}) };
 }
 
 export function readBrief(b) {
   if (!b || typeof b !== 'object' || b.v !== 1 || !MOVE_ID.test(b.id || '')) throw new AppError('bad_brief');
   const m = cleanMove(b);
-  if (missing(m).some((k) => ['from.area', 'to.area', 'date', 'date_past', 'date_long', 'items'].includes(k))) throw new AppError('incomplete');
+  if (missing(m).some((k) => ['from.area', 'to.area', 'no_road', 'date', 'date_past', 'date_long', 'items'].includes(k))) throw new AppError('incomplete');
   return toBrief(b.id, m);
 }

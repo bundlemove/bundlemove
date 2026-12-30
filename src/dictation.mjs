@@ -1,8 +1,9 @@
 // Turns "I'm moving a sofa and six boxes from Berlin to Munich ..." into a filled
-// form. Rules only, German and English, no network, no AI.
-import { catalog, cities, regions, localDay, addDays, isDate } from './core.mjs';
+// form. Rules only, German and English, towns all over the world, no network, no AI.
+import { catalog, cities, localDay, addDays, isDate } from './core.mjs';
 import { cleanMove, missing } from './move.mjs';
-import { regionOf } from './geo.mjs';
+import { regionOf, areaOf, countryAt } from './geo.mjs';
+import { named, countryOf, plain } from './places.mjs';
 import { extractPrivate } from './scrub.mjs';
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -24,9 +25,39 @@ const FLOORS = [
 ];
 const LEVEL = 'stock|etage|og|obergeschoss|stockwerk|floor';
 
+/** Towns outside the German list. After "to" or "from" any town counts, elsewhere only a large one written with a capital. */
+function abroad(t, taken) {
+  const words = [...t.matchAll(/[\p{L}\p{M}][\p{L}\p{M}'’.-]*/gu)], out = [];
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i], before = t.slice(0, w.index), cue = /(?<!\p{L})(?:von|aus|from|nach|to|into|in|bis|between|and|zwischen|und)\s+(?:\d[\w -]{2,9}\s+)?$/iu.test(before);
+    if (taken(w.index) || NO_TOWN.has(plain(w[0]))) continue;
+    if (ODD.has(plain(w[0])) && !(cue && /^\p{Lu}/u.test(w[0]))) continue;
+    for (let n = Math.min(4, words.length - i); n > 0; n--) {
+      const last = words[i + n - 1], end = last.index + last[0].replace(/[.'’-]+$/, '').length, s = t.slice(w.index, end);
+      if (/[,;:!?\n]|\s{2}/.test(s)) continue;
+      const cap = /^\p{Lu}|^\p{Lo}/u.test(s), near = named(s); if (!near.length) continue;
+      const zip = /(?:^|[\s,])((?:[A-Z]{1,2}-)?\d{4,6})\s+$/.exec(before)?.[1] || '';
+      // What follows the comma names the country or the state: "Springfield, IL 62701".
+      const m = /^\s*(?:,|\()?\s*(?:in\s+)?([\p{L}. ]{2,30}?)(?:\s+(\d{5})(?:-\d{4})?)?(?=\)|[,.;!?\n]|\s+(?:and|und|to|nach|from|von|on|am|in|im|with|mit|between|zwischen)(?!\p{L})|$)/iu.exec(t.slice(end));
+      const land = m && ((/^[A-Z]{2}$/.test(m[1]) && near.some((p) => p.cc === 'US' && p.adm === m[1])) || countryOf(m[1])), p = (land && near.find((x) => (land === true ? x.cc === 'US' && x.adm === m[1] : x.cc === land))) || near[0];
+      if (!land && !(cap && p.pop >= 100_000) && !(cue && (cap || p.pop >= 50_000))) continue;
+      const at = zip ? before.lastIndexOf(zip) : w.index;
+      out.push({ at, end: land ? end + m[0].length : end, area: areaOf(p), plz: zip || (land && m[2]) || '', city: s });
+      i += n - 1; break;
+    }
+  }
+  return out;
+}
+/** Towns that are also words: only after "to", "from" or "in", and with a capital. */
+const ODD = new Set(['nice', 'reading', 'bath', 'best', 'most', 'same', 'van', 'mobile', 'hall', 'essen', 'split', 'of', 'big']);
+const NO_TOWN = new Set(('mai may march sofa bed box boxes moving move umzug an am im in on the a und and mit with lift floor stock ' + MONTHS.join(' ').replace(/\|/g, ' ')).split(' '));
+
 function places(t) {
   const hits = [];
   for (const m of t.matchAll(/(?<![\d.,])(\d{5})(?!\d)/g)) if (regionOf(m[1])) hits.push({ at: m.index, end: m.index + 5, area: m[1], plz: m[1], city: '' });
+  // Five digits next to a town that is not German are that town's postal code.
+  const foreign = abroad(t, (at) => [...t.matchAll(word(Object.keys(cities).map(esc).join('|')))].some((m) => at >= m.index && at < m.index + m[0].length && !/^\s*,?\s*(?:OH|MD|NY|PA)(?!\w)/.test(t.slice(m.index + m[0].length))));
+  for (const f of foreign) { for (let i = hits.length - 1; i >= 0; i--) if (hits[i].at >= f.at && hits[i].at < f.end) hits.splice(i, 1); hits.push(f); }
   const names = Object.keys(cities).sort((a, b) => b.length - a.length);
   for (const m of t.matchAll(word(names.map(esc).join('|')))) {
     const prev = hits.find((h) => h.plz && m.index >= h.end && m.index - h.end <= 2);
@@ -48,7 +79,7 @@ function places(t) {
   return { from, to };
 }
 
-function dates(t, today) {
+function dates(t, today, us) {
   const year = Number(today.slice(0, 4));
   const make = (d, m, y) => {
     let yy = y ? Number(y) : year; if (yy < 100) yy += 2000;
@@ -69,6 +100,8 @@ function dates(t, today) {
   eat(word(`(${MONTH})\\.?\\s+${D}${J}${D}(?:,?\\s+(\\d{4}))?`), (_, m, a, b, y) => add(0, make(a, monthNo(m), y), make(b, monthNo(m), y)));
   eat(word(`${D}\\s*(?:of\\s+)?(${MONTH})\\.?(?:\\s+(\\d{4}))?`), (_, d, m, y) => add(0, make(d, monthNo(m), y)));
   eat(word(`(${MONTH})\\.?\\s+${D}(?:,?\\s+(\\d{4}))?`), (_, m, d, y) => add(0, make(d, monthNo(m), y)));
+  // 1/15/2027 in the USA, 15/1/2027 elsewhere. A number above 12 settles it.
+  eat(/(?<!\d)(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?!\d)/g, (_, a, b, y) => add(0, (us && a <= 12) || b > 12 ? make(b, a, y) : make(a, b, y)));
   eat(/(?<!\d)(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2}(?!\d))?/g, (_, d, m, y) => add(0, make(d, m, y)));
   if (has(t, 'übermorgen|day after tomorrow')) add(0, addDays(today, 2));
   else if (has(t, 'tomorrow')) add(0, addDays(today, 1));
@@ -88,15 +121,17 @@ export function understand(input, { today = localDay() } = {}) {
   for (const side of ['from', 'to']) if (p[side]) {
     move[side].area = p[side].area;
     if (p[side].plz) priv[`${side}_plz`] = p[side].plz;
-    priv[`${side}_city`] = p[side].city || regions[p[side].area.slice(0, 2)].name;
+    priv[`${side}_city`] = p[side].city || regionOf(p[side].area).name;
   }
+  // In the USA and Canada the first floor is the one at street level.
+  const american = (s) => ['US', 'CA'].includes(p[s] ? countryAt(p[s].area) : ''), us = american('from') || (!p.from && american('to'));
   if (found.street) {
     // One street belongs to the departure unless it was said well after it; two are in the order they were said.
     priv.from_street = found.street[0]; if (found.street[1]) priv.to_street = found.street[1];
     if (!found.street[1] && p.to && p.from && text.indexOf('[street]') > p.from.end + 25) { priv.to_street = priv.from_street; delete priv.from_street; }
   }
 
-  const { rest, from, to } = dates(text, today);
+  const { rest, from, to } = dates(text, today, us);
   if (from) { move.date_from = from; move.date_to = to; }
 
   // Which end of the trip is a detail about? The last place named before it, unless a cue says otherwise.
@@ -108,7 +143,7 @@ export function understand(input, { today = localDay() } = {}) {
     if (!c) return 'from';
     return /^(nach|to|lieferung|einzug|delivery|dropoff|drop-off|neue wohnung|new flat|new place|dort|there|ziel|destination)$/.test(c) ? 'to' : 'from';
   };
-  const setEnd = (at, key, value) => { let s = sideAt(at); if (move[s][key] !== undefined) s = s === 'from' ? 'to' : 'from'; if (move[s][key] === undefined) move[s][key] = value; };
+  const setEnd = (at, key, value) => { let s = sideAt(at); if (move[s][key] !== undefined) s = s === 'from' ? 'to' : 'from'; if (move[s][key] === undefined) move[s][key] = key === 'floor' && value > 0 && american(s) ? value - 1 : value; };
 
   const floorHits = [];
   for (const [re, n] of FLOORS) for (const m of text.matchAll(word(n > 0 ? `(?:${re})\\s+(?:${LEVEL})` : re))) floorHits.push([m.index, n]);

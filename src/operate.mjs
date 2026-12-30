@@ -3,7 +3,7 @@
 import { AppError, VERSION, addDays, isDate, localDay } from './core.mjs';
 import { all, one, run, now, log, tx } from './db.mjs';
 import { findBundles, planBundle, split } from './match.mjs';
-import { km, regionOf, isGermanArea } from './geo.mjs';
+import { km, regionOf, isArea, findArea, countryAt, currency, talk } from './geo.mjs';
 import { settings } from './settings.mjs';
 import { notice } from './notice.mjs';
 import { quoteRequest, confirmation } from './messages.mjs';
@@ -55,7 +55,7 @@ export function bundle(id) {
   const members = b.data.members.map((m) => brief(m)).filter(Boolean).map((m) => ({ ...m.data, status: m.status, offer: m.offer, source: m.source }));
   const quotes = all('SELECT q.*, m.name, m.licensed, m.insured AS mover_insured FROM quotes q JOIN movers m ON m.id=q.mover_id WHERE bundle_id=? ORDER BY cents', id)
     .map((q) => ({ ...q, shares: split(q.cents, members) }));
-  return { id: b.id, status: b.status, quote_id: b.quote_id, created: b.created, ...b.data, members, quotes,
+  return { id: b.id, status: b.status, quote_id: b.quote_id, created: b.created, ...b.data, cur: currency(b.data.stops[0].area), members, quotes,
     messages: all('SELECT id,mover_id,kind,status FROM messages WHERE bundle_id=?', id), movers: nearbyMovers(b.data) };
 }
 export const bundles = () => all('SELECT * FROM bundles ORDER BY created DESC').map((b) => ({ id: b.id, status: b.status, created: b.created, ...JSON.parse(b.data) }));
@@ -69,14 +69,14 @@ export function dissolve(id) {
 // ---- movers
 const clip = (v, n) => String(v ?? '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, n);
 export function cleanMover(m) {
-  const name = clip(m.name, 120), area = clip(m.area, 5);
-  if (!name || !isGermanArea(area)) throw new AppError('bad_mover');
+  const name = clip(m.name, 120), area = findArea(clip(m.area, 80), { country: m.country });
+  if (!name || !area) throw new AppError('bad_mover');
   const email = clip(m.email, 200);
   if (email && !/^[^\s@,;?&<>"]+@[^\s@,;?&<>"]+\.[^\s@,;?&<>"]+$/.test(email)) throw new AppError('bad_email');
   const website = /^https?:\/\/\S+$/i.test(m.website || '') ? clip(m.website, 300) : '';
   return { name, area, city: clip(m.city, 80) || regionOf(area).name, email, phone: clip(m.phone, 60), website, capacity: Number(m.capacity) > 0 ? Math.min(200, Number(m.capacity)) : null, licensed: m.licensed ? 1 : 0, insured: m.insured ? 1 : 0, no_contact: m.no_contact ? 1 : 0 };
 }
-export const movers = () => all('SELECT * FROM movers').sort((a, b) => a.name.localeCompare(b.name, 'de'));
+export const movers = () => all('SELECT * FROM movers').sort((a, b) => a.name.localeCompare(b.name));
 export function saveMover(input, id) {
   const m = cleanMover(input), v = [m.name, m.area, m.city, m.email, m.phone, m.website, m.capacity, m.licensed, m.insured, m.no_contact];
   if (id) { run('UPDATE movers SET name=seal(?),area=seal(?),city=seal(?),email=seal(?),phone=seal(?),website=seal(?),capacity=?,licensed=?,insured=?,no_contact=? WHERE id=?', ...v, id); return id; }
@@ -95,9 +95,9 @@ function nearbyMovers(b) {
     .filter((m) => m.km <= 120).sort((a, b2) => (b2.licensed + b2.insured) - (a.licensed + a.insured) || a.km - b2.km).slice(0, 30);
 }
 
-/** Moving companies near a postal region, from OpenStreetMap. Free, no key. */
-export async function searchMovers(area, fetcher = fetch) {
-  const r = regionOf(area);
+/** Moving companies near a postal region or a town anywhere in the world, from OpenStreetMap. Free, no key. */
+export async function searchMovers(place, fetcher = fetch, country = '') {
+  const area = findArea(clip(place, 80), { country }), r = regionOf(area);
   if (!r) throw new AppError('bad_area');
   const q = `[out:json][timeout:25];(nwr["office"="moving_company"](around:35000,${r.lat},${r.lon});nwr["shop"="moving_company"](around:35000,${r.lat},${r.lon}););out tags 200;`;
   let data;
@@ -110,7 +110,7 @@ export async function searchMovers(area, fetcher = fetch) {
   for (const e of data.elements || []) {
     const t = e.tags || {}, id = `osm:${e.type}/${e.id}`;
     if (!t.name || one('SELECT 1 x FROM movers WHERE source_id=?', id)) continue;
-    const plz = /^\d{5}$/.test(t['addr:postcode'] || '') && isGermanArea(t['addr:postcode']) ? t['addr:postcode'] : String(area).slice(0, 2);
+    const zip = t['addr:postcode'] || '', plz = countryAt(area) !== 'DE' ? area : /^\d{5}$/.test(zip) && isArea(zip) ? zip : area.slice(0, 2);
     const first = (v) => String(v || '').split(';')[0].trim();
     const m = { name: t.name, area: plz, city: t['addr:city'], phone: first(t.phone || t['contact:phone']), email: first(t.email || t['contact:email']), website: first(t.website || t['contact:website']), source: 'osm', source_id: id };
     try { saveMover(m); added++; } catch { try { saveMover({ ...m, email: '' }); added++; } catch { /* unusable entry */ } }
@@ -128,8 +128,8 @@ export function askMovers(id, moverIds) {
     for (const mid of new Set(moverIds || [])) {
       const m = one('SELECT * FROM movers WHERE id=? AND no_contact=0', mid);
       if (!m || b.messages.some((x) => x.mover_id === m.id && x.kind === 'request' && x.status !== 'rejected')) continue;
-      const { subject, body } = quoteRequest(b, 'de');
-      run('INSERT INTO messages (bundle_id,mover_id,kind,language,subject,body,status,created) VALUES (?,?,?,?,seal(?),seal(?),?,?)', id, m.id, 'request', 'de', subject, body, 'draft', now());
+      const lang = talk(m.area), { subject, body } = quoteRequest(b, lang);
+      run('INSERT INTO messages (bundle_id,mover_id,kind,language,subject,body,status,created) VALUES (?,?,?,?,seal(?),seal(?),?,?)', id, m.id, 'request', lang, subject, body, 'draft', now());
       written++;
     }
     if (written) { run("UPDATE bundles SET status='asking' WHERE id=?", id); log('you', 'requests_written', id); }
@@ -155,7 +155,7 @@ export function moveMessage(id, { status, subject, body }) {
 export function addQuote(id, { mover_id, euros, day, insured, note }) {
   const b = row(id), cents = Math.round(Number(euros) * 100);
   if (!['planned', 'asking'].includes(b.status)) throw new AppError('wrong_step', 409);
-  if (!one('SELECT 1 x FROM movers WHERE id=?', mover_id) || !(cents > 0 && cents < 1e8)) throw new AppError('bad_quote');
+  if (!one('SELECT 1 x FROM movers WHERE id=?', mover_id) || !(cents > 0 && cents < 1e14)) throw new AppError('bad_quote');
   if (!isDate(day) || day < b.data.date_from || day > b.data.date_to) throw new AppError('quote_day');
   run('INSERT INTO quotes (bundle_id,mover_id,cents,day,insured,note,created) VALUES (?,?,?,?,?,seal(?),?)', id, mover_id, cents, day, insured ? 1 : 0, clip(note, 300), now());
   if (b.status === 'planned') run("UPDATE bundles SET status='asking' WHERE id=?", id);
@@ -170,7 +170,7 @@ export function chooseQuote(quoteId) {
   if (b.status !== 'asking') throw new AppError('wrong_step', 409);
   const m = one('SELECT * FROM movers WHERE id=?', q.mover_id), shares = split(q.cents, b.members);
   tx(() => {
-    for (const x of b.members) run("UPDATE briefs SET status='offered', offer=seal(?), notice_early=NULL, notice_seen=NULL WHERE id=?", JSON.stringify({ cents: shares[x.id], day: q.day, mover: m.name, city: m.city, insured: !!q.insured, licensed: !!m.licensed, loads: b.members.length, note: q.note || '', contact: { email: m.email || '', phone: m.phone || '', website: m.website || '' } }), x.id);
+    for (const x of b.members) run("UPDATE briefs SET status='offered', offer=seal(?), notice_early=NULL, notice_seen=NULL WHERE id=?", JSON.stringify({ cents: shares[x.id], cur: b.cur, day: q.day, mover: m.name, city: m.city, insured: !!q.insured, licensed: !!m.licensed, loads: b.members.length, note: q.note || '', contact: { email: m.email || '', phone: m.phone || '', website: m.website || '' } }), x.id);
     run("UPDATE bundles SET status='offered', quote_id=? WHERE id=?", q.id, b.id);
     log('you', 'offers_made', b.id);
   });
@@ -194,8 +194,8 @@ export function answerOffer(id, accept) {
       for (const m of found.members) run("UPDATE briefs SET status='confirmed' WHERE id=?", m);
       run("UPDATE bundles SET status='confirmed' WHERE id=?", found.id);
       const full = bundle(found.id), q = full.quotes.find((x) => x.id === full.quote_id);
-      const { subject, body } = confirmation(full, q, 'de');
-      run('INSERT INTO messages (bundle_id,mover_id,kind,language,subject,body,status,created) VALUES (?,?,?,?,seal(?),seal(?),?,?)', found.id, q.mover_id, 'confirm', 'de', subject, body, 'draft', now());
+      const lang = talk(one('SELECT area FROM movers WHERE id=?', q.mover_id).area), { subject, body } = confirmation(full, q, lang);
+      run('INSERT INTO messages (bundle_id,mover_id,kind,language,subject,body,status,created) VALUES (?,?,?,?,seal(?),seal(?),?,?)', found.id, q.mover_id, 'confirm', lang, subject, body, 'draft', now());
       log('bundlemove', 'bundle_confirmed', found.id);
     }
   });

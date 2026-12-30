@@ -57,7 +57,7 @@ const STATES = ['open', 'bundled', 'offered', 'accepted', 'confirmed', 'done'];
 const text = (v, n = 200) => (typeof v === 'string' ? v.slice(0, n) : '');
 function cleanOffer(o) {
   if (!o || !Number.isInteger(o.cents) || !/^\d{4}-\d{2}-\d{2}$/.test(o.day)) return null;
-  return { cents: o.cents, day: o.day, mover: text(o.mover), city: text(o.city), insured: o.insured === true, licensed: o.licensed === true, loads: Number(o.loads) || 1, note: text(o.note, 300), ...(o.contact ? { contact: { email: text(o.contact.email), phone: text(o.contact.phone), website: text(o.contact.website, 300) } } : {}) };
+  return { cents: o.cents, cur: /^[A-Z]{3}$/.test(o.cur) ? o.cur : 'EUR', day: o.day, mover: text(o.mover), city: text(o.city), insured: o.insured === true, licensed: o.licensed === true, loads: Number(o.loads) || 1, note: text(o.note, 300), ...(o.contact ? { contact: { email: text(o.contact.email), phone: text(o.contact.phone), website: text(o.contact.website, 300) } } : {}) };
 }
 function store(id, p) {
   if (!STATES.includes(p.status)) throw new AppError('hub_unreachable', 502);

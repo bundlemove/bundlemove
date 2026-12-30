@@ -1,4 +1,4 @@
-import { t, setLang, getLang, locale, itemIn, LANGS, TEXT } from './i18n.js';
+import { t, setLang, setRegion, getLang, locale, itemIn, LANGS, TEXT } from './i18n.js';
 
 // ---- basics
 const $ = (s, el = document) => el.querySelector(s);
@@ -18,7 +18,7 @@ let unlocked = false;
 
 async function api(method, path, body) {
   let res, data;
-  try { res = await fetch(`/api${path}`, { method, headers: { authorization: `Bearer ${token}`, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body && JSON.stringify(body) }); } catch { throw new Error('offline'); }
+  try { res = await fetch(`/api${path}`, { method, headers: { authorization: `Bearer ${token}`, 'accept-language': getLang(), ...(body ? { 'content-type': 'application/json' } : {}) }, body: body && JSON.stringify(body) }); } catch { throw new Error('offline'); }
   try { data = await res.json(); } catch { throw new Error('generic'); }
   if (!res.ok) throw new Error(data.error || 'generic');
   return data;
@@ -36,19 +36,34 @@ const on = (sel, ev, fn, el = main) => el.querySelectorAll(sel).forEach((n) => n
 
 let cat, conf;
 const loc = locale;
-const m3 = () => (getLang() === 'ar' ? 'م³' : 'm³');
-const eur = (n, cents) => new Intl.NumberFormat(loc(), { style: 'currency', currency: 'EUR', minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 }).format(n);
+/** Where the person is: what they last chose as the country of a pick-up, before that the time zone of the computer. */
+let homeland = 'DE';
+function settle(cc) {
+  if (!cc) { try { cc = localStorage.getItem('country'); } catch { /* private mode */ } cc ||= cat.zones[Intl.DateTimeFormat().resolvedOptions().timeZone]; } else try { localStorage.setItem('country', cc); } catch { /* private mode */ }
+  homeland = cat.countries[cc] ? cc : 'DE'; tune();
+}
+const tune = () => { if (!cat) return; const c = cat.countries[homeland]; setRegion(c.talk === getLang() ? homeland : ''); };
+// Miles and cubic feet where people use them. The app itself counts in kilometres and cubic metres.
+const vol = (v, d = 1) => (cat.countries[homeland].ft ? new Intl.NumberFormat(loc(), { maximumFractionDigits: 0 }).format(v * 35.3147) + (getLang() === 'ar' ? ' قدم³' : getLang() === 'es' ? ' pies³' : getLang() === 'fr' ? ' pi³' : ' ft³') : `${nr(v, d)} ${getLang() === 'ar' ? 'م³' : 'm³'}`);
+const dist = (n) => { const mi = cat.countries[homeland].mi; return new Intl.NumberFormat(loc(), { style: 'unit', unit: mi ? 'mile' : 'kilometer', maximumFractionDigits: 0 }).format(mi ? n * 0.621371 : n); };
+const land = (cc) => new Intl.DisplayNames([getLang()], { type: 'region' }).of(cc);
+/** An amount in its own currency. Older offers were all in euros and carry none. */
+const cash = (n, cur, cents) => new Intl.NumberFormat(loc(), { style: 'currency', currency: cur || 'EUR', ...(cents ? {} : { minimumFractionDigits: 0, maximumFractionDigits: 0 }) }).format(n);
+const offered = (o) => cash(o.cents / 100, o.cur, true);
 const nr = (n, d = 1) => new Intl.NumberFormat(loc(), { maximumFractionDigits: d }).format(n);
 const day = (d, o = { day: 'numeric', month: 'short' }) => (d ? new Intl.DateTimeFormat(loc(), { ...o, timeZone: 'UTC' }).format(new Date(d)) : '');
 const span = (a, b) => (!a ? '–' : a === b ? day(a) : `${day(a)} – ${day(b)}`);
 const itemName = (i) => (i.id ? itemIn(cat.items.find((x) => x.id === i.id)) : i.name);
 const place = (e) => e.region || '?';
-const route = (m) => `${place(m.from)} – ${place(m.to)}`;
+const route = (m) => { const two = m.from.country && m.to.country && m.from.country !== m.to.country, at = (e) => place(e) + (two ? ` (${e.country})` : ''); return `${at(m.from)} – ${at(m.to)}`; };
+const german = (e) => !e.country || e.country === 'DE';
 const mailto = (to, s, b) => `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b.replace(/\n/g, '\r\n'))}`;
 const back = (href, label) => html`<a class="back" href="${href}"><span class="arrow" aria-hidden="true">←</span> ${label}</a>`;
 const pill = (s) => html`<span class="pill ${['confirmed', 'done', 'accepted'].includes(s) ? 'ok' : ['draft', 'offered'].includes(s) ? 'wait' : ''}">${t(`st_${s}`)}</span>`;
-const floorText = (n) => (n === null ? '' : n < 0 ? t('fl_b') : n === 0 ? t('fl_0') : n >= 6 ? t('fl_6') : t('fl_n', { n }));
-const endText = (e) => [`${e.area.padEnd(5, 'x')} ${e.region}`, floorText(e.floor), e.building && t(`b_${e.building}`), e.lift !== 'unknown' && (e.lift === 'none' ? t('lift_none') : `${t('lift')}: ${t(`lift_${e.lift}`)}`), e.carry_m && `${e.carry_m} m`, e.parking && t('parking')].filter(Boolean).join(', ');
+// In the USA and Canada the floor at street level is the first.
+const american = (cc) => ['US', 'CA'].includes(cc);
+const floorText = (n, cc) => (n === null ? '' : n < 0 ? t('fl_b') : n === 0 ? t(american(cc) ? 'fl_us' : 'fl_0') : n >= 6 && !american(cc) ? t('fl_6') : n >= 6 ? t('fl_us6') : t('fl_n', { n: american(cc) ? n + 1 : n }));
+const endText = (e) => [german(e) ? `${e.area.padEnd(5, 'x')} ${e.region}` : `${e.region}, ${land(e.country)}`, floorText(e.floor, e.country), e.building && t(`b_${e.building}`), e.lift !== 'unknown' && (e.lift === 'none' ? t('lift_none') : `${t('lift')}: ${t(`lift_${e.lift}`)}`), e.carry_m && `${e.carry_m} m`, e.parking && t('parking')].filter(Boolean).join(', ');
 const loadText = (m) => [...m.items.map((i) => `${i.qty}× ${itemName(i)}`), m.boxes && `${m.boxes}× ${t('boxes')}`, m.small && `${m.small}× ${t('small')}`].filter(Boolean).join(', ');
 const extraText = (m) => [...m.special.map((s) => t(`sp_${s}`)), ...m.services.map((s) => t(`sv_${s}`)), m.stops && `${m.stops}× ${t('stops')}`, m.slot !== 'any' && t(`slot_${m.slot}`)].filter(Boolean).join(', ');
 
@@ -57,18 +72,28 @@ const extraText = (m) => [...m.special.map((s) => t(`sp_${s}`)), ...m.services.m
 function van(loads, max) {
   const W = 300, sum = loads.reduce((a, b) => a + b.m3, 0), scale = W / Math.max(max, sum, 1);
   let x = 6;
-  const blocks = loads.map((l, i) => { const w = l.m3 * scale, r = html`<rect class="c${i % 6}" x="${x + 1}" y="12" width="${Math.max(2, w - 2)}" height="70" rx="4"/>${w > 44 ? html`<text x="${x + w / 2}" y="51" text-anchor="middle">${nr(l.m3)} ${m3()}</text>` : ''}`; x += w; return r; });
-  return html`<svg class="van" viewBox="0 0 382 112" role="img" aria-label="${t('vol', { v: nr(sum), max: nr(max) })}"><rect class="free" x="4" y="9" width="304" height="76" rx="6"/>${blocks}<rect class="shell" x="4" y="9" width="304" height="76" rx="6"/><path class="cab" d="M314 32h34q6 0 9 5l17 25q3 4 3 9v14h-63z"/><path fill="var(--card)" d="M324 41h22l13 20h-35z"/><circle class="cab" cx="62" cy="92" r="15"/><circle class="cab" cx="338" cy="92" r="15"/><circle fill="var(--card)" cx="62" cy="92" r="6"/><circle fill="var(--card)" cx="338" cy="92" r="6"/></svg>`;
+  const blocks = loads.map((l, i) => { const w = l.m3 * scale, r = html`<rect class="c${i % 6}" x="${x + 1}" y="12" width="${Math.max(2, w - 2)}" height="70" rx="4"/>${w > 44 ? html`<text x="${x + w / 2}" y="51" text-anchor="middle">${vol(l.m3)}</text>` : ''}`; x += w; return r; });
+  return html`<svg class="van" viewBox="0 0 382 112" role="img" aria-label="${t('vol', { v: vol(sum), max: vol(max) })}"><rect class="free" x="4" y="9" width="304" height="76" rx="6"/>${blocks}<rect class="shell" x="4" y="9" width="304" height="76" rx="6"/><path class="cab" d="M314 32h34q6 0 9 5l17 25q3 4 3 9v14h-63z"/><path fill="var(--card)" d="M324 41h22l13 20h-35z"/><circle class="cab" cx="62" cy="92" r="15"/><circle class="cab" cx="338" cy="92" r="15"/><circle fill="var(--card)" cx="62" cy="92" r="6"/><circle fill="var(--card)" cx="338" cy="92" r="6"/></svg>`;
 }
 const LAND = [[54.9, 8.4], [54.83, 9.4], [54.45, 10.0], [54.3, 11.1], [53.95, 10.85], [54.15, 12.1], [54.45, 12.6], [54.65, 13.4], [54.2, 13.8], [53.9, 14.2], [53.2, 14.4], [52.85, 14.15], [52.4, 14.6], [51.85, 14.65], [51.3, 15.03], [50.87, 14.82], [51.0, 14.3], [50.6, 13.5], [50.3, 12.3], [50.3, 12.1], [49.9, 12.5], [49.3, 13.0], [48.95, 13.6], [48.55, 13.8], [48.2, 12.8], [47.75, 13.0], [47.6, 12.8], [47.7, 12.2], [47.4, 11.2], [47.4, 10.4], [47.3, 10.2], [47.6, 9.7], [47.65, 8.9], [47.75, 8.6], [47.6, 7.6], [48.1, 7.6], [48.6, 7.85], [49.0, 8.2], [49.15, 7.4], [49.2, 6.75], [49.5, 6.4], [50.1, 6.15], [50.5, 6.3], [50.8, 6.0], [51.3, 6.15], [51.85, 6.0], [52.0, 6.8], [52.25, 7.05], [52.6, 6.75], [52.8, 7.05], [53.25, 7.2], [53.65, 7.2], [53.7, 8.0], [53.5, 8.3], [53.9, 8.7], [54.1, 8.9], [54.35, 8.65]];
+const spot = (s) => s.at;
 const xy = ([la, lo]) => [(lo - 5.6) * 40, (55.15 - la) * 64];
 function map(routes) {
-  const pts = (stops) => stops.map((s) => { const r = cat.regions[s.area.slice(0, 2)]; return xy([r.lat, r.lon]).map((n) => n.toFixed(1)).join(','); });
+  if (routes.some((r) => r.stops.some((s) => !german(s)))) return wideMap(routes);
+  const pts = (stops) => stops.map((s) => { return xy(spot(s)).map((n) => n.toFixed(1)).join(','); });
   const names = new Map();
-  for (const r of routes.filter((x) => !x.dim)) for (const s of r.stops) { const g = cat.regions[s.area.slice(0, 2)]; names.set(g.name, xy([g.lat, g.lon])); }
+  for (const r of routes.filter((x) => !x.dim)) for (const s of r.stops) names.set(s.region, xy(spot(s)));
   // A name that would sit on a neighbour's goes to the other side of its dot.
   const taken = [], left = ([x, y]) => { const l = x > 330 || taken.some(([a, b, s]) => !s && Math.abs(a - x) < 80 && Math.abs(b - y) < 15); taken.push([x, y, l]); return l; };
-  return html`<svg class="map" viewBox="0 0 390 520" role="img" aria-label="${routes.map((r) => r.stops.map((s) => cat.regions[s.area.slice(0, 2)].name).join(', ')).join('; ')}"><path class="land" d="M${LAND.map((p) => xy(p).map((n) => n.toFixed(1)).join(' ')).join('L')}Z"/>${routes.map((r) => html`<polyline class="way ${r.dim ? 'dim' : ''}" points="${pts(r.stops).join(' ')}"/>`)}${[...names].sort((a, b) => b[1][0] - a[1][0]).map(([n, p]) => { const [x, y] = p, l = left(p); return html`<circle class="p" cx="${x}" cy="${y}" r="5"/><text x="${l ? x - 9 : x + 9}" y="${y + 4}" ${l ? raw('text-anchor="end"') : ''}>${n}</text>`; })}</svg>`;
+  return html`<svg class="map" viewBox="0 0 390 520" role="img" aria-label="${routes.map((r) => r.stops.map((s) => s.region).join(', ')).join('; ')}"><path class="land" d="M${LAND.map((p) => xy(p).map((n) => n.toFixed(1)).join(' ')).join('L')}Z"/>${routes.map((r) => html`<polyline class="way ${r.dim ? 'dim' : ''}" points="${pts(r.stops).join(' ')}"/>`)}${[...names].sort((a, b) => b[1][0] - a[1][0]).map(([n, p]) => { const [x, y] = p, l = left(p); return html`<circle class="p" cx="${x}" cy="${y}" r="5"/><text x="${l ? x - 9 : x + 9}" y="${y + 4}" ${l ? raw('text-anchor="end"') : ''}>${n}</text>`; })}</svg>`;
+}
+/** The same picture anywhere else: the stops where they lie, without an outline. */
+function wideMap(routes) {
+  const at = ([la, lo]) => [lo * Math.PI / 180, -Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360))], all = routes.flatMap((r) => r.stops.map((s) => at(s.at)));
+  const [x0, x1] = [0, 0].map((_, i) => Math[i ? 'max' : 'min'](...all.map((p) => p[0]))), [y0, y1] = [0, 0].map((_, i) => Math[i ? 'max' : 'min'](...all.map((p) => p[1])));
+  const k = Math.min(250 / Math.max(x1 - x0, 1e-3), 260 / Math.max(y1 - y0, 1e-3)), H = (y1 - y0) * k + 80, pos = (s) => { const [x, y] = at(s.at); return [195 + (x - (x0 + x1) / 2) * k, 40 + (y - y0) * k]; };
+  const names = new Map(routes.flatMap((r) => r.stops.map((s) => [s.region, pos(s)])));
+  return html`<svg class="map" viewBox="0 0 390 ${H.toFixed(0)}" role="img" aria-label="${[...names.keys()].join(', ')}">${routes.map((r) => html`<polyline class="way ${r.dim ? 'dim' : ''}" points="${r.stops.map((s) => pos(s).map((n) => n.toFixed(1)).join(',')).join(' ')}"/>`)}${[...names].map(([n, [x, y]]) => html`<circle class="p" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/><text x="${(x > 195 ? x - 9 : x + 9).toFixed(1)}" y="${(y + 4).toFixed(1)}" ${x > 195 ? raw('text-anchor="end"') : ''}>${n}</text>`)}</svg>`;
 }
 const dot = (i) => html`<svg class="dot" viewBox="0 0 12 12" aria-hidden="true"><rect class="c${i % 6}" width="12" height="12" rx="3"/></svg>`;
 
@@ -85,13 +110,13 @@ function frame(active, n = {}) {
   const links = [['today', n.needs], ...(owner ? [['requests'], ['bundles'], ['movers'], ['outbox', n.outbox]] : [['new']])];
   $('#top').innerHTML = html`<div class="bar"><a class="brand" href="#today"><img src="logo.svg" alt="">Bundlemove</a><nav>${unlocked ? links.map(([k, c]) => html`<a href="#${k}" ${k === active ? raw('aria-current="page"') : ''}>${t(`nav_${k}`)}${c ? html`<span class="n">${c}</span>` : ''}</a>`) : ''}</nav>${unlocked && conf?.operator ? html`<div class="lang view" role="group" aria-label="${t('view')}">${['customer', 'owner'].map((v) => html`<button data-view="${v}" aria-pressed="${view === v}">${t(`view_${v}`)}</button>`)}</div>` : ''}<select class="tongue" id="lang" aria-label="Sprache / Language">${Object.entries(LANGS).map(([l, [n]]) => html`<option value="${l}" lang="${l}" ${l === getLang() ? raw('selected') : ''}>${n}</option>`)}</select></div>`.s;
   on('[data-view]', 'click', (_, b) => { setView(b.dataset.view); if (['', '#today'].includes(location.hash)) go(); else location.hash = '#today'; }, $('#top'));
-  on('#lang', 'change', (_, b) => { setLang(b.value); try { localStorage.setItem('language', b.value); } catch { /* private mode */ } go().then(() => $('#lang')?.focus()); }, $('#top'));
+  on('#lang', 'change', (_, b) => { setLang(b.value); tune(); try { localStorage.setItem('language', b.value); } catch { /* private mode */ } go().then(() => $('#lang')?.focus()); }, $('#top'));
 }
 const show = (h, bind) => { main.innerHTML = put(h); bind?.(); };
 const head = (h, p, right) => html`<div class="head"><div><h1>${h}</h1>${p ? html`<p>${p}</p>` : ''}</div>${right || ''}</div>`;
 
 // ---- today
-const needText = (x) => { const v = { route: x.move && route(x.move.move), n: x.count, km: nr(x.saved || 0, 0), id: x.id }; return t(x.count === 1 && TEXT[`n_${x.kind}1`] ? `n_${x.kind}1` : `n_${x.kind}`, v); };
+const needText = (x) => { const v = { route: x.move && route(x.move.move), n: x.count, km: dist(x.saved || 0), id: x.id }; return t(x.count === 1 && TEXT[`n_${x.kind}1`] ? `n_${x.kind}1` : `n_${x.kind}`, v); };
 const needLink = (x) => ({ finish: `#move/${x.id}`, send: `#send/${x.id}`, offer: `#move/${x.id}`, handover: `#move/${x.id}`, notfound: `#move/${x.id}`, past: `#move/${x.id}`, deadline: '#requests/soon', bundles: '#bundles', approve: '#outbox', mail: '#outbox', quotes: `#bundle/${x.id}` }[x.kind]);
 async function today() {
   const o = await api('GET', '/overview'), owner = view === 'owner';
@@ -102,9 +127,9 @@ async function today() {
   show(html`${head(o.needs.length === 0 ? t('today_quiet') : o.needs.length === 1 ? t('today_need1') : t('today_needs', { n: o.needs.length }), '', owner ? html`<a class="btn main" href="#requests">${t('rq_h')}</a>` : html`<a class="btn main" href="#new">${t('nav_new')}</a>`)}
   <div class="cols"><div class="stack">
     ${o.needs.length ? html`<section class="card"><h2>${t('needs_h')}</h2><ul class="list gap">${o.needs.map((x, i) => html`<li><b>${needText(x)}</b><a class="btn sm ${i ? '' : 'main'}" href="${needLink(x)}">${t('open')}</a></li>`)}</ul></section>` : ''}
-    ${o.moves.length && !owner ? html`<h2>${t('moves_h')}</h2>${o.moves.map((m) => html`<section class="card"><div class="between wrap"><div><a href="#move/${m.id}"><b>${m.move.from.region || m.move.to.region ? route(m.move) : t('nav_new')}</b></a><div class="soft small">${span(m.move.date_from, m.move.date_to)}${m.offer ? ` · ${eur(m.offer.cents / 100, true)}` : ''}</div></div><div class="row">${pill(m.status)}${canEdit(m) ? html`<button class="btn sm" data-edit="${m.id}">${t('edit')}</button>` : ''}<button class="btn sm quiet danger" data-del="${m.id}">${t('del')}</button></div></div>${m.offer ? '' : summary(m)}</section>`)}` : ''}
+    ${o.moves.length && !owner ? html`<h2>${t('moves_h')}</h2>${o.moves.map((m) => html`<section class="card"><div class="between wrap"><div><a href="#move/${m.id}"><b>${m.move.from.region || m.move.to.region ? route(m.move) : t('nav_new')}</b></a><div class="soft small">${span(m.move.date_from, m.move.date_to)}${m.offer ? ` · ${offered(m.offer)}` : ''}</div></div><div class="row">${pill(m.status)}${canEdit(m) ? html`<button class="btn sm" data-edit="${m.id}">${t('edit')}</button>` : ''}<button class="btn sm quiet danger" data-del="${m.id}">${t('del')}</button></div></div>${m.offer ? '' : summary(m)}</section>`)}` : ''}
   </div><aside class="stack">
-    ${owner ? html`<section class="card"><div class="big">${o.pool.open}</div><div class="soft">${t('stat_open')}</div><div class="big gap">${nr(o.saved_km, 0)} km</div><div class="soft">${t('stat_saved')}</div></section>` : ''}
+    ${owner ? html`<section class="card"><div class="big">${o.pool.open}</div><div class="soft">${t('stat_open')}</div><div class="big gap">${dist(o.saved_km)}</div><div class="soft">${t('stat_saved')}</div></section>` : ''}
     <section class="card"><h2>${t('events_h')}</h2><ul class="list gap small">${o.events.slice(0, 7).map((e) => html`<li><span>${t(`ev_${e.kind}`)}</span><span class="soft">${new Intl.DateTimeFormat(loc(), { day: 'numeric', month: 'short' }).format(new Date(e.at))}</span></li>`)}</ul></section>
     ${owner ? '' : dataCard(true)}
   </aside></div>`, bindData);
@@ -145,6 +170,7 @@ function deleteMove(id, btn) {
 let unsaved = () => {};
 async function fresh() { draft(await api('GET', '/blank')); }
 const sel = (name, value, opts) => html`<select name="${name}">${opts.map(([v, l]) => html`<option value="${v}" ${String(v) === String(value ?? '') ? raw('selected') : ''}>${l}</option>`)}</select>`;
+const lands = () => Object.keys(cat.countries).map((c) => [c, land(c)]).sort((a, b) => a[1].localeCompare(b[1], getLang()));
 const field = (label, input, cls = '') => html`<label class="f ${cls}"><span>${label}</span>${input}</label>`;
 const chips = (label, name, list, chosen, type = 'checkbox') => html`<div class="chips" role="group" aria-label="${label}">${list.map(([v, l]) => html`<label><input type="${type}" name="${name}" value="${v}" ${chosen.includes(v) ? raw('checked') : ''}><span>${l}</span></label>`)}</div>`;
 const stepper = (key, label, n) => html`<div class="step"><button type="button" data-step="${key}" data-by="-1" aria-label="${t('less', { x: label })}">−</button><input type="number" min="0" max="${key === 'boxes' || key === 'small' ? 200 : 99}" data-qty="${key}" aria-label="${label}" value="${n}"><button type="button" data-step="${key}" data-by="1" aria-label="${t('more', { x: label })}">+</button></div>`;
@@ -152,37 +178,40 @@ const stepper = (key, label, n) => html`<div class="step"><button type="button" 
 /** On the Today page: how full the van gets, the estimate, and what is still missing. */
 function summary(m) {
   const e = m.estimate;
-  return html`<div class="half gap"><div>${van([{ m3: m.brief.volume_m3 }].filter((x) => x.m3), conf.van_m3)}<p class="small soft num">${t('vol', { v: nr(m.brief.volume_m3), max: conf.van_m3 })}${m.brief.distance_km ? ` · ${t('km', { n: nr(m.brief.distance_km, 0) })}` : ''}</p></div>
-    <div><h3>${t('est_h')}</h3>${e ? html`<div class="big">${eur(e.low)} – ${eur(e.high)}</div><p class="soft small">${t('est_own', { eur: eur(e.dedicated) })}<br>${t('est_note')}</p>${e.large ? html`<p class="note warn gap">${t('est_large')}</p>` : ''}` : html`<p class="soft">${t('est_none')}</p>`}
+  return html`<div class="half gap"><div>${van([{ m3: m.brief.volume_m3 }].filter((x) => x.m3), conf.van_m3)}<p class="small soft num">${t('vol', { v: vol(m.brief.volume_m3), max: vol(conf.van_m3) })}${m.brief.distance_km ? ` · ${dist(m.brief.distance_km)}` : ''}</p></div>
+    <div><h3>${t('est_h')}</h3>${e ? html`<div class="big">${cash(e.low, e.cur)} – ${cash(e.high, e.cur)}</div><p class="soft small">${t('est_own', { eur: cash(e.dedicated, e.cur) })}<br>${e.rough ? t('est_rough', { y: cat.price_year }) : t('est_note')}</p>${e.large ? html`<p class="note warn gap">${t('est_large', { v: vol(15) })}</p>` : ''}` : html`<p class="soft">${t(m.brief.distance_km && m.brief.volume_m3 && !m.missing.includes('no_road') ? 'est_nofig' : 'est_none')}</p>`}${m.brief.customs && !m.missing.includes('no_road') ? html`<p class="note gap">${t('customs')}</p>` : ''}
     ${m.status === 'draft' && m.missing.length ? missingList(m) : ''}</div></div>`;
 }
 const missKey = (k) => t(`miss_${k.replace('.', '_')}`);
 const missingList = (m) => html`<h3 class="gap">${t('miss_h')}</h3><ul class="small">${m.missing.map((k) => html`<li>· ${missKey(k)}</li>`)}</ul>`;
 function draft(m) {
   let mv = m.move, priv = m.private, timer = 0, saving = Promise.resolve();
+  for (const s of ['from', 'to']) mv[s].country ||= (s === 'to' && mv.from.country) || homeland;
   const started = !!m.id;
   // One save at a time: the first one creates the move, and the next must find it.
   const push = () => { clearTimeout(timer); timer = setTimeout(flush, 250); };
   const flush = () => { if (timer) { clearTimeout(timer); timer = 0; saving = saving.then(save); } return saving; };
-  const save = async () => { try { const isNew = !m.id, r = await (isNew ? api('POST', '/moves', { move: { ...mv, language: getLang() }, private: priv }) : api('PUT', `/moves/${m.id}`, { move: mv, private: priv })); m = r; if (isNew && location.hash === '#new') history.replaceState(null, '', `#move/${r.id}`); if (f.isConnected) $('#del').hidden = false; mv = { ...r.move, note: mv.note, from: { ...r.move.from, area: mv.from.area || r.move.from.area }, to: { ...r.move.to, area: mv.to.area || r.move.to.area } }; if (f.isConnected && !$('#gaps').hidden) gaps(); mark(); } catch (e) { timer ||= -1; fail(e); } }; // -1: still to be saved, the next step tries again
+  const save = async () => { try { const isNew = !m.id, r = await (isNew ? api('POST', '/moves', { move: { ...mv, language: getLang() }, private: priv }) : api('PUT', `/moves/${m.id}`, { move: mv, private: priv })); m = r; if (isNew && location.hash === '#new') history.replaceState(null, '', `#move/${r.id}`); if (f.isConnected) $('#del').hidden = false; mv = { ...r.move, note: mv.note, from: { ...r.move.from, area: mv.from.area || r.move.from.area, country: mv.from.country }, to: { ...r.move.to, area: mv.to.area || r.move.to.area, country: mv.to.country } }; if (f.isConnected && !$('#gaps').hidden) gaps(); mark(); } catch (e) { timer ||= -1; fail(e); } }; // -1: still to be saved, the next step tries again
   unsaved = flush;
   // Only after "Continue": what still has to be filled in before it can go out.
   const gaps = () => { const el = $('#gaps'); el.hidden = !m.missing.length; el.innerHTML = put(m.missing.length ? missingList(m) : ''); };
   // The same at the field itself. A place nobody knows is said at once, the rest only after "Continue".
-  const where = (k) => (k === 'items' ? $('#add') : k.startsWith('date') ? f[k === 'date_long' ? 'date_to' : 'date_from'] : $(`[data-end=${k.split('.')[0]}] [name=${k.split('.')[1]}]`));
+  const where = (k) => (k === 'no_road' ? $('[data-end=to] [name=area]') : k === 'items' ? $('#add') : k.startsWith('date') ? f[k === 'date_long' ? 'date_to' : 'date_from'] : $(`[data-end=${k.split('.')[0]}] [name=${k.split('.')[1]}]`));
   const mark = () => {
     if (!f.isConnected) return;
     f.querySelectorAll('.err').forEach((n) => n.remove()); f.querySelectorAll('[aria-invalid]').forEach((n) => n.removeAttribute('aria-invalid'));
     for (const k of m.missing) {
       const el = where(k), typed = k.endsWith('.area') && el.value.trim();
-      if ($('#gaps').hidden && !(typed && el !== document.activeElement)) continue;
-      const p = document.createElement('span'); p.className = 'err'; p.textContent = typed ? t('area_unknown', { q: typed }) : `${t('miss_h')}: ${missKey(k)}`;
+      if ($('#gaps').hidden && !((typed || k === 'no_road') && el !== document.activeElement)) continue;
+      const p = document.createElement('span'); p.className = 'err'; p.textContent = k === 'no_road' ? t('no_road') : typed ? t('area_unknown', { q: typed }) : `${t('miss_h')}: ${missKey(k)}`;
       el.setAttribute('aria-invalid', 'true'); el.closest('label').append(p);
     }
   };
+  const floors = (cc) => [['', t('floor_none')], ...[-1, 0, 1, 2, 3, 4, 5, 6].map((n) => [n, floorText(n, cc)])], townLabel = (cc) => t(cc === 'DE' ? 'area' : 'town');
   const end = (s, title) => { const e = mv[s]; return html`<fieldset class="card" data-end="${s}"><legend class="skip">${title}</legend><h2>${title}</h2><div class="grid gap">
-    ${field(t('area'), html`<input name="area" autocomplete="off" value="${priv[`${s}_plz`] || priv[`${s}_city`] || e.region}">`, 'all')}
-    ${field(t('floor'), sel('floor', e.floor, [['', t('floor_none')], [-1, t('fl_b')], [0, t('fl_0')], ...[1, 2, 3, 4, 5].map((n) => [n, t('fl_n', { n })]), [6, t('fl_6')]]))}
+    ${field(t('country'), sel('country', e.country, lands()))}
+    <div class="add">${field(html`<span data-town>${townLabel(e.country)}</span>`, html`<input name="area" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="towns-${s}" value="${(german(e) && priv[`${s}_plz`]) || priv[`${s}_city`] || e.region}">`)}<div class="opts" id="towns-${s}" hidden></div></div>
+    ${field(t('floor'), sel('floor', e.floor, floors(e.country)))}
     ${field(t('lift'), sel('lift', e.lift, ['unknown', 'none', 'small', 'medium', 'large'].map((v) => [v, t(`lift_${v}`)])))}
     ${field(t('building'), sel('building', e.building, [['', t('b_none')], ...['front', 'back', 'side', 'house'].map((v) => [v, t(`b_${v}`)])]))}
     ${field(t('carry'), html`<input name="carry_m" type="number" min="0" max="200" step="5" value="${e.carry_m || ''}">`)}
@@ -192,7 +221,7 @@ function draft(m) {
     <section class="card"><h2>${t('when_h')}</h2><div class="grid four gap">${field(t('date_from'), html`<input type="date" name="date_from" min="${cat.today}" value="${mv.date_from}">`)}${field(t('date_to'), html`<input type="date" name="date_to" min="${cat.today}" value="${mv.date_to}">`)}${field(t('slot'), sel('slot', mv.slot, ['any', 'morning', 'midday', 'evening'].map((v) => [v, t(`slot_${v}`)])))}${field(t('stops'), sel('stops', mv.stops, [0, 1, 2, 3].map((n) => [n, n])))}</div><p class="soft small gap">${t('when_hint')}</p></section>
     <section class="card"><h2>${t('what_h')}</h2><div class="add gap">${field(t('add_item'), html`<input id="add" placeholder="${t('add_ph')}" autocomplete="off">`)}<div class="opts" id="opts" hidden></div><div class="unseen" id="hits" role="status"></div></div><ul class="list gap" id="items"></ul><h3 class="gap">${t('special_h')}</h3><div class="gap">${chips(t('special_h'), 'special', ['over80', 'piano', 'sbs_fridge', 'glass'].map((v) => [v, t(`sp_${v}`)]), mv.special)}</div></section>
     <section class="card"><h2>${t('extra_h')}</h2><div class="gap">${chips(t('extra_h'), 'services', ['pack', 'unpack', 'dismantle', 'reassemble', 'storage', 'disposal'].map((v) => [v, t(`sv_${v}`)]), mv.services)}</div><div class="gap">${field(html`${t('note')} <small>${t('note_hint')}</small>`, html`<textarea name="note" rows="2" maxlength="500">${mv.note}</textarea>`)}</div></section></form>
-    <div id="gaps" class="note warn gap" role="status" hidden></div><div class="row gap"><button class="btn main" id="next">${t('check_send')}</button><button class="btn quiet danger" id="del" ${started ? '' : raw('hidden')}>${t('del_move')}</button></div>`);
+    <p class="soft small gap">${t('src_places')}</p><div id="gaps" class="note warn gap" role="status" hidden></div><div class="row gap"><button class="btn main" id="next">${t('check_send')}</button><button class="btn quiet danger" id="del" ${started ? '' : raw('hidden')}>${t('del_move')}</button></div>`);
   $('#next').onclick = (e) => busy(e.target, async () => { await flush(); if (timer === -1) return; if (m.missing.length) { gaps(); mark(); where(m.missing[0]).focus(); } else location.hash = `#send/${m.id}`; });
   $('#del').onclick = (e) => deleteMove(m.id, e.target);
   const f = $('form'); f.onsubmit = (e) => e.preventDefault();
@@ -220,7 +249,7 @@ function draft(m) {
   const suggest = () => {
     const q = add.value.trim().toLowerCase();
     const hits = cat.items.filter((i) => !q || [i.en, i.de, itemIn(i)].some((n) => n.toLowerCase().includes(q))).slice(0, q ? 8 : 60);
-    opts.innerHTML = put(html`${hits.map((i) => html`<button type="button" data-id="${i.id}"><span>${itemIn(i)}</span><span class="soft num">${nr(i.m3, 2)} ${m3()}</span></button>`)}${q ? html`<button type="button" data-own>${t('add_own', { q: add.value.trim() })}</button>` : ''}`);
+    opts.innerHTML = put(html`${hits.map((i) => html`<button type="button" data-id="${i.id}"><span>${itemIn(i)}</span><span class="soft num">${vol(i.m3, 2)}</span></button>`)}${q ? html`<button type="button" data-own>${t('add_own', { q: add.value.trim() })}</button>` : ''}`);
     opts.hidden = false; $('#hits').textContent = t('hits', { n: hits.length });
     on('[data-id]', 'click', (_, b) => pick({ id: b.dataset.id, qty: 1 }), opts); on('[data-own]', 'click', () => pick({ name: add.value.trim(), qty: 1, w: 0, d: 0, h: 0 }), opts);
   };
@@ -232,14 +261,36 @@ function draft(m) {
     if (e.key === 'ArrowUp') { e.preventDefault(); (b.previousElementSibling || add).focus(); }
     if (e.key === 'Escape') { add.focus(); opts.hidden = true; }
   };
-  $('.add').addEventListener('focusout', (e) => { if (!$('.add').contains(e.relatedTarget)) setTimeout(() => { if (!$('.add')?.contains(document.activeElement)) opts.hidden = true; }, 150); });
+  const box = add.closest('.add'), leave = (el, list) => el.addEventListener('focusout', (e) => { if (!el.contains(e.relatedTarget)) setTimeout(() => { if (!el.contains(document.activeElement)) list.hidden = true; }, 150); });
+  leave(box, opts);
+  // Towns, from the list on this computer. Nothing typed here is looked up online.
+  for (const s of ['from', 'to']) {
+    const el = $(`[data-end=${s}] [name=area]`), list = $(`#towns-${s}`); let asked = 0;
+    const shut = () => { list.hidden = true; el.setAttribute('aria-expanded', 'false'); };
+    const take = (b) => { el.value = b.dataset.name; mv[s].area = b.dataset.area; priv = { ...priv, [`${s}_plz`]: '', [`${s}_city`]: b.dataset.name }; shut(); push(); el.focus(); };
+    el.addEventListener('input', async () => {
+      const q = el.value.trim(), n = ++asked; if (q.length < 2 || /^\d+$/.test(q)) return shut();
+      const hits = await api('GET', `/places?${new URLSearchParams({ q, country: mv[s].country, lang: getLang() })}`).catch(() => []);
+      if (n !== asked || !el.isConnected || document.activeElement !== el) return;
+      list.innerHTML = put(hits.map((h) => html`<button type="button" data-area="${h.area}" data-name="${h.name}"><span>${h.name}</span><span class="soft">${h.near}</span></button>`)); list.hidden = !hits.length; el.setAttribute('aria-expanded', String(!!hits.length));
+      $('#hits').textContent = t('hits', { n: hits.length }); on('[data-area]', 'click', (_, b) => take(b), list);
+    });
+    el.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && !list.hidden) { e.preventDefault(); $('button', list)?.focus(); } if (e.key === 'Escape') shut(); if (e.key === 'Enter' && !list.hidden) { e.preventDefault(); take($('button', list)); } });
+    list.onkeydown = (e) => { const b = document.activeElement; if (e.key === 'ArrowDown') { e.preventDefault(); b.nextElementSibling?.focus(); } if (e.key === 'ArrowUp') { e.preventDefault(); (b.previousElementSibling || el).focus(); } if (e.key === 'Escape') { shut(); el.focus(); } };
+    leave(el.closest('.add'), list);
+  }
 
   f.addEventListener('focusout', (e) => { if (e.target.name === 'area') setTimeout(mark); });
   f.addEventListener('input', (e) => {
     const el = e.target, s = el.closest('[data-end]')?.dataset.end;
     if (!el.name) return;
     if (s) {
-      if (el.name === 'area') { const v = el.value.trim(), plz = /^\d{5}$/.test(v); mv[s].area = v; priv = { ...priv, [`${s}_plz`]: plz ? v : '', [`${s}_city`]: plz ? cat.regions[v.slice(0, 2)]?.name || '' : v }; }
+      if (el.name === 'area') { const v = el.value.trim(), plz = mv[s].country === 'DE' && /^\d{5}$/.test(v); mv[s].area = v; priv = { ...priv, [`${s}_plz`]: plz ? v : '', [`${s}_city`]: plz ? '' : v }; }
+      else if (el.name === 'country') {
+        // Another country, another town. The delivery follows the pick-up until it has a town of its own.
+        const change = (side) => { const box = $(`[data-end=${side}]`), a = $('[name=area]', box); mv[side].country = el.value; $('[name=country]', box).value = el.value; mv[side].area = a.value = ''; priv = { ...priv, [`${side}_plz`]: '', [`${side}_city`]: '' }; $('[data-town]', box).textContent = townLabel(el.value); $('[name=floor]', box).outerHTML = put(sel('floor', mv[side].floor, floors(el.value))); };
+        change(s); if (s === 'from') { settle(el.value); if (!mv.to.area) change('to'); }
+      }
       else mv[s][el.name] = el.type === 'checkbox' ? el.checked : el.name === 'floor' ? (el.value === '' ? null : Number(el.value)) : el.name === 'carry_m' ? Number(el.value) || 0 : el.value;
     } else if (el.type === 'checkbox') mv[el.name] = [...f.querySelectorAll(`[name=${el.name}]:checked`)].map((x) => x.value);
     else mv[el.name] = el.name === 'stops' ? Number(el.value) : el.value;
@@ -249,7 +300,7 @@ function draft(m) {
 }
 
 // ---- what leaves this computer
-const briefList = (b) => html`<dl class="kv"><dt>${t('b_id')}</dt><dd><b class="num">${b.id}</b></dd><dt>${t('b_from')}</dt><dd>${endText(b.from)}</dd><dt>${t('b_to')}</dt><dd>${endText(b.to)}</dd><dt>${t('b_when')}</dt><dd>${span(b.date_from, b.date_to)}</dd><dt>${t('b_what')}</dt><dd>${loadText(b)}</dd><dt>${t('b_vol')}</dt><dd>${nr(b.volume_m3)} ${m3()}</dd>${extraText(b) ? html`<dt>${t('b_extra')}</dt><dd>${extraText(b)}</dd>` : ''}${b.note ? html`<dt>${t('b_note')}</dt><dd>${b.note}</dd>` : ''}</dl>`;
+const briefList = (b) => html`<dl class="kv"><dt>${t('b_id')}</dt><dd><b class="num">${b.id}</b></dd><dt>${t('b_from')}</dt><dd>${endText(b.from)}</dd><dt>${t('b_to')}</dt><dd>${endText(b.to)}</dd><dt>${t('b_when')}</dt><dd>${span(b.date_from, b.date_to)}</dd><dt>${t('b_what')}</dt><dd>${loadText(b)}</dd><dt>${t('b_vol')}</dt><dd>${vol(b.volume_m3)}</dd>${b.customs ? html`<dt>${t('b_customs')}</dt><dd>${t('b_customs_y')}</dd>` : ''}${extraText(b) ? html`<dt>${t('b_extra')}</dt><dd>${extraText(b)}</dd>` : ''}${b.note ? html`<dt>${t('b_note')}</dt><dd>${b.note}</dd>` : ''}</dl>`;
 async function sendPage(id) {
   const m = await api('GET', `/moves/${id}`);
   if (m.status !== 'draft') { location.replace(`#move/${id}`); return; }
@@ -276,8 +327,8 @@ async function movePage(id) {
   show(html`${back('#today', t('back'))}${head(route(m.move), html`<bdi>${m.id}</bdi> · ${span(m.move.date_from, m.move.date_to)}`, html`<div class="row"><button class="btn" id="print">${t('print')}</button><button class="btn" id="ref">${t('refresh')}</button></div>`)}
   <div class="cols"><div class="stack"><section class="card"><h2>${t('track_h')}</h2><ol class="track gap">${steps.map((s, i) => html`<li class="${i <= at ? 'on' : ''}" ${i === at ? raw('aria-current="step"') : ''}>${t(`st_${s}`)}</li>`)}</ol>${TEXT[`ex_${m.status}`] && !(m.past && m.status !== 'done') ? html`<p class="gap">${t(`ex_${m.status}`)}</p>` : ''}</section>
   ${m.via === 'self' && !conf.demo && m.status === 'open' ? html`<section class="card"><p>${t('self_p')}</p><a class="btn gap" href="#requests">${t('self_go')}</a></section>` : ''}${noticeCard(m)}
-  ${o ? html`<section class="card goes"><h2>${t('offer_h')}</h2><div class="big gap">${eur(o.cents / 100, true)}</div><p>${t('offer_by', { mover: o.mover, city: o.city, day: day(o.day, { weekday: 'long', day: 'numeric', month: 'long' }) })}</p><p class="soft">${o.loads > 1 ? t('offer_loads', { n: o.loads }) : t('offer_solo')}</p><p class="note ${o.insured ? '' : 'warn'} gap">${t(o.insured ? 'insured_y' : 'insured_n')}</p>${o.note ? html`<p class="gap">${o.note}</p>` : ''}${m.status === 'offered' ? html`<div class="row gap"><button class="btn main" id="yes">${t('accept')}</button><button class="btn" id="no">${t('decline')}</button></div>` : ''}</section>` : ''}
-  ${m.handover && m.status !== 'done' ? html`<section class="card keep"><h2>${t('hand_h', { mover: o.mover })}</h2>${m.handed ? html`<p class="note gap">${t('hand_done')}</p>` : ''}<p class="soft gap">${t('hand_p')}</p><p class="gap">${t('hand_contact', { x: [o.contact.email, o.contact.phone, o.contact.website].filter(Boolean).join(', ') || '–' })}</p><form class="grid gap" id="priv">${field(t('p_name'), html`<input name="name" autocomplete="name" value="${m.private.name}">`)}${field(t('p_phone'), html`<input name="phone" autocomplete="tel" value="${m.private.phone}">`)}${['from', 'to'].map((s) => html`<h3 class="all">${t(`p_${s}`)}</h3>${field(t('p_street'), html`<input name="${s}_street" value="${m.private[`${s}_street`]}">`)}${field(t('p_extra'), html`<input name="${s}_extra" value="${m.private[`${s}_extra`]}">`)}${field(t('p_plz'), html`<input name="${s}_plz" inputmode="numeric" value="${m.private[`${s}_plz`]}">`)}${field(t('p_city'), html`<input name="${s}_city" value="${m.private[`${s}_city`]}">`)}`)}<div class="all"><button class="btn">${t('save')}</button></div></form>
+  ${o ? html`<section class="card goes"><h2>${t('offer_h')}</h2><div class="big gap">${offered(o)}</div><p>${t('offer_by', { mover: o.mover, city: o.city, day: day(o.day, { weekday: 'long', day: 'numeric', month: 'long' }) })}</p><p class="soft">${o.loads > 1 ? t('offer_loads', { n: o.loads }) : t('offer_solo')}</p><p class="note ${o.insured ? '' : 'warn'} gap">${t(o.insured ? 'insured_y' : 'insured_n')}</p>${o.note ? html`<p class="gap">${o.note}</p>` : ''}${m.status === 'offered' ? html`<div class="row gap"><button class="btn main" id="yes">${t('accept')}</button><button class="btn" id="no">${t('decline')}</button></div>` : ''}</section>` : ''}
+  ${m.handover && m.status !== 'done' ? html`<section class="card keep"><h2>${t('hand_h', { mover: o.mover })}</h2>${m.handed ? html`<p class="note gap">${t('hand_done')}</p>` : ''}<p class="soft gap">${t('hand_p')}</p><p class="gap">${t('hand_contact', { x: [o.contact.email, o.contact.phone, o.contact.website].filter(Boolean).join(', ') || '–' })}</p><form class="grid gap" id="priv">${field(t('p_name'), html`<input name="name" autocomplete="name" value="${m.private.name}">`)}${field(t('p_phone'), html`<input name="phone" autocomplete="tel" value="${m.private.phone}">`)}${['from', 'to'].map((s) => html`<h3 class="all">${t(`p_${s}`)}</h3>${field(t('p_street'), html`<input name="${s}_street" value="${m.private[`${s}_street`]}">`)}${field(t('p_extra'), html`<input name="${s}_extra" value="${m.private[`${s}_extra`]}">`)}${field(t('p_plz'), html`<input name="${s}_plz" value="${m.private[`${s}_plz`]}">`)}${field(t('p_city'), html`<input name="${s}_city" value="${m.private[`${s}_city`]}">`)}`)}<div class="all"><button class="btn">${t('save')}</button></div></form>
     ${m.handover_missing.length ? html`<p class="note warn gap">${t('hand_miss')} ${m.handover_missing.map((k) => (/^(from|to)_/.test(k) ? `${t(`p_${k.split('_')[0]}`)}: ${t(`p_${k.split('_')[1]}`)}` : t(`p_${k}`))).join(' · ')}</p>` : html`<pre class="mail gap" dir="auto">${m.handover.body}</pre><div class="row gap">${o.contact.email ? html`<a class="btn main" href="${mailto(o.contact.email, m.handover.subject, m.handover.body)}">${t('hand_mail')}</a>` : html`<span>${t('hand_nomail', { phone: o.contact.phone || o.contact.website })}</span>`}<button class="btn" id="cp">${t('copy')}</button>${m.handed ? '' : html`<button class="btn" id="handed">${t('mark_sent')}</button>`}</div>`}</section>` : ''}
   </div><aside><section class="card">${van([{ m3: m.brief.volume_m3 }], conf.van_m3)}<div class="gap">${briefList(m.brief)}</div></section>${canEdit(m) ? html`<button class="btn wide gap" id="edit">${t('edit_move')}</button>` : ''}<button class="btn wide gap" id="again">${t('copy_move')}</button><button class="btn quiet danger wide gap" id="del">${t('del_move')}</button></aside></div>`);
   $('#del').onclick = (e) => deleteMove(id, e.target); if ($('#edit')) $('#edit').onclick = (e) => editMove(m, e.target);
@@ -285,7 +336,7 @@ async function movePage(id) {
   bindNotice(m); $('#print').onclick = () => print();
   $('#again').onclick = (e) => busy(e.target, async () => { const n = await api('POST', `/moves/${id}/copy`, {}); toast(t('copied_move')); location.hash = `#move/${n.id}`; });
   if ($('#handed')) $('#handed').onclick = (e) => busy(e.target, async () => { await api('POST', `/moves/${id}/handed`, {}); await movePage(id); });
-  if ($('#yes')) $('#yes').onclick = (e) => { if (confirm(t('accept_sure', { eur: eur(o.cents / 100, true) }))) busy(e.target, async () => { await api('POST', `/moves/${id}/answer`, { accept: true }); await movePage(id); }); };
+  if ($('#yes')) $('#yes').onclick = (e) => { if (confirm(t('accept_sure', { eur: offered(o) }))) busy(e.target, async () => { await api('POST', `/moves/${id}/answer`, { accept: true }); await movePage(id); }); };
   if ($('#no')) $('#no').onclick = (e) => { if (confirm(t('decline_sure'))) busy(e.target, async () => { await api('POST', `/moves/${id}/answer`, { accept: false }); await movePage(id); }); };
   if ($('#priv')) $('#priv').onsubmit = (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); busy(e.submitter, async () => { await api('PUT', `/moves/${id}`, { private: v }); toast(t('saved')); await movePage(id); }); };
   if ($('#cp')) $('#cp').onclick = () => navigator.clipboard.writeText(m.handover.body).then(() => toast(t('copied')));
@@ -299,7 +350,7 @@ function noticeCard(m) {
   const n = m.notice;
   if (!['open', 'bundled'].includes(m.status) || !n) return '';
   if (m.past) return html`<section class="card alert"><h2>${t('past_h')}</h2><p class="gap">${t('past_p')}</p><button class="btn main gap" id="reopen">${t('nf_dates')}</button></section>`;
-  if (n.due && !n.acked) return html`<section class="card alert"><h2>${t('nf_h')}</h2><p class="gap">${t('nf_p', { day: longDay(m.move.date_from) })}</p><ul class="list gap"><li><div><b>${t('nf_dates_p')}</b></div><button class="btn main" id="reopen">${t('nf_dates')}</button></li>${m.estimate ? html`<li><div><b>${t('nf_own', { eur: eur(m.estimate.dedicated) })}</b></div></li>` : ''}<li><div><b>${t('ex_open')}</b></div><button class="btn" id="keep">${t('nf_keep')}</button></li></ul></section>`;
+  if (n.due && !n.acked) return html`<section class="card alert"><h2>${t('nf_h')}</h2><p class="gap">${t('nf_p', { day: longDay(m.move.date_from) })}</p><ul class="list gap"><li><div><b>${t('nf_dates_p')}</b></div><button class="btn main" id="reopen">${t('nf_dates')}</button></li>${m.estimate ? html`<li><div><b>${t('nf_own', { eur: cash(m.estimate.dedicated, m.estimate.cur) })}</b></div></li>` : ''}<li><div><b>${t('ex_open')}</b></div><button class="btn" id="keep">${t('nf_keep')}</button></li></ul></section>`;
   if (n.due) return html`<section class="card"><p>${t('nf_kept')}</p><button class="btn gap" id="reopen">${t('nf_dates')}</button></section>`;
   return html`<section class="card"><p>${n.short ? t('wt_short') : html`<b>${t('wt_p', { day: longDay(n.day) })}</b>`}</p><p class="soft small gap">${t('wt_note')}</p><div class="row gap">${n.short ? '' : html`<button class="btn" id="cal">${t('wt_cal')}</button>`}${canPush() && Notification.permission !== 'granted' ? html`<button class="btn" id="push">${t('wt_push')}</button>` : ''}</div>${canPush() && Notification.permission === 'granted' ? html`<p class="small gap">${t('wt_push_ok')}</p>` : ''}</section>`;
 }
@@ -338,7 +389,7 @@ const GROUPS = { all: () => true, soon: (r) => r.notice.soon && !r.expired, told
 function table(rows) {
   const cell = (v) => `"${String(v ?? '').replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
   const lines = rows.map((r) => [r.id, r.from.region, r.to.region, r.date_from, r.date_to, nr(r.volume_m3), r.expired ? t('rq_expired') : r.status === 'open' ? t('rq_waiting') : t(`st_${r.status}`), ['open', 'bundled'].includes(r.status) && !r.expired ? r.notice.day : '', loadText(r), extraText(r), r.note, r.offer ? nr(r.offer.cents / 100, 2) : '']);
-  return `\ufeff${[[t('rq_req'), t('b_from'), t('b_to'), t('date_from'), t('date_to'), `${t('b_vol')} (${m3()})`, t('rq_stage'), t('rq_notice'), t('b_what'), t('b_extra'), t('b_note'), 'EUR'], ...lines].map((l) => l.map(cell).join(';')).join('\r\n')}\r\n`;
+  return `\ufeff${[[t('rq_req'), t('b_from'), t('b_to'), t('date_from'), t('date_to'), `${t('b_vol')} (m³)`, t('rq_stage'), t('rq_notice'), t('b_what'), t('b_extra'), t('b_note'), 'EUR'], ...lines].map((l) => l.map(cell).join(';')).join('\r\n')}\r\n`;
 }
 async function requestsPage(group) {
   const { requests } = await api('GET', '/requests');
@@ -352,8 +403,8 @@ async function requestsPage(group) {
     return html`<div>${t('nt_by', { day: day(n.day) })}</div><span class="${n.soon ? 'pill wait' : 'soft small'}">${n.days_left === 1 ? t('nt_left1') : t('nt_left', { n: n.days_left })}</span>`;
   };
   const act = (r) => (r.bundle_id ? html`<a class="btn sm" href="#bundle/${r.bundle_id}">${t('rq_bundle', { id: r.bundle_id })}</a>` : r.status !== 'open' || r.expired ? '' : r.fits ? html`<a class="btn sm" href="#bundles">${t('rq_fits')}</a>` : html`<button class="btn sm" data-make="${r.id}">${t('alone')}</button>`);
-  const row = (r) => html`<tr><td><b>${route(r)}</b><div class="soft small num">${r.id}</div></td><td class="num">${span(r.date_from, r.date_to)}</td><td class="num">${nr(r.volume_m3)} ${m3()}</td><td>${r.expired ? html`<span class="pill">${t('rq_expired')}</span>` : r.status === 'open' ? html`<span class="pill">${t('rq_waiting')}</span>` : pill(r.status)}</td><td>${told(r)}</td><td><div class="row end">${act(r)}<button class="btn sm quiet" data-more="${r.id}" aria-expanded="false">${t('rq_details')}</button></div></td></tr>
-    <tr class="more" id="more-${r.id}" hidden><td colspan="6"><div class="half">${briefList(r)}<div>${r.offer ? html`<p><b>${eur(r.offer.cents / 100, true)}</b> · ${r.offer.mover}, ${day(r.offer.day)}</p>` : ''}${['open', 'bundled'].includes(r.status) && !r.notice.due && !r.expired ? html`<button class="btn" data-tell="${r.id}">${t('tell')}</button>` : ''}</div></div></td></tr>`;
+  const row = (r) => html`<tr><td><b>${route(r)}</b><div class="soft small num">${r.id}</div></td><td class="num">${span(r.date_from, r.date_to)}</td><td class="num">${vol(r.volume_m3)}</td><td>${r.expired ? html`<span class="pill">${t('rq_expired')}</span>` : r.status === 'open' ? html`<span class="pill">${t('rq_waiting')}</span>` : pill(r.status)}</td><td>${told(r)}</td><td><div class="row end">${act(r)}<button class="btn sm quiet" data-more="${r.id}" aria-expanded="false">${t('rq_details')}</button></div></td></tr>
+    <tr class="more" id="more-${r.id}" hidden><td colspan="6"><div class="half">${briefList(r)}<div>${r.offer ? html`<p><b>${offered(r.offer)}</b> · ${r.offer.mover}, ${day(r.offer.day)}</p>` : ''}${['open', 'bundled'].includes(r.status) && !r.notice.due && !r.expired ? html`<button class="btn" data-tell="${r.id}">${t('tell')}</button>` : ''}</div></div></td></tr>`;
   const found = () => requests.filter(GROUPS[g]).filter((r) => `${r.id} ${route(r)}`.toLowerCase().includes(q));
   const list = () => {
     const hits = found();
@@ -374,10 +425,10 @@ async function bundlesPage() {
   const d = await api('GET', '/bundles'), by = Object.fromEntries(d.briefs.map((b) => [b.id, b]));
   frame('bundles');
   const running = d.bundles.filter((b) => !['done', 'declined'].includes(b.status)), used = new Set(d.suggestions.flatMap((s) => s.members)), waiting = d.briefs.filter((b) => b.status === 'open' && !used.has(b.id));
-  const line = (b) => html`${van(b.members.map((id) => ({ m3: by[id]?.volume_m3 || 0 })), d.van_m3)}<p class="soft small num">${count(b.members.length)} · ${nr(b.volume)} ${m3()} · ${span(b.date_from, b.date_to)}</p>`;
-  show(html`${head(t('bundles_h'), t('bundles_p'))}<div class="cols"><div class="stack"><section class="card"><h2>${t('sug_h')}</h2>${d.suggestions.length ? html`<ul class="list gap">${d.suggestions.map((s, i) => html`<li><div class="half"><div><b>${path(s.stops)}</b><p class="gap"><span class="pill ok">${t('saves', { a: nr(s.km, 0), b: nr(s.solo_km, 0) })}</span></p><button class="btn ${i ? '' : 'main'} gap" data-make="${s.members.join(',')}">${t('make')}</button></div><div>${line(s)}</div></div></li>`)}</ul>` : html`<p class="soft gap">${t('sug_none')}</p>`}</section>
-    ${running.length ? html`<section class="card"><h2>${t('running_h')}</h2><ul class="list gap">${running.map((b) => html`<li><div><a href="#bundle/${b.id}"><b>${t('bundle_n', { id: b.id })}: ${path(b.stops)}</b></a><div class="soft small num">${count(b.members.length)} · ${nr(b.volume)} ${m3()} · ${span(b.date_from, b.date_to)}</div></div>${pill(b.status)}</li>`)}</ul></section>` : ''}
-    ${waiting.length ? html`<section class="card"><h2>${t('open_h')}</h2><ul class="list gap">${waiting.map((b) => html`<li><div><b>${route(b)}</b><div class="soft small num">${nr(b.volume_m3)} ${m3()} · ${span(b.date_from, b.date_to)}</div></div><button class="btn sm" data-make="${b.id}">${t('alone')}</button></li>`)}</ul></section>` : ''}</div>
+  const line = (b) => html`${van(b.members.map((id) => ({ m3: by[id]?.volume_m3 || 0 })), d.van_m3)}<p class="soft small num">${count(b.members.length)} · ${vol(b.volume)} · ${span(b.date_from, b.date_to)}</p>`;
+  show(html`${head(t('bundles_h'), t('bundles_p'))}<div class="cols"><div class="stack"><section class="card"><h2>${t('sug_h')}</h2>${d.suggestions.length ? html`<ul class="list gap">${d.suggestions.map((s, i) => html`<li><div class="half"><div><b>${path(s.stops)}</b><p class="gap"><span class="pill ok">${t('saves', { a: dist(s.km), b: dist(s.solo_km) })}</span></p><button class="btn ${i ? '' : 'main'} gap" data-make="${s.members.join(',')}">${t('make')}</button></div><div>${line(s)}</div></div></li>`)}</ul>` : html`<p class="soft gap">${t('sug_none')}</p>`}</section>
+    ${running.length ? html`<section class="card"><h2>${t('running_h')}</h2><ul class="list gap">${running.map((b) => html`<li><div><a href="#bundle/${b.id}"><b>${t('bundle_n', { id: b.id })}: ${path(b.stops)}</b></a><div class="soft small num">${count(b.members.length)} · ${vol(b.volume)} · ${span(b.date_from, b.date_to)}</div></div>${pill(b.status)}</li>`)}</ul></section>` : ''}
+    ${waiting.length ? html`<section class="card"><h2>${t('open_h')}</h2><ul class="list gap">${waiting.map((b) => html`<li><div><b>${route(b)}</b><div class="soft small num">${vol(b.volume_m3)} · ${span(b.date_from, b.date_to)}</div></div><button class="btn sm" data-make="${b.id}">${t('alone')}</button></li>`)}</ul></section>` : ''}</div>
     <aside class="side card">${map([...running.map((b) => ({ stops: b.stops, dim: true })), ...d.suggestions])}</aside></div>`);
   on('[data-make]', 'click', (_, b) => busy(b, async () => { const n = await api('POST', '/bundles', { ids: b.dataset.make.split(',') }); location.hash = `#bundle/${n.id}`; }));
 }
@@ -385,11 +436,11 @@ async function bundlePage(id) {
   const b = await api('GET', `/bundles/${id}`);
   frame('bundles');
   const idx = Object.fromEntries(b.members.map((m, i) => [m.id, i])), asked = new Set(b.messages.filter((x) => x.kind === 'request' && x.status !== 'rejected').map((x) => x.mover_id)), openStep = ['planned', 'asking'].includes(b.status);
-  show(html`${back('#bundles', t('nav_bundles'))}${head(`${t('bundle_n', { id })}: ${path(b.stops)}`, `${span(b.date_from, b.date_to)} · ${t('saves', { a: nr(b.km, 0), b: nr(b.solo_km, 0) })}`, pill(b.status))}
-  <div class="cols"><div class="stack"><section class="card"><h2>${t('in_van')}</h2><div class="gap">${van(b.members.map((m) => ({ m3: m.volume_m3 })), b.van_m3)}</div><ul class="list gap">${b.members.map((m, i) => html`<li><div class="row">${dot(i)}<div><b>${route(m)}</b> <span class="soft small num">${m.id}</span><div class="soft small">${loadText(m)}</div></div></div>${['offered', 'accepted', 'confirmed', 'done'].includes(m.status) ? html`<div class="row"><span class="num">${m.offer ? eur(m.offer.cents / 100, true) : ''}</span>${pill(m.status)}</div>` : html`<span class="num">${nr(m.volume_m3)} ${m3()}</span>`}</li>`)}</ul></section>
-  ${b.quotes.length || b.status === 'asking' ? html`<section class="card"><h2>${t('quotes_h')}</h2>${b.quotes.length ? html`<div class="table gap"><table><thead><tr><th>${t('q_mover')}</th><th>${t('q_day')}</th><th>${t('q_total')}</th><th>${t('q_split')}</th><th></th></tr></thead><tbody>${b.quotes.map((q, i) => html`<tr><td><b>${q.name}</b><div class="soft small">${q.insured ? t('q_ins') : ''}</div></td><td>${day(q.day)}</td><td class="num"><b>${eur(q.cents / 100, true)}</b></td><td class="num small">${b.members.map((m) => html`<div class="row">${dot(idx[m.id])}${eur(q.shares[m.id] / 100, true)}</div>`)}</td><td>${b.status === 'asking' ? html`<button class="btn sm ${i ? '' : 'main'}" data-choose="${q.id}" data-eur="${eur(q.cents / 100, true)}">${t('choose')}</button>` : q.id === b.quote_id ? html`<span class="pill ok">${t('chosen')}</span>` : ''}</td></tr>`)}</tbody></table></div>` : ''}
-    ${openStep ? html`<details class="gap" ${b.quotes.length ? '' : raw('open')}><summary>${t('quote_add')}</summary><form class="grid" id="quote">${field(t('q_mover'), sel('mover_id', '', b.movers.map((m) => [m.id, m.name])))}${field(t('q_total'), html`<input name="euros" type="number" min="1" step="0.01" required>`)}${field(t('q_day'), html`<input name="day" type="date" min="${b.date_from}" max="${b.date_to}" value="${b.date_from}" required>`)}${field(t('q_note'), html`<input name="note" maxlength="300">`)}<label class="check all"><input type="checkbox" name="insured"><span>${t('q_ins')}</span></label><div class="all"><button class="btn">${t('save')}</button></div></form></details>` : ''}</section>` : ''}
-  ${openStep ? html`<section class="card"><h2>${t('ask_h')}</h2><p class="soft gap">${t('ask_p')}</p>${b.movers.length ? html`<ul class="list gap">${b.movers.slice(0, 12).map((m) => html`<li><label class="check"><input type="checkbox" value="${m.id}" name="ask" ${asked.has(m.id) ? raw('disabled') : ''}><span><b>${m.name}</b><span class="soft small"> ${m.city} · ${t('away', { n: m.km })}${m.licensed ? ` · ${t('m_lic')}` : ''}${m.insured ? ` · ${t('m_ins')}` : ''}</span></span></label>${asked.has(m.id) ? html`<span class="pill">${t('asked')}</span>` : ''}</li>`)}</ul>${b.movers.slice(0, 12).every((m) => asked.has(m.id)) ? '' : html`<button class="btn main gap" id="ask">${t('ask_btn')}</button>`}` : html`<p class="gap">${t('ask_none')} <a href="#movers">${t('ask_find')}</a></p>`}</section>` : ''}
+  show(html`${back('#bundles', t('nav_bundles'))}${head(`${t('bundle_n', { id })}: ${path(b.stops)}`, `${span(b.date_from, b.date_to)} · ${t('saves', { a: dist(b.km), b: dist(b.solo_km) })}`, pill(b.status))}
+  <div class="cols"><div class="stack"><section class="card"><h2>${t('in_van')}</h2><div class="gap">${van(b.members.map((m) => ({ m3: m.volume_m3 })), b.van_m3)}</div><ul class="list gap">${b.members.map((m, i) => html`<li><div class="row">${dot(i)}<div><b>${route(m)}</b> <span class="soft small num">${m.id}</span><div class="soft small">${loadText(m)}</div></div></div>${['offered', 'accepted', 'confirmed', 'done'].includes(m.status) ? html`<div class="row"><span class="num">${m.offer ? offered(m.offer) : ''}</span>${pill(m.status)}</div>` : html`<span class="num">${vol(m.volume_m3)}</span>`}</li>`)}</ul></section>
+  ${b.quotes.length || b.status === 'asking' ? html`<section class="card"><h2>${t('quotes_h')}</h2>${b.quotes.length ? html`<div class="table gap"><table><thead><tr><th>${t('q_mover')}</th><th>${t('q_day')}</th><th>${t('q_total', { cur: b.cur })}</th><th>${t('q_split')}</th><th></th></tr></thead><tbody>${b.quotes.map((q, i) => html`<tr><td><b>${q.name}</b><div class="soft small">${q.insured ? t('q_ins') : ''}</div></td><td>${day(q.day)}</td><td class="num"><b>${cash(q.cents / 100, b.cur, true)}</b></td><td class="num small">${b.members.map((m) => html`<div class="row">${dot(idx[m.id])}${cash(q.shares[m.id] / 100, b.cur, true)}</div>`)}</td><td>${b.status === 'asking' ? html`<button class="btn sm ${i ? '' : 'main'}" data-choose="${q.id}" data-eur="${cash(q.cents / 100, b.cur, true)}">${t('choose')}</button>` : q.id === b.quote_id ? html`<span class="pill ok">${t('chosen')}</span>` : ''}</td></tr>`)}</tbody></table></div>` : ''}
+    ${openStep ? html`<details class="gap" ${b.quotes.length ? '' : raw('open')}><summary>${t('quote_add')}</summary><form class="grid" id="quote">${field(t('q_mover'), sel('mover_id', '', b.movers.map((m) => [m.id, m.name])))}${field(t('q_total', { cur: b.cur }), html`<input name="euros" type="number" min="1" step="0.01" required>`)}${field(t('q_day'), html`<input name="day" type="date" min="${b.date_from}" max="${b.date_to}" value="${b.date_from}" required>`)}${field(t('q_note'), html`<input name="note" maxlength="300">`)}<label class="check all"><input type="checkbox" name="insured"><span>${t('q_ins')}</span></label><div class="all"><button class="btn">${t('save')}</button></div></form></details>` : ''}</section>` : ''}
+  ${openStep ? html`<section class="card"><h2>${t('ask_h')}</h2><p class="soft gap">${t('ask_p')}</p>${b.movers.length ? html`<ul class="list gap">${b.movers.slice(0, 12).map((m) => html`<li><label class="check"><input type="checkbox" value="${m.id}" name="ask" ${asked.has(m.id) ? raw('disabled') : ''}><span><b>${m.name}</b><span class="soft small"> ${m.city} · ${t('away', { n: dist(m.km) })}${m.licensed ? ` · ${t('m_lic')}` : ''}${m.insured ? ` · ${t('m_ins')}` : ''}</span></span></label>${asked.has(m.id) ? html`<span class="pill">${t('asked')}</span>` : ''}</li>`)}</ul>${b.movers.slice(0, 12).every((m) => asked.has(m.id)) ? '' : html`<button class="btn main gap" id="ask">${t('ask_btn')}</button>`}` : html`<p class="gap">${t('ask_none')} <a href="#movers">${t('ask_find')}</a></p>`}</section>` : ''}
   <div class="row">${b.status === 'confirmed' ? html`<button class="btn main" id="done">${t('mark_done')}</button>` : ''}${['confirmed', 'done'].includes(b.status) ? '' : html`<button class="btn quiet danger" id="dis">${t('dissolve')}</button>`}</div></div>
   <aside class="side stack"><section class="card">${map([b])}</section><section class="card"><h2>${t('route_h')}</h2><ol class="stops gap">${b.stops.map((s) => html`<li>${dot(idx[s.id])}<span>${t(s.type === 'pickup' ? 'load' : 'unload', { x: s.region })}</span></li>`)}</ol></section></aside></div>`);
   const again = () => bundlePage(id);
@@ -402,10 +453,10 @@ async function bundlePage(id) {
 async function moversPage(editing) {
   const list = await api('GET', '/movers');
   frame('movers');
-  const form = (m = {}) => html`<form class="grid gap" data-id="${m.id || ''}">${field(t('m_name'), html`<input name="name" required value="${m.name}">`)}${field(t('p_plz'), html`<input name="area" required inputmode="numeric" value="${m.area}">`)}${field(t('p_email'), html`<input name="email" type="email" value="${m.email}">`)}${field(t('p_phone'), html`<input name="phone" value="${m.phone}">`)}${field(t('m_web'), html`<input name="website" type="url" value="${m.website}">`)}${field(t('m_cap'), html`<input name="capacity" type="number" min="1" max="200" value="${m.capacity}">`)}<div class="all">${[['licensed', 'm_lic'], ['insured', 'm_ins'], ['no_contact', 'm_no']].map(([k, l]) => html`<label class="check"><input type="checkbox" name="${k}" ${m[k] ? raw('checked') : ''}><span>${t(l)}</span></label>`)}</div><div class="all row"><button class="btn main">${t('save')}</button>${m.id ? html`<button type="button" class="btn quiet danger" data-del="${m.id}" data-name="${m.name}">${t('remove')}</button>` : ''}</div></form>`;
-  show(html`${head(t('movers_h'), t('movers_p'))}<div class="half"><section class="card"><form id="near" class="row"><label class="f"><span>${t('find_near')}</span><input name="area" required inputmode="numeric" pattern="\\d{2,5}" placeholder="10437"></label><button class="btn main">${t('find')}</button></form><p class="soft small gap">${t('osm')}</p></section><section class="card"><details><summary>${t('m_add')}</summary>${form()}</details></section></div>
-  <section class="card gap">${list.length > 8 ? html`<input id="find" type="search" aria-label="${t('m_find')}" placeholder="${t('m_find')}">` : ''}${list.length ? html`<ul class="list">${list.map((m) => (editing === m.id ? html`<li><div>${form(m)}</div></li>` : html`<li><div><b>${m.name}</b><div class="soft small">${[m.area, m.city].join(' ')}${m.capacity ? ` · ${nr(m.capacity)} ${m3()}` : ''}${m.email ? ` · ${m.email}` : m.phone ? ` · ${m.phone}` : ''}</div></div><div class="row">${m.no_contact ? html`<span class="pill wait">${t('m_no')}</span>` : ''}${m.licensed ? html`<span class="pill ok">${t('m_lic')}</span>` : ''}${m.insured ? html`<span class="pill ok">${t('m_ins')}</span>` : ''}<button class="btn sm" data-edit="${m.id}">${t('edit')}</button></div></li>`))}</ul>` : html`<div class="empty"><h2>${t('movers_none')}</h2></div>`}</section>`);
-  $('#near').onsubmit = (e) => { e.preventDefault(); busy(e.submitter, async () => { const r = await api('POST', '/movers/search', { area: e.target.area.value }); toast(t('found', { n: r.added })); await moversPage(); }); };
+  const form = (m = {}) => html`<form class="grid gap" data-id="${m.id || ''}">${field(t('m_name'), html`<input name="name" required value="${m.name}">`)}${field(t('country'), sel('country', (m.area && (/^[A-Z]{2}/.exec(m.area)?.[0] || 'DE')) || homeland, lands()))}${field(t('area'), html`<input name="area" required value="${/^[A-Z]{2}/.test(m.area || '') ? m.city : m.area}">`)}${field(t('p_email'), html`<input name="email" type="email" value="${m.email}">`)}${field(t('p_phone'), html`<input name="phone" value="${m.phone}">`)}${field(t('m_web'), html`<input name="website" type="url" value="${m.website}">`)}${field(t('m_cap'), html`<input name="capacity" type="number" min="1" max="200" value="${m.capacity}">`)}<div class="all">${[['licensed', 'm_lic'], ['insured', 'm_ins'], ['no_contact', 'm_no']].map(([k, l]) => html`<label class="check"><input type="checkbox" name="${k}" ${m[k] ? raw('checked') : ''}><span>${t(l)}</span></label>`)}</div><div class="all row"><button class="btn main">${t('save')}</button>${m.id ? html`<button type="button" class="btn quiet danger" data-del="${m.id}" data-name="${m.name}">${t('remove')}</button>` : ''}</div></form>`;
+  show(html`${head(t('movers_h'), t('movers_p'))}<div class="half"><section class="card"><form id="near" class="row"><label class="f"><span>${t('find_near')}</span><input name="area" required></label>${field(t('country'), sel('country', homeland, lands()))}<button class="btn main">${t('find')}</button></form><p class="soft small gap">${t('osm')}</p></section><section class="card"><details><summary>${t('m_add')}</summary>${form()}</details></section></div>
+  <section class="card gap">${list.length > 8 ? html`<input id="find" type="search" aria-label="${t('m_find')}" placeholder="${t('m_find')}">` : ''}${list.length ? html`<ul class="list">${list.map((m) => (editing === m.id ? html`<li><div>${form(m)}</div></li>` : html`<li><div><b>${m.name}</b><div class="soft small">${/^[A-Z]{2}/.test(m.area) ? `${m.city}, ${land(m.area.slice(0, 2))}` : `${m.area} ${m.city}`}${m.capacity ? ` · ${vol(m.capacity)}` : ''}${m.email ? ` · ${m.email}` : m.phone ? ` · ${m.phone}` : ''}</div></div><div class="row">${m.no_contact ? html`<span class="pill wait">${t('m_no')}</span>` : ''}${m.licensed ? html`<span class="pill ok">${t('m_lic')}</span>` : ''}${m.insured ? html`<span class="pill ok">${t('m_ins')}</span>` : ''}<button class="btn sm" data-edit="${m.id}">${t('edit')}</button></div></li>`))}</ul>` : html`<div class="empty"><h2>${t('movers_none')}</h2></div>`}</section>`);
+  $('#near').onsubmit = (e) => { e.preventDefault(); busy(e.submitter, async () => { const r = await api('POST', '/movers/search', { area: e.target.area.value, country: e.target.country.value }); toast(t('found', { n: r.added })); await moversPage(); }); };
   on('form[data-id]', 'submit', (e, f) => { e.preventDefault(); const v = Object.fromEntries(new FormData(f)); for (const k of ['licensed', 'insured', 'no_contact']) v[k] = v[k] === 'on'; busy(e.submitter, async () => { await api(f.dataset.id ? 'PUT' : 'POST', `/movers${f.dataset.id ? `/${f.dataset.id}` : ''}`, v); toast(t('saved')); await moversPage(); }); });
   on('[data-edit]', 'click', (_, b) => moversPage(Number(b.dataset.edit)));
   on('[data-del]', 'click', (_, b) => { if (confirm(t('m_del_sure', { name: b.dataset.name }))) busy(b, async () => { await api('DELETE', `/movers/${b.dataset.del}`); await moversPage(); }); });
@@ -431,7 +482,7 @@ async function draw() {
   try {
     // Whatever was typed last is stored before the next page asks for it.
     await unsaved(); unsaved = () => {};
-    cat ??= await api('GET', '/catalog'); conf ??= await api('GET', '/settings'); unlocked = true;
+    if (!cat) { cat = await api('GET', '/catalog'); settle(); } conf ??= await api('GET', '/settings'); unlocked = true;
     const [page, id] = location.hash.slice(1).split('/');
     if (!conf.operator) view = 'customer'; else if (SIDE[page] && SIDE[page] !== view) setView(SIDE[page]);
     await ({ new: fresh, requests: () => requestsPage(id), move: () => movePage(id), send: () => sendPage(id), bundles: bundlesPage, bundle: () => bundlePage(id), movers: () => moversPage(), outbox: () => outboxPage()}[page] || today)();

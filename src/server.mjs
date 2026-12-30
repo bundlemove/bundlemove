@@ -4,11 +4,13 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { AppError, ROOT, catalog, regions, ensureHome, sameSecret, localDay } from './core.mjs';
+import { AppError, ROOT, catalog, ensureHome, sameSecret, localDay } from './core.mjs';
 import { settings } from './settings.mjs';
 import { all, one } from './db.mjs';
 import { readPrivate, putPrivate, forgetPrivate } from './vault.mjs';
 import { handover } from './messages.mjs';
+import { suggest, countries, zones, PRICE_YEAR } from './places.mjs';
+import { regionOf, countryAt, areaName, talk } from './geo.mjs';
 import * as moves from './moves.mjs';
 import * as ops from './operate.mjs';
 import * as hub from './hub.mjs';
@@ -33,10 +35,20 @@ async function readJson(req, max = 200_000) {
 }
 
 const full = (m) => {
-  const priv = readPrivate(m.id), lang = m.move.language === 'en' ? 'en' : 'de'; // movers in Germany read German
+  const priv = readPrivate(m.id), lang = m.move.language === 'en' ? 'en' : talk(m.move.from.area); // what movers there read, unless the person wrote in English
   const text = m.offer?.contact ? handover(m.id, m.move, priv, m.offer, lang) : null;
-  return { ...m, private: priv, handover: text, handover_missing: text ? ['name', 'phone', 'from_street', 'from_plz', 'from_city', 'to_street', 'to_plz', 'to_city'].filter((k) => !priv[k]) : [] };
+  return { ...m, private: priv, handover: text, handover_missing: text ? ['name', 'phone', 'from_street', 'from_plz', 'from_city', 'to_street', 'to_plz', 'to_city'].filter((k) => !priv[k] && !(k.endsWith('_plz') && !countries[countryAt(m.move[k.split('_')[0]].area)].zip)) : [] };
 };
+/** Every place in an answer gets its name in the reader's language, its country and where it is on the map. */
+function named(v, lang) {
+  if (Array.isArray(v)) return v.map((x) => named(x, lang));
+  if (!v || typeof v !== 'object') return v;
+  const o = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, named(x, lang)]));
+  if (o.area && typeof o.region === 'string' && regionOf(o.area)) { const r = regionOf(o.area); Object.assign(o, { region: areaName(o.area, lang), country: countryAt(o.area), at: [r.lat, r.lon] }); }
+  return o;
+}
+/** Someone who typed only a German postal code still gets the town in the address. */
+const withTown = (p) => { const o = { ...p }; for (const s of ['from', 'to']) if (/^\d{5}$/.test(o[`${s}_plz`] || '') && o[`${s}_city`] === '') o[`${s}_city`] = regionOf(o[`${s}_plz`])?.name || ''; return o; };
 let demo = false;
 /** What the page may know. The owner's side is not even mentioned to anyone else. */
 const publicSettings = (owner) => { const { hub_url, van_m3 } = settings(); return { hub_url, van_m3, demo, operator: owner }; };
@@ -71,11 +83,12 @@ function overview(owner) {
 const OWNER_ONLY = /^\/(requests|bundles|quotes|movers|messages)(\/|$)/;
 const routes = [
   ['GET', '/overview', (_, __, ___, owner) => overview(owner)],
-  ['GET', '/catalog', () => ({ rooms: catalog.rooms, items: catalog.items.map(({ syn, ...i }) => i), box_m3: catalog.box_m3, small_m3: catalog.small_m3, today: localDay(), regions })],
+  ['GET', '/catalog', () => ({ rooms: catalog.rooms, items: catalog.items.map(({ syn, ...i }) => i), box_m3: catalog.box_m3, small_m3: catalog.small_m3, today: localDay(), countries, zones, price_year: PRICE_YEAR })],
+  ['GET', '/places', (_, __, q) => suggest(q.get('q')?.slice(0, 80), { country: q.get('country') || '', lang: q.get('lang') || 'en' })],
   ['GET', '/settings', (_, __, ___, owner) => publicSettings(owner)],
   ['GET', '/blank', () => full(moves.blank())],
   ['GET', '/moves', () => moves.listMoves()],
-  ['POST', '/moves', (_, b) => { const m = moves.createMove(b.move); putPrivate(m.id, b.private); return full(m); }],
+  ['POST', '/moves', (_, b) => { const m = moves.createMove(b.move); putPrivate(m.id, withTown(b.private)); return full(m); }],
   // One that cannot be withdrawn does not keep the others from it. What is left is then deleted only here, if the person says so.
   ['DELETE', '/moves', async (_, __, q) => {
     let left;
@@ -91,7 +104,7 @@ const routes = [
     return { added: added.length };
   }],
   ['GET', '/moves/:id', async ([id], _, q) => full(q.get('refresh') ? await moves.refresh(id) : moves.getMove(id))],
-  ['PUT', '/moves/:id', ([id], b) => { const m = b.move ? moves.updateMove(id, b.move) : moves.getMove(id); if (b.private) putPrivate(id, b.private); return full(m); }],
+  ['PUT', '/moves/:id', ([id], b) => { const m = b.move ? moves.updateMove(id, b.move) : moves.getMove(id); if (b.private) putPrivate(id, withTown(b.private)); return full(m); }],
   ['DELETE', '/moves/:id', async ([id], _, q) => { await moves.remove(id, { hereOnly: q.get('here') === '1' }); forgetPrivate(id); return { ok: true }; }],
   ['POST', '/moves/:id/send', async ([id], b, _, owner) => { if (b.via === 'self' && !owner && !demo) throw new AppError('no_hub', 409); return full(await moves.send(id, b)); }],
   ['POST', '/moves/:id/answer', async ([id], b) => full(await moves.answer(id, b.accept === true))],
@@ -113,7 +126,7 @@ const routes = [
   ['POST', '/movers', (_, b) => { return { id: ops.saveMover({ ...b, source: 'manual', source_id: null }) }; }],
   ['PUT', '/movers/:id', ([id], b) => { return { id: ops.saveMover(b, id) }; }],
   ['DELETE', '/movers/:id', ([id]) => { ops.removeMover(id); return { ok: true }; }],
-  ['POST', '/movers/search', (_, b) => { return ops.searchMovers(b.area); }],
+  ['POST', '/movers/search', (_, b) => { return ops.searchMovers(b.area, undefined, b.country); }],
   ['GET', '/messages', () => { return ops.messages(); }],
   ['PUT', '/messages/:id', ([id], b) => { ops.moveMessage(id, b); return { ok: true }; }],
 ];
@@ -178,7 +191,9 @@ export function createServer({ token = dashboardToken(), open = false } = {}) {
         const hit = find(routes, req.method, url.pathname.slice(4));
         if (!hit) throw new AppError('not_found', 404);
         const body = ['POST', 'PUT'].includes(req.method) ? await readJson(req, url.pathname === '/api/import' ? 5_000_000 : undefined) : {};
-        return reply(200, await hit[0](hit[1], body, url.searchParams, owner));
+        const data = await hit[0](hit[1], body, url.searchParams, owner);
+        // A copy for another day keeps the names as they are stored; what is shown gets them in the reader's language.
+        return reply(200, url.pathname === '/api/export' ? data : named(data, /^[a-z]{2}/.exec(req.headers['accept-language'] || '')?.[0] || 'en'));
       }
       if (req.method !== 'GET') throw new AppError('not_found', 404);
       const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
