@@ -57,12 +57,7 @@ Sirve como orientación. El precio definitivo lo fija el transportista. También
   cmp_src: 'Fuentes: fórmula de precios de Bundlemove, moebeltaxi-berlin.de, ImmoScout24. Comprobado el {{checked}}. La comparación completa está en la guía sobre [precios del transporte de muebles](guide:moebeltransport).',
   ai_h: 'Describa su transporte con sus palabras en Claude Code, Cursor o Codex', ai_p: '¿Ya trabaja con un asistente de IA? Escríbale qué hay que llevar y adónde. El asistente rellena el formulario y pregunta lo que falta. Solo usted puede enviar la solicitud y aceptar una oferta.',
   ai_said: 'Un sofá y seis cajas de Berlín a Múnich, tercer piso sin ascensor, a mediados de enero.', ai_got: 'Anotado: {v} m³, {km} km. En una furgoneta compartida cuesta aproximadamente de {lo} a {hi} €. ¿En qué piso está la nueva vivienda?', ai_cap: 'Conversación de ejemplo. Las cifras proceden de la app.',
-  ai_steps: [
-    ['Claude Code', 'Descargue el proyecto, abra la carpeta y empiece. La conexión ya está configurada.', 'git clone {gh}.git\ncd {name}\nclaude'],
-    ['Cursor', 'Abra la misma carpeta en Cursor y active el servidor de Bundlemove en los ajustes de MCP.', 'git clone {gh}.git\ncursor {name}'],
-    ['Codex', 'Este comando muestra las líneas que debe añadir a la configuración de Codex.', 'cd {name}\nnpm run connect'],
-    ['Sin IA', 'La app también funciona por sí sola en el navegador. Solo necesita Node.js 22.13 o posterior.', 'cd {name}\nnpm start'],
-  ],
+  ai_steps: [["Claude Code","Descargue el proyecto, abra la carpeta y empiece. La conexión ya está configurada.","git clone {gh}.git\ncd {name}\nclaude"],["Cursor","Abra la misma carpeta en Cursor y active el servidor de Bundlemove en los ajustes de MCP.","git clone {gh}.git\ncursor {name}"],["Codex","Este comando muestra las líneas que debe añadir a la configuración de Codex.","git clone {gh}.git\ncd {name}\nnpm run connect"]],
   ai_warn: 'Lo que escribe en el chat llega al proveedor del asistente. No ponga ahí su nombre ni su dirección. Bundlemove no los necesita.',
   guides_h: 'Guías de mudanza y transporte de muebles en Alemania', guides_title: 'Guías para su mudanza en Alemania | Bundlemove', guides_desc: 'Precios de mudanza, lista de tareas, Halteverbot, furgoneta compartida y lavadora: guías comprobadas con precios, plazos y fuentes para mudarse en Alemania.', guides_p: 'Precios, plazos y normas, siempre con su fuente. Todo comprobado el {{checked}}.',
   faq_h: 'Preguntas frecuentes',
@@ -105,9 +100,9 @@ Nuestro proveedor de alojamiento ({{host}}) trata su dirección IP para mostrarl
 
 ## Almacenamiento en su navegador
 
-Su respuesta a «¿Podemos recordar sus ajustes?» se guarda en su dispositivo a través del navegador. Es necesario para no volver a preguntarle en cada página (§ 25, apdo. 2 de la ley alemana TDDDG).
+Su respuesta en la ventana «Cookies y ajustes» se guarda con la fecha en su dispositivo a través del navegador. Es necesario para no volver a preguntarle en cada página (§ 25, apdo. 2 de la ley alemana TDDDG).
 
-Solo si usted lo acepta, el navegador recuerda también el país del mapa, las marcas de la lista de tareas, los ajustes de visualización y si ha cerrado el aviso sobre otro idioma. La base jurídica es su consentimiento (§ 25, apdo. 1 de la TDDDG). Estos datos se quedan en su dispositivo y no se nos envían. Puede retirar su consentimiento en «Ajustes de cookies», al final de cada página. Entonces se borran los datos.
+Solo si usted lo acepta, el navegador recuerda además, doce meses como máximo, el país del mapa, las marcas de la lista de tareas, los ajustes de visualización y si ha cerrado el aviso sobre otro idioma. La base jurídica es su consentimiento (§ 25, apdo. 1 de la TDDDG). Estos datos se quedan en su dispositivo y no se nos envían. Puede retirar su consentimiento en «Ajustes de cookies», al final de cada página. Entonces se borran los datos.
 
 ## Mapa
 
@@ -134,18 +129,43 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   lang_offer: 'Esta página también está disponible en español.',
   lang_go: 'Leer en español',
   close: 'Cerrar',
-  ck_h: '¿Podemos recordar sus ajustes?',
-  ck_p: 'Este sitio web no usa cookies publicitarias ni estadísticas. Si usted lo permite, su navegador recordará lo que ajuste aquí: el país del mapa, las marcas de la lista de tareas y la visualización. Puede cambiarlo en cualquier momento.',
-  ck_yes: 'Permitir',
-  ck_no: 'Rechazar',
+  ck_h: "Cookies y ajustes",
+  ck_p: "Este sitio web no usa cookies publicitarias ni estadísticas. Si usted lo permite, su navegador recordará lo que ajuste aquí, por ejemplo el país del mapa o el tamaño del texto. Puede cambiar su elección en cualquier momento.",
+  ck_yes: "Aceptar todo",
+  ck_no: "Rechazar todo",
+  ck_more: "Configurar",
+  ck_save: "Guardar mi elección",
+  ck_set_h: "Su elección sobre cookies y almacenamiento",
+  ck_set_p: "Aquí decide qué guarda su navegador en este dispositivo. Nada de ello se envía a nosotros ni a terceros. Volveremos a preguntar pasados doce meses.",
+  ck_always: "Siempre activo",
+  ck_unused: "No se usa",
+  ck_details: "Qué se guarda",
+  ck_cats: [["Necesarias","Guarda solo lo que ha decidido en esta ventana.","bundlemove-consent: su elección y la fecha, doce meses"],["Funciones","Recuerda el país del mapa, las marcas de la lista de tareas y si ha cerrado el aviso sobre otro idioma.","bundlemove-settings: country, ticks, offer, doce meses como máximo"],["Visualización","Recuerda lo que ha elegido en el menú de accesibilidad para aplicarlo en todas las páginas.","bundlemove-settings: look, doce meses como máximo"],["Estadísticas","No contamos las visitas ni analizamos su comportamiento."],["Publicidad","Este sitio web no muestra publicidad ni cede datos a redes publicitarias."]],
+  a_prof: "Perfiles listos",
+  a_profs: ["Baja visión","Dislexia","Concentración","Epilepsia","Uso con teclado"],
+  a_text: "Texto y lectura",
+  a_color: "Color y contraste",
+  a_help: "Orientación y movimiento",
+  a_smaller: "Texto más pequeño",
+  a_bigger: "Texto más grande",
+  a_tiles: ["Resaltar títulos","Resaltar enlaces","Letra para dislexia","Espacio entre letras","Interlineado","Texto en negrita","Centrar texto","Oscuro","Claro","Alto contraste","Colores intensos","Colores suaves","Escala de grises","Línea de lectura","Ventana de lectura","Cursor grande","Detener el movimiento","Ocultar imágenes","Resaltar el foco","Leer en voz alta"],
+  hero_status: "El servicio todavía no está en marcha. Ya puede calcular el precio y probar la aplicación, pero aún no enviar solicitudes.",
+  days_m: "{n} días posibles",
+  c_next: "**¿Y ahora?** Mientras nuestro servicio no esté en marcha, lo mejor es pedir una Beiladung (carga compartida) a dos o tres empresas de mudanzas. Indique el volumen, los códigos postales, los pisos y varios días posibles. [Qué debe incluir la solicitud](guide:beiladung)",
+  try_h: "Probar la aplicación",
+  try_p: "Necesita un ordenador con Git y Node.js 22.13 o posterior. La aplicación no funciona en el móvil. La demostración se abre en el navegador, y lo que escriba allí se queda en su ordenador. Para su propio transporte, ejecute después `npm start`.",
+  not_h: "Lo que todavía no funciona",
+  not_b: "- Enviar solicitudes. Todavía no hay un servicio público.\n- Usar la aplicación en el móvil.\n- Avisarle cuando la aplicación está cerrada.\n- Calcular distancias exactas. Se estiman a partir de las zonas de código postal.",
+  ready_h: "Qué conviene aclarar antes del transporte",
+  ready_b: "- **Carga y descarga:** Pregunte si el precio incluye llevar los muebles, desmontarlos y montarlos.\n- **Embalaje:** Embale con cuidado. Por lo general, la empresa no responde de los daños causados por un embalaje insuficiente hecho por usted.\n- **Lleve consigo:** Dinero, joyas, documentos y plantas. También aquí la responsabilidad es limitada.\n- **Responsabilidad:** En una mudanza, como máximo 620 € por metro cúbico. Para muebles de valor, pregunte por una cobertura mayor.\n\nBase legal: [§ 451d](https://www.gesetze-im-internet.de/hgb/__451d.html) y [§ 451e](https://www.gesetze-im-internet.de/hgb/__451e.html) del Código de Comercio alemán, en alemán.",
+  pro_h: "Para empresas de mudanzas",
+  pro_b: "Bundlemove quiere reunir en una sola solicitud cargas pequeñas con una ruta parecida. Usted ve las regiones, los pisos, las fechas, la lista de muebles y el volumen, y da un precio por todo. El contrato lo firma directamente con los clientes. Ellos mismos le envían su nombre y dirección después de aceptar.\n\nEl servicio todavía no está en marcha. Respondemos a sus preguntas en {{email}}.",
+  who_h: "Quién está detrás de Bundlemove",
+  who_b: "Bundlemove es un proyecto de {{firm}}, de Monastir, Túnez. El código fuente es abierto. El [archivo src/move.mjs]({{gh}}/blob/main/src/move.mjs) muestra qué datos salen de su ordenador. Todavía no ha habido una revisión independiente.\n\nRespondemos a sus preguntas en {{email}}. Los datos completos de la empresa están en el [aviso legal](page:imprint).",
   ck_open: 'Ajustes de cookies',
   a_open: 'Accesibilidad',
-  a_h: 'Ajustar la visualización',
+  a_h: "Menú de accesibilidad",
   a_size: 'Tamaño del texto',
-  a_contrast: 'Alto contraste',
-  a_links: 'Subrayar los enlaces',
-  a_space: 'Más espacio en el texto',
-  a_motion: 'Detener el movimiento',
   a_reset: 'Restablecer',
   access: 'Declaración de accesibilidad',
   i_rep: 'Representada por',
@@ -162,7 +182,7 @@ Bundlemove informa sobre transportes de muebles compartidos en Alemania. El siti
 
 Seguimos las pautas WCAG 2.2, nivel AA. Todas las funciones se pueden usar con el teclado. El mapa tiene una descripción, y la misma información está en la lista de debajo. Puede detener todo el movimiento. Si su dispositivo está configurado para reducir el movimiento, la animación no se inicia sola.
 
-Con el símbolo del borde inferior puede cambiar el tamaño del texto, el contraste y los espacios.
+El símbolo del borde inferior abre un menú. Allí puede cambiar el tamaño y el tipo de letra, los espacios, los colores y el contraste, detener el movimiento, mostrar una línea de lectura o escuchar la página. La lectura en voz alta solo usa voces instaladas en su dispositivo.
 
 ## Qué no es accesible todavía
 
@@ -179,18 +199,19 @@ Fecha: {{checked}}`,
 };
 
 export const faq = [
-  ['¿Qué es una Beiladung?', 'Beiladung es la palabra alemana para enviar muebles como carga parcial: una furgoneta que ya va en su dirección se lleva también sus cosas, y cada persona paga solo su parte del viaje. Es adecuada para muebles sueltos, habitaciones de estudiantes y viviendas pequeñas. A cambio, conviene tener cierta flexibilidad con la fecha.'],
-  ['¿Qué hace Bundlemove?', 'Bundlemove es una aplicación gratuita y de código abierto para pequeños transportes de muebles dentro de Alemania. Usted indica qué hay que llevar y adónde. La app busca otras cargas con la misma ruta y los mismos días, y reparte de forma justa el presupuesto del transportista.'],
-  ['¿Cuánto cuesta un transporte de muebles compartido en Alemania?', 'Como orientación, de 3 a 5 m³ de muebles cuestan aproximadamente de {town_low} a {town_high} € dentro de una ciudad y de {far_low} a {far_high} € entre Berlín y Múnich. El precio depende del volumen y la distancia. Son estimaciones basadas en los precios orientativos de Bundlemove, no ofertas. El precio definitivo lo fija el transportista.'],
-  ['¿Cuál es la forma más barata de transportar unos pocos muebles en Alemania?', 'Depende de la distancia. Para un trayecto corto, lo más barato suele ser alquilar una furgoneta y conducirla usted mismo, si tiene permiso de conducir y personas que ayuden a cargar. En rutas más largas, compartir furgoneta (Beiladung) suele salir más barato, porque paga solo el espacio que ocupa. Compare siempre dos o tres presupuestos.'],
-  ['¿Qué me conviene más, una Beiladung o un taxi de muebles (Möbeltaxi)?', 'Un Möbeltaxi viaja solo para usted, normalmente dentro de una ciudad y a la hora que elija. En una Beiladung comparte la furgoneta con otras personas. Esto compensa sobre todo en rutas más largas y cuando la fecha es flexible. Bundlemove está pensado para el segundo caso.'],
-  ['¿Ve Bundlemove mi nombre y mi dirección?', 'No. Su nombre, teléfono, correo electrónico y direcciones se guardan cifrados y solo en su ordenador. Bundlemove recibe un número aleatorio, las dos o tres primeras cifras de cada código postal, los pisos, las fechas y la lista de objetos. Usted mismo envía su dirección al transportista después de aceptar una oferta.'],
-  ['¿Qué pasa si no se encuentra furgoneta?', 'Si 14 días antes de la fecha no hay ninguna oferta, la app le avisa. Entonces puede cambiar las fechas, seguir buscando o reservar una furgoneta solo para usted. Si envía la solicitud con menos de 14 días de antelación, lo sabrá al día siguiente. Para ello la app tiene que estar abierta. Por eso también ofrece un recordatorio para el calendario.'],
-  ['¿Necesito una suscripción a Claude o ChatGPT?', 'No. La app funciona sin IA. Si tiene un plan de Claude o ChatGPT, también puede describir su transporte en Claude Code, Claude Desktop o Codex, y Bundlemove rellena el formulario a partir de ahí. No hace falta ninguna clave de API.'],
-  ['¿Puedo usarlo en la web de ChatGPT o de claude.ai?', 'Todavía no. Esas páginas no pueden acceder a una app instalada en su propio ordenador. Use Claude Code, Claude Desktop o Codex, o simplemente el panel de la app.'],
-  ['¿Quién responde si algo se rompe?', 'La empresa de transporte con la que firma el contrato. Bundlemove solo actúa como intermediario. En las mudanzas, la ley alemana limita la responsabilidad del transportista a 620 € por metro cúbico (§ 451e del Código de Comercio alemán, HGB). Pregunte por una cobertura adicional para objetos de valor y comunique los daños visibles a más tardar el día siguiente a la entrega.'],
-  ['¿Cuánto puedo enviar?', 'Bundlemove está pensado para cargas de hasta unos 15 m³, más o menos el contenido de una vivienda pequeña. Por encima de ese volumen suele convenir más una furgoneta solo para usted, y la app se lo indica.'],
-  ['¿Funciona fuera de Alemania?', 'No. La recogida y la entrega deben estar en Alemania. Los precios, los códigos postales y la información legal se refieren a Alemania.'],
+  ["¿Qué es una Beiladung?","Beiladung es la palabra alemana para enviar muebles como carga parcial: una furgoneta que ya va en su dirección se lleva también sus cosas, y cada persona paga solo su parte del viaje. Es adecuada para muebles sueltos, habitaciones de estudiantes y viviendas pequeñas. A cambio, conviene tener cierta flexibilidad con la fecha."],
+  ["¿Qué hace Bundlemove?","Bundlemove es una aplicación gratuita y de código abierto para pequeños transportes de muebles dentro de Alemania. Usted indica qué hay que llevar y adónde. La app busca otras cargas con la misma ruta y los mismos días, y reparte de forma justa el presupuesto del transportista."],
+  ["¿Cuánto cuesta un transporte de muebles compartido en Alemania?","Como orientación, de 3 a 5 m³ de muebles cuestan aproximadamente de {town_low} a {town_high} € dentro de una ciudad y de {far_low} a {far_high} € entre Berlín y Múnich. El precio depende del volumen y la distancia. Son estimaciones basadas en los precios orientativos de Bundlemove, no ofertas. El precio definitivo lo fija el transportista."],
+  ["¿Cuál es la forma más barata de transportar unos pocos muebles en Alemania?","Depende de la distancia. Para un trayecto corto, lo más barato suele ser alquilar una furgoneta y conducirla usted mismo, si tiene permiso de conducir y personas que ayuden a cargar. En rutas más largas, compartir furgoneta (Beiladung) suele salir más barato, porque paga solo el espacio que ocupa. Compare siempre dos o tres presupuestos."],
+  ["¿Qué me conviene más, una Beiladung o un taxi de muebles (Möbeltaxi)?","Un Möbeltaxi viaja solo para usted, normalmente dentro de una ciudad y a la hora que elija. En una Beiladung comparte la furgoneta con otras personas. Esto compensa sobre todo en rutas más largas y cuando la fecha es flexible. Bundlemove está pensado para el segundo caso."],
+  ["¿Ve Bundlemove mi nombre y mi dirección?","No. Su nombre, teléfono, correo electrónico y direcciones se guardan cifrados y solo en su ordenador. Bundlemove recibe un número aleatorio, las dos o tres primeras cifras de cada código postal, los pisos, las fechas y la lista de objetos. Usted mismo envía su dirección al transportista después de aceptar una oferta."],
+  ["¿Puedo usar la aplicación sin saber alemán?","Sí. La aplicación está disponible en alemán, inglés, árabe, español y francés. Las solicitudes a los transportistas se escriben en alemán. También el mensaje con el que al final envía su dirección, salvo que haya creado el transporte en inglés. Cuente con que el día del transporte quizá solo se hable alemán."],
+  ["¿Qué pasa si no se encuentra furgoneta?","Si 14 días antes de la fecha no hay ninguna oferta, la app le avisa. Entonces puede cambiar las fechas, seguir buscando o reservar una furgoneta solo para usted. Si envía la solicitud con menos de 14 días de antelación, lo sabrá al día siguiente. Para ello la app tiene que estar abierta. Por eso también ofrece un recordatorio para el calendario."],
+  ["¿Necesito una suscripción a Claude o ChatGPT?","No. La app funciona sin IA. Si tiene un plan de Claude o ChatGPT, también puede describir su transporte en Claude Code, Claude Desktop o Codex, y Bundlemove rellena el formulario a partir de ahí. No hace falta ninguna clave de API."],
+  ["¿Puedo usarlo en la web de ChatGPT o de claude.ai?","Todavía no. Esas páginas no pueden acceder a una app instalada en su propio ordenador. Use Claude Code, Claude Desktop o Codex, o simplemente el panel de la app."],
+  ["¿Quién responde si algo se rompe?","La empresa de transporte con la que firma el contrato. Bundlemove solo actúa como intermediario. En las mudanzas, la ley alemana limita la responsabilidad del transportista a 620 € por metro cúbico (§ 451e del Código de Comercio alemán, HGB). Pregunte por una cobertura adicional para objetos de valor y comunique los daños visibles a más tardar el día siguiente a la entrega."],
+  ["¿Cuánto puedo enviar?","Bundlemove está pensado para cargas de hasta unos 15 m³, más o menos el contenido de una vivienda pequeña. Por encima de ese volumen suele convenir más una furgoneta solo para usted, y la app se lo indica."],
+  ["¿Funciona fuera de Alemania?","No. La recogida y la entrega deben estar en Alemania. Los precios, los códigos postales y la información legal se refieren a Alemania."],
 ];
 
 export const guides = {

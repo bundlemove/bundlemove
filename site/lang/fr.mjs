@@ -7,162 +7,174 @@ export const CITIES = {
 };
 
 export const text = {
-  title: 'Partager un camion de déménagement en Allemagne | Bundlemove',
-  desc: 'Quelques meubles à transporter en Allemagne ? Partagez le fourgon avec d’autres sur le même trajet. Calculez le prix, l’appli est gratuite.',
-  skip: 'Aller au contenu', nav_how: 'Comment ça marche', nav_price: 'Calculer le prix', nav_guides: 'Guides',
-  h1: 'Quelques meubles à déménager en Allemagne ? Partagez le fourgon.',
-  lead: 'Bundlemove réunit dans un seul fourgon les petits déménagements qui suivent un trajet proche. Vous ne payez que votre part du trajet.',
-  cta: 'Calculer le prix', cta2: 'L’appli sur GitHub',
-  map_label: 'Carte', map_alt: 'Carte animée : plusieurs petits déménagements partagent un fourgon', pause: 'Arrêter l’animation', play: 'Lancer l’animation',
-  s_find: '{n} petits déménagements, un trajet proche', s_bundle: 'Un seul fourgon pour les {n}', s_drive: 'Dans le fourgon : {m} sur {cap}', s_saved: '{km} de route économisés', s_done: 'Tous les meubles sont arrivés',
-  board_h: 'Des déménagements qui vont ensemble',
-  board_ex: 'La carte et la liste montrent comment Bundlemove réunit de petits déménagements dans un fourgon. Les trajets sont simulés. De vraies demandes suivront dès le lancement du service.',
-  board_mix: 'Les demandes marquées « Réel » viennent de personnes qui ont accepté leur publication. Tous les autres trajets sont simulés.',
-  board_abroad: 'Trajets simulés pour ce pays : {c}. Pour le moment, Bundlemove n’organise que des transports à l’intérieur de l’Allemagne.',
-  th_route: 'Trajet', th_what: 'Quoi', th_m3: 'Volume', th_days: 'Possible sur', th_state: 'État',
-  days: '{n} jours', real: 'Réel', st_open: 'cherche à partager', st_bundled: 'partage un fourgon', st_confirmed: 'fourgon trouvé', st_moving: 'en route', st_done: 'arrivé', to: 'vers',
-  how_h: 'Comment fonctionne Bundlemove',
-  how: [['Décrivez votre transport', 'Indiquez ce qui doit aller où et quels jours vous conviennent. Vous voyez aussitôt la place nécessaire et le prix approximatif.', 'check'], ['Vérifiez ce qui est partagé', 'À gauche, ce qui reste sur votre ordinateur : nom, téléphone et adresse. À droite, ce que voient les transporteurs : région, étage, dates et liste des meubles.', 'privacy'], ['Acceptez votre part ou refusez', 'Un transporteur donne un prix pour tout le fourgon. Bundlemove le répartit selon le volume et la distance. Vous n’envoyez votre adresse que lorsque tout le monde a accepté.', 'offer']],
-  how_note: 'Si aucun fourgon n’est trouvé 14 jours avant la date prévue, l’appli vous prévient. Il vous reste alors du temps pour une autre solution.',
-  how_soon: 'Le service qui réunit les demandes n’est pas encore lancé. Vous pouvez déjà saisir votre transport et voir le prix indicatif, mais pas encore envoyer la demande.',
-  calc_h: 'Combien coûtera votre transport ?', calc_p: 'Choisissez le départ, l’arrivée et les meubles. Le calculateur affiche le volume et un prix indicatif. Rien ne quitte votre navigateur.',
-  c_from: 'De', c_to: 'À', c_boxes: 'Cartons de déménagement', c_vol: 'Volume', c_km: 'Distance', c_share: 'Votre part dans un fourgon partagé', c_own: 'Un fourgon pour vous seul, à partir d’environ', c_none: 'Choisissez au moins un meuble ou un carton.', c_large: 'Au-delà d’environ 15 m³, un fourgon pour vous seul est souvent préférable.', c_note: 'Estimation selon le volume et la distance, pas une offre. Les escaliers, le montage et la réservation du stationnement (Halteverbot) coûtent en plus.', c_all: 'Afficher tous les meubles', less: 'Moins', more: 'Plus',
-  calc_title: 'Calcul du volume et du prix d’un déménagement | Bundlemove', calc_desc: 'Calculez votre volume de déménagement en m³ et le coût du transport en Allemagne : choisissez meubles et trajet, voyez un prix indicatif. Sans inscription.', calc_h1: 'Calculateur de déménagement en Allemagne : volume et prix',
-  calc_more: `## Comment fonctionne le calculateur ?
-
-Chaque meuble a un volume fixe en mètres cubes. Les valeurs s’inspirent des listes d’inventaire des déménageurs allemands. S’y ajoute la distance entre les deux régions. Le prix indicatif de votre part résulte des deux.
-
-{{volumes}}
-
-## Combien de mètres cubes contient un appartement ?
-
-En règle générale, le portail allemand umziehen.de compte environ 20 m³ pour un logement de 60 m² et 30 m³ pour 75 m². Une chambre en colocation reste nettement en dessous. Le résultat est plus précis si vous saisissez vos meubles un par un.
-
-## Le prix est-il précis ?
-
-C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci dépend aussi de l’étage, de l’ascenseur, de la distance jusqu’au véhicule et de la date. Pour le coût d’un déménagement complet avec une entreprise, lisez [Combien coûte un déménagement en Allemagne ?](guide:umzugskosten)`,
-  cmp_h: 'Fourgon partagé, Möbeltaxi ou déménageurs ?',
-  cmp: `| | Fourgon partagé | Möbeltaxi (fourgon avec chauffeur) | Entreprise de déménagement |
-| --- | --- | --- | --- |
-| Convient pour | quelques meubles, long trajet | quelques meubles en ville | un logement entier |
-| Date | quelques jours de marge | à votre choix | jour fixe |
-| Vous payez | votre part | tout le trajet | tout le trajet et l’équipe |
-| Exemple de prix | à partir d’environ 150 € | publicité à partir de 29 € à Berlin | 820 à 1 560 € pour environ 30 m² |`,
-  cmp_src: 'Sources : formule de prix de Bundlemove, moebeltaxi-berlin.de, ImmoScout24. Vérifié le {{checked}}. La comparaison complète se trouve dans notre guide [Transport de meubles : les prix comparés](guide:moebeltransport).',
-  ai_h: 'Décrivez simplement votre transport : avec Claude Code, Cursor ou Codex', ai_p: 'Vous utilisez déjà un assistant IA ? Dites-lui ce qui doit aller où. Il remplit le formulaire et demande ce qui manque. Vous seul pouvez envoyer la demande et accepter une offre.',
-  ai_said: 'Un canapé et six cartons de Berlin à Munich, troisième étage sans ascenseur, mi-janvier.', ai_got: 'C’est noté : {v} m³, {km} km. En partageant le fourgon, cela coûte environ {lo} à {hi} €. À quel étage se trouve le nouvel appartement ?', ai_cap: 'Exemple de conversation. Les chiffres viennent de l’appli.',
-  ai_steps: [['Claude Code', 'Téléchargez le projet, ouvrez le dossier et commencez. La connexion est déjà configurée.', 'git clone {gh}.git\ncd {name}\nclaude'], ['Cursor', 'Ouvrez le même dossier dans Cursor et activez le serveur Bundlemove dans les réglages MCP.', 'git clone {gh}.git\ncursor {name}'], ['Codex', 'Cette commande affiche les lignes à ajouter aux réglages de Codex.', 'cd {name}\nnpm run connect'], ['Sans IA', 'L’appli fonctionne aussi seule dans votre navigateur. Il vous faut seulement Node.js 22.13 ou plus récent.', 'cd {name}\nnpm start']],
-  ai_warn: 'Ce que vous écrivez dans la conversation est transmis au fournisseur de l’assistant. N’y mettez ni votre nom ni votre adresse. Bundlemove n’en a pas besoin.',
-  guides_h: 'Guides pour déménager et transporter des meubles en Allemagne', guides_title: 'Guides du déménagement en Allemagne | Bundlemove', guides_desc: 'Prix d’un déménagement, checklist, stationnement, transport groupé, lave-linge : des guides vérifiés avec prix, délais et sources pour l’Allemagne.', guides_p: 'Prix, délais et règles, avec leurs sources. Tout a été vérifié le {{checked}}.',
-  faq_h: 'Questions fréquentes',
-  end_h: 'Calculez le prix de votre part', end_p: 'Le calculateur ne demande ni inscription ni adresse e-mail.',
-  toc: 'Sommaire', short: 'En bref', sources: 'Sources', src_p: 'Toutes les sources ont été vérifiées le {{checked}}. La plupart sont en allemand. Les prix et les frais peuvent changer.', updated: 'Vérifié le', by: 'Bundlemove', mins: '{n} min de lecture', more_h: 'À lire ensuite', home: 'Accueil', print: 'Imprimer la checklist', reset: 'Tout décocher', tick_p: 'Avec votre accord, ce navigateur garde vos cases cochées en mémoire.', got: '{a} sur {b} faits',
-  f_about: 'Bundlemove est un intermédiaire pour les petits transports de meubles en Allemagne. Ce n’est pas une entreprise de transport.', f_prod: 'Bundlemove', f_guides: 'Guides', f_legal: 'Mentions légales et contact', imprint: 'Mentions légales', privacy: 'Confidentialité', source: 'Code source', map_src: 'Données cartographiques : Natural Earth. Police : Barlow (OFL).',
-  e404_h: 'Cette page n’existe pas', e404_p: 'L’un de ces guides vous aidera peut-être.',
-  imprint_b: `## Informations selon l’article 5 de la loi allemande DDG
-
-{{company}}
-
-{{register}}
-
-## Contact
-
-E-mail : {{email}}
-
-C’est aussi le point de contact pour les autorités et les utilisateurs au sens des articles 11 et 12 du règlement européen sur les services numériques (DSA). Vous pouvez nous écrire en allemand et en anglais.
-
-## Litiges de consommation
-
-Nous ne sommes ni tenus ni disposés à participer à une procédure de règlement des litiges devant un organisme de médiation de la consommation (article 36 de la loi allemande VSBG).
-
-## Responsabilité pour les transports
-
-Bundlemove sert uniquement d’intermédiaire. Vous concluez le contrat de transport avec l’entreprise de transport.`,
-  privacy_b: `## Responsable du traitement
-
-{{company}}
-
-E-mail : {{email}}
-
-Notre entreprise a son siège en Tunisie. La Commission européenne n’a pas adopté de décision constatant que la Tunisie offre un niveau de protection des données équivalent. Pour ce site, nous respectons le Règlement général sur la protection des données (RGPD).
-
-## Ce qui se passe quand vous visitez ce site
-
-Ce site ne dépose aucun cookie publicitaire ou statistique et ne mesure pas les visites. Les polices, les cartes et les images viennent du même serveur. Aucun service de Google ou de réseaux sociaux n’est chargé.
-
-Notre hébergeur ({{host}}) traite votre adresse IP pour afficher la page. Des fichiers journaux peuvent être créés à cette occasion. La base juridique est l’article 6, paragraphe 1, point f), du RGPD.
-
-## Stockage dans votre navigateur
-
-Votre navigateur enregistre sur votre appareil votre réponse à la question « Pouvons-nous mémoriser vos réglages ? ». C’est nécessaire pour ne pas vous reposer la question à chaque page (article 25, paragraphe 2, de la loi allemande TDDDG).
-
-Si vous acceptez, et seulement dans ce cas, votre navigateur retient aussi le pays de la carte, les cases cochées de la checklist, les réglages d’affichage et le fait que vous avez fermé le message proposant une autre langue. La base juridique est votre consentement (article 25, paragraphe 1, de la TDDDG). Ces informations restent sur votre appareil et ne nous sont pas envoyées. Vous pouvez retirer votre consentement en bas de chaque page, sous « Paramètres des cookies ». Les informations sont alors supprimées.
-
-## Carte
-
-La carte montre le pays depuis lequel vous consultez la page. Pour le trouver, notre serveur compare votre adresse IP aux listes publiques des cinq registres d’adresses (RIPE NCC, ARIN, APNIC, LACNIC, AFRINIC). Le résultat indique seulement le pays, pas votre ville. Nous n’enregistrons pas l’adresse IP à cette fin et ne la transmettons à aucun service de localisation. La base juridique est l’article 6, paragraphe 1, point f), du RGPD. Notre intérêt est de vous montrer la bonne carte.
-
-Si aucun pays n’est trouvé, la carte se règle sur le fuseau horaire de votre ordinateur. Vous pouvez aussi choisir le pays vous-même.
-
-## Calculateur de déménagement
-
-Le calculateur fonctionne dans votre navigateur et ne transmet rien de ce que vous saisissez.
-
-## Quand vous nous écrivez
-
-Nous utilisons votre e-mail uniquement pour répondre à votre question. La base juridique est l’article 6, paragraphe 1, point b) ou f), du RGPD. Nous le supprimons une fois la question réglée, si aucune loi ne nous oblige à le conserver.
-
-## L’appli
-
-Ce que l’appli enregistre et envoie est décrit dans la [page sur la protection des données de l’appli]({{gh}}/blob/main/docs/privacy.md) (en anglais).
-
-## Vos droits
-
-Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition. Vous pouvez retirer un consentement à tout moment pour l’avenir. Vous pouvez aussi déposer une réclamation auprès d’une autorité de protection des données, par exemple celle de votre lieu de résidence.`,
-  lang_label: 'Langue', lang_offer: 'Cette page existe aussi en français.', lang_go: 'Lire en français', close: 'Fermer',
-  ck_h: 'Pouvons-nous mémoriser vos réglages ?',
-  ck_p: 'Ce site n’utilise aucun cookie publicitaire ou statistique. Avec votre accord, votre navigateur retient ce que vous réglez ici : le pays de la carte, les cases cochées de la checklist et l’affichage. Vous pouvez changer d’avis à tout moment.',
-  ck_yes: 'Autoriser', ck_no: 'Refuser', ck_open: 'Paramètres des cookies',
-  a_open: 'Accessibilité', a_h: 'Adapter l’affichage', a_size: 'Taille du texte', a_contrast: 'Contraste élevé', a_links: 'Souligner les liens', a_space: 'Plus d’espace dans le texte', a_motion: 'Arrêter les mouvements', a_reset: 'Réinitialiser',
-  access: 'Déclaration d’accessibilité',
-  i_rep: 'Représentée par', i_reg: 'Registre national des entreprises, Tunisie (RNE)', i_tax: 'Numéro fiscal', i_cap: 'Capital social', i_eu: 'Représentant dans l’Union européenne', tn: 'Tunisie',
-  access_b: `## Ce que propose ce site
-
-Bundlemove informe sur le transport partagé de meubles en Allemagne. Le site comprend une carte, un calculateur de déménagement et des guides.
-
-## Comment nous évitons les obstacles
-
-Nous suivons les règles WCAG 2.2, niveau AA. Toutes les fonctions sont utilisables au clavier. La carte a une description, et les mêmes informations figurent dans la liste en dessous. Vous pouvez arrêter les mouvements. Si votre appareil est réglé pour réduire les animations, celle de la carte ne démarre pas toute seule.
-
-Le symbole en bas de l’écran permet de changer la taille du texte, le contraste et les espacements.
-
-## Ce qui n’est pas encore accessible
-
-Les images de l’appli contiennent de petits textes. Ce qu’ils disent d’important figure aussi dans le texte à côté. Nous avons vérifié le site nous-mêmes. Il n’a pas encore été contrôlé par un organisme indépendant.
-
-## Signaler un obstacle
-
-Écrivez-nous si vous ne pouvez pas utiliser ou lire quelque chose : {{email}}
-
-Si votre signalement reste sans effet, vous pouvez vous adresser à l’autorité allemande de surveillance de l’accessibilité des produits et services (Marktüberwachungsstelle der Länder, MLBF) à Magdebourg.
-
-Mise à jour : {{checked}}`,
-  missing: 'Cette information manque encore et doit être ajoutée avant la publication.',
+  title: "Partager un camion de déménagement en Allemagne | Bundlemove",
+  desc: "Quelques meubles à transporter en Allemagne ? Partagez le fourgon avec d’autres sur le même trajet. Calculez le prix, l’appli est gratuite.",
+  skip: "Aller au contenu",
+  nav_how: "Comment ça marche",
+  nav_price: "Calculer le prix",
+  nav_guides: "Guides",
+  h1: "Quelques meubles à déménager en Allemagne ? Partagez le fourgon.",
+  lead: "Bundlemove réunit dans un seul fourgon les petits déménagements qui suivent un trajet proche. Vous ne payez que votre part du trajet.",
+  cta: "Calculer le prix",
+  cta2: "L’appli sur GitHub",
+  map_label: "Carte",
+  map_alt: "Carte animée : plusieurs petits déménagements partagent un fourgon",
+  pause: "Arrêter l’animation",
+  play: "Lancer l’animation",
+  s_find: "{n} petits déménagements, un trajet proche",
+  s_bundle: "Un seul fourgon pour les {n}",
+  s_drive: "Dans le fourgon : {m} sur {cap}",
+  s_saved: "{km} de route économisés",
+  s_done: "Tous les meubles sont arrivés",
+  board_h: "Des déménagements qui vont ensemble",
+  board_ex: "La carte et la liste montrent comment Bundlemove réunit de petits déménagements dans un fourgon. Les trajets sont simulés. De vraies demandes suivront dès le lancement du service.",
+  board_mix: "Les demandes marquées « Réel » viennent de personnes qui ont accepté leur publication. Tous les autres trajets sont simulés.",
+  board_abroad: "Trajets simulés pour ce pays : {c}. Pour le moment, Bundlemove n’organise que des transports à l’intérieur de l’Allemagne.",
+  th_route: "Trajet",
+  th_what: "Quoi",
+  th_m3: "Volume",
+  th_days: "Possible sur",
+  th_state: "État",
+  days: "{n} jours",
+  real: "Réel",
+  st_open: "cherche à partager",
+  st_bundled: "partage un fourgon",
+  st_confirmed: "fourgon trouvé",
+  st_moving: "en route",
+  st_done: "arrivé",
+  to: "vers",
+  how_h: "Comment fonctionne Bundlemove",
+  how: [["Décrivez votre transport","Indiquez ce qui doit aller où et quels jours vous conviennent. Vous voyez aussitôt la place nécessaire et le prix approximatif.","check"],["Vérifiez ce qui est partagé","À gauche, ce qui reste sur votre ordinateur : nom, téléphone et adresse. À droite, ce que voient les transporteurs : région, étage, dates et liste des meubles.","privacy"],["Acceptez votre part ou refusez","Un transporteur donne un prix pour tout le fourgon. Bundlemove le répartit selon le volume et la distance. Vous n’envoyez votre adresse que lorsque tout le monde a accepté.","offer"]],
+  how_note: "Si aucun fourgon n’est trouvé 14 jours avant la date prévue, l’appli vous prévient. Il vous reste alors du temps pour une autre solution.",
+  how_soon: "Le service qui réunit les demandes n’est pas encore lancé. Vous pouvez déjà saisir votre transport et voir le prix indicatif, mais pas encore envoyer la demande.",
+  calc_h: "Combien coûtera votre transport ?",
+  calc_p: "Choisissez le départ, l’arrivée et les meubles. Le calculateur affiche le volume et un prix indicatif. Rien ne quitte votre navigateur.",
+  c_from: "De",
+  c_to: "À",
+  c_boxes: "Cartons de déménagement",
+  c_vol: "Volume",
+  c_km: "Distance",
+  c_share: "Votre part dans un fourgon partagé",
+  c_own: "Un fourgon pour vous seul, à partir d’environ",
+  c_none: "Choisissez au moins un meuble ou un carton.",
+  c_large: "Au-delà d’environ 15 m³, un fourgon pour vous seul est souvent préférable.",
+  c_note: "Estimation selon le volume et la distance, pas une offre. Les escaliers, le montage et la réservation du stationnement (Halteverbot) coûtent en plus.",
+  c_all: "Afficher tous les meubles",
+  less: "Moins",
+  more: "Plus",
+  calc_title: "Calcul du volume et du prix d’un déménagement | Bundlemove",
+  calc_desc: "Calculez votre volume de déménagement en m³ et le coût du transport en Allemagne : choisissez meubles et trajet, voyez un prix indicatif. Sans inscription.",
+  calc_h1: "Calculateur de déménagement en Allemagne : volume et prix",
+  calc_more: "## Comment fonctionne le calculateur ?\n\nChaque meuble a un volume fixe en mètres cubes. Les valeurs s’inspirent des listes d’inventaire des déménageurs allemands. S’y ajoute la distance entre les deux régions. Le prix indicatif de votre part résulte des deux.\n\n{{volumes}}\n\n## Combien de mètres cubes contient un appartement ?\n\nEn règle générale, le portail allemand umziehen.de compte environ 20 m³ pour un logement de 60 m² et 30 m³ pour 75 m². Une chambre en colocation reste nettement en dessous. Le résultat est plus précis si vous saisissez vos meubles un par un.\n\n## Le prix est-il précis ?\n\nC’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci dépend aussi de l’étage, de l’ascenseur, de la distance jusqu’au véhicule et de la date. Pour le coût d’un déménagement complet avec une entreprise, lisez [Combien coûte un déménagement en Allemagne ?](guide:umzugskosten)",
+  cmp_h: "Fourgon partagé, Möbeltaxi ou déménageurs ?",
+  cmp: "| | Fourgon partagé | Möbeltaxi (fourgon avec chauffeur) | Entreprise de déménagement |\n| --- | --- | --- | --- |\n| Convient pour | quelques meubles, long trajet | quelques meubles en ville | un logement entier |\n| Date | quelques jours de marge | à votre choix | jour fixe |\n| Vous payez | votre part | tout le trajet | tout le trajet et l’équipe |\n| Exemple de prix | à partir d’environ 150 € | publicité à partir de 29 € à Berlin | 820 à 1 560 € pour environ 30 m² |",
+  cmp_src: "Sources : formule de prix de Bundlemove, moebeltaxi-berlin.de, ImmoScout24. Vérifié le {{checked}}. La comparaison complète se trouve dans notre guide [Transport de meubles : les prix comparés](guide:moebeltransport).",
+  ai_h: "Décrivez simplement votre transport : avec Claude Code, Cursor ou Codex",
+  ai_p: "Vous utilisez déjà un assistant IA ? Dites-lui ce qui doit aller où. Il remplit le formulaire et demande ce qui manque. Vous seul pouvez envoyer la demande et accepter une offre.",
+  ai_said: "Un canapé et six cartons de Berlin à Munich, troisième étage sans ascenseur, mi-janvier.",
+  ai_got: "C’est noté : {v} m³, {km} km. En partageant le fourgon, cela coûte environ {lo} à {hi} €. À quel étage se trouve le nouvel appartement ?",
+  ai_cap: "Exemple de conversation. Les chiffres viennent de l’appli.",
+  ai_steps: [["Claude Code","Téléchargez le projet, ouvrez le dossier et commencez. La connexion est déjà configurée.","git clone {gh}.git\ncd {name}\nclaude"],["Cursor","Ouvrez le même dossier dans Cursor et activez le serveur Bundlemove dans les réglages MCP.","git clone {gh}.git\ncursor {name}"],["Codex","Cette commande affiche les lignes à ajouter aux réglages de Codex.","git clone {gh}.git\ncd {name}\nnpm run connect"]],
+  ai_warn: "Ce que vous écrivez dans la conversation est transmis au fournisseur de l’assistant. N’y mettez ni votre nom ni votre adresse. Bundlemove n’en a pas besoin.",
+  guides_h: "Guides pour déménager et transporter des meubles en Allemagne",
+  guides_title: "Guides du déménagement en Allemagne | Bundlemove",
+  guides_desc: "Prix d’un déménagement, checklist, stationnement, transport groupé, lave-linge : des guides vérifiés avec prix, délais et sources pour l’Allemagne.",
+  guides_p: "Prix, délais et règles, avec leurs sources. Tout a été vérifié le {{checked}}.",
+  faq_h: "Questions fréquentes",
+  end_h: "Calculez le prix de votre part",
+  end_p: "Le calculateur ne demande ni inscription ni adresse e-mail.",
+  toc: "Sommaire",
+  short: "En bref",
+  sources: "Sources",
+  src_p: "Toutes les sources ont été vérifiées le {{checked}}. La plupart sont en allemand. Les prix et les frais peuvent changer.",
+  updated: "Vérifié le",
+  by: "Bundlemove",
+  mins: "{n} min de lecture",
+  more_h: "À lire ensuite",
+  home: "Accueil",
+  print: "Imprimer la checklist",
+  reset: "Tout décocher",
+  tick_p: "Avec votre accord, ce navigateur garde vos cases cochées en mémoire.",
+  got: "{a} sur {b} faits",
+  f_about: "Bundlemove est un intermédiaire pour les petits transports de meubles en Allemagne. Ce n’est pas une entreprise de transport.",
+  f_prod: "Bundlemove",
+  f_guides: "Guides",
+  f_legal: "Mentions légales et contact",
+  imprint: "Mentions légales",
+  privacy: "Confidentialité",
+  source: "Code source",
+  map_src: "Données cartographiques : Natural Earth. Police : Barlow (OFL).",
+  e404_h: "Cette page n’existe pas",
+  e404_p: "L’un de ces guides vous aidera peut-être.",
+  imprint_b: "## Informations selon l’article 5 de la loi allemande DDG\n\n{{company}}\n\n{{register}}\n\n## Contact\n\nE-mail : {{email}}\n\nC’est aussi le point de contact pour les autorités et les utilisateurs au sens des articles 11 et 12 du règlement européen sur les services numériques (DSA). Vous pouvez nous écrire en allemand et en anglais.\n\n## Litiges de consommation\n\nNous ne sommes ni tenus ni disposés à participer à une procédure de règlement des litiges devant un organisme de médiation de la consommation (article 36 de la loi allemande VSBG).\n\n## Responsabilité pour les transports\n\nBundlemove sert uniquement d’intermédiaire. Vous concluez le contrat de transport avec l’entreprise de transport.",
+  privacy_b: "## Responsable du traitement\n\n{{company}}\n\nE-mail : {{email}}\n\nNotre entreprise a son siège en Tunisie. La Commission européenne n’a pas adopté de décision constatant que la Tunisie offre un niveau de protection des données équivalent. Pour ce site, nous respectons le Règlement général sur la protection des données (RGPD).\n\n## Ce qui se passe quand vous visitez ce site\n\nCe site ne dépose aucun cookie publicitaire ou statistique et ne mesure pas les visites. Les polices, les cartes et les images viennent du même serveur. Aucun service de Google ou de réseaux sociaux n’est chargé.\n\nNotre hébergeur ({{host}}) traite votre adresse IP pour afficher la page. Des fichiers journaux peuvent être créés à cette occasion. La base juridique est l’article 6, paragraphe 1, point f), du RGPD.\n\n## Stockage dans votre navigateur\n\nVotre navigateur enregistre sur votre appareil votre réponse dans la fenêtre « Cookies et réglages », avec la date. C’est nécessaire pour ne pas vous reposer la question à chaque page (article 25, paragraphe 2, de la loi allemande TDDDG).\n\nSi vous acceptez, et seulement dans ce cas, votre navigateur retient aussi, pendant douze mois au plus, le pays de la carte, les cases cochées de la checklist, les réglages d’affichage et le fait que vous avez fermé le message proposant une autre langue. La base juridique est votre consentement (article 25, paragraphe 1, de la TDDDG). Ces informations restent sur votre appareil et ne nous sont pas envoyées. Vous pouvez retirer votre consentement en bas de chaque page, sous « Paramètres des cookies ». Les informations sont alors supprimées.\n\n## Carte\n\nLa carte montre le pays depuis lequel vous consultez la page. Pour le trouver, notre serveur compare votre adresse IP aux listes publiques des cinq registres d’adresses (RIPE NCC, ARIN, APNIC, LACNIC, AFRINIC). Le résultat indique seulement le pays, pas votre ville. Nous n’enregistrons pas l’adresse IP à cette fin et ne la transmettons à aucun service de localisation. La base juridique est l’article 6, paragraphe 1, point f), du RGPD. Notre intérêt est de vous montrer la bonne carte.\n\nSi aucun pays n’est trouvé, la carte se règle sur le fuseau horaire de votre ordinateur. Vous pouvez aussi choisir le pays vous-même.\n\n## Calculateur de déménagement\n\nLe calculateur fonctionne dans votre navigateur et ne transmet rien de ce que vous saisissez.\n\n## Quand vous nous écrivez\n\nNous utilisons votre e-mail uniquement pour répondre à votre question. La base juridique est l’article 6, paragraphe 1, point b) ou f), du RGPD. Nous le supprimons une fois la question réglée, si aucune loi ne nous oblige à le conserver.\n\n## L’appli\n\nCe que l’appli enregistre et envoie est décrit dans la [page sur la protection des données de l’appli]({{gh}}/blob/main/docs/privacy.md) (en anglais).\n\n## Vos droits\n\nVous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition. Vous pouvez retirer un consentement à tout moment pour l’avenir. Vous pouvez aussi déposer une réclamation auprès d’une autorité de protection des données, par exemple celle de votre lieu de résidence.",
+  lang_label: "Langue",
+  lang_offer: "Cette page existe aussi en français.",
+  lang_go: "Lire en français",
+  close: "Fermer",
+  ck_h: "Cookies et réglages",
+  ck_p: "Ce site n’utilise aucun cookie publicitaire ou statistique. Si vous l’autorisez, votre navigateur retient vos réglages, par exemple le pays de la carte ou la taille du texte. Vous pouvez changer d’avis à tout moment.",
+  ck_yes: "Tout accepter",
+  ck_no: "Tout refuser",
+  ck_more: "Personnaliser",
+  ck_save: "Enregistrer mon choix",
+  ck_set_h: "Votre choix sur les cookies et le stockage",
+  ck_set_p: "Vous décidez ici de ce que votre navigateur enregistre sur cet appareil. Rien n’est envoyé, ni à nous ni à d’autres. Nous vous reposerons la question au bout de douze mois.",
+  ck_always: "Toujours actif",
+  ck_unused: "Non utilisé",
+  ck_details: "Ce qui est enregistré",
+  ck_cats: [["Nécessaires","Enregistre uniquement votre décision dans cette fenêtre.","bundlemove-consent : votre choix et la date, douze mois"],["Fonctions","Retient le pays de la carte, les cases cochées de la liste et si vous avez fermé le message sur une autre langue.","bundlemove-settings : country, ticks, offer, douze mois au plus"],["Affichage","Retient vos choix dans le menu d’accessibilité pour les appliquer à chaque page.","bundlemove-settings : look, douze mois au plus"],["Statistiques","Nous ne comptons pas les visites et n’analysons pas votre comportement."],["Publicité","Ce site n’affiche aucune publicité et ne transmet aucune donnée à des réseaux publicitaires."]],
+  a_prof: "Profils prêts à l’emploi",
+  a_profs: ["Vision réduite","Dyslexie","Concentration","Épilepsie","Navigation au clavier"],
+  a_text: "Texte et lecture",
+  a_color: "Couleur et contraste",
+  a_help: "Repères et mouvement",
+  a_smaller: "Réduire le texte",
+  a_bigger: "Agrandir le texte",
+  a_tiles: ["Titres en évidence","Liens en évidence","Police pour dyslexie","Espacement des lettres","Interligne","Texte en gras","Centrer le texte","Sombre","Clair","Contraste élevé","Couleurs vives","Couleurs pâles","Niveaux de gris","Ligne de lecture","Fenêtre de lecture","Grand curseur","Arrêter le mouvement","Masquer les images","Focus en évidence","Lire à voix haute"],
+  hero_status: "Le service n’est pas encore lancé. Vous pouvez déjà calculer un prix et essayer l’appli, mais pas encore envoyer de demande.",
+  days_m: "possible sur {n} jours",
+  c_next: "**Et maintenant ?** Tant que notre service n’est pas lancé, demandez une Beiladung (transport groupé) à deux ou trois entreprises de déménagement. Indiquez le volume, les codes postaux, les étages et plusieurs jours possibles. [Que mettre dans la demande](guide:beiladung)",
+  try_h: "Essayer l’appli",
+  try_p: "Il vous faut un ordinateur avec Git et Node.js 22.13 ou plus récent. L’appli ne fonctionne pas sur un téléphone. La démo s’ouvre dans votre navigateur, et ce que vous y saisissez reste sur votre ordinateur. Pour votre propre transport, lancez ensuite `npm start`.",
+  not_h: "Ce qui ne marche pas encore",
+  not_b: "- Envoyer une demande. Il n’y a pas encore de service public.\n- Utiliser l’appli sur un téléphone.\n- Vous prévenir quand l’appli est fermée.\n- Calculer des distances exactes. Elles sont estimées à partir des zones de code postal.",
+  ready_h: "Ce qu’il faut régler avant le transport",
+  ready_b: "- **Portage :** Demandez si le portage, le démontage et le remontage sont compris dans le prix.\n- **Emballage :** Emballez avec soin. En règle générale, l’entreprise ne répond pas des dommages dus à votre propre emballage insuffisant.\n- **À garder avec vous :** Argent, bijoux, documents et plantes. Là aussi, la responsabilité est limitée.\n- **Responsabilité :** Pour un déménagement, 620 € au plus par mètre cube. Pour des meubles de valeur, demandez une meilleure protection.\n\nBase légale : [§ 451d](https://www.gesetze-im-internet.de/hgb/__451d.html) et [§ 451e](https://www.gesetze-im-internet.de/hgb/__451e.html) du Code de commerce allemand, en allemand.",
+  pro_h: "Pour les entreprises de déménagement",
+  pro_b: "Bundlemove doit réunir en une seule demande de petits chargements sur un trajet proche. Vous voyez les régions, les étages, les dates, la liste des meubles et le volume, et vous donnez un prix pour l’ensemble. Le contrat se conclut directement avec les clients. Ils vous envoient eux-mêmes leur nom et leur adresse après avoir accepté.\n\nLe service n’est pas encore lancé. Posez vos questions à {{email}}.",
+  who_h: "Qui est derrière Bundlemove",
+  who_b: "Bundlemove est exploité par {{firm}} à Monastir, en Tunisie. Le code source est ouvert. Le [fichier src/move.mjs]({{gh}}/blob/main/src/move.mjs) montre quelles informations quittent votre ordinateur. Il n’y a pas encore eu d’examen indépendant.\n\nPosez vos questions à {{email}}. Les informations complètes sur l’entreprise figurent dans les [mentions légales](page:imprint).",
+  ck_open: "Paramètres des cookies",
+  a_open: "Accessibilité",
+  a_h: "Menu d’accessibilité",
+  a_size: "Taille du texte",
+  a_reset: "Réinitialiser",
+  access: "Déclaration d’accessibilité",
+  i_rep: "Représentée par",
+  i_reg: "Registre national des entreprises, Tunisie (RNE)",
+  i_tax: "Numéro fiscal",
+  i_cap: "Capital social",
+  i_eu: "Représentant dans l’Union européenne",
+  tn: "Tunisie",
+  access_b: "## Ce que propose ce site\n\nBundlemove informe sur le transport partagé de meubles en Allemagne. Le site comprend une carte, un calculateur de déménagement et des guides.\n\n## Comment nous évitons les obstacles\n\nNous suivons les règles WCAG 2.2, niveau AA. Toutes les fonctions sont utilisables au clavier. La carte a une description, et les mêmes informations figurent dans la liste en dessous. Vous pouvez arrêter les mouvements. Si votre appareil est réglé pour réduire les animations, celle de la carte ne démarre pas toute seule.\n\nLe symbole en bas de l’écran ouvre un menu. Vous pouvez y changer la taille et la police du texte, les espacements, les couleurs et le contraste, arrêter le mouvement, afficher une ligne de lecture ou écouter la page. La lecture à voix haute utilise uniquement les voix installées sur votre appareil.\n\n## Ce qui n’est pas encore accessible\n\nLes images de l’appli contiennent de petits textes. Ce qu’ils disent d’important figure aussi dans le texte à côté. Nous avons vérifié le site nous-mêmes. Il n’a pas encore été contrôlé par un organisme indépendant.\n\n## Signaler un obstacle\n\nÉcrivez-nous si vous ne pouvez pas utiliser ou lire quelque chose : {{email}}\n\nSi votre signalement reste sans effet, vous pouvez vous adresser à l’autorité allemande de surveillance de l’accessibilité des produits et services (Marktüberwachungsstelle der Länder, MLBF) à Magdebourg.\n\nMise à jour : {{checked}}",
+  missing: "Cette information manque encore et doit être ajoutée avant la publication.",
 };
 
 export const faq = [
-  ['Qu’est-ce que la Beiladung ?', 'La Beiladung est le mot allemand pour le transport groupé : un fourgon qui va déjà dans votre direction emporte vos meubles, et chacun ne paie que sa part du trajet. Cela convient aux meubles isolés, aux chambres d’étudiant et aux petits logements. En échange, il faut un peu de souplesse sur la date.'],
-  ['Que fait Bundlemove ?', 'Bundlemove est une appli gratuite et open source pour les petits transports de meubles en Allemagne. Vous indiquez ce qui doit aller où. L’appli trouve d’autres chargements sur le même trajet et aux mêmes jours, puis répartit équitablement le devis du transporteur.'],
-  ['Combien coûte un transport de meubles partagé en Allemagne ?', 'À titre indicatif, 3 à 5 m³ de meubles coûtent environ {town_low} à {town_high} € dans une même ville et environ {far_low} à {far_high} € entre Berlin et Munich. Le volume et la distance déterminent le prix. Ce sont des estimations d’après les prix indicatifs de Bundlemove, pas des offres. Le transporteur fixe le prix définitif.'],
-  ['Comment transporter quelques meubles au meilleur prix en Allemagne ?', 'Cela dépend de la distance. Pour un trajet court, louer un fourgon et conduire vous-même est souvent le moins cher, si vous avez le permis et de l’aide pour porter. Sur les longs trajets, partager un fourgon (Beiladung) revient souvent moins cher, car vous ne payez que la place utilisée. Comparez toujours deux ou trois devis.'],
-  ['Faut-il choisir la Beiladung ou un Möbeltaxi ?', 'Un Möbeltaxi est un fourgon avec chauffeur qui roule pour vous seul, le plus souvent dans une même ville et à l’heure de votre choix. Avec la Beiladung, vous partagez le fourgon avec d’autres. C’est surtout intéressant sur les longs trajets et si votre date est souple. Bundlemove est fait pour ce second cas.'],
-  ['Bundlemove voit-il mon nom et mon adresse ?', 'Non. Votre nom, votre numéro de téléphone, votre e-mail et vos adresses sont chiffrés et enregistrés uniquement sur votre ordinateur. Bundlemove reçoit un numéro aléatoire, les deux ou trois premiers chiffres de chaque code postal, les étages, les dates et la liste des objets. Vous envoyez vous-même votre adresse au transporteur après avoir accepté une offre.'],
-  ['Que se passe-t-il si aucun fourgon n’est trouvé ?', 'S’il n’y a pas d’offre 14 jours avant votre transport, votre appli vous prévient. Vous pouvez alors changer les dates, continuer à chercher ou réserver un fourgon pour vous seul. Si vous envoyez la demande moins de 14 jours avant, vous le saurez dès le lendemain. L’appli doit être ouverte pour cela. C’est pourquoi elle propose aussi un rappel dans votre agenda.'],
-  ['Faut-il un abonnement à Claude ou ChatGPT ?', 'Non. L’appli fonctionne sans IA. Si vous avez un abonnement Claude ou ChatGPT, vous pouvez aussi décrire votre transport dans Claude Code, Claude Desktop ou Codex, et Bundlemove remplit le formulaire à partir de là. Aucune clé API n’est nécessaire.'],
-  ['Puis-je l’utiliser sur le site de ChatGPT ou claude.ai ?', 'Pas encore. Ces sites ne peuvent pas accéder à une appli sur votre propre ordinateur. Utilisez Claude Code, Claude Desktop ou Codex, ou simplement le tableau de bord.'],
-  ['Qui est responsable en cas de casse ?', 'L’entreprise de transport avec laquelle vous concluez le contrat. Bundlemove sert uniquement d’intermédiaire. Pour un déménagement, la loi allemande limite la responsabilité du transporteur à 620 € par mètre cube (article 451e du Code de commerce, HGB). Pour les objets de valeur, demandez une protection supplémentaire. Signalez les dommages visibles au plus tard le lendemain de la livraison.'],
-  ['Quelle quantité puis-je faire transporter ?', 'Bundlemove est prévu pour des chargements allant jusqu’à environ 15 m³, soit à peu près le contenu d’un petit appartement. Au-delà, un fourgon pour vous seul est souvent préférable, et l’appli vous le signale.'],
-  ['Est-ce que cela fonctionne hors d’Allemagne ?', 'Non. L’enlèvement et la livraison doivent tous deux se trouver en Allemagne. Les prix, les codes postaux et les informations juridiques sont valables pour l’Allemagne.'],
+  ["Qu’est-ce que la Beiladung ?","La Beiladung est le mot allemand pour le transport groupé : un fourgon qui va déjà dans votre direction emporte vos meubles, et chacun ne paie que sa part du trajet. Cela convient aux meubles isolés, aux chambres d’étudiant et aux petits logements. En échange, il faut un peu de souplesse sur la date."],
+  ["Que fait Bundlemove ?","Bundlemove est une appli gratuite et open source pour les petits transports de meubles en Allemagne. Vous indiquez ce qui doit aller où. L’appli trouve d’autres chargements sur le même trajet et aux mêmes jours, puis répartit équitablement le devis du transporteur."],
+  ["Combien coûte un transport de meubles partagé en Allemagne ?","À titre indicatif, 3 à 5 m³ de meubles coûtent environ {town_low} à {town_high} € dans une même ville et environ {far_low} à {far_high} € entre Berlin et Munich. Le volume et la distance déterminent le prix. Ce sont des estimations d’après les prix indicatifs de Bundlemove, pas des offres. Le transporteur fixe le prix définitif."],
+  ["Comment transporter quelques meubles au meilleur prix en Allemagne ?","Cela dépend de la distance. Pour un trajet court, louer un fourgon et conduire vous-même est souvent le moins cher, si vous avez le permis et de l’aide pour porter. Sur les longs trajets, partager un fourgon (Beiladung) revient souvent moins cher, car vous ne payez que la place utilisée. Comparez toujours deux ou trois devis."],
+  ["Faut-il choisir la Beiladung ou un Möbeltaxi ?","Un Möbeltaxi est un fourgon avec chauffeur qui roule pour vous seul, le plus souvent dans une même ville et à l’heure de votre choix. Avec la Beiladung, vous partagez le fourgon avec d’autres. C’est surtout intéressant sur les longs trajets et si votre date est souple. Bundlemove est fait pour ce second cas."],
+  ["Bundlemove voit-il mon nom et mon adresse ?","Non. Votre nom, votre numéro de téléphone, votre e-mail et vos adresses sont chiffrés et enregistrés uniquement sur votre ordinateur. Bundlemove reçoit un numéro aléatoire, les deux ou trois premiers chiffres de chaque code postal, les étages, les dates et la liste des objets. Vous envoyez vous-même votre adresse au transporteur après avoir accepté une offre."],
+  ["Puis-je utiliser l’appli sans parler allemand ?","Oui. L’appli existe en allemand, anglais, arabe, espagnol et français. Les demandes aux transporteurs sont rédigées en allemand. Le message qui leur donne votre adresse à la fin l’est aussi, sauf si vous avez créé le transport en anglais. Le jour du transport, l’équipe ne parlera peut-être qu’allemand."],
+  ["Que se passe-t-il si aucun fourgon n’est trouvé ?","S’il n’y a pas d’offre 14 jours avant votre transport, votre appli vous prévient. Vous pouvez alors changer les dates, continuer à chercher ou réserver un fourgon pour vous seul. Si vous envoyez la demande moins de 14 jours avant, vous le saurez dès le lendemain. L’appli doit être ouverte pour cela. C’est pourquoi elle propose aussi un rappel dans votre agenda."],
+  ["Faut-il un abonnement à Claude ou ChatGPT ?","Non. L’appli fonctionne sans IA. Si vous avez un abonnement Claude ou ChatGPT, vous pouvez aussi décrire votre transport dans Claude Code, Claude Desktop ou Codex, et Bundlemove remplit le formulaire à partir de là. Aucune clé API n’est nécessaire."],
+  ["Puis-je l’utiliser sur le site de ChatGPT ou claude.ai ?","Pas encore. Ces sites ne peuvent pas accéder à une appli sur votre propre ordinateur. Utilisez Claude Code, Claude Desktop ou Codex, ou simplement le tableau de bord."],
+  ["Qui est responsable en cas de casse ?","L’entreprise de transport avec laquelle vous concluez le contrat. Bundlemove sert uniquement d’intermédiaire. Pour un déménagement, la loi allemande limite la responsabilité du transporteur à 620 € par mètre cube (article 451e du Code de commerce, HGB). Pour les objets de valeur, demandez une protection supplémentaire. Signalez les dommages visibles au plus tard le lendemain de la livraison."],
+  ["Quelle quantité puis-je faire transporter ?","Bundlemove est prévu pour des chargements allant jusqu’à environ 15 m³, soit à peu près le contenu d’un petit appartement. Au-delà, un fourgon pour vous seul est souvent préférable, et l’appli vous le signale."],
+  ["Est-ce que cela fonctionne hors d’Allemagne ?","Non. L’enlèvement et la livraison doivent tous deux se trouver en Allemagne. Les prix, les codes postaux et les informations juridiques sont valables pour l’Allemagne."],
 ];
 
 export const guides = {

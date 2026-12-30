@@ -1,0 +1,60 @@
+<div align="center">
+
+<img src="../web/logo.svg" width="96" alt="">
+
+# Bundlemove : partager un fourgon pour un petit déménagement en Allemagne
+
+**Seulement quelques meubles ? Partagez le fourgon et les frais.**
+
+[English](../README.md) · [Deutsch](../README.de.md) · [العربية](README.ar.md) · [Español](README.es.md)
+
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/check-fr-dark.png">
+  <img src="images/check-fr-light.png" alt="Le formulaire avec l’enlèvement, la livraison, les dates et les meubles">
+</picture>
+
+Bundlemove est une application gratuite et open source pour transporter quelques meubles à l’intérieur de l’Allemagne. En allemand, cela s’appelle une **Beiladung** : vos affaires voyagent dans un fourgon qui va déjà dans votre direction, et vous ne payez que votre part. L’application fonctionne sur votre propre ordinateur, en français, allemand, anglais, arabe et espagnol. Elle n’a pas besoin d’intelligence artificielle, mais vous pouvez aussi l’utiliser depuis Claude, Cursor ou Codex.
+
+> [!NOTE]
+> Il n’existe pas encore de service public Bundlemove. Vous pouvez déjà essayer la démo, saisir votre transport et voir un prix indicatif. Pour envoyer des demandes aux transporteurs, il faut que quelqu’un mette un service en place.
+
+## Comment ça marche
+
+1. **Remplissez le formulaire.** Indiquez l’enlèvement, la livraison, les jours et les meubles. Vous voyez la place nécessaire et un prix indicatif.
+2. **Vérifiez ce qui est partagé.** Votre nom, votre téléphone et votre adresse restent chiffrés sur votre ordinateur. Les transporteurs voient un numéro aléatoire, la zone approximative, les étages, les dates et la liste des affaires.
+3. **Acceptez votre part ou refusez.** Le transporteur donne un prix pour tout le fourgon, et chaque chargement paie sa part. Vous n’envoyez votre adresse que lorsque tout le monde a accepté.
+
+S’il n’y a aucune offre 14 jours avant la date prévue, l’application vous prévient. Pour cela, elle doit être ouverte.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/privacy-fr-dark.png">
+  <img src="images/privacy-fr-light.png" alt="Deux colonnes : ce qui reste sur cet ordinateur et ce que reçoivent Bundlemove et les transporteurs">
+</picture>
+
+## L’essayer
+
+Il vous faut [Node.js](https://nodejs.org) 22.13 ou une version plus récente. Les commandes sont les mêmes sous Windows, macOS et Linux.
+
+```bash
+git clone https://github.com/bundlemove/bundlemove.git
+cd bundlemove
+npm run demo
+```
+
+La démo s’ouvre dans le navigateur, et rien de ce que vous y saisissez ne quitte votre ordinateur. Vous pouvez changer de langue en haut de la page. Pour votre propre transport, lancez `npm start`.
+
+## Bon à savoir
+
+- L’enlèvement et la livraison doivent se trouver en Allemagne.
+- Les prix sont des estimations selon le volume et la distance, pas des offres.
+- L’application est prévue pour des chargements jusqu’à environ 15 m³.
+- Bundlemove met en relation des particuliers et des transporteurs. Ce n’est pas une entreprise de déménagement : vous passez le contrat avec le transporteur.
+- Les messages aux transporteurs sont rédigés en allemand ou en anglais.
+
+## En savoir plus
+
+En anglais : [README complet](../README.md), [confidentialité](privacy.md), [aide](troubleshooting.md) et [comment contribuer](../CONTRIBUTING.md). Une phrase en français sonne faux ? [Dites-le-nous](https://github.com/bundlemove/bundlemove/issues/new?template=data.yml).
+
+Licence : [AGPL-3.0](../LICENSE).

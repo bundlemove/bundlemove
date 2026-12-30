@@ -10,7 +10,9 @@ Tragen Sie ein, was wohin soll. Bundlemove findet andere mit derselben Strecke u
 
 [![Tests](https://github.com/bundlemove/bundlemove/actions/workflows/test.yml/badge.svg)](https://github.com/bundlemove/bundlemove/actions/workflows/test.yml) [![Lizenz: AGPL-3.0](https://img.shields.io/badge/Lizenz-AGPL--3.0-401966)](LICENSE) ![Node.js 22.13 oder neuer](https://img.shields.io/badge/Node.js-22.13%2B-401966)
 
-[English](README.md) · [Demo starten](#ausprobieren) · [Fragen](#häufige-fragen) · [Datenschutz](docs/datenschutz.md)
+[English](README.md) · [العربية](docs/README.ar.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md)
+
+[Demo starten](#ausprobieren) · [Mit einem Agenten nutzen](#in-claude-cursor-oder-codex-nutzen) · [Grenzen](#was-noch-nicht-geht) · [Fragen](#häufige-fragen) · [Datenschutz](docs/datenschutz.md) · [Hilfe](docs/hilfe.md)
 
 </div>
 
@@ -19,7 +21,10 @@ Tragen Sie ein, was wohin soll. Bundlemove findet andere mit derselben Strecke u
   <img src="docs/images/today-de-light.png" alt="Die Startseite: die eigenen Transporte mit Platzbedarf, Preisschätzung und Knöpfen zum Bearbeiten und Löschen">
 </picture>
 
-Bundlemove ist eine kostenlose Open-Source-App für **Beiladungen** in Deutschland, also für geteilte Möbeltransporte: Ihre Möbel fahren in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist. Die App läuft auf Ihrem eigenen Computer, auf Deutsch, Englisch, Arabisch, Spanisch und Französisch. Sie funktioniert ohne KI, aber auch in Claude oder Codex mit dem Claude- oder ChatGPT-Tarif, den Sie schon haben.
+Bundlemove ist eine kostenlose Open-Source-App für **Beiladungen** in Deutschland, also für geteilte Möbeltransporte: Ihre Möbel fahren in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist. Die App läuft auf Ihrem eigenen Computer, auf Deutsch, Englisch, Arabisch, Spanisch und Französisch. Sie funktioniert ohne KI, aber auch in Claude, Cursor oder Codex.
+
+> [!NOTE]
+> Einen öffentlichen Bundlemove-Dienst gibt es noch nicht. Sie können die Demo ausprobieren, Ihren Transport eintragen und den Preis schätzen lassen. Anfragen an Transporteure können Sie erst abschicken, wenn jemand einen Dienst betreibt. [Betreiben](docs/hub.md) kann ihn jeder (Anleitung auf Englisch).
 
 ## So funktioniert es
 
@@ -63,7 +68,7 @@ Bundlemove kann Ihnen nicht schreiben, weil es nicht weiß, wer Sie sind. Die Ap
 
 ## Ausprobieren
 
-Sie brauchen [Node.js](https://nodejs.org) ab Version 22.13, sonst nichts.
+Sie brauchen [Node.js](https://nodejs.org) ab Version 22.13. Die Befehle sind unter Windows, macOS und Linux gleich.
 
 ```bash
 git clone https://github.com/bundlemove/bundlemove.git
@@ -71,14 +76,20 @@ cd bundlemove
 npm run demo
 ```
 
-Die Demo öffnet sich im Browser, und nichts, was Sie dort eintragen, verlässt Ihren Computer. Für Ihren eigenen Transport starten Sie `npm start`.
+Die Demo öffnet sich im Browser, und nichts, was Sie dort eintragen, verlässt Ihren Computer. Für Ihren eigenen Transport starten Sie `npm start`. Mit Strg+C beenden Sie die App.
 
-> [!NOTE]
-> Einen öffentlichen Bundlemove-Dienst gibt es noch nicht. Bis dahin können Sie Ihren Transport eintragen und den Preis schätzen lassen, aber nicht abschicken. Einen Dienst [betreiben](docs/hub.md) kann jeder (Anleitung auf Englisch).
+Kein Git? Wählen Sie auf der GitHub-Seite **Code** und dann **Download ZIP**, entpacken Sie die Datei und starten Sie `npm run demo` in diesem Ordner. Weitere Pakete sind nicht nötig. Wenn etwas nicht startet, hilft die Seite [Hilfe](docs/hilfe.md).
 
-## In Claude oder ChatGPT nutzen
+## In Claude, Cursor oder Codex nutzen
 
-Öffnen Sie diesen Ordner in Claude Code und sagen Sie, was Sie transportieren möchten. Für Claude Desktop oder Codex mit ChatGPT-Tarif zeigt `npm run connect` die wenigen Zeilen, die Sie eintragen.
+| Agent | Einrichtung |
+| --- | --- |
+| Claude Code | Ordner öffnen und den Server `bundlemove` auf Nachfrage erlauben |
+| Cursor | Ordner öffnen und den Server `bundlemove` einschalten, falls Cursor danach fragt |
+| Claude Desktop | `npm run connect` zeigt die Zeilen für die Konfigurationsdatei |
+| Codex mit ChatGPT-Tarif | `npm run connect` zeigt die Zeilen für `~/.codex/config.toml` |
+
+Sagen Sie dann zum Beispiel: „Ich möchte Mitte Januar ein Sofa und sechs Kartons von Berlin nach München bringen.“ `npm run connect` ändert selbst nichts. Der Befehl zeigt auch, wie Sie Bundlemove in jedem Ordner nutzen.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/agent-de-dark.png">
@@ -87,7 +98,7 @@ Die Demo öffnet sich im Browser, und nichts, was Sie dort eintragen, verlässt 
 
 *Illustration. Die Zahlen stammen aus der App, die Formulierung wählt Claude.*
 
-Ihr Agent kann einen Transport anlegen, ergänzen und den Preis schätzen. Abschicken und Angebote annehmen kann er nicht. Das machen Sie im Dashboard. Was Sie im Chat sagen, geht an Anthropic oder OpenAI. Lassen Sie Name und Adresse dort weg, Bundlemove braucht sie nicht.
+Ihr Agent kann einen Transport anlegen, ergänzen und den Preis schätzen. Abschicken und Angebote annehmen kann er nicht. Das machen Sie im Dashboard. Was Sie im Chat sagen, geht an den Anbieter Ihres Agenten, zum Beispiel Anthropic oder OpenAI. Lassen Sie Name und Adresse dort weg, Bundlemove braucht sie nicht.
 
 ## Was es kostet
 
@@ -106,6 +117,36 @@ Die App ist kostenlos. Für den Transport gelten diese Richtwerte für Ihren Ant
 <!-- /prices -->
 
 Geschätzt nach Volumen und Strecke, kein Angebot.
+
+## Wann es passt
+
+| Ihre Situation | Oft die bessere Wahl |
+| --- | --- |
+| Einige Möbel oder eine kleine Wohnung, längere Strecke, etwas Spielraum beim Termin | Beiladung, dafür ist Bundlemove gedacht |
+| Kurzer Weg, Führerschein und Hilfe beim Tragen | Mietwagen |
+| Innerhalb einer Stadt, fester Termin | Möbeltaxi |
+| Mehr als etwa 15 m³ oder ein Tag, der sich nicht verschieben lässt | Eigener Transporter eines Umzugsunternehmens |
+
+## So prüfen Sie das Datenschutzversprechen
+
+- **Was gesendet wird, steht in einer kurzen Funktion.** `toBrief` in [src/move.mjs](src/move.mjs) legt fest, was Ihren Computer verlässt. Die App zeigt Ihnen dieselbe Liste vor dem Abschicken.
+- **Tests wachen darüber.** [tests/privacy.test.mjs](tests/privacy.test.mjs) schlägt fehl, sobald der Teil, der mit dem Dienst oder Ihrem Agenten spricht, persönliche Angaben liest.
+- **Keine fremden Pakete.** Die App nutzt nur, was Node.js mitbringt.
+- **Kein Tracking.** Die App kontaktiert nur den Dienst, den Sie wählen. Wenn Sie selbst einen Dienst betreiben, fragt die Suche nach Transporteuren auch OpenStreetMap.
+- **Ihr Agent kann nicht für Sie handeln.** Er hat kein Werkzeug zum Abschicken, Annehmen oder Freigeben.
+
+Von außen geprüft wurde das Projekt noch nicht. Auch die Grenzen stehen unter [Datenschutz](docs/datenschutz.md).
+
+## Was noch nicht geht
+
+- **Anfragen an einen öffentlichen Dienst schicken.** Es gibt noch keinen. Das ist die wichtigste Lücke.
+- **Transporteure von selbst finden.** Wer einen Dienst betreibt, fragt Transporteure per E-Mail und trägt ihre Angebote ein.
+- **Freien Text in jeder Sprache verstehen.** Das Formular gibt es in fünf Sprachen. Einem Agenten den Transport frei zu beschreiben, klappt am besten auf Deutsch und Englisch.
+- **Auf dem Handy oder auf den Websites von ChatGPT und claude.ai laufen.** Nötig ist ein Computer mit Node.js.
+- **Sie informieren, wenn die App geschlossen ist.** Sie kann Ihnen keine E-Mail schreiben.
+- **Genaue Entfernungen kennen.** Sie werden aus den Postleitzahlgebieten geschätzt.
+
+Ideen und Korrekturen sind als [Issue](https://github.com/bundlemove/bundlemove/issues) willkommen. Änderungen stehen im [Changelog](CHANGELOG.md) (auf Englisch).
 
 ## Häufige Fragen
 
@@ -134,6 +175,10 @@ Ein Möbeltaxi fährt nur für Sie, meist innerhalb einer Stadt und zum Wunschte
 
 Nein. Name, Telefonnummer, E-Mail und Adressen liegen verschlüsselt und nur auf Ihrem Computer. Bundlemove erhält eine Zufallsnummer, die ersten zwei oder drei Ziffern der Postleitzahlen, Stockwerke, Termine und die Möbelliste. Ihre Adresse schicken Sie dem Transporteur selbst, nachdem Sie ein Angebot angenommen haben.
 
+### Kann ich die App ohne Deutschkenntnisse nutzen?
+
+Ja. Die App gibt es auf Deutsch, Englisch, Arabisch, Spanisch und Französisch. Anfragen an Transporteure werden auf Deutsch geschrieben, ebenso die Nachricht, mit der Sie am Ende Ihre Adresse schicken. Nur wenn Sie den Transport auf Englisch angelegt haben, ist diese Nachricht englisch. Rechnen Sie damit, dass am Umzugstag nur Deutsch gesprochen wird.
+
 ### Was passiert, wenn kein Transporter gefunden wird?
 
 Gibt es 14 Tage vor dem Termin noch kein Angebot, informiert Sie Ihre App. Sie können dann den Termin ändern, weiter suchen oder einen eigenen Transporter buchen. Schicken Sie die Anfrage weniger als 14 Tage vorher ab, erfahren Sie es am nächsten Tag. Dafür muss die App offen sein. Deshalb bietet sie auch eine Kalendererinnerung an.
@@ -161,7 +206,7 @@ Nein. Abholung und Lieferung müssen in Deutschland liegen. Preise, Postleitzahl
 
 ## Mitmachen
 
-Keine Abhängigkeiten, kein Build. Einstieg: [Architektur](docs/architecture.md) und [CONTRIBUTING.md](CONTRIBUTING.md) (auf Englisch).
+Die App hat keine Abhängigkeiten und keinen Build-Schritt. Einstieg: [Architektur](docs/architecture.md) und [CONTRIBUTING.md](CONTRIBUTING.md) (auf Englisch). Alle Befehle stehen in der [englischen README](README.md#for-developers). Sicherheitslücken melden Sie bitte vertraulich, siehe [SECURITY.md](SECURITY.md).
 
 ## Gut zu wissen
 

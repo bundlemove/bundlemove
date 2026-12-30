@@ -15,7 +15,9 @@ Your name, phone number, email address, streets, full postal codes and cities ar
 - **Not in a cloud folder.** The data is kept apart from the program, because the desktop is often copied to OneDrive or iCloud.
 - **Sent encrypted.** Requests go out over HTTPS only.
 
-Encryption does not help against someone who uses your unlocked computer under your account. And if you move to a new computer, the old data cannot be opened there.
+Encryption does not help against someone who uses your unlocked computer under your account. And if you move to a new computer, the old data cannot be opened there, unless you saved it as a file first.
+
+**Your data** on the Today page saves all your moves as a file, for a backup or another computer, and loads such a file again. The file holds names, addresses and the keys to requests you have sent, and it is not encrypted. Keep it somewhere safe and delete it when you no longer need it.
 
 ## What the service and movers receive
 
@@ -38,11 +40,11 @@ After everyone in the bundle has accepted, you get the mover's contact details. 
 
 ## Deleting
 
-Deleting a move removes it from your computer and withdraws the request from the service, with any drafts about it. Requests are deleted by themselves 30 days after their last possible day, and the log of what happened after 90 days. A confirmed transport can no longer be withdrawn from the service, but you can still delete your own copy.
+**Delete everything** on the Today page removes all your moves at once. Deleting a move removes it from your computer and withdraws the request from the service, with any drafts about it. Requests are deleted by themselves 30 days after their last possible day, and the log of what happened after 90 days. A confirmed transport can no longer be withdrawn from the service, but you can still delete your own copy.
 
 ## Where data can go to others
 
-- **Your agent.** If you use Bundlemove in Claude Code, Claude desktop or Codex, the provider sees what you write there. The dashboard itself uses no AI.
+- **Your agent.** If you use Bundlemove in Claude Code, Claude desktop, Cursor or Codex, the provider sees what you write there. The dashboard itself uses no AI.
 - **Searching for movers.** The area you search in goes to OpenStreetMap's Overpass service.
 
 ## If you run a service

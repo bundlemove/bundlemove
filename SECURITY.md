@@ -1,5 +1,21 @@
 # Security
 
-Please report weaknesses privately through [GitHub's security form](https://github.com/bundlemove/bundlemove/security/advisories/new), not in a public issue. Anything that lets personal details leave the computer counts.
+Please report weaknesses privately, not in a public issue: through [GitHub's security form](https://github.com/bundlemove/bundlemove/security/advisories/new) or by email to info@bundlemove.com. German or English.
 
-Say what you did, what happened and which version you used. Please use invented data. Only the latest version gets fixes.
+Say what you did, what happened and which version or commit you used. Please use invented data.
+
+## What counts
+
+- Anything that lets a name, phone number, email or address leave the computer, or reach the agent, before the person sends it
+- Reading stored data without the key
+- Another website or another computer getting into the dashboard
+- Seeing or changing other people's requests on a service
+- An agent sending a request or accepting an offer
+
+## What we know about
+
+- Someone who uses your unlocked computer under your account can open the app.
+- If a system offers no key store, the key lies next to the data. The app says so when it starts.
+- Free text is cleaned by rules, and they do not recognise every name. The app shows the text before it is sent.
+
+[Privacy](docs/privacy.md) explains the design. Only the latest version gets fixes. Please test on your own installation and not on a service that belongs to someone else.

@@ -9,6 +9,7 @@ export const LIFTS = ['unknown', 'none', 'small', 'medium', 'large'];
 export const SLOTS = ['any', 'morning', 'midday', 'evening'];
 export const SPECIAL = ['over80', 'piano', 'sbs_fridge', 'glass'];
 export const SERVICES = ['pack', 'unpack', 'dismantle', 'reassemble', 'storage', 'disposal'];
+export const LANGUAGES = ['de', 'en', 'ar', 'es', 'fr'];
 export const MAX_WINDOW_DAYS = 14;
 
 const pick = (v, list, fallback) => (list.includes(v) ? v : fallback);
@@ -60,7 +61,7 @@ export function cleanMove(m = {}) {
     special: SPECIAL.filter((s) => m.special?.includes?.(s)),
     services: SERVICES.filter((s) => m.services?.includes?.(s)),
     note: text(m.note, 500),
-    language: pick(m.language, ['de', 'en', 'ar', 'es', 'fr'], 'de'),
+    language: pick(m.language, LANGUAGES, 'de'),
   };
 }
 

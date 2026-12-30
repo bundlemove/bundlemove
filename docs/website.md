@@ -10,7 +10,9 @@ The source is in `site/`, the builder is `scripts/build-site.mjs`. `npm run site
 | `site/guides.mjs` | The guides, with sources and the date they were checked |
 | `site/config.mjs` | Address, imprint, address of the service |
 | `site/map.js` | The animated map and the moving list |
-| `site/page.js`, `site/early.js` | Consent, language offer, display settings, calculator, checklist |
+| `site/consent.js` | What the browser may remember, by category |
+| `site/ease.js`, `site/early.js` | The accessibility menu |
+| `site/page.js` | Language offer, calculator, checklist |
 | `site/maps/` | 159 country outlines, made by `scripts/build-maps.mjs` from Natural Earth (public domain) |
 | `site/country.php` | Finds the visitor's country for the map |
 | `site/ip/` | Which country each IP address was given to, made by `scripts/build-ip.mjs` from the public lists of the five address registries. Renew it a few times a year |
@@ -29,7 +31,7 @@ The dashboard has the same languages (`web/i18n.js`, `web/lang/`). Messages to m
 
 ## What the browser may remember
 
-Without a yes, only the answer to the question is stored. With a yes, `page.js` keeps the country on the map, the ticks of the checklist, the display settings and the closed language offer, all in `localStorage`. Use `remember` and `recall` for anything new, and add it to the privacy notice in every language. If you ever add statistics, ask for them separately.
+Without a yes, only the answer to the question is stored, with its date. Visitors choose by category: functions (country on the map, ticks of the checklist, closed language offer) and display (accessibility menu). After twelve months we ask again. Everything is in `localStorage`; nothing is sent. Use `remember` and `recall` from `consent.js` for anything new, give it a category there, and add it to `ck_cats` and the privacy notice in every language. Statistics and advertising are listed as not used. If you ever add statistics, they need a switch of their own that is off by default.
 
 ## Rules for texts
 
@@ -46,5 +48,5 @@ Set `hub` in `site/config.mjs` to the address of the running service. The page t
 ## Before it goes online
 
 1. Fill in `legal` in `site/config.mjs` and have the imprint and privacy notice checked. The workflow stops while something is missing. With a service (`hub`), it also asks for the representative in the EU (Art. 27 GDPR, Art. 13 DSA), because the company is outside the EU.
-2. Every push to `main` builds the site into the branch `website`. In Hostinger's hPanel, open the website, then Advanced, GIT. Connect GitHub, choose the branch `website` and the folder `public_html`. Hostinger replaces what is in that folder. Point the domain at this website.
+2. On GitHub, Actions, Website, **Run workflow** builds the site into the branch `website`. Nothing is published by a push alone. In Hostinger's hPanel, open the website, then Advanced, GIT. Connect GitHub, choose the branch `website` and the folder `public_html`. Hostinger replaces what is in that folder. Point the domain at this website.
 3. Register the domain in Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`.

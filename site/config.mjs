@@ -6,7 +6,7 @@ export const site = {
   // Imprint (§ 5 DDG) and privacy notice. These details are public. Source: chattyflow.com/terms, section 1.1.
   legal: {
     name: 'Alden Peak Technologies',
-    form: '', // legal form, for example SARL or SUARL. Required by law; publishing stops while it is empty.
+    form: 'SUARL', // confirmed by the owner on 30 December 2026
     street: 'Immeuble Borj Khefacha', city: '5000 Monastir', country: 'TN',
     represented_by: 'Akram Khairallah', register: '1957904H', tax: '1957904H', capital: '1000 TND',
     email: 'info@bundlemove.com',

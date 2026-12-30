@@ -10,7 +10,9 @@ Fill in what goes where. Bundlemove finds others going the same way and splits t
 
 [![Tests](https://github.com/bundlemove/bundlemove/actions/workflows/test.yml/badge.svg)](https://github.com/bundlemove/bundlemove/actions/workflows/test.yml) [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-401966)](LICENSE) ![Node.js 22.13 or newer](https://img.shields.io/badge/Node.js-22.13%2B-401966)
 
-[Deutsch](README.de.md) · [Try the demo](#try-it) · [Questions](#questions-and-answers) · [Privacy](docs/privacy.md)
+[Deutsch](README.de.md) · [العربية](docs/README.ar.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md)
+
+[Try the demo](#try-it) · [Use it with an agent](#use-it-in-claude-cursor-or-codex) · [Limits](#what-it-cannot-do-yet) · [Questions](#questions-and-answers) · [Privacy](docs/privacy.md) · [Help](docs/troubleshooting.md)
 
 </div>
 
@@ -19,7 +21,10 @@ Fill in what goes where. Bundlemove finds others going the same way and splits t
   <img src="docs/images/today-en-light.png" alt="The start page: your moves with the space they take, a price estimate, and buttons to edit and delete">
 </picture>
 
-Bundlemove is a free, open-source moving app for **Beiladung**, the German name for sending furniture as a part load in a van that is already going your way. It runs on your own computer, in English, German, Arabic, Spanish and French. It works without AI, and also inside Claude or Codex on the Claude or ChatGPT plan you already have.
+Bundlemove is a free, open-source moving app for **Beiladung**, the German name for sending furniture as a part load in a van that is already going your way. It runs on your own computer, in English, German, Arabic, Spanish and French. It works without AI, and also inside Claude, Cursor or Codex.
+
+> [!NOTE]
+> There is no public Bundlemove service yet. You can try the demo, fill in your move and see an estimate, but you cannot send a request to movers until someone runs a service. Anyone can [run one](docs/hub.md).
 
 ## How it works
 
@@ -63,7 +68,7 @@ Bundlemove has no way to write to you, because it doesn't know who you are. Your
 
 ## Try it
 
-You need [Node.js](https://nodejs.org) 22.13 or newer. There is nothing else to install.
+You need [Node.js](https://nodejs.org) 22.13 or newer. The commands are the same on Windows, macOS and Linux.
 
 ```bash
 git clone https://github.com/bundlemove/bundlemove.git
@@ -71,14 +76,20 @@ cd bundlemove
 npm run demo
 ```
 
-The demo opens in your browser, and nothing you enter there leaves your computer. For your own move, run `npm start`.
+The demo opens in your browser, and nothing you enter there leaves your computer. For your own move, run `npm start`. Stop either one with Ctrl+C.
 
-> [!NOTE]
-> There is no public Bundlemove service yet. Until there is one, you can fill in your move and see the estimate, but not send it. Anyone can [run a service](docs/hub.md).
+No Git? On the GitHub page choose **Code**, then **Download ZIP**, unpack it and run `npm run demo` in that folder. There are no packages to install. If something doesn't start, see [Help](docs/troubleshooting.md).
 
-## Use it in Claude or ChatGPT
+## Use it in Claude, Cursor or Codex
 
-Open this folder in Claude Code and say what you need to move. For Claude desktop, or Codex on a ChatGPT plan, `npm run connect` prints the few lines to add.
+| Agent | Setup |
+| --- | --- |
+| Claude Code | Open this folder and allow the `bundlemove` server when asked |
+| Cursor | Open this folder and switch the `bundlemove` server on if Cursor asks |
+| Claude desktop | `npm run connect` prints the lines for its config file |
+| Codex, on a ChatGPT plan | `npm run connect` prints the lines for `~/.codex/config.toml` |
+
+Then say, in English or German: "I need to move a sofa and six boxes from Berlin to Munich in mid-January." `npm run connect` changes nothing itself. It also shows how to use Bundlemove in every folder.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/agent-en-dark.png">
@@ -87,7 +98,7 @@ Open this folder in Claude Code and say what you need to move. For Claude deskto
 
 *Illustration. The numbers come from the app; the wording is up to Claude.*
 
-Your agent can start a move, add details and estimate a price. It cannot send a request or accept an offer. That stays with you, in the dashboard. What you say in the chat goes to Anthropic or OpenAI, so leave out your name and address there. Bundlemove does not need them.
+Your agent can start a move, add details and estimate a price. It cannot send a request or accept an offer. That stays with you, in the dashboard. What you say in the chat goes to the company behind your agent, for example Anthropic or OpenAI, so leave out your name and address there. Bundlemove does not need them.
 
 ## What it costs
 
@@ -106,6 +117,36 @@ The app is free. For the transport, these are guide figures for your share of a 
 <!-- /prices -->
 
 They are estimated from volume and distance and are not offers.
+
+## When it fits
+
+| Your situation | Often the better choice |
+| --- | --- |
+| A few pieces or a small flat, a longer route, some leeway on the day | A shared van, which is what Bundlemove is for |
+| A short trip, a driving licence and people to help carry | A rental van |
+| One city, a fixed time | A furniture taxi (Möbeltaxi) |
+| More than about 15 m³, or a day that cannot move | A van of your own from a moving company |
+
+## Why you can check the privacy promise
+
+- **What is sent is one short function.** `toBrief` in [src/move.mjs](src/move.mjs) decides what leaves your computer. The app shows you the same list before you send it.
+- **Tests guard it.** [tests/privacy.test.mjs](tests/privacy.test.mjs) fails if the code that talks to the service or to your agent starts to read your personal details.
+- **No other packages.** The app uses only what comes with Node.js, so there is no third-party code to trust.
+- **No tracking.** The app contacts only the service you choose. If you run a service, searching for movers also asks OpenStreetMap.
+- **Your agent cannot act for you.** It has no tool to send, accept or approve.
+
+Nobody outside the project has audited it yet. [Privacy](docs/privacy.md) describes the limits too.
+
+## What it cannot do yet
+
+- **Send your request to a public service.** There is none. This is the most important missing piece.
+- **Find movers by itself.** The person who runs a service asks movers by email and enters their quotes.
+- **Understand free text in every language.** The form has five languages. Describing a move to an agent in your own words works best in German and English.
+- **Run on a phone or in the ChatGPT and claude.ai websites.** It needs a computer with Node.js.
+- **Tell you anything while it is closed.** It cannot email you.
+- **Know exact distances.** It estimates them from postal areas.
+
+Ideas and corrections are welcome as [issues](https://github.com/bundlemove/bundlemove/issues). Changes are listed in the [changelog](CHANGELOG.md).
 
 ## Questions and answers
 
@@ -133,6 +174,10 @@ A Möbeltaxi drives only for you, usually within one city and at a time you choo
 ### Does Bundlemove see my name and address?
 
 No. Your name, phone number, email and addresses are stored encrypted, and only on your computer. Bundlemove receives a random number, the first two or three digits of each postal code, floors, dates and the list of things. You send your address to the mover yourself after you accept an offer.
+
+### Can I use the app without German?
+
+Yes. The app is available in German, English, Arabic, Spanish and French. Requests to movers are written in German. So is the message that gives the mover your address at the end, unless you created the move in English. Expect that the team may only speak German on the day.
 
 ### What happens if no van is found?
 
@@ -165,11 +210,15 @@ No. Pick-up and delivery must both be in Germany. Prices, postal codes and the l
 | --- | --- |
 | `npm start` | Opens your dashboard on port 5252 |
 | `npm run demo` | Try it out on port 5253; nothing is sent |
+| `npm run connect` | Shows how to connect Claude, Cursor or Codex |
+| `npm run service https://hub.example.com` | Chooses the service your requests go to |
+| `npm run owner:demo` | Shows the side of a person who runs a service, with invented requests |
 | `npm test` | All tests, including a click-through in a real Chrome if one is installed |
 | `npm run screenshots` | Retakes every picture in this README |
 | `npm run site` | Builds the website and refreshes the questions and prices here |
+| `npm run site:view` | Builds the website, in the same five languages, and shows it on port 5260 |
 
-There are no dependencies and no build step. Start with [the architecture](docs/architecture.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+There are no dependencies, and the app has no build step. Start with [the architecture](docs/architecture.md) and [CONTRIBUTING.md](CONTRIBUTING.md). Found a weakness? Please read [SECURITY.md](SECURITY.md) first.
 
 ## Good to know
 

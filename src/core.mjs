@@ -10,6 +10,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const home = () => process.env.BUNDLEMOVE_HOME || path.join(os.homedir(), '.bundlemove');
 export function ensureHome() { fs.mkdirSync(home(), { recursive: true, mode: 0o700 }); return home(); }
 
+export const { version: VERSION } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const ref = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'reference', f), 'utf8'));
 export const catalog = ref('catalog.json');
 export const pricing = ref('pricing.json');

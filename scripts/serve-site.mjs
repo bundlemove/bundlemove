@@ -12,6 +12,6 @@ http.createServer((req, res) => {
   if (req.url === '/country.php') return res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ country: countryOf(process.env.VISITOR_IP || '') }));
   let f = path.join(DIR, decodeURIComponent(new URL(req.url, 'http://x').pathname)), code = 200;
   if (f.endsWith(path.sep)) f = path.join(f, 'index.html');
-  if (!f.startsWith(DIR) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { f = path.join(DIR, '404.html'); code = 404; }
+  if (!f.startsWith(DIR) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { const l = /^\/(en|ar|es|fr)\//.exec(req.url)?.[1]; f = path.join(DIR, l || '', '404.html'); code = 404; }
   res.writeHead(code, { 'content-type': TYPES[path.extname(f).slice(1)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(fs.readFileSync(f));
 }).listen(5260, '127.0.0.1', () => console.log('Website: http://localhost:5260'));

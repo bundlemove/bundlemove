@@ -120,6 +120,37 @@ test('a withdrawn load takes the requests about it along', async () => {
   await me.api('DELETE', `/moves/${m.id}`);
   assert.ok(!(await hub.api('GET', '/messages')).list.some((x) => x.body.includes(m.id)));
 });
+test('own data: saved to a file, wiped, loaded again, and the request is still under control', async () => {
+  const priv = { name: 'Zora Zitrone', from_street: 'Geheimgasse 7', from_plz: '10437' }, other = await instance(5464);
+  try {
+    const m = await me.api('POST', '/moves', { move: aMove(), private: priv }); await me.api('POST', `/moves/${m.id}/send`, { via: 'hub', consent: { share: true, broker: true } });
+    const file = await me.api('GET', '/export'), saved = file.moves.find((x) => x.id === m.id);
+    assert.equal(saved.private.from_street, 'Geheimgasse 7'); assert.equal(saved.move.boxes, 5); assert.ok(file.events.every((e) => e.kind !== 'brief_received'));
+    // A second computer, with a key of its own, takes over and can withdraw the request.
+    assert.equal((await other.api('POST', '/import', file)).added, file.moves.length); assert.equal((await other.api('POST', '/import', file)).added, 0, 'nothing twice');
+    const there = await other.api('GET', `/moves/${m.id}?refresh=1`); assert.equal(there.status, 'open'); assert.equal(there.private.name, 'Zora Zitrone');
+    // One of them is confirmed by now and stays until the person says "only here". The rest is withdrawn all the same.
+    assert.equal((await other.api('DELETE', '/moves')).error, 'already_confirmed'); assert.deepEqual((await other.api('GET', '/moves')).list.map((x) => x.status), ['confirmed']);
+    assert.ok(!(await hub.api('GET', '/bundles')).briefs.some((x) => x.id === m.id), 'withdrawn');
+    assert.equal((await other.api('DELETE', '/moves?here=1')).ok, true);
+    const left = onDisk(other.home); for (const c of ['Zitrone', 'Geheimgasse', m.id]) assert.ok(!left.includes(c), `${c} is still there`);
+    assert.deepEqual((await other.api('GET', '/export')).events, []);
+    await me.api('DELETE', `/moves/${m.id}`);
+  } finally { await other.stop(); }
+});
+test('a file from elsewhere brings in nothing it should not', async () => {
+  for (const f of [{}, { app: 'x', moves: [] }, { app: 'bundlemove', moves: 'x' }]) assert.equal((await me.api('POST', '/import', f)).error, 'bad_file');
+  const x = { id: 'BM-7777-7777', status: 'confirmed', via: 'hub', hub: 'http://evil.example.com', secret: 'short', move: { ...aMove(), evil: 'Kuckuck' }, offer: { cents: 'x' }, private: { name: 'Zora', evil: 'Kuckuck' } };
+  assert.equal((await me.api('POST', '/import', { app: 'bundlemove', moves: [null, { id: '../x' }, x] })).added, 1);
+  const m = await me.api('GET', `/moves/${x.id}`); assert.equal(m.status, 'draft'); assert.equal(m.offer, null); assert.ok(!onDisk(me.home).includes('Kuckuck'));
+  await me.api('DELETE', `/moves/${x.id}`);
+});
+test('used again: the same load and addresses, without the dates', async () => {
+  const a = await me.api('POST', '/moves', { move: aMove(), private: { from_street: 'Geheimgasse 7' } }), b = await me.api('POST', `/moves/${a.id}/copy`, {});
+  assert.notEqual(b.id, a.id); assert.equal(b.status, 'draft'); assert.deepEqual(b.missing, ['date']); assert.equal(b.private.from_street, 'Geheimgasse 7'); assert.deepEqual(b.move.items, a.move.items);
+  for (const m of [a, b]) await me.api('DELETE', `/moves/${m.id}`);
+});
+test('an address nobody can read is not found, and no fault', async () => { for (const p of ['/api/moves/%zz', '//']) assert.equal(await rawGet(5461, p, { authorization: `Bearer ${me.token}` }), 404, p); });
 test('the hub slows down floods', async () => {
   const codes = await Promise.all(Array.from({ length: 80 }, () => fetch(`${hub.base}/hub/v1/briefs/BM-AAAA-AAAA`).then((r) => r.status)));
   assert.ok(codes.includes(429));

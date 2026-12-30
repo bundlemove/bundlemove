@@ -1,22 +1,7 @@
 import { tripKm, estimate } from './estimate.js';
+import { recall, remember } from './consent.js';
+import './ease.js';
 const root = document.documentElement, $ = (s, el = document) => el.querySelector(s);
-
-// ---- what this browser may remember. Nothing but the answer itself is stored without a yes.
-const ASKED = 'bundlemove-consent', KEPT = 'bundlemove-settings';
-const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage switched off */ } }, drop: (k) => { try { localStorage.removeItem(k); } catch { /* same */ } } };
-let mind = {}; // the settings of this visit
-if (store.get(ASKED) === 'yes') try { mind = JSON.parse(store.get(KEPT)) || {}; } catch { /* damaged entry */ }
-export const recall = (k) => mind[k];
-export function remember(k, v) { mind[k] = v; if (store.get(ASKED) === 'yes') store.set(KEPT, JSON.stringify(mind)); }
-const ask = $('#ck'), again = $('#ck-open');
-if (!store.get(ASKED)) ask.hidden = false;
-again.hidden = false; again.onclick = () => { ask.hidden = false; ask.focus(); };
-ask.addEventListener('click', (e) => {
-  const a = e.target.closest('[data-ck]')?.dataset.ck; if (!a) return;
-  store.set(ASKED, a); if (a === 'yes') store.set(KEPT, JSON.stringify(mind)); else store.drop(KEPT);
-  if (ask.contains(document.activeElement)) again.focus({ preventScroll: true });
-  ask.hidden = true;
-});
 
 // ---- the page in the visitor's own language
 const own = navigator.languages.map((l) => l.slice(0, 2)).find((l) => l === root.lang || $(`[data-offer="${l}"]`)), offer = own && own !== root.lang && $(`[data-offer="${own}"]`);
@@ -24,21 +9,6 @@ if (offer && !recall('offer') && !document.referrer.startsWith(location.origin))
 const menu = $('details.lang');
 document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
 menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menu.open = false; $('summary', menu).focus(); } });
-
-// ---- display settings
-const ease = $('#ease'), box = $('#ease-box'), go = $('.ease-go'), LOOKS = ['contrast', 'links', 'space', 'motion'];
-let look = { ...recall('look') };
-function wear() {
-  for (const k of LOOKS) { root.classList.toggle(`a-${k}`, Boolean(look[k])); $(`[name=${k}]`, ease).checked = Boolean(look[k]); }
-  for (const i of [1, 2, 3]) root.classList.toggle(`a-size${i}`, +look.size === i);
-  $(`[name=size][value="${+look.size || 0}"]`, ease).checked = true;
-}
-const open = (on) => { box.hidden = !on; go.setAttribute('aria-expanded', on); if (on) $('input:checked', box).focus(); else go.focus(); };
-ease.hidden = false; wear();
-go.onclick = () => open(box.hidden);
-ease.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) open(false); });
-ease.addEventListener('change', (e) => { const i = e.target; look[i.name] = i.name === 'size' ? +i.value : i.checked; remember('look', look); wear(); if (i.name === 'motion') document.dispatchEvent(new CustomEvent('still', { detail: i.checked })); });
-ease.addEventListener('click', (e) => { const a = e.target.closest('[data-ease]')?.dataset.ease; if (a === 'close') open(false); if (a === 'reset') { const still = look.motion; look = {}; remember('look', look); wear(); if (still) document.dispatchEvent(new CustomEvent('still', { detail: false })); } });
 
 if ($('#scene')) import('./map.js');
 

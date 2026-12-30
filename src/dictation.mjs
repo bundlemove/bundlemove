@@ -1,5 +1,5 @@
 // Turns "I'm moving a sofa and six boxes from Berlin to Munich ..." into a filled
-// form. Rules only, German and English, no network, no AI. ai.mjs can fill gaps.
+// form. Rules only, German and English, no network, no AI.
 import { catalog, cities, regions, localDay, addDays, isDate } from './core.mjs';
 import { cleanMove, missing } from './move.mjs';
 import { regionOf } from './geo.mjs';
@@ -61,6 +61,8 @@ function dates(t, today) {
   let r = t;
   const eat = (re, fn) => { r = r.replace(re, (...a) => { fn(...a); return ';'.repeat(a[0].length); }); };
   eat(/(\d{4})-(\d{2})-(\d{2})/g, (_, y, m, d) => add(0, make(d, m, y)));
+  // "Mid-January" is no exact day: a few days around the 15th.
+  eat(word(`(?:mitte|mid|middle of)[-\\s]+(${MONTH})\\.?(?:\\s+(\\d{4}))?`), (_, m, y) => { const end = make(17, monthNo(m), y), start = end && addDays(end, -4); add(0, start < today && end >= today ? today : start, end); });
   const D = '(\\d{1,2})(?:\\.|st|nd|rd|th)?';
   const J = '\\s*(?:-|–|bis(?: zum)?|und(?: dem)?|to|and|until)\\s*(?:the\\s+)?';
   eat(word(`${D}${J}${D}\\s*(?:of\\s+)?(${MONTH})\\.?(?:\\s+(\\d{4}))?`), (_, a, b, m, y) => add(0, make(a, monthNo(m), y), make(b, monthNo(m), y)));

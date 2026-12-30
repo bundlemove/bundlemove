@@ -15,7 +15,9 @@ Name, Telefonnummer, E-Mail-Adresse, Straßen, vollständige Postleitzahlen und 
 - **Nicht im Cloud-Ordner.** Die Daten liegen getrennt vom Programm, weil der Desktop oft nach OneDrive oder iCloud kopiert wird.
 - **Verschlüsselt gesendet.** Anfragen gehen nur über HTTPS hinaus.
 
-Die Verschlüsselung hilft nicht gegen jemanden, der Ihren entsperrten Computer unter Ihrem Konto benutzt. Auf einem neuen Computer lassen sich die alten Daten nicht öffnen.
+Die Verschlüsselung hilft nicht gegen jemanden, der Ihren entsperrten Computer unter Ihrem Konto benutzt. Auf einem neuen Computer lassen sich die alten Daten nicht öffnen, außer Sie haben sie vorher als Datei gespeichert.
+
+Unter **Ihre Daten** auf der Seite Heute speichern Sie alle Transporte in einer Datei, als Sicherung oder für einen anderen Computer, und laden sie dort wieder. In der Datei stehen Namen, Adressen und die Schlüssel zu abgeschickten Anfragen, und sie ist nicht verschlüsselt. Bewahren Sie sie sicher auf und löschen Sie sie, wenn Sie sie nicht mehr brauchen.
 
 ## Was der Dienst und Transporteure erhalten
 
@@ -38,11 +40,11 @@ Sobald alle im Bündel zugesagt haben, erhalten Sie die Kontaktdaten des Transpo
 
 ## Löschen
 
-Wenn Sie einen Transport löschen, verschwindet er von Ihrem Computer, und die Anfrage wird beim Dienst samt Entwürfen dazu zurückgezogen. Von selbst werden Anfragen 30 Tage nach ihrem letzten möglichen Termin gelöscht, das Protokoll der Ereignisse nach 90 Tagen. Einen bestätigten Transport können Sie beim Dienst nicht mehr zurückziehen, Ihre eigene Kopie aber jederzeit löschen.
+**Alles löschen** auf der Seite Heute entfernt alle Transporte auf einmal. Wenn Sie einen Transport löschen, verschwindet er von Ihrem Computer, und die Anfrage wird beim Dienst samt Entwürfen dazu zurückgezogen. Von selbst werden Anfragen 30 Tage nach ihrem letzten möglichen Termin gelöscht, das Protokoll der Ereignisse nach 90 Tagen. Einen bestätigten Transport können Sie beim Dienst nicht mehr zurückziehen, Ihre eigene Kopie aber jederzeit löschen.
 
 ## Wann Daten an andere gehen können
 
-- **Ihr Agent.** Wenn Sie Bundlemove in Claude Code, Claude Desktop oder Codex nutzen, sieht der Anbieter, was Sie dort schreiben. Das Dashboard selbst nutzt keine KI.
+- **Ihr Agent.** Wenn Sie Bundlemove in Claude Code, Claude Desktop, Cursor oder Codex nutzen, sieht der Anbieter, was Sie dort schreiben. Das Dashboard selbst nutzt keine KI.
 - **Transporteure suchen.** Das Suchgebiet geht an den Overpass-Dienst von OpenStreetMap.
 
 ## Wenn Sie einen Dienst betreiben

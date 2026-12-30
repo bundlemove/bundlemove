@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Help / Hilfe
+    url: https://github.com/bundlemove/bundlemove/blob/main/docs/troubleshooting.md
+    about: It doesn't start, or your agent doesn't find it? Look here first. / Startet nicht oder der Agent findet es nicht? Auf Deutsch in docs/hilfe.md.
   - name: Security / Sicherheit
     url: https://github.com/bundlemove/bundlemove/security/advisories/new
     about: Report weaknesses privately. / Sicherheitslücken bitte vertraulich melden.

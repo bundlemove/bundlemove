@@ -18,15 +18,20 @@ let unlocked = false;
 
 async function api(method, path, body) {
   let res, data;
-  try { res = await fetch(`/api${path}`, { method, headers: { authorization: `Bearer ${token}`, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body && JSON.stringify(body) }); data = await res.json(); } catch { throw new Error('generic'); }
+  try { res = await fetch(`/api${path}`, { method, headers: { authorization: `Bearer ${token}`, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body && JSON.stringify(body) }); } catch { throw new Error('offline'); }
+  try { data = await res.json(); } catch { throw new Error('generic'); }
   if (!res.ok) throw new Error(data.error || 'generic');
   return data;
 }
 const errText = (e) => (TEXT[`e_${e.message}`] ? t(`e_${e.message}`) : t('e_generic'));
 let toastTimer;
-function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 4200); }
+function toast(msg, ms = 4200) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), ms); }
+const fail = (e) => toast(errText(e), 12_000); // longer, because it asks for something
+/** Keyboards and screen readers go on from the heading when what they were on is gone. */
+const toTop = () => { const h = $('h1', main); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
 /** Runs a click's work with the button disabled, and says so if it fails. */
-async function busy(btn, fn) { if (btn) btn.disabled = true; try { return await fn(); } catch (e) { toast(errText(e)); } finally { if (btn?.isConnected) btn.disabled = false; } }
+async function busy(btn, fn) { if (btn) btn.disabled = true; try { return await fn(); } catch (e) { fail(e); } finally { if (btn?.isConnected) btn.disabled = false; if (btn && document.activeElement === document.body) { if (btn.isConnected) btn.focus({ preventScroll: true }); else toTop(); } } }
+function saveFile(name, type, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
 const on = (sel, ev, fn, el = main) => el.querySelectorAll(sel).forEach((n) => n.addEventListener(ev, (e) => fn(e, n)));
 
 let cat, conf;
@@ -40,6 +45,7 @@ const itemName = (i) => (i.id ? itemIn(cat.items.find((x) => x.id === i.id)) : i
 const place = (e) => e.region || '?';
 const route = (m) => `${place(m.from)} – ${place(m.to)}`;
 const mailto = (to, s, b) => `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b.replace(/\n/g, '\r\n'))}`;
+const back = (href, label) => html`<a class="back" href="${href}"><span class="arrow" aria-hidden="true">←</span> ${label}</a>`;
 const pill = (s) => html`<span class="pill ${['confirmed', 'done', 'accepted'].includes(s) ? 'ok' : ['draft', 'offered'].includes(s) ? 'wait' : ''}">${t(`st_${s}`)}</span>`;
 const floorText = (n) => (n === null ? '' : n < 0 ? t('fl_b') : n === 0 ? t('fl_0') : n >= 6 ? t('fl_6') : t('fl_n', { n }));
 const endText = (e) => [`${e.area.padEnd(5, 'x')} ${e.region}`, floorText(e.floor), e.building && t(`b_${e.building}`), e.lift !== 'unknown' && (e.lift === 'none' ? t('lift_none') : `${t('lift')}: ${t(`lift_${e.lift}`)}`), e.carry_m && `${e.carry_m} m`, e.parking && t('parking')].filter(Boolean).join(', ');
@@ -81,18 +87,18 @@ function frame(active, n = {}) {
   on('[data-view]', 'click', (_, b) => { setView(b.dataset.view); if (['', '#today'].includes(location.hash)) go(); else location.hash = '#today'; }, $('#top'));
   on('#lang', 'change', (_, b) => { setLang(b.value); try { localStorage.setItem('language', b.value); } catch { /* private mode */ } go().then(() => $('#lang')?.focus()); }, $('#top'));
 }
-const show = (h) => { main.innerHTML = put(h); };
+const show = (h, bind) => { main.innerHTML = put(h); bind?.(); };
 const head = (h, p, right) => html`<div class="head"><div><h1>${h}</h1>${p ? html`<p>${p}</p>` : ''}</div>${right || ''}</div>`;
 
 // ---- today
 const needText = (x) => { const v = { route: x.move && route(x.move.move), n: x.count, km: nr(x.saved || 0, 0), id: x.id }; return t(x.count === 1 && TEXT[`n_${x.kind}1`] ? `n_${x.kind}1` : `n_${x.kind}`, v); };
-const needLink = (x) => ({ finish: `#move/${x.id}`, send: `#send/${x.id}`, offer: `#move/${x.id}`, handover: `#move/${x.id}`, notfound: `#move/${x.id}`, deadline: '#requests/soon', bundles: '#bundles', approve: '#outbox', mail: '#outbox', quotes: `#bundle/${x.id}` }[x.kind]);
+const needLink = (x) => ({ finish: `#move/${x.id}`, send: `#send/${x.id}`, offer: `#move/${x.id}`, handover: `#move/${x.id}`, notfound: `#move/${x.id}`, past: `#move/${x.id}`, deadline: '#requests/soon', bundles: '#bundles', approve: '#outbox', mail: '#outbox', quotes: `#bundle/${x.id}` }[x.kind]);
 async function today() {
   const o = await api('GET', '/overview'), owner = view === 'owner';
   o.needs = o.needs.filter((x) => OWNER_NEEDS.includes(x.kind) === owner);
   o.events = o.events.filter((e) => e.owner === owner);
   frame('today', { needs: o.needs.length });
-  if (!o.moves.length && !owner) { return show(html`${head(t('hello_h'), t('hello_p'))}<div class="card empty"><h2>${t('first_h')}</h2><p>${t('first_p')}</p><a class="btn main gap" href="#new">${t('nav_new')}</a></div>`); }
+  if (!o.moves.length && !owner) { return show(html`${head(t('hello_h'), t('hello_p'))}<div class="card empty"><h2>${t('first_h')}</h2><p>${t('first_p')}</p><a class="btn main gap" href="#new">${t('nav_new')}</a></div>${dataCard(false)}`, bindData); }
   show(html`${head(o.needs.length === 0 ? t('today_quiet') : o.needs.length === 1 ? t('today_need1') : t('today_needs', { n: o.needs.length }), '', owner ? html`<a class="btn main" href="#requests">${t('rq_h')}</a>` : html`<a class="btn main" href="#new">${t('nav_new')}</a>`)}
   <div class="cols"><div class="stack">
     ${o.needs.length ? html`<section class="card"><h2>${t('needs_h')}</h2><ul class="list gap">${o.needs.map((x, i) => html`<li><b>${needText(x)}</b><a class="btn sm ${i ? '' : 'main'}" href="${needLink(x)}">${t('open')}</a></li>`)}</ul></section>` : ''}
@@ -100,9 +106,27 @@ async function today() {
   </div><aside class="stack">
     ${owner ? html`<section class="card"><div class="big">${o.pool.open}</div><div class="soft">${t('stat_open')}</div><div class="big gap">${nr(o.saved_km, 0)} km</div><div class="soft">${t('stat_saved')}</div></section>` : ''}
     <section class="card"><h2>${t('events_h')}</h2><ul class="list gap small">${o.events.slice(0, 7).map((e) => html`<li><span>${t(`ev_${e.kind}`)}</span><span class="soft">${new Intl.DateTimeFormat(loc(), { day: 'numeric', month: 'short' }).format(new Date(e.at))}</span></li>`)}</ul></section>
-  </aside></div>`);
+    ${owner ? '' : dataCard(true)}
+  </aside></div>`, bindData);
   on('[data-edit]', 'click', (_, b) => editMove(o.moves.find((m) => m.id === b.dataset.edit), b));
   on('[data-del]', 'click', (_, b) => deleteMove(b.dataset.del, b));
+}
+/** Take everything along, bring it back, or wipe it. The browser saves the file; nothing is sent anywhere. */
+const dataCard = (some) => html`<section class="card" id="data"><h2>${t('data_h')}</h2><p class="soft small gap">${t(some ? 'data_p' : 'data_p0')}</p><div class="row gap">${some ? html`<button class="btn sm" id="out">${t('data_save')}</button>` : ''}<button class="btn sm" id="in">${t('data_load')}</button><input type="file" id="file" accept=".json,application/json" aria-label="${t('data_load')}" hidden>${some ? html`<button class="btn sm quiet danger" id="wipe">${t('data_del')}</button>` : ''}</div></section>`;
+function bindData() {
+  if (!$('#data')) return;
+  if ($('#out')) $('#out').onclick = (e) => busy(e.target, async () => saveFile(`bundlemove-${cat.today}.json`, 'application/json', JSON.stringify(await api('GET', '/export'), null, 2)));
+  $('#in').onclick = () => $('#file').click();
+  $('#file').onchange = (e) => busy($('#in'), async () => {
+    let data; try { data = JSON.parse(await e.target.files[0].text()); } catch { throw new Error('bad_file'); } finally { e.target.value = ''; }
+    const { added } = await api('POST', '/import', Object(data)); await go(); toast(added ? t('data_in', { n: added }) : t('data_same'));
+  });
+  if ($('#wipe')) $('#wipe').onclick = (e) => { if (confirm(t('data_sure'))) busy(e.target, async () => { if (await erase('/moves')) { localStorage.removeItem('notified'); await go(); toast(t('deleted')); } }); };
+}
+/** Deletes here and withdraws at the service. If that fails, the person decides whether to delete only here. */
+async function erase(path) {
+  try { await api('DELETE', path); } catch (e) { if (!['hub_unreachable', 'already_confirmed'].includes(e.message)) throw e; if (!confirm(t('del_here', { why: errText(e) }))) return false; await api('DELETE', `${path}?here=1`); }
+  return true;
 }
 // Changing something that was already sent takes the request back first, so nobody works with the old one.
 const canEdit = (m) => ['draft', 'open', 'bundled'].includes(m.status);
@@ -113,8 +137,7 @@ function editMove(m, btn) {
 }
 function deleteMove(id, btn) {
   if (confirm(t('del_sure'))) return busy(btn, async () => {
-    try { await api('DELETE', `/moves/${id}`); } catch (e) { if (!['hub_unreachable', 'already_confirmed'].includes(e.message)) throw e; if (!confirm(t('del_here', { why: errText(e) }))) return; await api('DELETE', `/moves/${id}?here=1`); }
-    toast(t('deleted')); goTo('#today');
+    if (await erase(`/moves/${id}`)) { toast(t('deleted')); goTo('#today'); }
   });
 }
 
@@ -123,8 +146,8 @@ let unsaved = () => {};
 async function fresh() { draft(await api('GET', '/blank')); }
 const sel = (name, value, opts) => html`<select name="${name}">${opts.map(([v, l]) => html`<option value="${v}" ${String(v) === String(value ?? '') ? raw('selected') : ''}>${l}</option>`)}</select>`;
 const field = (label, input, cls = '') => html`<label class="f ${cls}"><span>${label}</span>${input}</label>`;
-const chips = (name, list, chosen, type = 'checkbox') => html`<div class="chips">${list.map(([v, l]) => html`<label><input type="${type}" name="${name}" value="${v}" ${chosen.includes(v) ? raw('checked') : ''}><span>${l}</span></label>`)}</div>`;
-const stepper = (key, label, n) => html`<div class="step"><button type="button" data-step="${key}" data-by="-1" aria-label="${t('less', { x: label })}">−</button><output>${n}</output><button type="button" data-step="${key}" data-by="1" aria-label="${t('more', { x: label })}">+</button></div>`;
+const chips = (label, name, list, chosen, type = 'checkbox') => html`<div class="chips" role="group" aria-label="${label}">${list.map(([v, l]) => html`<label><input type="${type}" name="${name}" value="${v}" ${chosen.includes(v) ? raw('checked') : ''}><span>${l}</span></label>`)}</div>`;
+const stepper = (key, label, n) => html`<div class="step"><button type="button" data-step="${key}" data-by="-1" aria-label="${t('less', { x: label })}">−</button><input type="number" min="0" max="${key === 'boxes' || key === 'small' ? 200 : 99}" data-qty="${key}" aria-label="${label}" value="${n}"><button type="button" data-step="${key}" data-by="1" aria-label="${t('more', { x: label })}">+</button></div>`;
 
 /** On the Today page: how full the van gets, the estimate, and what is still missing. */
 function summary(m) {
@@ -133,17 +156,30 @@ function summary(m) {
     <div><h3>${t('est_h')}</h3>${e ? html`<div class="big">${eur(e.low)} – ${eur(e.high)}</div><p class="soft small">${t('est_own', { eur: eur(e.dedicated) })}<br>${t('est_note')}</p>${e.large ? html`<p class="note warn gap">${t('est_large')}</p>` : ''}` : html`<p class="soft">${t('est_none')}</p>`}
     ${m.status === 'draft' && m.missing.length ? missingList(m) : ''}</div></div>`;
 }
-const missingList = (m) => html`<h3 class="gap">${t('miss_h')}</h3><ul class="small">${m.missing.map((k) => html`<li>· ${t(`miss_${k.replace('.', '_')}`)}</li>`)}</ul>`;
+const missKey = (k) => t(`miss_${k.replace('.', '_')}`);
+const missingList = (m) => html`<h3 class="gap">${t('miss_h')}</h3><ul class="small">${m.missing.map((k) => html`<li>· ${missKey(k)}</li>`)}</ul>`;
 function draft(m) {
   let mv = m.move, priv = m.private, timer = 0, saving = Promise.resolve();
   const started = !!m.id;
   // One save at a time: the first one creates the move, and the next must find it.
   const push = () => { clearTimeout(timer); timer = setTimeout(flush, 250); };
   const flush = () => { if (timer) { clearTimeout(timer); timer = 0; saving = saving.then(save); } return saving; };
-  const save = async () => { try { const isNew = !m.id, r = await (isNew ? api('POST', '/moves', { move: { ...mv, language: getLang() }, private: priv }) : api('PUT', `/moves/${m.id}`, { move: mv, private: priv })); m = r; if (isNew && location.hash === '#new') history.replaceState(null, '', `#move/${r.id}`); if (f.isConnected) $('#del').hidden = false; mv = { ...r.move, note: mv.note, from: { ...r.move.from, area: mv.from.area || r.move.from.area }, to: { ...r.move.to, area: mv.to.area || r.move.to.area } }; if (f.isConnected && !$('#gaps').hidden) gaps(); } catch (e) { toast(errText(e)); } };
+  const save = async () => { try { const isNew = !m.id, r = await (isNew ? api('POST', '/moves', { move: { ...mv, language: getLang() }, private: priv }) : api('PUT', `/moves/${m.id}`, { move: mv, private: priv })); m = r; if (isNew && location.hash === '#new') history.replaceState(null, '', `#move/${r.id}`); if (f.isConnected) $('#del').hidden = false; mv = { ...r.move, note: mv.note, from: { ...r.move.from, area: mv.from.area || r.move.from.area }, to: { ...r.move.to, area: mv.to.area || r.move.to.area } }; if (f.isConnected && !$('#gaps').hidden) gaps(); mark(); } catch (e) { timer ||= -1; fail(e); } }; // -1: still to be saved, the next step tries again
   unsaved = flush;
   // Only after "Continue": what still has to be filled in before it can go out.
   const gaps = () => { const el = $('#gaps'); el.hidden = !m.missing.length; el.innerHTML = put(m.missing.length ? missingList(m) : ''); };
+  // The same at the field itself. A place nobody knows is said at once, the rest only after "Continue".
+  const where = (k) => (k === 'items' ? $('#add') : k.startsWith('date') ? f[k === 'date_long' ? 'date_to' : 'date_from'] : $(`[data-end=${k.split('.')[0]}] [name=${k.split('.')[1]}]`));
+  const mark = () => {
+    if (!f.isConnected) return;
+    f.querySelectorAll('.err').forEach((n) => n.remove()); f.querySelectorAll('[aria-invalid]').forEach((n) => n.removeAttribute('aria-invalid'));
+    for (const k of m.missing) {
+      const el = where(k), typed = k.endsWith('.area') && el.value.trim();
+      if ($('#gaps').hidden && !(typed && el !== document.activeElement)) continue;
+      const p = document.createElement('span'); p.className = 'err'; p.textContent = typed ? t('area_unknown', { q: typed }) : `${t('miss_h')}: ${missKey(k)}`;
+      el.setAttribute('aria-invalid', 'true'); el.closest('label').append(p);
+    }
+  };
   const end = (s, title) => { const e = mv[s]; return html`<fieldset class="card" data-end="${s}"><legend class="skip">${title}</legend><h2>${title}</h2><div class="grid gap">
     ${field(t('area'), html`<input name="area" autocomplete="off" value="${priv[`${s}_plz`] || priv[`${s}_city`] || e.region}">`, 'all')}
     ${field(t('floor'), sel('floor', e.floor, [['', t('floor_none')], [-1, t('fl_b')], [0, t('fl_0')], ...[1, 2, 3, 4, 5].map((n) => [n, t('fl_n', { n })]), [6, t('fl_6')]]))}
@@ -152,12 +188,12 @@ function draft(m) {
     ${field(t('carry'), html`<input name="carry_m" type="number" min="0" max="200" step="5" value="${e.carry_m || ''}">`)}
     <label class="check all"><input type="checkbox" name="parking" ${e.parking ? raw('checked') : ''}><span>${t('parking')}</span></label></div></fieldset>`; };
   frame(started ? 'today' : 'new');
-  show(html`<a class="back" href="#today">← ${t('back')}</a>${head(t(started ? 'edit_h' : 'nav_new'), started ? '' : t('new_p'))}<form class="stack" autocomplete="off"><div class="half">${end('from', t('from_h'))}${end('to', t('to_h'))}</div>
+  show(html`${back('#today', t('back'))}${head(t(started ? 'edit_h' : 'nav_new'), started ? '' : t('new_p'))}<form class="stack" autocomplete="off"><div class="half">${end('from', t('from_h'))}${end('to', t('to_h'))}</div>
     <section class="card"><h2>${t('when_h')}</h2><div class="grid four gap">${field(t('date_from'), html`<input type="date" name="date_from" min="${cat.today}" value="${mv.date_from}">`)}${field(t('date_to'), html`<input type="date" name="date_to" min="${cat.today}" value="${mv.date_to}">`)}${field(t('slot'), sel('slot', mv.slot, ['any', 'morning', 'midday', 'evening'].map((v) => [v, t(`slot_${v}`)])))}${field(t('stops'), sel('stops', mv.stops, [0, 1, 2, 3].map((n) => [n, n])))}</div><p class="soft small gap">${t('when_hint')}</p></section>
-    <section class="card"><h2>${t('what_h')}</h2><div class="add gap">${field(t('add_item'), html`<input id="add" placeholder="${t('add_ph')}" autocomplete="off">`)}<div class="opts" id="opts" hidden></div></div><ul class="list gap" id="items"></ul><h3 class="gap">${t('special_h')}</h3><div class="gap">${chips('special', ['over80', 'piano', 'sbs_fridge', 'glass'].map((v) => [v, t(`sp_${v}`)]), mv.special)}</div></section>
-    <section class="card"><h2>${t('extra_h')}</h2><div class="gap">${chips('services', ['pack', 'unpack', 'dismantle', 'reassemble', 'storage', 'disposal'].map((v) => [v, t(`sv_${v}`)]), mv.services)}</div><div class="gap">${field(html`${t('note')} <small>${t('note_hint')}</small>`, html`<textarea name="note" rows="2" maxlength="500">${mv.note}</textarea>`)}</div></section></form>
+    <section class="card"><h2>${t('what_h')}</h2><div class="add gap">${field(t('add_item'), html`<input id="add" placeholder="${t('add_ph')}" autocomplete="off">`)}<div class="opts" id="opts" hidden></div><div class="unseen" id="hits" role="status"></div></div><ul class="list gap" id="items"></ul><h3 class="gap">${t('special_h')}</h3><div class="gap">${chips(t('special_h'), 'special', ['over80', 'piano', 'sbs_fridge', 'glass'].map((v) => [v, t(`sp_${v}`)]), mv.special)}</div></section>
+    <section class="card"><h2>${t('extra_h')}</h2><div class="gap">${chips(t('extra_h'), 'services', ['pack', 'unpack', 'dismantle', 'reassemble', 'storage', 'disposal'].map((v) => [v, t(`sv_${v}`)]), mv.services)}</div><div class="gap">${field(html`${t('note')} <small>${t('note_hint')}</small>`, html`<textarea name="note" rows="2" maxlength="500">${mv.note}</textarea>`)}</div></section></form>
     <div id="gaps" class="note warn gap" role="status" hidden></div><div class="row gap"><button class="btn main" id="next">${t('check_send')}</button><button class="btn quiet danger" id="del" ${started ? '' : raw('hidden')}>${t('del_move')}</button></div>`);
-  $('#next').onclick = (e) => busy(e.target, async () => { await flush(); if (m.missing.length) gaps(); else location.hash = `#send/${m.id}`; });
+  $('#next').onclick = (e) => busy(e.target, async () => { await flush(); if (timer === -1) return; if (m.missing.length) { gaps(); mark(); where(m.missing[0]).focus(); } else location.hash = `#send/${m.id}`; });
   $('#del').onclick = (e) => deleteMove(m.id, e.target);
   const f = $('form'); f.onsubmit = (e) => e.preventDefault();
 
@@ -167,8 +203,15 @@ function draft(m) {
       const k = b.dataset.step, by = Number(b.dataset.by);
       if (k === 'boxes' || k === 'small') mv[k] = Math.max(0, mv[k] + by);
       else { mv.items[k].qty += by; if (mv.items[k].qty < 1) mv.items.splice(k, 1); }
-      items(); $(`[data-step="${k}"][data-by="${by}"]`)?.focus(); push();
+      mv.boxes = Math.min(200, mv.boxes); mv.small = Math.min(200, mv.small); items(); $(`[data-step="${k}"][data-by="${by}"]`)?.focus(); push();
     });
+    // Forty boxes are typed, not clicked. An empty or impossible number counts as the nearest possible one.
+    on('[data-qty]', 'input', (_, el) => {
+      const k = el.dataset.qty, own = k !== 'boxes' && k !== 'small', n = Math.min(Number(el.max), Math.max(own ? 1 : 0, Math.floor(Number(el.value)) || 0));
+      if (own) mv.items[k].qty = n; else mv[k] = n;
+      push();
+    });
+    on('[data-qty]', 'change', (_, el) => { const k = el.dataset.qty; el.value = mv.items[k]?.qty ?? mv[k]; });
     on('[data-dim]', 'input', (_, el) => { mv.items[el.dataset.dim][el.dataset.k] = Number(el.value) || 0; push(); });
   };
   items();
@@ -178,13 +221,20 @@ function draft(m) {
     const q = add.value.trim().toLowerCase();
     const hits = cat.items.filter((i) => !q || [i.en, i.de, itemIn(i)].some((n) => n.toLowerCase().includes(q))).slice(0, q ? 8 : 60);
     opts.innerHTML = put(html`${hits.map((i) => html`<button type="button" data-id="${i.id}"><span>${itemIn(i)}</span><span class="soft num">${nr(i.m3, 2)} ${m3()}</span></button>`)}${q ? html`<button type="button" data-own>${t('add_own', { q: add.value.trim() })}</button>` : ''}`);
-    opts.hidden = false;
+    opts.hidden = false; $('#hits').textContent = t('hits', { n: hits.length });
     on('[data-id]', 'click', (_, b) => pick({ id: b.dataset.id, qty: 1 }), opts); on('[data-own]', 'click', () => pick({ name: add.value.trim(), qty: 1, w: 0, d: 0, h: 0 }), opts);
   };
   add.oninput = add.onfocus = suggest;
   add.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('button', opts)?.click(); } if (e.key === 'ArrowDown') { e.preventDefault(); $('button', opts)?.focus(); } if (e.key === 'Escape') opts.hidden = true; };
+  opts.onkeydown = (e) => {
+    const b = document.activeElement;
+    if (e.key === 'ArrowDown') { e.preventDefault(); b.nextElementSibling?.focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); (b.previousElementSibling || add).focus(); }
+    if (e.key === 'Escape') { add.focus(); opts.hidden = true; }
+  };
   $('.add').addEventListener('focusout', (e) => { if (!$('.add').contains(e.relatedTarget)) setTimeout(() => { if (!$('.add')?.contains(document.activeElement)) opts.hidden = true; }, 150); });
 
+  f.addEventListener('focusout', (e) => { if (e.target.name === 'area') setTimeout(mark); });
   f.addEventListener('input', (e) => {
     const el = e.target, s = el.closest('[data-end]')?.dataset.end;
     if (!el.name) return;
@@ -206,7 +256,7 @@ async function sendPage(id) {
   if (m.missing.length) { location.replace(`#move/${id}`); return; }
   frame('today');
   const p = m.private, empty = html`<span class="soft">${t('p_notyet')}</span>`, addr = (s) => [p[`${s}_street`], [p[`${s}_plz`], p[`${s}_city`]].filter(Boolean).join(' ')].filter(Boolean).join(', ') || empty;
-  show(html`<a class="back" href="#move/${id}">← ${t('back')}</a>${head(t('send_h'))}
+  show(html`${back(`#move/${id}`, t('back'))}${head(t('send_h'))}
     <div class="half"><section class="card keep"><h2>${t('keep_h')}</h2><p class="soft small gap">${t('keep_p')}</p><dl class="kv gap"><dt>${t('p_name')}</dt><dd>${p.name || empty}</dd><dt>${t('p_phone')}</dt><dd>${p.phone ? html`<bdi dir="ltr">${p.phone}</bdi>` : empty}</dd><dt>${t('p_email')}</dt><dd>${p.email || empty}</dd><dt>${t('p_from')}</dt><dd>${addr('from')}</dd><dt>${t('p_to')}</dt><dd>${addr('to')}</dd></dl></section>
     <section class="card goes"><h2>${t('goes_h')}</h2><p class="soft small gap">${t('goes_p')}</p><div class="gap">${briefList(m.brief)}</div></section></div>
     <section class="card"><label class="check"><input type="checkbox" id="c1"><span>${t('c_share')}</span></label><label class="check"><input type="checkbox" id="c2"><span>${t('c_broker')}</span></label>${conf.hub_url ? html`<label class="check"><input type="checkbox" id="c3"><span>${t('c_map')}</span></label>` : ''}
@@ -223,18 +273,20 @@ async function movePage(id) {
   if (m.status === 'draft') return draft(m);
   frame('today');
   const steps = ['open', 'bundled', 'offered', 'accepted', 'confirmed'], at = m.status === 'done' ? 5 : steps.indexOf(m.status), o = m.offer;
-  show(html`<a class="back" href="#today">← ${t('back')}</a>${head(route(m.move), `${m.id} · ${span(m.move.date_from, m.move.date_to)}`, html`<button class="btn" id="ref">${t('refresh')}</button>`)}
-  <div class="cols"><div class="stack"><section class="card"><h2>${t('track_h')}</h2><ol class="track gap">${steps.map((s, i) => html`<li class="${i <= at ? 'on' : ''}" ${i === at ? raw('aria-current="step"') : ''}>${t(`st_${s}`)}</li>`)}</ol>${TEXT[`ex_${m.status}`] ? html`<p class="gap">${t(`ex_${m.status}`)}</p>` : ''}</section>
+  show(html`${back('#today', t('back'))}${head(route(m.move), html`<bdi>${m.id}</bdi> · ${span(m.move.date_from, m.move.date_to)}`, html`<div class="row"><button class="btn" id="print">${t('print')}</button><button class="btn" id="ref">${t('refresh')}</button></div>`)}
+  <div class="cols"><div class="stack"><section class="card"><h2>${t('track_h')}</h2><ol class="track gap">${steps.map((s, i) => html`<li class="${i <= at ? 'on' : ''}" ${i === at ? raw('aria-current="step"') : ''}>${t(`st_${s}`)}</li>`)}</ol>${TEXT[`ex_${m.status}`] && !(m.past && m.status !== 'done') ? html`<p class="gap">${t(`ex_${m.status}`)}</p>` : ''}</section>
   ${m.via === 'self' && !conf.demo && m.status === 'open' ? html`<section class="card"><p>${t('self_p')}</p><a class="btn gap" href="#requests">${t('self_go')}</a></section>` : ''}${noticeCard(m)}
   ${o ? html`<section class="card goes"><h2>${t('offer_h')}</h2><div class="big gap">${eur(o.cents / 100, true)}</div><p>${t('offer_by', { mover: o.mover, city: o.city, day: day(o.day, { weekday: 'long', day: 'numeric', month: 'long' }) })}</p><p class="soft">${o.loads > 1 ? t('offer_loads', { n: o.loads }) : t('offer_solo')}</p><p class="note ${o.insured ? '' : 'warn'} gap">${t(o.insured ? 'insured_y' : 'insured_n')}</p>${o.note ? html`<p class="gap">${o.note}</p>` : ''}${m.status === 'offered' ? html`<div class="row gap"><button class="btn main" id="yes">${t('accept')}</button><button class="btn" id="no">${t('decline')}</button></div>` : ''}</section>` : ''}
-  ${m.handover ? html`<section class="card keep"><h2>${t('hand_h', { mover: o.mover })}</h2><p class="soft gap">${t('hand_p')}</p><form class="grid gap" id="priv">${field(t('p_name'), html`<input name="name" autocomplete="name" value="${m.private.name}">`)}${field(t('p_phone'), html`<input name="phone" autocomplete="tel" value="${m.private.phone}">`)}${['from', 'to'].map((s) => html`<h3 class="all">${t(`p_${s}`)}</h3>${field(t('p_street'), html`<input name="${s}_street" value="${m.private[`${s}_street`]}">`)}${field(t('p_extra'), html`<input name="${s}_extra" value="${m.private[`${s}_extra`]}">`)}${field(t('p_plz'), html`<input name="${s}_plz" inputmode="numeric" value="${m.private[`${s}_plz`]}">`)}${field(t('p_city'), html`<input name="${s}_city" value="${m.private[`${s}_city`]}">`)}`)}<div class="all"><button class="btn">${t('save')}</button></div></form>
-    ${m.handover_missing.length ? '' : html`<pre class="mail gap" dir="auto">${m.handover.body}</pre><div class="row gap">${o.contact.email ? html`<a class="btn main" href="${mailto(o.contact.email, m.handover.subject, m.handover.body)}">${t('hand_mail')}</a>` : html`<span>${t('hand_nomail', { phone: o.contact.phone || o.contact.website })}</span>`}<button class="btn" id="cp">${t('copy')}</button></div>`}</section>` : ''}
-  </div><aside><section class="card">${van([{ m3: m.brief.volume_m3 }], conf.van_m3)}<div class="gap">${briefList(m.brief)}</div></section>${canEdit(m) ? html`<button class="btn wide gap" id="edit">${t('edit_move')}</button>` : ''}<button class="btn quiet danger wide gap" id="del">${t('del_move')}</button></aside></div>`);
+  ${m.handover && m.status !== 'done' ? html`<section class="card keep"><h2>${t('hand_h', { mover: o.mover })}</h2>${m.handed ? html`<p class="note gap">${t('hand_done')}</p>` : ''}<p class="soft gap">${t('hand_p')}</p><p class="gap">${t('hand_contact', { x: [o.contact.email, o.contact.phone, o.contact.website].filter(Boolean).join(', ') || '–' })}</p><form class="grid gap" id="priv">${field(t('p_name'), html`<input name="name" autocomplete="name" value="${m.private.name}">`)}${field(t('p_phone'), html`<input name="phone" autocomplete="tel" value="${m.private.phone}">`)}${['from', 'to'].map((s) => html`<h3 class="all">${t(`p_${s}`)}</h3>${field(t('p_street'), html`<input name="${s}_street" value="${m.private[`${s}_street`]}">`)}${field(t('p_extra'), html`<input name="${s}_extra" value="${m.private[`${s}_extra`]}">`)}${field(t('p_plz'), html`<input name="${s}_plz" inputmode="numeric" value="${m.private[`${s}_plz`]}">`)}${field(t('p_city'), html`<input name="${s}_city" value="${m.private[`${s}_city`]}">`)}`)}<div class="all"><button class="btn">${t('save')}</button></div></form>
+    ${m.handover_missing.length ? html`<p class="note warn gap">${t('hand_miss')} ${m.handover_missing.map((k) => (/^(from|to)_/.test(k) ? `${t(`p_${k.split('_')[0]}`)}: ${t(`p_${k.split('_')[1]}`)}` : t(`p_${k}`))).join(' · ')}</p>` : html`<pre class="mail gap" dir="auto">${m.handover.body}</pre><div class="row gap">${o.contact.email ? html`<a class="btn main" href="${mailto(o.contact.email, m.handover.subject, m.handover.body)}">${t('hand_mail')}</a>` : html`<span>${t('hand_nomail', { phone: o.contact.phone || o.contact.website })}</span>`}<button class="btn" id="cp">${t('copy')}</button>${m.handed ? '' : html`<button class="btn" id="handed">${t('mark_sent')}</button>`}</div>`}</section>` : ''}
+  </div><aside><section class="card">${van([{ m3: m.brief.volume_m3 }], conf.van_m3)}<div class="gap">${briefList(m.brief)}</div></section>${canEdit(m) ? html`<button class="btn wide gap" id="edit">${t('edit_move')}</button>` : ''}<button class="btn wide gap" id="again">${t('copy_move')}</button><button class="btn quiet danger wide gap" id="del">${t('del_move')}</button></aside></div>`);
   $('#del').onclick = (e) => deleteMove(id, e.target); if ($('#edit')) $('#edit').onclick = (e) => editMove(m, e.target);
   $('#ref').onclick = (e) => busy(e.target, async () => { const n = await api('GET', `/moves/${id}?refresh=1`); if (n.status === 'open' && ['offered', 'accepted', 'bundled'].includes(m.status)) toast(t('reopened')); await movePage(id); });
-  bindNotice(m);
+  bindNotice(m); $('#print').onclick = () => print();
+  $('#again').onclick = (e) => busy(e.target, async () => { const n = await api('POST', `/moves/${id}/copy`, {}); toast(t('copied_move')); location.hash = `#move/${n.id}`; });
+  if ($('#handed')) $('#handed').onclick = (e) => busy(e.target, async () => { await api('POST', `/moves/${id}/handed`, {}); await movePage(id); });
   if ($('#yes')) $('#yes').onclick = (e) => { if (confirm(t('accept_sure', { eur: eur(o.cents / 100, true) }))) busy(e.target, async () => { await api('POST', `/moves/${id}/answer`, { accept: true }); await movePage(id); }); };
-  if ($('#no')) $('#no').onclick = (e) => busy(e.target, async () => { await api('POST', `/moves/${id}/answer`, { accept: false }); await movePage(id); });
+  if ($('#no')) $('#no').onclick = (e) => { if (confirm(t('decline_sure'))) busy(e.target, async () => { await api('POST', `/moves/${id}/answer`, { accept: false }); await movePage(id); }); };
   if ($('#priv')) $('#priv').onsubmit = (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); busy(e.submitter, async () => { await api('PUT', `/moves/${id}`, { private: v }); toast(t('saved')); await movePage(id); }); };
   if ($('#cp')) $('#cp').onclick = () => navigator.clipboard.writeText(m.handover.body).then(() => toast(t('copied')));
 }
@@ -246,6 +298,7 @@ const canPush = () => 'Notification' in window;
 function noticeCard(m) {
   const n = m.notice;
   if (!['open', 'bundled'].includes(m.status) || !n) return '';
+  if (m.past) return html`<section class="card alert"><h2>${t('past_h')}</h2><p class="gap">${t('past_p')}</p><button class="btn main gap" id="reopen">${t('nf_dates')}</button></section>`;
   if (n.due && !n.acked) return html`<section class="card alert"><h2>${t('nf_h')}</h2><p class="gap">${t('nf_p', { day: longDay(m.move.date_from) })}</p><ul class="list gap"><li><div><b>${t('nf_dates_p')}</b></div><button class="btn main" id="reopen">${t('nf_dates')}</button></li>${m.estimate ? html`<li><div><b>${t('nf_own', { eur: eur(m.estimate.dedicated) })}</b></div></li>` : ''}<li><div><b>${t('ex_open')}</b></div><button class="btn" id="keep">${t('nf_keep')}</button></li></ul></section>`;
   if (n.due) return html`<section class="card"><p>${t('nf_kept')}</p><button class="btn gap" id="reopen">${t('nf_dates')}</button></section>`;
   return html`<section class="card"><p>${n.short ? t('wt_short') : html`<b>${t('wt_p', { day: longDay(n.day) })}</b>`}</p><p class="soft small gap">${t('wt_note')}</p><div class="row gap">${n.short ? '' : html`<button class="btn" id="cal">${t('wt_cal')}</button>`}${canPush() && Notification.permission !== 'granted' ? html`<button class="btn" id="push">${t('wt_push')}</button>` : ''}</div>${canPush() && Notification.permission === 'granted' ? html`<p class="small gap">${t('wt_push_ok')}</p>` : ''}</section>`;
@@ -255,7 +308,7 @@ function bindNotice(m) {
   act('#keep', async () => { await api('POST', `/moves/${m.id}/keep`, {}); await movePage(m.id); });
   if ($('#reopen')) $('#reopen').onclick = (e) => editMove(m, e.target);
   act('#push', async () => { if (await Notification.requestPermission() === 'granted') await movePage(m.id); else toast(t('wt_push_no')); });
-  act('#cal', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([calendar(m)], { type: 'text/calendar' })); a.download = `bundlemove-${m.id}.ics`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });
+  act('#cal', () => saveFile(`bundlemove-${m.id}.ics`, 'text/calendar', calendar(m)));
 }
 function calendar(m) {
   const d = (x) => x.replace(/-/g, ''), txt = (x) => x.replace(/[\\;,]/g, '\\$&'), next = new Date(Date.parse(m.notice.day) + 864e5).toISOString().slice(0, 10);
@@ -281,6 +334,12 @@ setInterval(watch, 300_000);
 
 // ---- organising
 const GROUPS = { all: () => true, soon: (r) => r.notice.soon && !r.expired, told: (r) => r.notice.due && !r.expired, waiting: (r) => ['open', 'bundled'].includes(r.status) && !r.expired, offered: (r) => ['offered', 'accepted'].includes(r.status), confirmed: (r) => r.status === 'confirmed', past: (r) => r.expired || r.status === 'done' };
+/** The list as a file for Excel or LibreOffice. Other people wrote parts of it, so nothing in it may start a formula. */
+function table(rows) {
+  const cell = (v) => `"${String(v ?? '').replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
+  const lines = rows.map((r) => [r.id, r.from.region, r.to.region, r.date_from, r.date_to, nr(r.volume_m3), r.expired ? t('rq_expired') : r.status === 'open' ? t('rq_waiting') : t(`st_${r.status}`), ['open', 'bundled'].includes(r.status) && !r.expired ? r.notice.day : '', loadText(r), extraText(r), r.note, r.offer ? nr(r.offer.cents / 100, 2) : '']);
+  return `\ufeff${[[t('rq_req'), t('b_from'), t('b_to'), t('date_from'), t('date_to'), `${t('b_vol')} (${m3()})`, t('rq_stage'), t('rq_notice'), t('b_what'), t('b_extra'), t('b_note'), 'EUR'], ...lines].map((l) => l.map(cell).join(';')).join('\r\n')}\r\n`;
+}
 async function requestsPage(group) {
   const { requests } = await api('GET', '/requests');
   frame('requests');
@@ -295,17 +354,19 @@ async function requestsPage(group) {
   const act = (r) => (r.bundle_id ? html`<a class="btn sm" href="#bundle/${r.bundle_id}">${t('rq_bundle', { id: r.bundle_id })}</a>` : r.status !== 'open' || r.expired ? '' : r.fits ? html`<a class="btn sm" href="#bundles">${t('rq_fits')}</a>` : html`<button class="btn sm" data-make="${r.id}">${t('alone')}</button>`);
   const row = (r) => html`<tr><td><b>${route(r)}</b><div class="soft small num">${r.id}</div></td><td class="num">${span(r.date_from, r.date_to)}</td><td class="num">${nr(r.volume_m3)} ${m3()}</td><td>${r.expired ? html`<span class="pill">${t('rq_expired')}</span>` : r.status === 'open' ? html`<span class="pill">${t('rq_waiting')}</span>` : pill(r.status)}</td><td>${told(r)}</td><td><div class="row end">${act(r)}<button class="btn sm quiet" data-more="${r.id}" aria-expanded="false">${t('rq_details')}</button></div></td></tr>
     <tr class="more" id="more-${r.id}" hidden><td colspan="6"><div class="half">${briefList(r)}<div>${r.offer ? html`<p><b>${eur(r.offer.cents / 100, true)}</b> · ${r.offer.mover}, ${day(r.offer.day)}</p>` : ''}${['open', 'bundled'].includes(r.status) && !r.notice.due && !r.expired ? html`<button class="btn" data-tell="${r.id}">${t('tell')}</button>` : ''}</div></div></td></tr>`;
+  const found = () => requests.filter(GROUPS[g]).filter((r) => `${r.id} ${route(r)}`.toLowerCase().includes(q));
   const list = () => {
-    const hits = requests.filter(GROUPS[g]).filter((r) => `${r.id} ${route(r)}`.toLowerCase().includes(q));
+    const hits = found();
     $('#rows').innerHTML = put(hits.length ? html`<div class="table"><table><thead><tr>${['rq_req', 'rq_dates', 'b_vol', 'rq_stage', 'rq_notice'].map((k) => html`<th>${t(k)}</th>`)}<th></th></tr></thead><tbody>${hits.map(row)}</tbody></table></div>` : html`<p class="soft">${t('rq_nomatch')}</p>`);
     on('[data-more]', 'click', (_, b) => { const el = $(`#more-${b.dataset.more}`); el.hidden = !el.hidden; b.setAttribute('aria-expanded', !el.hidden); });
     on('[data-make]', 'click', (_, b) => busy(b, async () => { const n = await api('POST', '/bundles', { ids: [b.dataset.make] }); location.hash = `#bundle/${n.id}`; }));
     on('[data-tell]', 'click', (_, b) => { if (confirm(t('tell_sure'))) busy(b, async () => { await api('POST', `/requests/${b.dataset.tell}/tell`, {}); toast(t('told_ok')); await requestsPage(g); }); });
   };
-  show(html`${head(t('rq_h'), t('rq_p'))}<section class="card"><div class="between wrap"><div role="group" aria-label="${t('rq_stage')}">${chips('group', Object.keys(GROUPS).map((k) => [k, `${t(`rf_${k}`)} ${requests.filter(GROUPS[k]).length}`]), [g], 'radio')}</div><input id="find" type="search" aria-label="${t('rq_find')}" placeholder="${t('rq_find')}"></div><div id="rows" class="gap"></div></section>`);
+  show(html`${head(t('rq_h'), t('rq_p'))}<section class="card"><div class="between wrap"><div>${chips(t('rq_stage'), 'group', Object.keys(GROUPS).map((k) => [k, `${t(`rf_${k}`)} ${requests.filter(GROUPS[k]).length}`]), [g], 'radio')}</div><input id="find" type="search" aria-label="${t('rq_find')}" placeholder="${t('rq_find')}"><button class="btn sm" id="csv">${t('rq_csv')}</button></div><div id="rows" class="gap"></div></section>`);
   list();
   on('[name=group]', 'change', (_, el) => { g = el.value; list(); });
   $('#find').oninput = (e) => { q = e.target.value.trim().toLowerCase(); list(); };
+  $('#csv').onclick = () => saveFile(`bundlemove-${cat.today}.csv`, 'text/csv;charset=utf-8', table(found()));
 }
 const count = (n) => (n === 1 ? t('load1') : t('loads', { n }));
 const path = (stops) => stops.map((s) => s.region).filter((r, i, a) => r !== a[i - 1]).join(' → ');
@@ -324,7 +385,7 @@ async function bundlePage(id) {
   const b = await api('GET', `/bundles/${id}`);
   frame('bundles');
   const idx = Object.fromEntries(b.members.map((m, i) => [m.id, i])), asked = new Set(b.messages.filter((x) => x.kind === 'request' && x.status !== 'rejected').map((x) => x.mover_id)), openStep = ['planned', 'asking'].includes(b.status);
-  show(html`<a class="back" href="#bundles">← ${t('nav_bundles')}</a>${head(`${t('bundle_n', { id })}: ${path(b.stops)}`, `${span(b.date_from, b.date_to)} · ${t('saves', { a: nr(b.km, 0), b: nr(b.solo_km, 0) })}`, pill(b.status))}
+  show(html`${back('#bundles', t('nav_bundles'))}${head(`${t('bundle_n', { id })}: ${path(b.stops)}`, `${span(b.date_from, b.date_to)} · ${t('saves', { a: nr(b.km, 0), b: nr(b.solo_km, 0) })}`, pill(b.status))}
   <div class="cols"><div class="stack"><section class="card"><h2>${t('in_van')}</h2><div class="gap">${van(b.members.map((m) => ({ m3: m.volume_m3 })), b.van_m3)}</div><ul class="list gap">${b.members.map((m, i) => html`<li><div class="row">${dot(i)}<div><b>${route(m)}</b> <span class="soft small num">${m.id}</span><div class="soft small">${loadText(m)}</div></div></div>${['offered', 'accepted', 'confirmed', 'done'].includes(m.status) ? html`<div class="row"><span class="num">${m.offer ? eur(m.offer.cents / 100, true) : ''}</span>${pill(m.status)}</div>` : html`<span class="num">${nr(m.volume_m3)} ${m3()}</span>`}</li>`)}</ul></section>
   ${b.quotes.length || b.status === 'asking' ? html`<section class="card"><h2>${t('quotes_h')}</h2>${b.quotes.length ? html`<div class="table gap"><table><thead><tr><th>${t('q_mover')}</th><th>${t('q_day')}</th><th>${t('q_total')}</th><th>${t('q_split')}</th><th></th></tr></thead><tbody>${b.quotes.map((q, i) => html`<tr><td><b>${q.name}</b><div class="soft small">${q.insured ? t('q_ins') : ''}</div></td><td>${day(q.day)}</td><td class="num"><b>${eur(q.cents / 100, true)}</b></td><td class="num small">${b.members.map((m) => html`<div class="row">${dot(idx[m.id])}${eur(q.shares[m.id] / 100, true)}</div>`)}</td><td>${b.status === 'asking' ? html`<button class="btn sm ${i ? '' : 'main'}" data-choose="${q.id}" data-eur="${eur(q.cents / 100, true)}">${t('choose')}</button>` : q.id === b.quote_id ? html`<span class="pill ok">${t('chosen')}</span>` : ''}</td></tr>`)}</tbody></table></div>` : ''}
     ${openStep ? html`<details class="gap" ${b.quotes.length ? '' : raw('open')}><summary>${t('quote_add')}</summary><form class="grid" id="quote">${field(t('q_mover'), sel('mover_id', '', b.movers.map((m) => [m.id, m.name])))}${field(t('q_total'), html`<input name="euros" type="number" min="1" step="0.01" required>`)}${field(t('q_day'), html`<input name="day" type="date" min="${b.date_from}" max="${b.date_to}" value="${b.date_from}" required>`)}${field(t('q_note'), html`<input name="note" maxlength="300">`)}<label class="check all"><input type="checkbox" name="insured"><span>${t('q_ins')}</span></label><div class="all"><button class="btn">${t('save')}</button></div></form></details>` : ''}</section>` : ''}
@@ -341,13 +402,14 @@ async function bundlePage(id) {
 async function moversPage(editing) {
   const list = await api('GET', '/movers');
   frame('movers');
-  const form = (m = {}) => html`<form class="grid gap" data-id="${m.id || ''}">${field(t('m_name'), html`<input name="name" required value="${m.name}">`)}${field(t('p_plz'), html`<input name="area" required inputmode="numeric" value="${m.area}">`)}${field(t('p_email'), html`<input name="email" type="email" value="${m.email}">`)}${field(t('p_phone'), html`<input name="phone" value="${m.phone}">`)}${field(t('m_web'), html`<input name="website" type="url" value="${m.website}">`)}${field(t('m_cap'), html`<input name="capacity" type="number" min="1" max="200" value="${m.capacity}">`)}<div class="all">${[['licensed', 'm_lic'], ['insured', 'm_ins'], ['no_contact', 'm_no']].map(([k, l]) => html`<label class="check"><input type="checkbox" name="${k}" ${m[k] ? raw('checked') : ''}><span>${t(l)}</span></label>`)}</div><div class="all row"><button class="btn main">${t('save')}</button>${m.id ? html`<button type="button" class="btn quiet danger" data-del="${m.id}">${t('remove')}</button>` : ''}</div></form>`;
+  const form = (m = {}) => html`<form class="grid gap" data-id="${m.id || ''}">${field(t('m_name'), html`<input name="name" required value="${m.name}">`)}${field(t('p_plz'), html`<input name="area" required inputmode="numeric" value="${m.area}">`)}${field(t('p_email'), html`<input name="email" type="email" value="${m.email}">`)}${field(t('p_phone'), html`<input name="phone" value="${m.phone}">`)}${field(t('m_web'), html`<input name="website" type="url" value="${m.website}">`)}${field(t('m_cap'), html`<input name="capacity" type="number" min="1" max="200" value="${m.capacity}">`)}<div class="all">${[['licensed', 'm_lic'], ['insured', 'm_ins'], ['no_contact', 'm_no']].map(([k, l]) => html`<label class="check"><input type="checkbox" name="${k}" ${m[k] ? raw('checked') : ''}><span>${t(l)}</span></label>`)}</div><div class="all row"><button class="btn main">${t('save')}</button>${m.id ? html`<button type="button" class="btn quiet danger" data-del="${m.id}" data-name="${m.name}">${t('remove')}</button>` : ''}</div></form>`;
   show(html`${head(t('movers_h'), t('movers_p'))}<div class="half"><section class="card"><form id="near" class="row"><label class="f"><span>${t('find_near')}</span><input name="area" required inputmode="numeric" pattern="\\d{2,5}" placeholder="10437"></label><button class="btn main">${t('find')}</button></form><p class="soft small gap">${t('osm')}</p></section><section class="card"><details><summary>${t('m_add')}</summary>${form()}</details></section></div>
-  <section class="card gap">${list.length ? html`<ul class="list">${list.map((m) => (editing === m.id ? html`<li><div>${form(m)}</div></li>` : html`<li><div><b>${m.name}</b><div class="soft small">${[m.area, m.city].join(' ')}${m.capacity ? ` · ${nr(m.capacity)} ${m3()}` : ''}${m.email ? ` · ${m.email}` : m.phone ? ` · ${m.phone}` : ''}</div></div><div class="row">${m.no_contact ? html`<span class="pill wait">${t('m_no')}</span>` : ''}${m.licensed ? html`<span class="pill ok">${t('m_lic')}</span>` : ''}${m.insured ? html`<span class="pill ok">${t('m_ins')}</span>` : ''}<button class="btn sm" data-edit="${m.id}">${t('edit')}</button></div></li>`))}</ul>` : html`<div class="empty"><h2>${t('movers_none')}</h2></div>`}</section>`);
+  <section class="card gap">${list.length > 8 ? html`<input id="find" type="search" aria-label="${t('m_find')}" placeholder="${t('m_find')}">` : ''}${list.length ? html`<ul class="list">${list.map((m) => (editing === m.id ? html`<li><div>${form(m)}</div></li>` : html`<li><div><b>${m.name}</b><div class="soft small">${[m.area, m.city].join(' ')}${m.capacity ? ` · ${nr(m.capacity)} ${m3()}` : ''}${m.email ? ` · ${m.email}` : m.phone ? ` · ${m.phone}` : ''}</div></div><div class="row">${m.no_contact ? html`<span class="pill wait">${t('m_no')}</span>` : ''}${m.licensed ? html`<span class="pill ok">${t('m_lic')}</span>` : ''}${m.insured ? html`<span class="pill ok">${t('m_ins')}</span>` : ''}<button class="btn sm" data-edit="${m.id}">${t('edit')}</button></div></li>`))}</ul>` : html`<div class="empty"><h2>${t('movers_none')}</h2></div>`}</section>`);
   $('#near').onsubmit = (e) => { e.preventDefault(); busy(e.submitter, async () => { const r = await api('POST', '/movers/search', { area: e.target.area.value }); toast(t('found', { n: r.added })); await moversPage(); }); };
   on('form[data-id]', 'submit', (e, f) => { e.preventDefault(); const v = Object.fromEntries(new FormData(f)); for (const k of ['licensed', 'insured', 'no_contact']) v[k] = v[k] === 'on'; busy(e.submitter, async () => { await api(f.dataset.id ? 'PUT' : 'POST', `/movers${f.dataset.id ? `/${f.dataset.id}` : ''}`, v); toast(t('saved')); await moversPage(); }); });
   on('[data-edit]', 'click', (_, b) => moversPage(Number(b.dataset.edit)));
-  on('[data-del]', 'click', (_, b) => busy(b, async () => { await api('DELETE', `/movers/${b.dataset.del}`); await moversPage(); }));
+  on('[data-del]', 'click', (_, b) => { if (confirm(t('m_del_sure', { name: b.dataset.name }))) busy(b, async () => { await api('DELETE', `/movers/${b.dataset.del}`); await moversPage(); }); });
+  if ($('#find')) $('#find').oninput = (e) => { const q = e.target.value.trim().toLowerCase(); main.querySelectorAll('.list>li').forEach((li, i) => { li.hidden = !`${list[i].name} ${list[i].area} ${list[i].city}`.toLowerCase().includes(q); }); };
 }
 async function outboxPage(editing) {
   const list = await api('GET', '/messages'), waiting = list.filter((m) => ['draft', 'approved'].includes(m.status)), past = list.filter((m) => !['draft', 'approved'].includes(m.status));
@@ -371,13 +433,14 @@ async function draw() {
     await unsaved(); unsaved = () => {};
     cat ??= await api('GET', '/catalog'); conf ??= await api('GET', '/settings'); unlocked = true;
     const [page, id] = location.hash.slice(1).split('/');
-    if (page === 'main') return;
     if (!conf.operator) view = 'customer'; else if (SIDE[page] && SIDE[page] !== view) setView(SIDE[page]);
     await ({ new: fresh, requests: () => requestsPage(id), move: () => movePage(id), send: () => sendPage(id), bundles: bundlesPage, bundle: () => bundlePage(id), movers: () => moversPage(), outbox: () => outboxPage()}[page] || today)();
     document.title = `${$('h1')?.textContent || ''} · Bundlemove`;
-  } catch (e) { if (e.message === 'locked') return locked(); toast(errText(e)); if (e.message === 'not_found' && location.hash !== '#today') location.replace('#today'); }
+  } catch (e) { if (e.message === 'locked') return locked(); fail(e); if (e.message === 'not_found' && location.hash !== '#today') location.replace('#today'); }
 }
 let saved; try { saved = localStorage.getItem('language'); } catch { /* private mode */ }
 setLang(saved || navigator.languages.map((l) => l.slice(0, 2)).find((l) => LANGS[l]) || 'en');
-addEventListener('hashchange', () => { scrollTo(0, 0); go(); });
+addEventListener('hashchange', () => { scrollTo(0, 0); const mine = turn + 1; go().then(() => { if (mine === turn) toTop(); }); });
+// Only moves the focus. Following the link would look like a new page and redraw a half-filled form.
+$('#skip').addEventListener('click', (e) => { e.preventDefault(); main.focus(); });
 go().then(watch);

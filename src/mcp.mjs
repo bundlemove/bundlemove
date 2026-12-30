@@ -3,9 +3,9 @@
 // cannot send, accept or approve anything, and it cannot read the private vault:
 // it only ever imports the function that writes to it.
 import readline from 'node:readline';
-import { catalog, AppError } from './core.mjs';
+import { catalog, AppError, VERSION } from './core.mjs';
 import { understand } from './dictation.mjs';
-import { cleanMove, estimate, BUILDINGS, LIFTS, SLOTS, SPECIAL, SERVICES } from './move.mjs';
+import { cleanMove, estimate, BUILDINGS, LIFTS, SLOTS, SPECIAL, SERVICES, LANGUAGES } from './move.mjs';
 import { areaOfCity } from './geo.mjs';
 import { createMove, updateMove, getMove, listMoves } from './moves.mjs';
 import { putPrivate as deposit } from './vault.mjs';
@@ -25,7 +25,7 @@ const view = (m) => ({ id: m.id, status: m.status, move: m.move, estimate_eur: m
 const end = { type: 'object', description: 'One end of the trip', properties: { area: { type: 'string', description: 'German postal code' }, city: { type: 'string' }, floor: { type: 'integer', description: '0 is the ground floor' }, building: { enum: BUILDINGS }, lift: { enum: LIFTS, description: 'small: 2-4 people, medium: 4-8, large: more' }, carry_m: { type: 'integer', description: 'metres from the door to the van' }, parking: { type: 'boolean', description: 'wants a no-parking zone set up' } } };
 const shape = { from: end, to: end, stops: { type: 'integer' }, date_from: { type: 'string', description: 'YYYY-MM-DD' }, date_to: { type: 'string', description: 'YYYY-MM-DD' }, slot: { enum: SLOTS },
   items: { type: 'array', description: 'Replaces the whole list', items: { type: 'object', properties: { id: { enum: catalog.items.map((i) => i.id) }, name: { type: 'string', description: 'only if no id fits' }, qty: { type: 'integer' }, w: { type: 'integer' }, d: { type: 'integer' }, h: { type: 'integer' } } } },
-  boxes: { type: 'integer' }, small: { type: 'integer', description: 'loose things under 20 kg' }, special: { type: 'array', items: { enum: SPECIAL } }, services: { type: 'array', items: { enum: SERVICES } }, note: { type: 'string' }, language: { enum: ['de', 'en'] } };
+  boxes: { type: 'integer' }, small: { type: 'integer', description: 'loose things under 20 kg' }, special: { type: 'array', items: { enum: SPECIAL } }, services: { type: 'array', items: { enum: SERVICES } }, note: { type: 'string' }, language: { enum: LANGUAGES } };
 
 function merge(old, ch) {
   const next = { ...old };
@@ -63,7 +63,7 @@ export function handle(msg) {
   const ok = (result) => ({ jsonrpc: '2.0', id: msg.id, result });
   if (msg.id === undefined || msg.id === null) return null;
   switch (msg.method) {
-    case 'initialize': return ok({ protocolVersion: VERSIONS.includes(msg.params?.protocolVersion) ? msg.params.protocolVersion : VERSIONS[0], capabilities: { tools: {} }, serverInfo: { name: 'bundlemove', version: '0.1.0' },
+    case 'initialize': return ok({ protocolVersion: VERSIONS.includes(msg.params?.protocolVersion) ? msg.params.protocolVersion : VERSIONS[0], capabilities: { tools: {} }, serverInfo: { name: 'bundlemove', version: VERSION },
       instructions: 'Bundlemove finds shared vans for small furniture transports within Germany. Let the person describe their move freely, call start_move with their words, then ask only the open questions, briefly and in their language. Prices are estimates. You cannot send a request or accept an offer; point to the dashboard link for that.' });
     case 'ping': return ok({});
     case 'tools/list': return ok({ tools: TOOLS.map(({ run, readOnly, ...t }) => ({ ...t, annotations: { readOnlyHint: !!readOnly, destructiveHint: false, openWorldHint: false } })) });

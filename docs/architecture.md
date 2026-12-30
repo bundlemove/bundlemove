@@ -27,14 +27,14 @@ flowchart LR
 | `src/vault.mjs` | The private vault in its own file |
 | `src/seal.mjs` | Encrypts what is stored, and gets the key from the system's own key store |
 | `src/match.mjs` | Which loads fit together, the order of stops, and the fair split |
-| `src/moves.mjs` | Your own moves: draft, send, answer, delete |
+| `src/moves.mjs` | Your own moves: draft, send, answer, delete, save to and load from a file |
 | `src/notice.mjs` | The 14-day rule, worked out the same way on both sides |
 | `src/hub.mjs` | Receiving requests, and calling a hub |
 | `src/operate.mjs` | Bundles, movers, requests, quotes |
-| `src/messages.mjs` | All emails, in both languages |
+| `src/messages.mjs` | All emails, in German and English |
 | `src/server.mjs` | The dashboard's API and the hub's public API |
 | `src/mcp.mjs` | Tools for your agent |
-| `web/` | The dashboard. Every text is in `web/i18n.js` |
+| `web/` | The dashboard. English and German texts are in `web/i18n.js`, Arabic, Spanish and French in `web/lang/` |
 | `reference/` | Postal areas, furniture volumes, guide prices |
 
 ## Decisions worth knowing

@@ -2,7 +2,7 @@
 // is on the way and arrives. Trips are simulated unless a service is set in site/config.mjs.
 // The country comes from the visitor's IP address, looked up by country.php on our own server.
 // Where that gives no answer, the computer's time zone decides.
-import { recall, remember } from './page.js';
+import { recall, remember } from './consent.js';
 const NS = 'http://www.w3.org/2000/svg', root = document.documentElement;
 const el = (n, a = {}, text) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (text) e.textContent = text; return e; };
 const $ = (s) => document.querySelector(s);
@@ -53,7 +53,7 @@ function row(l, stage) {
   const th = document.createElement('th'), way = document.createElement('span'); th.scope = 'row'; way.textContent = t.to; th.append(name(l.a.n), ' ', way, ' ', name(l.b.n)); tr.append(th);
   if (l.real) { const tag = document.createElement('i'); tag.className = 'tag'; tag.textContent = t.real; th.append(' ', tag); }
   const cell = (c, k, text) => { const td = document.createElement('td'); td.className = c; td.dataset.l = t[k]; td.append(text); tr.append(td); };
-  cell('w', 'th_what', l.what || ''); cell('m', 'th_m3', space(l.m3)); cell('d', 'th_days', say('days', { n: l.days }));
+  cell('w', 'th_what', l.what || ''); cell('m', 'th_m3', space(l.m3)); const free = document.createElement('span'); free.textContent = say('days', { n: l.days }); cell('d', 'th_days', free); tr.lastChild.dataset.l = say('days_m', { n: l.days });
   cell('s', 'th_state', document.createElement('b')); mark(tr, l, stage);
   return tr;
 }

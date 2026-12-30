@@ -1,7 +1,11 @@
 name: Idea / Idee
 description: What would make Bundlemove more useful? / Was würde Bundlemove nützlicher machen?
-labels: [idea]
+labels: [enhancement]
 body:
   - type: textarea
+    id: problem
     attributes: { label: Which problem would it solve? / Welches Problem würde das lösen? }
     validations: { required: true }
+  - type: textarea
+    id: solution
+    attributes: { label: How could it work? / Wie könnte es gehen? }

@@ -40,15 +40,16 @@ const full = (m) => {
 let demo = false;
 /** What the page may know. The owner's side is not even mentioned to anyone else. */
 const publicSettings = (owner) => { const { hub_url, van_m3 } = settings(); return { hub_url, van_m3, demo, operator: owner }; };
-const CUSTOMER_EVENTS = ['move_created', 'move_updated', 'move_deleted', 'move_reopened', 'sent_hub', 'sent_self', 'offer_accepted', 'offer_declined'];
 
 function overview(owner) {
   const mine = moves.listMoves(), needs = [];
   for (const m of mine) {
     if (m.status === 'draft') needs.push({ kind: m.missing.length ? 'finish' : 'send', id: m.id, count: m.missing.length, move: m });
     if (m.status === 'offered') needs.push({ kind: 'offer', id: m.id, move: m });
-    if (m.notice?.due && !m.notice.acked) needs.push({ kind: 'notfound', id: m.id, move: m });
-    if (m.status === 'confirmed') needs.push({ kind: 'handover', id: m.id, move: m });
+    const waiting = ['open', 'bundled'].includes(m.status);
+    if (waiting && m.past) needs.push({ kind: 'past', id: m.id, move: m });
+    else if (m.notice?.due && !m.notice.acked) needs.push({ kind: 'notfound', id: m.id, move: m });
+    if (m.status === 'confirmed' && !m.past && !m.handed) needs.push({ kind: 'handover', id: m.id, move: m });
   }
   if (owner) {
     const drafts = one("SELECT count(*) n FROM messages WHERE status='draft'").n, ready = one("SELECT count(*) n FROM messages WHERE status='approved'").n;
@@ -63,7 +64,7 @@ function overview(owner) {
   const pool = owner ? ops.briefs() : [];
   return { needs, moves: mine, pool: { open: pool.filter((b) => b.status === 'open').length, total: pool.length },
     saved_km: !owner ? 0 : ops.bundles().filter((b) => ['confirmed', 'done'].includes(b.status)).reduce((a, b) => a + b.saved_km, 0),
-    events: all('SELECT * FROM events ORDER BY id DESC LIMIT 60').map((e) => ({ ...e, owner: !(CUSTOMER_EVENTS.includes(e.kind) && ['you', 'agent'].includes(e.actor)) })).filter((e) => owner || !e.owner) };
+    events: all('SELECT * FROM events ORDER BY id DESC LIMIT 60').map((e) => ({ ...e, owner: !(moves.CUSTOMER_EVENTS.includes(e.kind) && ['you', 'agent'].includes(e.actor)) })).filter((e) => owner || !e.owner) };
 }
 
 /** Everyone's requests. Answered only to the owner: the switch set with `npm run owner`, and the key of this computer. */
@@ -75,12 +76,28 @@ const routes = [
   ['GET', '/blank', () => full(moves.blank())],
   ['GET', '/moves', () => moves.listMoves()],
   ['POST', '/moves', (_, b) => { const m = moves.createMove(b.move); putPrivate(m.id, b.private); return full(m); }],
+  // One that cannot be withdrawn does not keep the others from it. What is left is then deleted only here, if the person says so.
+  ['DELETE', '/moves', async (_, __, q) => {
+    let left;
+    for (const { id } of moves.listMoves()) try { await moves.remove(id, { hereOnly: q.get('here') === '1' }); forgetPrivate(id); } catch (e) { left = e; }
+    if (left) throw left;
+    moves.forgetEvents(); return { ok: true };
+  }],
+  ['GET', '/export', () => ({ app: 'bundlemove', version: 1, exported: new Date().toISOString(), moves: moves.exportMoves().map((m) => ({ ...m, private: readPrivate(m.id) })), events: moves.exportEvents() })],
+  ['POST', '/import', (_, b) => {
+    if (b.app !== 'bundlemove' || !Array.isArray(b.moves)) throw new AppError('bad_file');
+    const added = moves.importMoves(b.moves);
+    for (const m of b.moves) if (added.includes(m?.id)) putPrivate(m.id, m.private || {});
+    return { added: added.length };
+  }],
   ['GET', '/moves/:id', async ([id], _, q) => full(q.get('refresh') ? await moves.refresh(id) : moves.getMove(id))],
   ['PUT', '/moves/:id', ([id], b) => { const m = b.move ? moves.updateMove(id, b.move) : moves.getMove(id); if (b.private) putPrivate(id, b.private); return full(m); }],
   ['DELETE', '/moves/:id', async ([id], _, q) => { await moves.remove(id, { hereOnly: q.get('here') === '1' }); forgetPrivate(id); return { ok: true }; }],
   ['POST', '/moves/:id/send', async ([id], b, _, owner) => { if (b.via === 'self' && !owner && !demo) throw new AppError('no_hub', 409); return full(await moves.send(id, b)); }],
   ['POST', '/moves/:id/answer', async ([id], b) => full(await moves.answer(id, b.accept === true))],
   ['POST', '/moves/:id/keep', ([id]) => full(moves.keepLooking(id))],
+  ['POST', '/moves/:id/handed', ([id]) => full(moves.handedOver(id))],
+  ['POST', '/moves/:id/copy', ([id]) => { const m = moves.copyMove(id); putPrivate(m.id, readPrivate(id)); return full(m); }],
   ['POST', '/moves/:id/reopen', async ([id]) => full(await moves.reopen(id))],
   ['GET', '/requests', () => { return { requests: ops.requests(), van_m3: settings().van_m3 }; }],
   ['POST', '/requests/:id/tell', ([id]) => { ops.tellNow(id); return { ok: true }; }],
@@ -160,7 +177,7 @@ export function createServer({ token = dashboardToken(), open = false } = {}) {
         if (OWNER_ONLY.test(url.pathname.slice(4)) && !owner) throw new AppError('operator_off', 403);
         const hit = find(routes, req.method, url.pathname.slice(4));
         if (!hit) throw new AppError('not_found', 404);
-        const body = ['POST', 'PUT'].includes(req.method) ? await readJson(req) : {};
+        const body = ['POST', 'PUT'].includes(req.method) ? await readJson(req, url.pathname === '/api/import' ? 5_000_000 : undefined) : {};
         return reply(200, await hit[0](hit[1], body, url.searchParams, owner));
       }
       if (req.method !== 'GET') throw new AppError('not_found', 404);
@@ -171,6 +188,8 @@ export function createServer({ token = dashboardToken(), open = false } = {}) {
       res.end(data);
     } catch (e) {
       if (res.headersSent) return res.destroy();
+      // An address that cannot be read, like /%zz, is a wrong address and no fault of ours.
+      if (e instanceof URIError || e.code === 'ERR_INVALID_URL') e = new AppError('not_found', 404);
       if (!(e instanceof AppError)) console.error(e);
       reply(e instanceof AppError ? e.status : 500, { error: e instanceof AppError ? e.code : 'broken' });
     }

@@ -2,16 +2,19 @@
 # It stops while the imprint in site/config.mjs is incomplete.
 name: Website
 on:
-  push: { branches: [main] }
-  workflow_dispatch:
-permissions: { contents: write }
+  workflow_dispatch: # only by hand: Actions, Website, Run workflow
+permissions: {}
 concurrency: { group: website, cancel-in-progress: true }
 jobs:
   build:
+    if: ${{ !github.event.repository.fork }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write } # for the branch "website" only
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: '24' }
       - run: node scripts/build-site.mjs --publish
       - name: Put the result into the branch

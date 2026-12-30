@@ -96,3 +96,5 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 ---
 
 IBM Plex Sans Arabic: Copyright 2019 IBM Corp. All rights reserved. Licensed under the same SIL Open Font License, Version 1.1.
+
+OpenDyslexic: Copyright (c) 2019-07-29, Abbie Gonzalez, with Reserved Font Name OpenDyslexic. Licensed under the same SIL Open Font License, Version 1.1.

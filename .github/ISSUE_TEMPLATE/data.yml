@@ -1,0 +1,18 @@
+name: Wrong or missing entry / Falscher oder fehlender Eintrag
+description: A misunderstood sentence, missing furniture, an odd translation or an unrealistic price. / Ein falsch verstandener Satz, fehlende Möbel, eine holprige Übersetzung oder ein unrealistischer Preis.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about? / Worum geht es?
+      options: [Sentence misunderstood / Satz falsch verstanden, Furniture or volume / Möbel oder Volumen, Translation / Übersetzung, Price estimate / Preisschätzung]
+    validations: { required: true }
+  - type: textarea
+    id: now
+    attributes: { label: What does Bundlemove say or do now? / Was sagt oder macht Bundlemove jetzt?, description: Please use invented names and addresses. / Bitte erfundene Namen und Adressen verwenden. }
+    validations: { required: true }
+  - type: textarea
+    id: right
+    attributes: { label: What would be right? / Was wäre richtig?, description: 'Furniture: name and volume in m³ or width, depth and height. Price: route, volume and quote, without the company. / Möbel: Name und Volumen in m³ oder Breite, Tiefe und Höhe. Preis: Strecke, Volumen und Angebot, ohne Firma.' }
+    validations: { required: true }

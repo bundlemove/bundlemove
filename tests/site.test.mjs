@@ -50,11 +50,19 @@ test('the moving list shows trips without prices and says that they are simulate
 });
 test('every page asks before it remembers settings, with two equal buttons, and has the display panel', () => {
   for (const { f, s } of pages) { const [a, b] = [...s.matchAll(/<button type="button" class="([^"]+)" data-ck="(?:yes|no)">/g)].map((m) => m[1]); assert.ok(a && a === b, f); assert.match(s, /id="ck-open"/); assert.match(s, /id="ease"/); }
-  for (const f of ['map.js', 'early.js', 'estimate.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8'), /setItem|document\.cookie|sessionStorage/, f);
+  for (const f of ['page.js', 'map.js', 'early.js', 'ease.js', 'estimate.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8'), /setItem|document\.cookie|sessionStorage/, f);
+});
+test('the consent window switches nothing on by itself, and the accessibility menu names every button', () => {
+  for (const { f, s } of pages) {
+    const box = one(s, /(<dialog[\s\S]*?<\/dialog>)/), menu = one(s, /(<div class="ease"[\s\S]*)<\/body>/);
+    assert.equal([...box.matchAll(/class="toggle"/g)].length, 2, f); assert.doesNotMatch(box, / checked/, f);
+    const looks = [...menu.matchAll(/data-look="(\w+)" aria-pressed="false"(?: hidden)?>[\s\S]*?<span>([^<]*)<\/span>/g)]; assert.equal(looks.length, s.includes('lang="ar" dir') && f.startsWith('ar/') ? 18 : 20, f);
+    for (const [, k, n] of looks) assert.ok(n && n !== 'undefined', `${f} ${k}`);
+  }
 });
 test('nothing on the website is loaded from another address', () => {
   for (const { f, s } of pages) assert.doesNotMatch(s, /<(?:script|img|iframe)[^>]+(?:src)="https?:|<link rel="(?:stylesheet|preload|preconnect)"[^>]+href="https?:/, f);
-  for (const f of ['site.css', 'page.js', 'map.js', 'estimate.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8').replace('http://www.w3.org/2000/svg', ''), /https?:/, f);
+  for (const f of ['site.css', 'page.js', 'map.js', 'consent.js', 'ease.js', 'early.js', 'estimate.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8').replaceAll('http://www.w3.org/2000/svg', ''), /https?:/, f);
 });
 test('the calculator on the website and the app give the same price', () => {
   for (const [a, b, boxes] of [['10', '80', 6], ['10', '10', 40], ['20', '60', 90], ['01', '79', 200]]) {

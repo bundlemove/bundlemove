@@ -23,6 +23,10 @@
   },
   "license": "AGPL-3.0-only",
   "homepage": "https://bundlemove.com/",
+  "bugs": {
+    "url": "https://github.com/bundlemove/bundlemove/issues",
+    "email": "info@bundlemove.com"
+  },
   "keywords": [
     "beiladung",
     "moebeltransport",

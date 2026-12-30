@@ -45,7 +45,7 @@ Start with **Requests**. It lists everything with its deadline, 14 days before t
 </picture>
 
 1. **Bundles** suggests loads that fit together. Create a bundle.
-2. Pick movers. Drafts appear in the **Outbox**. Approve them and send them from your mail app.
+2. Pick movers. Drafts appear in the **Outbox**. Approve them and send them from your mail app. A mover with a running offer or a confirmed transport cannot be removed.
 3. Enter the quotes that come back and choose one. Each sender sees their share.
 4. If everyone accepts, the bundle is confirmed and a confirmation for the mover waits in the Outbox. If someone declines, the loads go back to waiting.
 

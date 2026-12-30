@@ -18,6 +18,14 @@ test('English dictation fills the form', () => {
   assert.equal(move.from.region, 'Hamburg'); assert.equal(move.from.floor, 2); assert.equal(move.to.region, 'Köln'); assert.equal(move.to.floor, 0);
   assert.equal(move.boxes, 6); assert.equal(move.date_from, '2027-01-20'); assert.equal(move.items.length, 1);
 });
+test('mid-January is a few days around the 15th', () => {
+  for (const s of ['I need to move a sofa and six boxes from Berlin to Munich in mid-January.', 'Ein Sofa und sechs Kartons von Berlin nach München, Mitte Januar', 'A sofa from Berlin to Munich, middle of January 2027']) {
+    const { move, missing } = understand(s, { today }); assert.deepEqual([move.date_from, move.date_to], ['2027-01-13', '2027-01-17'], s);
+    assert.equal(move.from.region, 'Berlin'); assert.equal(move.to.region, 'München'); assert.ok(!missing.includes('date'));
+  }
+  const late = understand('Mitte Januar', { today: '2027-01-15' }).move; assert.deepEqual([late.date_from, late.date_to], ['2027-01-15', '2027-01-17'], 'never in the past');
+  assert.equal(understand('Mitte Januar', { today: '2027-01-18' }).move.date_from, '2028-01-13');
+});
 test('unknown things are asked for, not guessed', () => {
   const u = understand('Ein Regal nach Bremen', { today });
   assert.ok(u.missing.includes('from.area')); assert.ok(u.missing.includes('date')); assert.equal(u.move.from.floor, null);

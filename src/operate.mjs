@@ -1,6 +1,6 @@
 // The organiser's side: bundle briefs, ask movers, compare quotes, make offers.
 // Whoever runs the hub does this, and so can anyone organising their own van.
-import { AppError, addDays, isDate, localDay } from './core.mjs';
+import { AppError, VERSION, addDays, isDate, localDay } from './core.mjs';
 import { all, one, run, now, log, tx } from './db.mjs';
 import { findBundles, planBundle, split } from './match.mjs';
 import { km, regionOf, isGermanArea } from './geo.mjs';
@@ -82,7 +82,11 @@ export function saveMover(input, id) {
   if (id) { run('UPDATE movers SET name=seal(?),area=seal(?),city=seal(?),email=seal(?),phone=seal(?),website=seal(?),capacity=?,licensed=?,insured=?,no_contact=? WHERE id=?', ...v, id); return id; }
   return Number(run('INSERT INTO movers (name,area,city,email,phone,website,capacity,licensed,insured,no_contact,source,source_id) VALUES (seal(?),seal(?),seal(?),seal(?),seal(?),seal(?),?,?,?,?,?,?)', ...v, input.source === 'osm' ? 'osm' : 'manual', input.source_id || null).lastInsertRowid);
 }
-export const removeMover = (id) => run('DELETE FROM movers WHERE id=?', id);
+/** Quotes and messages go with the mover, so not while people are being offered, or have been promised, this mover's van. */
+export function removeMover(id) {
+  if (one("SELECT 1 x FROM bundles b JOIN quotes q ON q.id=b.quote_id WHERE q.mover_id=? AND b.status IN ('offered','confirmed')", id)) throw new AppError('mover_busy', 409);
+  run('DELETE FROM movers WHERE id=?', id);
+}
 
 function nearbyMovers(b) {
   const points = b.stops.map((s) => s.area);
@@ -98,7 +102,7 @@ export async function searchMovers(area, fetcher = fetch) {
   const q = `[out:json][timeout:25];(nwr["office"="moving_company"](around:35000,${r.lat},${r.lon});nwr["shop"="moving_company"](around:35000,${r.lat},${r.lon}););out tags 200;`;
   let data;
   try {
-    const res = await fetcher('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'user-agent': 'bundlemove/0.1', 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ data: q }), signal: AbortSignal.timeout(40000) });
+    const res = await fetcher('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'user-agent': `bundlemove/${VERSION}`, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ data: q }), signal: AbortSignal.timeout(40000) });
     if (!res.ok) throw 0;
     data = await res.json();
   } catch { throw new AppError('osm_unreachable', 502); }
@@ -175,7 +179,7 @@ export function chooseQuote(quoteId) {
 /** One load says yes or no. All yes confirms the van; one no reopens the bundle. */
 export function answerOffer(id, accept) {
   const b = brief(id);
-  if (!b || b.status !== 'offered') throw new AppError('no_offer', 409);
+  if (!b || b.status !== 'offered' || (accept && b.offer.day < localDay())) throw new AppError('no_offer', 409);
   const found = bundles().find((x) => x.status === 'offered' && x.members.includes(id));
   if (!found) throw new AppError('no_offer', 409);
   tx(() => {
