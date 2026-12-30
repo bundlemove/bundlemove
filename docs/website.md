@@ -48,8 +48,21 @@ Set `hub` in `site/config.mjs` to the address of the running service. The page t
 ## Before it goes online
 
 1. Fill in `legal` in `site/config.mjs` and have the imprint and privacy notice checked. The workflow stops while something is missing. With a service (`hub`), it also asks for the representative in the EU (Art. 27 GDPR, Art. 13 DSA), because the company is outside the EU.
-2. On GitHub, Actions, Website, **Run workflow** builds the site into the branch `website`. Nothing is published by a push alone. In Hostinger's hPanel, open the website, then Advanced, GIT. Connect GitHub, choose the branch `website` and the folder `public_html`. Hostinger replaces what is in that folder. Point the domain at this website.
-3. Register the domain in Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`.
+2. Build the site with `node scripts/build-site.mjs --publish`. The result is in `_site/`. Nothing is published by a push alone.
+3. Upload it as described below.
+4. Register the domain in Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`.
+
+## Uploading to Hostinger
+
+**The folder `public_html` of bundlemove.com also holds `hub`, a separate WordPress site (hub.bundlemove.com), and `blog`. Both must stay.**
+
+- Add the files from `_site/` to `public_html` and overwrite only files with the same name. In hPanel, use the File Manager. With the Hostinger connector for Claude, use an upload address and send the files one by one.
+- Do not use anything that replaces the whole folder: a static site deploy from an archive, `hostinger up`, or Advanced, GIT with the folder `public_html`. It could delete `hub`.
+- Pages that no longer exist in `_site/` stay online until someone deletes them by hand. Never delete `hub` or `blog` while doing so.
+- Leave the email records of the domain (MX, SPF, DKIM, DMARC) as they are.
+- Afterwards, open the start page, one page in each language and hub.bundlemove.com.
+
+The workflow Website on GitHub (Actions, **Run workflow**) builds the same files into the branch `website`. Use that branch with Hostinger's GIT only for a website whose folder holds nothing else.
 
 ## What people search for
 
