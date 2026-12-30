@@ -4,7 +4,7 @@
 
 # Bundlemove: Beiladung und Möbeltransport teilen
 
-**Nur ein paar Möbel? Teilen Sie sich den Transporter und die Kosten.**
+**Nur ein paar Möbel? Teilen Sie sich den Transporter und die Kosten, in jedem Land.**
 
 Tragen Sie ein, was wohin soll. Bundlemove findet andere mit derselben Strecke und teilt den Preis fair auf.<br>Name und Adresse bleiben auf Ihrem Computer.
 
@@ -21,7 +21,9 @@ Tragen Sie ein, was wohin soll. Bundlemove findet andere mit derselben Strecke u
   <img src="docs/images/today-de-light.png" alt="Die Startseite: die eigenen Transporte mit Platzbedarf, Preisschätzung und Knöpfen zum Bearbeiten und Löschen">
 </picture>
 
-Bundlemove ist eine kostenlose Open-Source-App für **Beiladungen** in Deutschland, also für geteilte Möbeltransporte: Ihre Möbel fahren in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist. Die App läuft auf Ihrem eigenen Computer, auf Deutsch, Englisch, Arabisch, Spanisch und Französisch. Sie funktioniert ohne KI, aber auch in Claude, Cursor oder Codex.
+Bundlemove ist eine kostenlose Open-Source-App für **Beiladungen**, also für geteilte Möbeltransporte: Ihre Möbel fahren in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist.
+
+Die App funktioniert in Deutschland und in jedem anderen Land, auch über Grenzen, solange ein Transporter von einem Ort zum anderen fahren kann. Preise zeigt sie in der Währung vor Ort. Sie läuft auf Ihrem eigenen Computer, auf Deutsch, Englisch, Arabisch, Spanisch und Französisch. Sie funktioniert ohne KI, aber auch in Claude, Cursor oder Codex.
 
 > [!NOTE]
 > Einen öffentlichen Bundlemove-Dienst gibt es noch nicht. Sie können die Demo ausprobieren, Ihren Transport eintragen und den Preis schätzen lassen. Anfragen an Transporteure können Sie erst abschicken, wenn jemand einen Dienst betreibt. [Betreiben](docs/hub.md) kann ihn jeder (Anleitung auf Englisch).
@@ -102,7 +104,9 @@ Ihr Agent kann einen Transport anlegen, ergänzen und den Preis schätzen. Absch
 
 ## Was es kostet
 
-Die App ist kostenlos. Für den Transport gelten diese Richtwerte für Ihren Anteil:
+Die App ist kostenlos. Für den Transport gelten diese Richtwerte für Ihren Anteil.
+
+### In Deutschland
 
 <!-- prices -->
 | Strecke | 3 m³ | 5 m³ | 10 m³ |
@@ -115,6 +119,25 @@ Die App ist kostenlos. Für den Transport gelten diese Richtwerte für Ihren Ant
 | Hamburg nach Frankfurt | 185 bis 235 € | 250 bis 315 € | 410 bis 520 € |
 | Stuttgart nach München | 150 bis 195 € | 200 bis 255 € | 325 bis 410 € |
 <!-- /prices -->
+
+### In anderen Ländern
+
+Hier rechnet die App grob: die deutsche Formel, mit Preisniveau und Wechselkurs der Weltbank für das jeweilige Land. Das sind keine geprüften Marktpreise. Ihre eigene Strecke berechnet der [Umzugsrechner](https://bundlemove.com/de/umzugsrechner/).
+
+<!-- world -->
+| Strecke | Strecke | 3 m³ | 5 m³ |
+| --- | --- | --- | --- |
+| London nach Manchester | 192 Meilen | 145 £ bis 230 £ | 180 £ bis 305 £ |
+| New York City nach Boston | 224 Meilen | 210 $ bis 350 $ | 280 $ bis 465 $ |
+| Paris nach Lyon | 464 km | 150 € bis 250 € | 200 € bis 335 € |
+| Madrid nach Barcelona | 595 km | 135 € bis 225 € | 185 € bis 305 € |
+| Mexiko-Stadt nach Guadalajara | 545 km | 2.400 MX$ bis 4.000 MX$ | 3.200 MX$ bis 5.400 MX$ |
+| Kairo nach Alexandria | 212 km | 1.600 EGP bis 2.250 EGP | 1.800 EGP bis 3.000 EGP |
+| Riad nach Dschidda | 1.001 km | 490 SAR bis 820 SAR | 690 SAR bis 1.160 SAR |
+| Casablanca nach Marrakesch | 260 km | 840 MAD bis 1.260 MAD | 1.000 MAD bis 1.660 MAD |
+| Tunis nach Sfax | 280 km | 195 TND bis 300 TND | 240 TND bis 395 TND |
+| Sydney nach Melbourne | 842 km | 370 AU$ bis 610 AU$ | 520 AU$ bis 860 AU$ |
+<!-- /world -->
 
 Geschätzt nach Volumen und Strecke, kein Angebot.
 
@@ -141,10 +164,12 @@ Von außen geprüft wurde das Projekt noch nicht. Auch die Grenzen stehen unter 
 
 - **Anfragen an einen öffentlichen Dienst schicken.** Es gibt noch keinen. Das ist die wichtigste Lücke.
 - **Transporteure von selbst finden.** Wer einen Dienst betreibt, fragt Transporteure per E-Mail und trägt ihre Angebote ein.
-- **Freien Text in jeder Sprache verstehen.** Das Formular gibt es in fünf Sprachen. Einem Agenten den Transport frei zu beschreiben, klappt am besten auf Deutsch und Englisch.
+- **Freien Text in jeder Sprache verstehen.** Das Formular gibt es in fünf Sprachen. Freie Beschreibungen versteht die App auf Deutsch und Englisch. Andere Sprachen übersetzt ein Agent für sie.
+- **Geprüfte Preise außerhalb Deutschlands nennen.** Dort sind die Werte berechnet, und für 30 Länder gibt es keine.
+- **Straßen oder Postleitzahlen außerhalb Deutschlands nachschlagen.** Dort kennt sie die Orte mit Namen.
 - **Auf dem Handy oder auf den Websites von ChatGPT und claude.ai laufen.** Nötig ist ein Computer mit Node.js.
 - **Sie informieren, wenn die App geschlossen ist.** Sie kann Ihnen keine E-Mail schreiben.
-- **Genaue Entfernungen kennen.** Sie werden aus den Postleitzahlgebieten geschätzt.
+- **Genaue Entfernungen kennen.** Sie werden aus den Orten geschätzt, in Deutschland aus den Postleitzahlgebieten.
 
 Ideen und Korrekturen sind als [Issue](https://github.com/bundlemove/bundlemove/issues) willkommen. Änderungen stehen im [Changelog](CHANGELOG.md) (auf Englisch).
 
@@ -157,11 +182,11 @@ Bei einer Beiladung nimmt ein Transporter, der ohnehin in Ihre Richtung fährt, 
 
 ### Was macht Bundlemove?
 
-Bundlemove ist eine kostenlose Open-Source-App für kleine Möbeltransporte innerhalb Deutschlands. Sie tragen ein, was wohin soll. Die App findet andere Ladungen mit derselben Strecke und denselben Tagen und teilt das Angebot des Transporteurs fair auf.
+Bundlemove ist eine kostenlose Open-Source-App für kleine Möbeltransporte. Sie tragen ein, was wohin soll. Die App findet andere Ladungen mit derselben Strecke und denselben Tagen und teilt das Angebot des Transporteurs fair auf.
 
-### Was kostet eine Beiladung in Deutschland?
+### Was kostet eine Beiladung?
 
-Als Richtwert kosten 3 bis 5 m³ Möbel innerhalb einer Stadt etwa 150 bis 175 € und zwischen Berlin und München etwa 195 bis 340 €. Entscheidend sind Volumen und Strecke. Das sind Schätzungen nach den Richtpreisen von Bundlemove, keine Angebote. Den endgültigen Preis nennt der Transporteur.
+In Deutschland kosten 3 bis 5 m³ Möbel innerhalb einer Stadt etwa 150 bis 175 € und zwischen Berlin und München etwa 195 bis 340 €. Für andere Länder nennen App und Rechner einen groben Wert in der Währung vor Ort. Entscheidend sind Land, Volumen und Strecke. Das sind Schätzungen, keine Angebote. Den endgültigen Preis nennt der Transporteur.
 
 ### Wie transportiere ich ein paar Möbel am günstigsten?
 
@@ -173,11 +198,11 @@ Ein Möbeltaxi fährt nur für Sie, meist innerhalb einer Stadt und zum Wunschte
 
 ### Sieht Bundlemove meinen Namen und meine Adresse?
 
-Nein. Name, Telefonnummer, E-Mail und Adressen liegen verschlüsselt und nur auf Ihrem Computer. Bundlemove erhält eine Zufallsnummer, die ersten zwei oder drei Ziffern der Postleitzahlen, Stockwerke, Termine und die Möbelliste. Ihre Adresse schicken Sie dem Transporteur selbst, nachdem Sie ein Angebot angenommen haben.
+Nein. Name, Telefonnummer, E-Mail und Adressen liegen verschlüsselt und nur auf Ihrem Computer. Bundlemove erhält eine Zufallsnummer, die ersten drei Ziffern der Postleitzahlen, Stockwerke, Termine und die Möbelliste. Außerhalb Deutschlands ist es statt der Ziffern der Ort oder die nächste größere Stadt. Ihre Adresse schicken Sie dem Transporteur selbst, nachdem Sie ein Angebot angenommen haben.
 
-### Kann ich die App ohne Deutschkenntnisse nutzen?
+### Welche Sprachen spricht die App?
 
-Ja. Die App gibt es auf Deutsch, Englisch, Arabisch, Spanisch und Französisch. Anfragen an Transporteure werden auf Deutsch geschrieben, ebenso die Nachricht, mit der Sie am Ende Ihre Adresse schicken. Nur wenn Sie den Transport auf Englisch angelegt haben, ist diese Nachricht englisch. Rechnen Sie damit, dass am Umzugstag nur Deutsch gesprochen wird.
+Deutsch, Englisch, Arabisch, Spanisch und Französisch. Nachrichten an Transporteure stehen in der Sprache des Landes, wenn sie zu diesen fünf gehört, sonst auf Englisch. Rechnen Sie damit, dass am Umzugstag nur die Landessprache gesprochen wird.
 
 ### Was passiert, wenn kein Transporter gefunden wird?
 
@@ -193,15 +218,15 @@ Noch nicht. Diese Websites erreichen keine App auf Ihrem eigenen Computer. Nutze
 
 ### Wer haftet, wenn etwas kaputtgeht?
 
-Das Transportunternehmen, mit dem Sie den Vertrag schließen. Bundlemove vermittelt nur. Bei Umzugsgut ist die Haftung gesetzlich auf 620 € je Kubikmeter begrenzt (§ 451e HGB). Fragen Sie bei wertvollen Stücken nach zusätzlichem Schutz und melden Sie sichtbare Schäden spätestens am Tag nach der Lieferung.
+Das Transportunternehmen, mit dem Sie den Vertrag schließen. Bundlemove vermittelt nur. Wie viel die Firma zahlt, hängt vom Land ab: in Deutschland höchstens 620 € je Kubikmeter (§ 451e HGB), in den USA nur 60 Cent je Pfund, wenn Sie auf vollen Schutz verzichten. Fragen Sie bei wertvollen Stücken nach zusätzlichem Schutz und melden Sie sichtbare Schäden sofort.
 
 ### Wie viel kann ich mitgeben?
 
 Bundlemove ist für Ladungen bis etwa 15 m³ gedacht, also ungefähr den Inhalt einer kleinen Wohnung. Darüber ist ein eigener Transporter oft die bessere Wahl. Die App weist Sie darauf hin.
 
-### Funktioniert das auch außerhalb Deutschlands?
+### In welchen Ländern funktioniert Bundlemove?
 
-Nein. Abholung und Lieferung müssen in Deutschland liegen. Preise, Postleitzahlen und rechtliche Hinweise gelten für Deutschland.
+In jedem Land, solange ein Transporter von einem Ort zum anderen fahren kann. Fähren zählen mit: London nach Paris geht, Berlin nach New York nicht. Die App kennt rund 65.000 Orte und zeigt Strecken und Preise in den Einheiten und der Währung vor Ort. Für 30 Länder gibt es keine verlässlichen Zahlen, dort zeigt sie keinen Preis.
 <!-- /faq -->
 
 ## Mitmachen
@@ -212,6 +237,6 @@ Die App hat keine Abhängigkeiten und keinen Build-Schritt. Einstieg: [Architekt
 
 Bundlemove vermittelt und ist kein Transportunternehmen. Den Vertrag schließen Sie mit dem Transporteur. Der Aufbau hält persönliche Angaben vom Dienst fern, ersetzt aber keine Rechtsberatung für alle, die einen Dienst betreiben.
 
-Kartendaten © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende. Der Aufbau des Projekts ist von [Sellbird](https://github.com/ethanplusai/sellbird) inspiriert, der Code ist eigenständig.
+Die Orte stammen von [GeoNames](https://www.geonames.org), die Preisniveaus von der [Weltbank](https://data.worldbank.org), beide unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) und für die App gekürzt. Die Umrisse der Länder kommen von [Natural Earth](https://www.naturalearthdata.com), die Transporteure von [OpenStreetMap](https://www.openstreetmap.org/copyright), © dessen Mitwirkende. Der Aufbau des Projekts ist von [Sellbird](https://github.com/ethanplusai/sellbird) inspiriert, der Code ist eigenständig.
 
 [AGPL-3.0](LICENSE): nutzen, ändern, weitergeben. Wer eine geänderte Fassung als Dienst anbietet, veröffentlicht auch die Änderungen.

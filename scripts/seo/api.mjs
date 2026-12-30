@@ -15,7 +15,8 @@ export const PRICE = {
   readTokens: 25_000, // a longer page is refused by the Reader (X-Token-Budget)
   searchTokens: 20_000, // Jina search costs 10,000 tokens or more
 };
-const GERMANY = 2276, DIMENSIONS = 256;
+/** DataForSEO: 2000 plus the number of the country in ISO 3166. */
+export const COUNTRY = { DE: 2276, GB: 2826, US: 2840, ES: 2724, FR: 2250, EG: 2818 }, DIMENSIONS = 256;
 const sha = (v) => crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex');
 
 /** Keeps the bill below the cap: the highest possible price is set aside before every call. */
@@ -80,12 +81,12 @@ export function services({ keys, money, cache, bases = BASES, sleep = (ms) => ne
   const tokens = (body) => body?.usage?.total_tokens ?? body?.data?.usage?.tokens ?? body?.meta?.usage?.tokens;
   const costOf = (body) => { const t = tokens(body); return Number.isFinite(t) ? t * PRICE.token : undefined; };
 
-  /** What Google in Germany shows for a question. */
-  async function serp(question, lang) {
-    const google = Boolean(keys.DATAFORSEO_LOGIN && keys.DATAFORSEO_PASSWORD), id = { google, question, lang };
+  /** What Google shows for a question in one country. */
+  async function serp(question, lang, country = 'DE') {
+    const google = Boolean(keys.DATAFORSEO_LOGIN && keys.DATAFORSEO_PASSWORD), id = { google, question, lang, ...(country === 'DE' ? {} : { country }) };
     const known = cache.get('serp', id); if (known) return known;
-    if (!google) return cache.put('serp', id, await jinaSearch(question, lang));
-    const task = [{ keyword: question, location_code: GERMANY, language_code: lang, device: 'desktop', load_async_ai_overview: true, people_also_ask_click_depth: 2 }];
+    if (!google) return cache.put('serp', id, await jinaSearch(question, lang, country));
+    const task = [{ keyword: question, location_code: COUNTRY[country], language_code: lang, device: 'desktop', load_async_ai_overview: true, people_also_ask_click_depth: 2 }];
     const items = await call('DataForSEO', `${bases.serp}/v3/serp/google/organic/live/advanced`, {
       headers: { authorization: `Basic ${Buffer.from(`${keys.DATAFORSEO_LOGIN}:${keys.DATAFORSEO_PASSWORD}`).toString('base64')}`, 'content-type': 'application/json' }, body: JSON.stringify(task),
     }, PRICE.serp, (body) => {
@@ -106,7 +107,7 @@ export function services({ keys, money, cache, bases = BASES, sleep = (ms) => ne
     });
   }
   /** Without DataForSEO: search results from Jina. They have no AI Overview and no "People also ask". */
-  const jinaSearch = (question, lang) => call('Jina Search', `${bases.search}/`, { headers: { ...jina, 'x-respond-with': 'no-content' }, body: JSON.stringify({ q: question, gl: 'DE', hl: lang }) },
+  const jinaSearch = (question, lang, country) => call('Jina Search', `${bases.search}/`, { headers: { ...jina, 'x-respond-with': 'no-content' }, body: JSON.stringify({ q: question, gl: country, hl: lang }) },
     PRICE.searchTokens * PRICE.token, (body) => ({ cost: costOf(body), value: { source: 'Jina Search', ai: false, cited: [], asked: [], organic: (Array.isArray(body.data) ? body.data : []).filter((r) => r.url).map((r, i) => ({ rank: i + 1, url: r.url, title: r.title })) } }));
 
   /** A public page as text, or the reason why there is none. */

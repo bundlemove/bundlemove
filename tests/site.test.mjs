@@ -4,10 +4,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { pricing, regions } from '../src/core.mjs';
 import { cleanMove, estimate as inApp } from '../src/move.mjs';
-import { tripKm, estimate } from '../site/estimate.js';
-import { L, texts, guides, faq } from '../site/langs.mjs';
+import { findArea } from '../src/geo.mjs';
+import { countries } from '../src/places.mjs';
+import { estimate, townOf, start, writer, drivable } from '../site/estimate.js';
+import { invent, saved } from '../site/trips.js';
+import { L, LANG, texts, guides, faq } from '../site/langs.mjs';
 import { check } from '../scripts/check-lang.mjs';
 
 const OUT = path.join(tmp(), 'out');
@@ -19,11 +21,13 @@ const one = (s, re) => re.exec(s)?.[1];
 
 test('every page has its own title, description, language links and valid data for search engines', () => {
   const open = pages.filter((p) => !p.s.includes('content="noindex"')), titles = open.map((p) => one(p.s, /<title>(.+?)<\/title>/)), descs = open.map((p) => one(p.s, /name="description" content="(.+?)"/));
-  const n = 11 * L.length; assert.equal(open.length, n); assert.equal(new Set(titles).size, n); assert.equal(new Set(descs).size, n);
+  const n = (3 + guides.length) * L.length; assert.equal(open.length, n); assert.equal(new Set(titles).size, n); assert.equal(new Set(descs).size, n);
   for (const x of titles) assert.ok(x.length <= 65, x); for (const x of descs) assert.ok(x.length >= 90 && x.length <= 165, `${x.length} ${x}`);
   for (const { f, s } of open) {
     assert.equal(one(s, /rel="canonical" href="(.+?)"/), `https://bundlemove.com/${f.replace(/index\.html$/, '')}`, f);
-    assert.equal([...s.matchAll(/rel="alternate" hreflang="(.+?)" href="(.+?)"/g)].length, L.length + 1); assert.equal([...s.matchAll(/<h1/g)].length, 1, f);
+    const alt = Object.fromEntries([...s.matchAll(/rel="alternate" hreflang="(.+?)" href="https:\/\/bundlemove.com\/(.*?)"/g)].map((m) => [m[1], m[2]])); assert.deepEqual(Object.keys(alt), [...L, 'x-default']); assert.equal(alt['x-default'], alt.en);
+    // Every version names all the others, and the address stands under its own language.
+    assert.equal(alt[one(s, /<html lang="(.+?)"/)], f.replace(/index\.html$/, ''), f); for (const u of Object.values(alt)) { const o = pages.find((p) => p.f === `${u}index.html`); assert.ok(o && one(o.s, /hreflang="en" href="https:\/\/bundlemove.com\/(.*?)"/) === alt.en, `${f}: ${u}`); } assert.equal([...s.matchAll(/<h1/g)].length, 1, f);
     const types = JSON.parse(one(s, /ld\+json">(.+?)<\/script>/s))['@graph'].map((x) => x['@type']);
     if (/(ratgeber|guides|guias)\/.+\//.test(f)) for (const t of ['Article', 'FAQPage', 'BreadcrumbList']) assert.ok(types.includes(t), `${f}: ${t}`);
   }
@@ -45,12 +49,12 @@ for (const l of ['ar', 'es', 'fr']) test(`the ${l} version is complete and has t
   faq.en.forEach((q, i) => { const b = nums(faq[l][i][1]); assert.deepEqual([...nums(q[1])].filter((x) => !b.has(x)), [], `${l} faq ${i}`); });
 });
 test('the moving list shows trips without prices and says that they are simulated', () => {
-  for (const l of L) { const s = pages.find((p) => p.f === (l === 'de' ? 'index.html' : `${l}/index.html`)).s, list = one(s, /(<section class="board[\s\S]*?<\/section>)/);
+  for (const l of L) { const s = pages.find((p) => p.f === `${LANG[l].home}index.html`).s, list = one(s, /(<section class="board[\s\S]*?<\/section>)/);
     assert.equal([...list.matchAll(/<tr data-load/g)].length, 7); assert.doesNotMatch(list, /€|يورو|Beispiel|Example|Ejemplo|Exemple/); assert.ok(list.includes(texts[l].board_ex)); assert.match(texts[l].board_ex, /simul|محاكاة/i); }
 });
 test('every page asks before it remembers settings, with two equal buttons, and has the display panel', () => {
   for (const { f, s } of pages) { const [a, b] = [...s.matchAll(/<button type="button" class="([^"]+)" data-ck="(?:yes|no)">/g)].map((m) => m[1]); assert.ok(a && a === b, f); assert.match(s, /id="ck-open"/); assert.match(s, /id="ease"/); }
-  for (const f of ['page.js', 'map.js', 'early.js', 'ease.js', 'estimate.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8'), /setItem|document\.cookie|sessionStorage/, f);
+  for (const f of ['page.js', 'map.js', 'early.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'calc.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8'), /setItem|document\.cookie|sessionStorage/, f);
 });
 test('the consent window switches nothing on by itself, and the accessibility menu names every button', () => {
   for (const { f, s } of pages) {
@@ -62,13 +66,35 @@ test('the consent window switches nothing on by itself, and the accessibility me
 });
 test('nothing on the website is loaded from another address', () => {
   for (const { f, s } of pages) assert.doesNotMatch(s, /<(?:script|img|iframe)[^>]+(?:src)="https?:|<link rel="(?:stylesheet|preload|preconnect)"[^>]+href="https?:/, f);
-  for (const f of ['site.css', 'page.js', 'map.js', 'consent.js', 'ease.js', 'early.js', 'estimate.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8').replaceAll('http://www.w3.org/2000/svg', ''), /https?:/, f);
+  for (const f of ['site.css', 'page.js', 'map.js', 'consent.js', 'ease.js', 'early.js', 'estimate.js', 'trips.js', 'visitor.js', 'calc.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8').replaceAll('http://www.w3.org/2000/svg', ''), /https?:/, f);
 });
-test('the calculator on the website and the app give the same price', () => {
-  for (const [a, b, boxes] of [['10', '80', 6], ['10', '10', 40], ['20', '60', 90], ['01', '79', 200]]) {
-    const app = inApp(cleanMove({ from: { area: a }, to: { area: b }, boxes })), at = (k) => [regions[k].lat, regions[k].lon], km = tripKm(at(a), at(b), pricing), web = estimate(app.volume, km, pricing);
-    assert.deepEqual([km, web.low, web.high, web.own], [app.km, app.low, app.high, app.dedicated]);
+const read = (f) => JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')), world = read('world.json');
+const town = (cc, name) => { const t = read(`places/${cc.toLowerCase()}.json`).map(townOf).find((x) => x.n === name); return { ...t, cc }; };
+test('the calculator on the website and the app give the same price, in every kind of country', () => {
+  for (const [ca, a, cb, b, boxes] of [['DE', 'Berlin', 'DE', 'Munich', 6], ['DE', 'Berlin', 'DE', 'Berlin', 40], ['DE', 'Hamburg', 'FR', 'Paris', 90], ['US', 'Chicago', 'US', 'Austin', 33], ['GB', 'London', 'GB', 'Leeds', 12], ['JP', 'Tokyo', 'JP', 'Osaka', 200], ['TN', 'Tunis', 'TN', 'Sousse', 25], ['DE', 'Berlin', 'US', 'New York City', 10], ['VE', 'Caracas', 'VE', 'Maracaibo', 10], ['CH', 'Zürich', 'IT', 'Milan', 8]]) {
+    const m = cleanMove({ from: { area: findArea(a, { country: ca }) }, to: { area: findArea(b, { country: cb }) }, boxes }), app = inApp(m), web = estimate(boxes / 10, town(ca, a), town(cb, b), world);
+    assert.deepEqual(web && [web.km, web.cur, web.low, web.high, web.own], app && [app.km, app.cur, app.low, app.high, app.dedicated], `${a} ${b}`);
   }
+});
+test('every country with towns has a list to choose from and a trip to start with', () => {
+  const files = fs.readdirSync(path.join(OUT, 'places')); assert.ok(files.length > 230);
+  for (const f of files) { const cc = f.slice(0, 2).toUpperCase(), list = read(`places/${f}`); assert.ok(countries[cc] && list.length && list.length <= 3000, f); const [a, b] = start(list.map(townOf), cc, world); assert.ok(a.n && b.n && drivable(a, b, world), f); assert.ok(fs.statSync(path.join(OUT, 'places', f)).size < 200_000, f); }
+});
+test('figures are written the way the country writes them', () => {
+  const w = (l, cc) => writer(l, cc, world, LANG[l]);
+  assert.equal(w('en', 'DE').space(2.4), '2.4 m³'); assert.equal(w('es', 'MX').cash(1200, 'MXN'), '$1,200'); assert.equal(w('en', 'US').space(1), '35 cu ft'); assert.equal(w('en', 'US').way(100), '62 miles'); assert.equal(w('en', 'GB').space(1.5), '1.5 m³'); assert.equal(w('de', 'DE').range({ low: 1000, high: 1200, cur: 'EUR' }).replace(/\s/g, ' '), '1.000 € bis 1.200 €'); assert.equal(w('en', 'US').cash(1200, 'USD'), '$1,200'); assert.match(w('ar', 'EG').cash(1200, 'EGP'), /1,200/);
+});
+test('the map has sensible trips in every country', () => {
+  for (const cc of world.maps) for (const l of ['en', 'ar']) { const m = read(`maps/${cc.toLowerCase()}.json`), s = invent(m, [{ m3: 1, days: 3, what: 'x' }], l); assert.ok(world.countries[cc], cc); assert.ok(s.vans.length && s.loads.length > 2, cc);
+    for (const v of s.vans) { const mine = s.loads.filter((x) => v.stops.some((y) => y.load === x.i)); assert.equal(v.stops.length, mine.length * 2, cc); for (const x of mine) assert.ok(v.stops.findIndex((y) => y.load === x.i && y.up) < v.stops.findIndex((y) => y.load === x.i && !y.up), cc); assert.equal(v.saved, saved(mine, v.stops, m.u)); assert.ok(v.saved < 9000, cc); }
+    for (const x of s.loads) assert.ok(x.a.n && x.b.n && x.a.n !== x.b.n, `${cc} ${x.a.n}`); }
+});
+test('old addresses lead to the new ones in one step', () => {
+  const rules = [...fs.readFileSync(path.join(OUT, '.htaccess'), 'utf8').matchAll(/^RewriteRule (\^\S+) https:\/\/bundlemove\.com(\/\S*) \[R=301,L\]$/gm)].map((m) => [new RegExp(m[1]), m[2]]).filter(([re]) => re.source !== '^');
+  const go = (u) => { const r = rules.find(([re]) => re.test(u)); return r && u.replace(...r); };
+  for (const g of guides.slice(2)) { assert.equal(go(`ratgeber/${g.de.slug}/`), `/de/ratgeber/${g.de.slug}/`); assert.equal(go(`en/guides/${g.en.slug}/`), `/guides/${g.en.slug}/`); }
+  for (const u of ['ratgeber/', 'umzugsrechner/', 'impressum/', 'datenschutz/', 'barrierefreiheit/', 'en/', 'en', 'en/moving-calculator/', 'en/imprint/']) { const t = go(u); assert.ok(fs.existsSync(path.join(OUT, t, 'index.html')), `${u} > ${t}`); assert.equal(go(t.slice(1)), undefined, 'no second step'); }
+  for (const p of pages) assert.equal(go(p.f.replace(/index\.html$/, '')), undefined, p.f); assert.equal(go('hub/wp-admin/'), undefined);
 });
 test('the website does not go online without an imprint', async () => {
   const { site } = await import('../site/config.mjs'), full = Object.entries(site.legal).every(([k, v]) => v || (k === 'eu_representative' && !site.hub));

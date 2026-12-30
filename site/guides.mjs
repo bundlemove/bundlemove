@@ -2,6 +2,27 @@
 // Every figure has a source at the end of its guide, or comes from the app itself ({{prices}}, {{volumes}}).
 export const CHECKED = '2026-12-30';
 const S = {
+  bar: ['BAR Code of Practice (United Kingdom)', 'https://www.tradingstandards.uk/media/3178663/bar-code-of-practice-2023.pdf'],
+  buddha: ['moveBuddha: Share a moving truck (USA)', 'https://www.movebuddha.com/blog/share-moving-truck/'],
+  cfr375: ['49 CFR 375, Appendix A: Your rights when you move (USA)', 'https://www.law.cornell.edu/cfr/text/49/part-375/appendix-A'],
+  muval: ['Muval: Backloading from Canberra (Australia)', 'https://www.muval.com.au/backloading/canberra'],
+  transcor: ['Transcorp: What is backloading? (Australia)', 'https://www.transcorpremovalsandstorage.com.au/what-is-backloading/'],
+  nsw: ['NSW Government: Choosing a removalist (Australia)', 'https://www.nsw.gov.au/legal-and-justice/consumer-rights-and-protection/be-a-smart-consumer/choosing-a-removalist'],
+  inc: ['Institut national de la consommation: déménagement (France)', 'https://www.inc-conso.fr/node/10006'],
+  justice: ['Justice.fr: déménageur professionnel (France)', 'https://www.justice.fr/fiche/demenagement-faire-appel-demenageur-professionnel'],
+  trallero: ['Trallero: mudanzas compartidas o grupajes (Spain)', 'https://trallero.com/mudanzas-compartidas-o-grupajes-que-son-y-cuando-interesan/'],
+  andalucia: ['Consumo Responde, Junta de Andalucía: mudanzas (Spain)', 'http://www.consumoresponde.es/art%C3%ADculos/informacion_sobre_la_contratacion_de_servicios_de_mudanzas'],
+  hausjournal: ['Hausjournal: Möbeltransport Kosten (Germany)', 'https://www.hausjournal.net/moebeltransport-kosten'],
+  vzumzug: ['Verbraucherzentrale: Umzugsunternehmen (Germany)', 'https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/umzugsunternehmen-so-fallen-sie-nicht-auf-umzugsabzocker-rein-10470'],
+  zollde: ['Zoll: Transferring residence to Germany', 'https://www.zoll.de/EN/Private-individuals/Staying-in-Germany/Transferring-residence/transferring-residence_node.html'],
+  douanefr: ['Douane: moving your main residence to France', 'https://www.douane.gouv.fr/en/demarche/you-want-know-applicable-deductibles-when-transferring-your-main-residence-france'],
+  bmfat: ['Bundesministerium für Finanzen: Übersiedlung aus EU-Staat (Austria)', 'https://www.bmf.gv.at/themen/zoll/uebersiedlung-fahrzeugeigenimport/uebersiedlung-aus-eu-staat.html'],
+  torgb: ['GOV.UK: Transfer of residence to Great Britain', 'https://www.gov.uk/guidance/transfer-of-residence-to-great-britain'],
+  bazg: ['BAZG: Relocation, import to Switzerland', 'https://www.bazg.admin.ch/en/relocation-import-switzerland-procedure'],
+  cbp: ['CBP: Duty-free household items (USA)', 'https://www.cbp.gov/travel/us-citizens/know-before-you-go/shopping-abroad-duty-free-gifts-household-items'],
+  cfr148: ['19 CFR 148.52: Household effects (USA)', 'https://www.govinfo.gov/content/pkg/CFR-2024-title19-vol2/xml/CFR-2024-title19-vol2-sec148-52.xml'],
+  cbsa: ['CBSA: Settling in Canada', 'https://www.cbsa-asfc.gc.ca/travel-voyage/mrc-drc-eng.html'],
+  douanetn: ['Douane tunisienne: retour définitif', 'https://www.douane.gov.tn/retour-definitif/'],
   hgb451e: ['§ 451e HGB (Haftungshöchstbetrag)', 'https://www.gesetze-im-internet.de/hgb/__451e.html'],
   hgb451f: ['§ 451f HGB (Schadensanzeige)', 'https://www.gesetze-im-internet.de/hgb/__451f.html'],
   hgb451g: ['§ 451g HGB (Unterrichtung von Verbrauchern)', 'https://www.gesetze-im-internet.de/hgb/__451g.html'],
@@ -44,6 +65,206 @@ const S = {
 const src = (...k) => k.map((x) => S[x]);
 
 export const guides = [
+{ id: 'teilen', world: true, sources: src('bar', 'cfr375', 'buddha', 'nsw', 'muval', 'transcor', 'justice', 'inc', 'andalucia', 'trallero', 'vzumzug', 'hausjournal'),
+  de: { slug: 'transporter-teilen', title: 'Transporter teilen: So heißt es in anderen Ländern', short: 'Transporter teilen weltweit', desc: 'Wie ein geteilter Möbeltransport in Deutschland, Großbritannien, den USA, Australien, Frankreich und Spanien heißt und wer zahlt, wenn etwas kaputtgeht.',
+    answer: 'Bei einem geteilten Möbeltransport fahren die Sachen mehrerer Kunden in einem Wagen. In Deutschland fragen Sie nach einer Beiladung, in Großbritannien nach part load, in den USA nach consolidated load, in Australien nach backloading, in Frankreich nach groupage und in Spanien nach mudanza compartida.',
+    faq: [['Was ist der Unterschied zwischen part load und backload?', 'Part load heißt, dass Ihre Sachen nur einen Teil des Wagens füllen. Backload heißt, dass Sie den freien Platz auf einer Fahrt nutzen, die jemand anderes schon gebucht hat. Für Sie ist das Ergebnis dasselbe: Sie teilen sich den Wagen.'], ['Kann ich einen festen Tag verlangen?', 'Bei einem geteilten Wagen meist nicht. Lassen Sie sich den Zeitraum für Abholung und Lieferung in den Vertrag schreiben.'], ['Lohnt sich das auch für ein einzelnes Möbelstück?', 'Ja, vor allem auf langen Strecken. In einem Beispiel aus Deutschland kosteten zwei Kommoden auf 220 km als Beiladung 141,36 Euro und mit einem Direktkurier 465,71 Euro.']],
+    body: `## Wie heißt es in welchem Land?
+
+| Land | Danach fragen | Was Sie beim Termin erwartet |
+| --- | --- | --- |
+| Deutschland | Beiladung | Etwas Spielraum, oft klappt es in wenigen Tagen |
+| Großbritannien | Part load, groupage | Die Firma soll klare Angaben zum Zeitraum machen |
+| USA | Consolidated load | Ein Zeitraum für die Lieferung statt eines festen Tages |
+| Australien | Backloading | Ein Zeitfenster für die Abholung |
+| Frankreich | Groupage, déménagement groupé | Günstiger, wenn Sie beim Termin flexibel sind |
+| Spanien | Mudanza compartida, grupaje | Der Termin richtet sich nach den anderen Ladungen |
+
+## Wie läuft es ab?
+
+1. **Liste machen.** Schreiben Sie alle Möbel und die Zahl der Kartons auf. Das Volumen zeigt der [Rechner](page:calc).
+2. **Angebote holen.** Fragen Sie zwei oder drei Firmen und nennen Sie beide Orte, die Stockwerke und mehrere mögliche Tage.
+3. **Zeitraum festhalten.** Abholung und Lieferung gehören mit dem frühesten und dem spätesten Tag in den Vertrag.
+4. **Alles beschriften.** Im Wagen stehen auch die Sachen anderer Leute.
+5. **Bei der Lieferung prüfen.** Schreiben Sie Schäden auf den Lieferschein, bevor Sie unterschreiben.
+
+## Was kostet es?
+
+Diese Beispiele haben die genannten Seiten veröffentlicht. Es sind Einzelfälle und Durchschnitte, keine Angebote.
+
+| Land | Beispiel | Preis |
+| --- | --- | --- |
+| Deutschland | Zwei Kommoden, 220 km | 141,36 € |
+| Australien | Durchschnitt ab Canberra, je m³ | 147,24 australische Dollar |
+| USA | Ein Einzelfall, Brooklyn nach Miami | 2.181,60 US-Dollar |
+
+Eine grobe Schätzung für Ihre Strecke gibt der [Umzugsrechner](page:calc).
+
+## Wer zahlt, wenn etwas kaputtgeht?
+
+| Land | Was gilt | Frist |
+| --- | --- | --- |
+| Deutschland | Höchstens 620 € je m³ | Sichtbare Schäden bis zum Tag danach, verdeckte bis 14 Tage |
+| USA, zwischen Bundesstaaten | Voller Ersatz, außer Sie verzichten schriftlich. Dann 60 Cent je Pfund und Gegenstand | 9 Monate |
+| Frankreich | Bis zur Grenze im Vertrag | Einschreiben innerhalb von 10 Kalendertagen |
+| Spanien | Gesetzliche Höchstgrenze je m³ | Sichtbare Schäden sofort, verdeckte in 7 Tagen ohne Sonn- und Feiertage |
+| Großbritannien | Mitglieder des Verbands BAR müssen eine Versicherung anbieten oder nach Ihrer Wertangabe haften | Steht im Vertrag |
+| Australien | Die Firma muss Ihre Sachen nicht versichern | Fragen Sie vorher |
+
+## Was sollten Sie vorher fragen?
+
+- Von welchem bis zu welchem Tag kann geladen und geliefert werden?
+- Sind Tragen, Abbau und Aufbau im Preis enthalten?
+- Bis zu welchem Betrag haftet die Firma, und was kostet mehr Schutz?
+- Werden die Sachen unterwegs umgeladen oder gelagert?
+- Geht die Fahrt über eine Grenze? Dann lesen Sie [Zoll beim Umzug](guide:zoll).
+` },
+  en: { slug: 'shared-moving-van', title: 'Sharing a moving van: what to ask for in each country', short: 'Sharing a moving van', desc: 'What a shared furniture transport is called in the UK, USA, Australia, France, Spain and Germany, what it costs and who pays if something breaks.',
+    answer: 'In a shared furniture transport, the things of several customers travel in one van. Ask for a part load in the UK, a consolidated load in the USA, backloading in Australia, groupage in France, mudanza compartida in Spain and Beiladung in Germany.',
+    faq: [['What is the difference between a part load and a backload?', 'Part load means your things fill only part of the van. Backload means you use the free space on a trip somebody else has already booked. For you the result is the same: you share the van.'], ['Can I insist on a fixed day?', 'With a shared van, usually not. Have the period for pick-up and delivery written into the contract.'], ['Is it worth it for a single piece of furniture?', 'Yes, above all on long routes. In one example from Germany, two chests of drawers over 220 km cost €141.36 as a shared load and €465.71 with a direct courier.']],
+    body: `## What is it called in each country?
+
+| Country | Ask for | What to expect about the date |
+| --- | --- | --- |
+| United Kingdom | Part load, groupage | The company should give you clear information on timing |
+| USA | Consolidated load | A period for delivery instead of a fixed day |
+| Australia | Backloading | A window for pick-up |
+| France | Groupage, déménagement groupé | Cheaper if you are flexible about the date |
+| Spain | Mudanza compartida, grupaje | The date depends on the other loads |
+| Germany | Beiladung | Some flexibility, often it works within a few days |
+
+## How does it work?
+
+1. **Make a list.** Write down all the furniture and the number of boxes. The [calculator](page:calc) shows the volume.
+2. **Get quotes.** Ask two or three companies and give them both towns, the floors and several possible days.
+3. **Fix the period.** The contract should name the earliest and the latest day for pick-up and delivery.
+4. **Label everything.** Other people's things are in the van too.
+5. **Check on delivery.** Write any damage on the delivery note before you sign.
+
+## What does it cost?
+
+These examples were published by the pages named below. They are single cases and averages, not offers.
+
+| Country | Example | Price |
+| --- | --- | --- |
+| Germany | Two chests of drawers, 220 km | €141.36 |
+| Australia | Average from Canberra, per m³ | 147.24 Australian dollars |
+| USA | One customer, Brooklyn to Miami | 2,181.60 US dollars |
+
+For a rough estimate for your route, use the [moving calculator](page:calc).
+
+## Who pays if something breaks?
+
+| Country | What applies | Time limit |
+| --- | --- | --- |
+| Germany | At most €620 per m³ | Visible damage by the next day, hidden damage within 14 days |
+| USA, between states | Full value, unless you waive it in writing. Then 60 cents per pound and article | 9 months |
+| France | Up to the limit in the contract | Registered letter within 10 calendar days |
+| Spain | A legal maximum per m³ | Visible damage at once, hidden damage within 7 days without Sundays and holidays |
+| United Kingdom | Members of the trade body BAR must offer insurance or accept liability based on the value you declare | See the contract |
+| Australia | The company does not have to insure your things | Ask before you book |
+
+## What should you ask first?
+
+- Between which days can you load and deliver?
+- Are carrying, taking apart and putting together included?
+- Up to what amount are you liable, and what does more cover cost?
+- Will my things be moved to another van or stored on the way?
+- Does the trip cross a border? Then read [customs when you move abroad](guide:zoll).
+` } },
+{ id: 'zoll', world: true, sources: src('zollde', 'douanefr', 'bmfat', 'torgb', 'bazg', 'cbp', 'cfr148', 'cbsa', 'douanetn'),
+  de: { slug: 'umzug-ins-ausland-zoll', title: 'Zoll beim Umzug: Möbel ins Ausland mitnehmen', short: 'Zoll beim Umzug ins Ausland', desc: 'Wann Möbel beim Umzug ins Ausland zollfrei sind: Fristen und Formulare für EU, Großbritannien, Schweiz, USA, Kanada und Tunesien, geprüft bei den Behörden.',
+    answer: 'Innerhalb der EU brauchen Sie für Möbel beim Umzug keine Zollpapiere. Über eine Zollgrenze ist gebrauchtes Umzugsgut meist zollfrei, wenn Sie wirklich umziehen, die Sachen schon länger benutzen und sie anmelden. In die EU gilt: mindestens 12 Monate außerhalb gewohnt und die Sachen 6 Monate benutzt.',
+    faq: [['Brauche ich für einen Umzug von Deutschland nach Frankreich Zollpapiere?', 'Nein. Der französische Zoll schreibt, dass bei einem Umzug aus einem EU-Land keine besonderen Zollformalitäten nötig sind.'], ['Darf ich zollfrei eingeführte Möbel verkaufen?', 'In der EU und in Großbritannien erst nach 12 Monaten. In Kanada werden beim Verkauf innerhalb von 12 Monaten Abgaben fällig.'], ['Gelten die Regeln auch für neue Möbel?', 'Meist nicht. Neue Sachen erfüllen die Bedingung nicht, dass Sie sie schon mehrere Monate benutzt haben. Fragen Sie vorher beim Zoll.']],
+    body: `## Wann brauchen Sie Zollpapiere?
+
+- **Innerhalb der EU:** Der Zoll in Frankreich und das Finanzministerium in Österreich schreiben beide, dass Umzugsgut aus einem EU-Land keine besonderen Formalitäten braucht.
+- **In die EU oder aus ihr hinaus:** Ja. Das gilt auch für Großbritannien und die Schweiz.
+- **Zwischen zwei Ländern außerhalb der EU:** Fast immer. Fragen Sie beim Zoll des Ziellandes.
+
+## Welche Bedingungen gelten?
+
+| Ziel | Vorher im Ausland gewohnt | Sachen benutzt | Einfuhr bis | Danach |
+| --- | --- | --- | --- | --- |
+| EU, Beispiel Deutschland | 12 Monate | 6 Monate | 12 Monate nach dem Umzug | 12 Monate nicht verkaufen oder verleihen |
+| Großbritannien | 12 Monate am Stück | 6 Monate im Besitz | 12 Monate nach dem Umzug | 12 Monate nicht verkaufen oder verleihen |
+| Schweiz | Umzug des Wohnsitzes | 6 Monate | 2 Jahre nach dem Umzug | Weiter selbst benutzen |
+| USA | Keine Angabe | 1 Jahr im Ausland | In der Regel 10 Jahre nach Ihrer Ankunft | Nicht für andere und nicht zum Verkauf |
+| Kanada, erster Wohnsitz | Keine Angabe | Vor der Ankunft | Auf der Liste bei der Ankunft | 12 Monate nicht verkaufen |
+| Tunesien, Rückkehrer | 1 Jahr | Keine Angabe | 2 Jahre nach der letzten Einreise | Keine Angabe |
+
+Wer nach Tunesien zurückkehrt, kann Einrichtung bis 50.000 Dinar mitbringen. Auf anderen Seiten des tunesischen Zolls stehen andere Beträge. Fragen Sie deshalb nach.
+
+## Welches Formular brauchen Sie?
+
+| Ziel | Formular | Wann |
+| --- | --- | --- |
+| Deutschland | 0350 | Bei der Einfuhr |
+| Großbritannien | ToR1 | Vor dem Umzug, Sie brauchen die Zusage |
+| Schweiz | 18.44 | Zwei Arbeitstage vor dem Grenzübertritt |
+| USA | CBP 3299 | Bei der Einfuhr |
+| Kanada | BSF186 und zwei Kopien der Liste | Bei der Ankunft |
+| Tunesien | 6.3.41 | Beim Zollamt |
+
+## Was ist nicht zollfrei?
+
+In der EU und in Großbritannien gehören Alkohol, Tabak und gewerbliche Fahrzeuge nicht dazu. In den USA zählen Kleidung, Schmuck, Elektronik und Fahrzeuge nicht als Hausrat.
+
+## Wie bereiten Sie sich vor?
+
+1. **Liste schreiben.** Führen Sie alle Sachen mit ungefährem Wert auf. Kanada verlangt zwei Kopien, Frankreich auch.
+2. **Belege sammeln.** Rechnungen und Verträge zeigen, seit wann Ihnen etwas gehört.
+3. **Umzug nachweisen.** Halten Sie Mietverträge, Abmeldung oder Arbeitsvertrag bereit.
+4. **Firma fragen.** Klären Sie, wer die Zollanmeldung für Ihren Teil der Ladung macht und was das kostet.
+
+Wenn sich mehrere Leute einen Wagen teilen, braucht jede Ladung ihre eigenen Papiere. Wie das Teilen sonst funktioniert, steht unter [Transporter teilen](guide:teilen).
+` },
+  en: { slug: 'moving-abroad-customs', title: 'Moving furniture abroad: customs rules and forms', short: 'Customs when you move abroad', desc: 'When your furniture is duty-free if you move abroad: time limits and forms for the EU, UK, Switzerland, USA, Canada and Tunisia, checked with the authorities.',
+    answer: 'Within the EU, you need no customs papers for furniture when you move. Across a customs border, used household goods are usually duty-free if you really move, have used the things for some time and declare them. For the EU: at least 12 months lived outside and the goods used for 6 months.',
+    faq: [['Do I need customs papers to move from Germany to France?', 'No. French customs says there is no special customs formality when you move from an EU country.'], ['Can I sell furniture I brought in duty-free?', 'In the EU and the UK only after 12 months. In Canada, duty is due if you sell within 12 months.'], ['Do the rules cover new furniture?', "Usually not. New things don't meet the condition that you have used them for several months. Ask customs first."]],
+    body: `## When do you need customs papers?
+
+- **Within the EU:** Customs in France and the finance ministry in Austria both say that household goods from an EU country need no special formalities.
+- **Into or out of the EU:** Yes. This includes the United Kingdom and Switzerland.
+- **Between two countries outside the EU:** Almost always. Ask customs in the country you are moving to.
+
+## What are the conditions?
+
+| Destination | Lived abroad before | Goods used | Bring them in by | Afterwards |
+| --- | --- | --- | --- | --- |
+| EU, example Germany | 12 months | 6 months | 12 months after the move | No selling or lending for 12 months |
+| United Kingdom | 12 months in a row | Owned for 6 months | 12 months after the move | No selling or lending for 12 months |
+| Switzerland | You move your home | 6 months | 2 years after the move | Keep using them yourself |
+| USA | Not stated | 1 year abroad | As a rule 10 years after you arrive | Not for others and not for sale |
+| Canada, first home there | Not stated | Before you arrive | On your list when you arrive | No selling for 12 months |
+| Tunisia, returning citizens | 1 year | Not stated | 2 years after the last entry | Not stated |
+
+People returning to Tunisia can bring furnishings worth up to 50,000 dinars. Other pages of Tunisian customs show other amounts, so ask first.
+
+## Which form do you need?
+
+| Destination | Form | When |
+| --- | --- | --- |
+| Germany | 0350 | When the goods arrive |
+| United Kingdom | ToR1 | Before you move, you need the approval |
+| Switzerland | 18.44 | Two working days before the border |
+| USA | CBP 3299 | When the goods arrive |
+| Canada | BSF186 and two copies of your list | When you arrive |
+| Tunisia | 6.3.41 | At the customs office |
+
+## What is not duty-free?
+
+In the EU and the UK, alcohol, tobacco and commercial vehicles are not included. In the USA, clothing, jewellery, electronics and vehicles don't count as household effects.
+
+## How do you prepare?
+
+1. **Write a list.** Put down everything with its rough value. Canada wants two copies, and so does France.
+2. **Collect proof.** Invoices and contracts show how long you have owned something.
+3. **Show that you are moving.** Have rental contracts, a deregistration or a work contract ready.
+4. **Ask the company.** Settle who makes the customs declaration for your part of the load and what it costs.
+
+If several people share a van, each load needs its own papers. How sharing works otherwise is in [sharing a moving van](guide:teilen).
+` } },
 { id: 'beiladung', sources: src('umz', 'mfz', 'hgb451e', 'hgb451f', 'hgb451g'),
   de: { slug: 'beiladung', title: 'Beiladung: Was ist das und was kostet sie? Mit Preistabelle', short: 'Beiladung einfach erklärt', desc: 'Was ist eine Beiladung, was kostet sie und wann lohnt sie sich? Mit Preistabelle für sieben Strecken, Volumen typischer Möbel und den Regeln zur Haftung.',
     answer: 'Bei einer Beiladung fahren Ihre Möbel in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist. Sie zahlen nur für den Platz, den Sie brauchen. Innerhalb Deutschlands liegt der Richtwert für 3 bis 5 m³ je nach Strecke bei etwa {{range}}.',
@@ -626,7 +847,7 @@ Often not. For a sofa, a short stop is usually enough. You need the zone if the 
 All the other dates are in the [moving checklist](guide:checkliste).
 ` } },
 
-{ id: 'waschmaschine', howto: true, sources: src('umzw', 'otto', 'beko', 'stvo22'),
+{ id: 'waschmaschine', world: true, howto: true, sources: src('umzw', 'otto', 'beko', 'stvo22'),
   de: { slug: 'waschmaschine-transportieren', title: 'Waschmaschine transportieren: liegend oder stehend?', short: 'Waschmaschine transportieren', desc: 'Waschmaschine transportieren ohne Schaden: Restwasser ablassen, Transportsicherung einbauen, richtig tragen und im Transporter sichern. Mit Werkzeugliste.',
     answer: 'Lassen Sie das Restwasser ab, bauen Sie die Transportsicherung ein und transportieren Sie die Maschine stehend. Tragen Sie sie immer zu zweit, denn sie wiegt bis zu 100 kg. Vor dem ersten Waschen muss die Transportsicherung wieder heraus.',
     faq: [['Kann man eine Waschmaschine liegend transportieren?', 'Besser nicht. Stehend hat die Trommel weniger Spielraum und das Risiko für Schäden ist kleiner.'], ['Was tun, wenn die Transportsicherung fehlt?', 'Fragen Sie beim Hersteller nach Ersatz. Geht das nicht, transportieren Sie die Maschine auf jeden Fall aufrecht.'], ['Wie schwer ist eine Waschmaschine?', 'Bis zu 100 kg. Ältere Geräte sind oft schwerer als neue.']],
@@ -717,7 +938,7 @@ Always say which floor it is on and whether there is a lift. For heavy things, t
 - Level the machine with its feet.
 - Run one wash without laundry and check for leaks.
 ` } },
-{ id: 'kuehlschrank', howto: true, sources: src('lieb', 'aeg', 'stvo22'),
+{ id: 'kuehlschrank', world: true, howto: true, sources: src('lieb', 'aeg', 'stvo22'),
   de: { slug: "kuehlschrank-transportieren", title: "Kühlschrank transportieren: liegend oder stehend?", short: "Kühlschrank transportieren", desc: "Kühlschrank liegend transportieren: Wann es geht, welche Seite höher liegt und wie lange Sie danach warten müssen. Mit Anleitung und Tabelle.",
     answer: "Transportieren Sie den Kühlschrank am besten stehend oder nur leicht gekippt. Danach reichen 2 Stunden Ruhezeit. Geht es nur liegend, warten Sie mindestens 12 Stunden, bei älteren Geräten 24 Stunden, bevor Sie ihn einschalten.",
     faq: [["Kann man einen Kühlschrank liegend transportieren?","Ja, wenn es nicht anders geht. Laut Liebherr nimmt das Gerät dabei in den allermeisten Fällen keinen Schaden. Der obere Teil sollte höher liegen als der Kompressor."],["Was passiert, wenn man den Kühlschrank zu früh einschaltet?","Das Öl ist dann vielleicht noch nicht in den Kompressor zurückgeflossen. Warten Sie deshalb die Ruhezeit ab."],["Gilt das auch für Gefrierschränke?","Liebherr gibt die Tipps für Kühl- und Gefriergeräte. Was für Ihr Modell gilt, steht in der Bedienungsanleitung."]],

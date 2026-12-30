@@ -4,7 +4,7 @@ This tool shows which questions our website answers well and where other pages a
 
 It combines two services:
 
-- **DataForSEO** returns what Google shows in Germany for a question: the ranking pages, the pages an AI Overview cites and the questions under "People also ask".
+- **DataForSEO** returns what Google shows for a question in one country (`country` in the questions file, Germany if it is missing): the ranking pages, the pages an AI Overview cites and the questions under "People also ask".
 - **Jina AI** reads those public pages as plain text, turns them into vectors and scores which passage answers the question best.
 
 ## Set it up
@@ -28,7 +28,7 @@ The report is `data/seo/report-<date>.md`. Git ignores that folder.
 
 ## The questions
 
-They are in `scripts/seo/questions.json`. Each one has a language, the question as people type it, and the page that should answer it. Use `null` if there is no page yet. The tool then compares with everything we have in that language. `volume` is optional and only appears in the report.
+They are in `scripts/seo/questions.json`. Each one has a language, a country, the question as people type it, and the page that should answer it. Use `null` if there is no page yet. The tool then compares with everything we have in that language. `volume` is optional and only appears in the report.
 
 ## How to read the report
 

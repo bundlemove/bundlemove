@@ -49,7 +49,7 @@ Start with **Requests**. It lists everything with its deadline, 14 days before t
 3. Enter the quotes that come back and choose one. Each sender sees their share.
 4. If everyone accepts, the bundle is confirmed and a confirmation for the mover waits in the Outbox. If someone declines, the loads go back to waiting.
 
-Movers found on OpenStreetMap have not asked for your email. German law is strict about unsolicited advertising, to businesses as well (section 7 of the Act against Unfair Competition, UWG). Get advice before writing to companies you have no contact with, or call or sign up partners first.
+Movers found on OpenStreetMap have not asked for your email. German law is strict about unsolicited advertising, to businesses as well (section 7 of the Act against Unfair Competition, UWG). Other countries have rules of their own. Get advice before writing to companies you have no contact with, or call or sign up partners first.
 
 ## The protocol
 
@@ -61,7 +61,7 @@ All bodies are JSON. The sender's app makes a secret and sends only its SHA-256 
 | `GET /hub/v1/briefs/:id` | Status, offer, and `notice: true` once no van was found in time |
 | `POST /hub/v1/briefs/:id/answer` with `{accept}` | Accept or decline |
 | `DELETE /hub/v1/briefs/:id` | Withdraw |
-| `GET /hub/v1/map` | For the map on the website: requests whose sender agreed to it, with two digits of the postal code, whole cubic metres, number of days and stage |
+| `GET /hub/v1/map` | For the map on the website: requests whose sender agreed to it, with region (Germany) or town (elsewhere, from 50,000 people), whole cubic metres, number of days and stage |
 
 Fields outside the allowlist in `readBrief` (`src/move.mjs`) never get stored. Each address may make 60 calls a minute.
 

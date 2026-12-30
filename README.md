@@ -2,9 +2,9 @@
 
 <img src="web/logo.svg" width="96" alt="">
 
-# Bundlemove: the moving app for shared furniture transport in Germany
+# Bundlemove: the open-source moving app for shared vans
 
-**Moving a few things within Germany? Share the van and split the cost.**
+**Moving a few things? Share the van and split the cost, in any country.**
 
 Fill in what goes where. Bundlemove finds others going the same way and splits the mover's price fairly.<br>Your name and address stay on your computer.
 
@@ -21,7 +21,9 @@ Fill in what goes where. Bundlemove finds others going the same way and splits t
   <img src="docs/images/today-en-light.png" alt="The start page: your moves with the space they take, a price estimate, and buttons to edit and delete">
 </picture>
 
-Bundlemove is a free, open-source moving app for **Beiladung**, the German name for sending furniture as a part load in a van that is already going your way. It runs on your own computer, in English, German, Arabic, Spanish and French. It works without AI, and also inside Claude, Cursor or Codex.
+Bundlemove is a free, open-source moving app for small furniture transports. Your things travel in a van with other people's, and you pay only for your share. In the UK this is called a **part load**, in Australia **backloading**, in France **groupage**, in Spain **mudanza compartida** and in Germany **Beiladung**.
+
+The app works in every country where a van can drive from one place to the other. It finds your country, shows prices in local money, and uses miles and cubic feet where people do. It runs on your own computer, in English, German, Arabic, Spanish and French. It works without AI, and also inside Claude, Cursor or Codex.
 
 > [!NOTE]
 > There is no public Bundlemove service yet. You can try the demo, fill in your move and see an estimate, but you cannot send a request to movers until someone runs a service. Anyone can [run one](docs/hub.md).
@@ -89,7 +91,7 @@ No Git? On the GitHub page choose **Code**, then **Download ZIP**, unpack it and
 | Claude desktop | `npm run connect` prints the lines for its config file |
 | Codex, on a ChatGPT plan | `npm run connect` prints the lines for `~/.codex/config.toml` |
 
-Then say, in English or German: "I need to move a sofa and six boxes from Berlin to Munich in mid-January." `npm run connect` changes nothing itself. It also shows how to use Bundlemove in every folder.
+Then say, in your own words: "I need to move a sofa and six boxes from Leeds to London in mid-January." `npm run connect` changes nothing itself. It also shows how to use Bundlemove in every folder.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/agent-en-dark.png">
@@ -102,7 +104,9 @@ Your agent can start a move, add details and estimate a price. It cannot send a 
 
 ## What it costs
 
-The app is free. For the transport, these are guide figures for your share of a van:
+The app is free. For the transport, these are guide figures for your share of a van.
+
+### In Germany
 
 <!-- prices -->
 | Route | 3 m³ | 5 m³ | 10 m³ |
@@ -116,7 +120,26 @@ The app is free. For the transport, these are guide figures for your share of a 
 | Stuttgart to Munich | €150 to 195 | €200 to 255 | €325 to 410 |
 <!-- /prices -->
 
-They are estimated from volume and distance and are not offers.
+### In other countries
+
+Here the app calculates roughly: the German formula at the price level and exchange rate the World Bank gives for the country. These are not checked market prices. For your own route, use the [moving calculator](https://bundlemove.com/moving-calculator/).
+
+<!-- world -->
+| Route | Distance | 3 m³ | 5 m³ |
+| --- | --- | --- | --- |
+| London to Manchester | 192 miles | £145 to £230 | £180 to £305 |
+| New York City to Boston | 224 miles | US$210 to US$350 | US$280 to US$465 |
+| Paris to Lyon | 464 km | €150 to €250 | €200 to €335 |
+| Madrid to Barcelona | 595 km | €135 to €225 | €185 to €305 |
+| Mexico City to Guadalajara | 545 km | MX$2,400 to MX$4,000 | MX$3,200 to MX$5,400 |
+| Cairo to Alexandria | 212 km | EGP 1,600 to EGP 2,250 | EGP 1,800 to EGP 3,000 |
+| Riyadh to Jeddah | 1,001 km | SAR 490 to SAR 820 | SAR 690 to SAR 1,160 |
+| Casablanca to Marrakesh | 260 km | MAD 840 to MAD 1,260 | MAD 1,000 to MAD 1,660 |
+| Tunis to Sfax | 280 km | TND 195 to TND 300 | TND 240 to TND 395 |
+| Sydney to Melbourne | 842 km | A$370 to A$610 | A$520 to A$860 |
+<!-- /world -->
+
+All of them are estimated from volume and distance and are not offers.
 
 ## When it fits
 
@@ -124,7 +147,7 @@ They are estimated from volume and distance and are not offers.
 | --- | --- |
 | A few pieces or a small flat, a longer route, some leeway on the day | A shared van, which is what Bundlemove is for |
 | A short trip, a driving licence and people to help carry | A rental van |
-| One city, a fixed time | A furniture taxi (Möbeltaxi) |
+| One city, a fixed time | A man and van |
 | More than about 15 m³, or a day that cannot move | A van of your own from a moving company |
 
 ## Why you can check the privacy promise
@@ -141,43 +164,45 @@ Nobody outside the project has audited it yet. [Privacy](docs/privacy.md) descri
 
 - **Send your request to a public service.** There is none. This is the most important missing piece.
 - **Find movers by itself.** The person who runs a service asks movers by email and enters their quotes.
-- **Understand free text in every language.** The form has five languages. Describing a move to an agent in your own words works best in German and English.
+- **Understand free text in every language.** The form has five languages. It understands descriptions in your own words in German and English. An agent translates other languages for it.
+- **Name a checked price outside Germany.** The figures there are calculated, and for 30 countries there are none.
+- **Look up streets or postal codes outside Germany.** There it knows towns, by name.
 - **Run on a phone or in the ChatGPT and claude.ai websites.** It needs a computer with Node.js.
 - **Tell you anything while it is closed.** It cannot email you.
-- **Know exact distances.** It estimates them from postal areas.
+- **Know exact distances.** It estimates them from the towns, or from postal areas in Germany.
 
 Ideas and corrections are welcome as [issues](https://github.com/bundlemove/bundlemove/issues). Changes are listed in the [changelog](CHANGELOG.md).
 
 ## Questions and answers
 
 <!-- faq -->
-### What is Beiladung?
+### What is a shared moving van?
 
-Beiladung is the German word for sending your furniture as a part load: a van that is already going your way takes your things along, and everyone pays only for a share of the trip. It suits single pieces, student rooms and small flats. The price of sharing is some flexibility about the day.
+A van that carries the things of several customers at once. Everyone pays only for a share of the trip. In the UK it is called a part load, in the USA a consolidated load, in Australia backloading, in France groupage and in Germany Beiladung. It suits single pieces, student rooms and small flats. The price of sharing is some flexibility about the day.
 
 ### What does Bundlemove do?
 
-Bundlemove is a free, open-source moving app for small furniture transports within Germany. You fill in what goes where, and it finds other loads on the same route and days, and splits a mover's quote fairly between them.
+Bundlemove is a free, open-source moving app for small furniture transports. You fill in what goes where, and it finds other loads on the same route and days, and splits a mover's quote fairly between them.
 
-### How much does a shared furniture transport in Germany cost?
+### How much does a shared furniture transport cost?
 
-As a guide, 3 to 5 m³ of furniture cost about €150 to €175 within a city and about €195 to €340 between Berlin and Munich. Volume and distance decide the price. These are estimates from Bundlemove's guide prices, not offers; the mover sets the final price.
+It depends on the country, the volume and the distance. In Germany, 3 to 5 m³ of furniture cost about €150 to €175 within a city and about €195 to €340 between Berlin and Munich. For other countries, the app and the calculator give a rough figure in local money. These are estimates, not offers. The mover sets the final price.
 
-### What is the cheapest way to move a few pieces of furniture in Germany?
+### What is the cheapest way to move a few pieces of furniture?
 
-It depends on the distance. For a short trip, renting a van and driving yourself is often cheapest if you have a licence and people to help carry. On longer routes, sharing a van (Beiladung) is often cheaper, because you pay only for the space you use. Always compare two or three quotes.
+It depends on the distance. For a short trip, renting a van and driving yourself is often cheapest if you have a licence and people to help carry. On longer routes, sharing a van is often cheaper, because you pay only for the space you use. Always compare two or three quotes.
 
-### Should I choose Beiladung or a furniture taxi (Möbeltaxi)?
+### Should I share a van or book a man and van?
 
-A Möbeltaxi drives only for you, usually within one city and at a time you choose. With Beiladung you share the van with others, which mainly pays off on longer routes and when you are flexible about the day. Bundlemove is for the second case.
+A man and van drives only for you, usually within one city and at a time you choose. In a shared van you travel with other people's things, which mainly pays off on longer routes and when you are flexible about the day. Bundlemove is for the second case.
 
 ### Does Bundlemove see my name and address?
 
-No. Your name, phone number, email and addresses are stored encrypted, and only on your computer. Bundlemove receives a random number, the first two or three digits of each postal code, floors, dates and the list of things. You send your address to the mover yourself after you accept an offer.
+No. Your name, phone number, email and addresses are stored encrypted, and only on your computer. Bundlemove receives a random number, the town or the next larger one, floors, dates and the list of things. In Germany it receives the first three digits of the postal code instead of the town. You send your address to the mover yourself after you accept an offer.
 
-### Can I use the app without German?
+### Which languages does the app speak?
 
-Yes. The app is available in German, English, Arabic, Spanish and French. Requests to movers are written in German. So is the message that gives the mover your address at the end, unless you created the move in English. Expect that the team may only speak German on the day.
+English, German, Arabic, Spanish and French. Messages to movers are written in the language of the country if it is one of these five, and in English everywhere else. The team that comes on the day may speak only the local language.
 
 ### What happens if no van is found?
 
@@ -193,15 +218,15 @@ Not yet. Those websites cannot reach an app on your own computer. Use Claude Cod
 
 ### Who is liable if something breaks?
 
-The moving company you make the contract with. Bundlemove only introduces you. For removal goods, German law limits the carrier's liability to €620 per cubic metre (section 451e of the Commercial Code, HGB). Ask about extra cover for valuable things, and report visible damage no later than the day after delivery.
+The moving company you make the contract with. Bundlemove only introduces you. How much the company has to pay depends on the country: in Germany at most €620 per cubic metre, and in the USA only 60 cents per pound if you waive full value protection. Ask about extra cover for valuable things, and report visible damage at once.
 
 ### How much can I send?
 
 Bundlemove is made for loads of up to about 15 m³, roughly the contents of a small flat. Above that, a van of your own is often the better choice, and the app tells you so.
 
-### Does it work outside Germany?
+### In which countries does Bundlemove work?
 
-No. Pick-up and delivery must both be in Germany. Prices, postal codes and the legal notes are German.
+In every country, as long as a van can drive from one place to the other. Ferries are included, so London to Paris works and Berlin to New York does not. The app knows about 65,000 towns and shows distances and prices in local units and money. For 30 countries there are no reliable figures, so the app shows no price there.
 <!-- /faq -->
 
 ## For developers
@@ -224,6 +249,6 @@ There are no dependencies, and the app has no build step. Start with [the archit
 
 Bundlemove introduces people and movers. It is not a moving company, and your contract is with the mover. The privacy design keeps personal details away from the service, but it does not replace legal advice for anyone who runs one.
 
-Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. The structure of this project was inspired by [Sellbird](https://github.com/ethanplusai/sellbird); the code is its own.
+Towns come from [GeoNames](https://www.geonames.org) and price levels from the [World Bank](https://data.worldbank.org), both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and shortened for the app. Country outlines come from [Natural Earth](https://www.naturalearthdata.com). Movers come from [OpenStreetMap](https://www.openstreetmap.org/copyright), © its contributors. The structure of this project was inspired by [Sellbird](https://github.com/ethanplusai/sellbird); the code is its own.
 
 [AGPL-3.0](LICENSE): use it, change it, share it. If you offer a changed version as a service, publish your changes too.

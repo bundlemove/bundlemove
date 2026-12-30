@@ -22,13 +22,14 @@ Encryption does not help against someone who uses your unlocked computer under y
 ## What the service and movers receive
 
 - A random number such as `BM-7K2M-Q4XT`, made for one move and tied to no account
-- The first two or three digits of each postal code, and the region's name
+- In Germany, the first two or three digits of each postal code and the region's name. In other countries, the town. If it has fewer than 50,000 people, the next larger one within 30 km is named instead; where there is none, the town itself
+- Whether the move crosses a customs border, because the mover then needs papers. It follows from the two countries and tells nothing new about you
 - Floors, lifts, type of building, distance to the van
 - Dates, the list of things, extra help you would like, and your note
 
 The app shows this list before you send it, and asks for your consent. Names, streets, emails, phone numbers and links it recognises are removed from your note. It cannot recognise every one, so read the note once more.
 
-If you tick the extra box, the map on the website shows your request to everyone: two regions (two digits of the postal code), whole cubic metres, how many days would suit, and whether a van was found. Without the tick it stays off the map. Deleting the move takes it off again.
+If you tick the extra box, the map on the website shows your request to everyone: the two regions in Germany or the two towns elsewhere, whole cubic metres, how many days would suit, and whether a van was found. Outside Germany, only towns with at least 50,000 people appear there. Without the tick it stays off the map. Deleting the move takes it off again.
 
 The service also notes when your app picked up the message that no van was found.
 

@@ -27,15 +27,16 @@ flowchart LR
 | `src/vault.mjs` | The private vault in its own file |
 | `src/seal.mjs` | Encrypts what is stored, and gets the key from the system's own key store |
 | `src/match.mjs` | Which loads fit together, the order of stops, and the fair split |
+| `src/places.mjs`, `src/geo.mjs` | Towns, countries, distances, customs borders, and which town is coarse enough to send |
 | `src/moves.mjs` | Your own moves: draft, send, answer, delete, save to and load from a file |
 | `src/notice.mjs` | The 14-day rule, worked out the same way on both sides |
 | `src/hub.mjs` | Receiving requests, and calling a hub |
 | `src/operate.mjs` | Bundles, movers, requests, quotes |
-| `src/messages.mjs` | All emails, in German and English |
+| `src/messages.mjs` | All emails, in the five languages; the mover's country decides which |
 | `src/server.mjs` | The dashboard's API and the hub's public API |
 | `src/mcp.mjs` | Tools for your agent |
 | `web/` | The dashboard. English and German texts are in `web/i18n.js`, Arabic, Spanish and French in `web/lang/` |
-| `reference/` | Postal areas, furniture volumes, guide prices |
+| `reference/` | Towns and countries, German postal areas, furniture volumes, guide prices |
 
 ## Decisions worth knowing
 
@@ -47,6 +48,6 @@ flowchart LR
 
 ## How loads are matched
 
-Each load is a pick-up and a drop-off. Starting from every load, the matcher adds whichever other load saves the most kilometres, as long as the days overlap, the van is never overfull and the detour stays reasonable. Distances are straight lines between postal areas times 1.18, so they are approximate. A quote is split in proportion to what each load would have been estimated at alone, to the cent.
+Each load is a pick-up and a drop-off. Starting from every load, the matcher adds whichever other load saves the most kilometres, as long as the days overlap, the van is never overfull and the detour stays reasonable. Distances are straight lines between towns, or postal areas in Germany, times 1.18, so they are approximate. A quote is split in proportion to what each load would have been estimated at alone, to the cent.
 
-Prices come from `reference/pricing.json`, fitted to the guide ranges Bundlemove published. Volumes in `reference/catalog.json` are typical values from German removal lists.
+Prices come from `reference/pricing.json`, fitted to the guide ranges Bundlemove published for Germany. In other countries the result is multiplied by the price level against Germany and the exchange rate, both from the World Bank (`reference/countries.json`), given a wider range and marked as rough. Where the figures are missing or contradict each other, there is no price. `scripts/build-places.mjs` makes these files from GeoNames, World Bank and Natural Earth data. Volumes in `reference/catalog.json` are typical values from German removal lists.

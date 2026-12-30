@@ -1,51 +1,24 @@
 // The map and the moving list on the landing page. Both follow one clock: a request appears, joins others in a van,
 // is on the way and arrives. Trips are simulated unless a service is set in site/config.mjs.
-// The country comes from the visitor's IP address, looked up by country.php on our own server.
-// Where that gives no answer, the computer's time zone decides.
-import { recall, remember } from './consent.js';
+// They play in the visitor's own country, see visitor.js.
+import { remember } from './consent.js';
+import { order, invent, opening, saved } from './trips.js';
+import { writer } from './estimate.js';
+import { get, world, visitor } from './visitor.js';
 const NS = 'http://www.w3.org/2000/svg', root = document.documentElement;
 const el = (n, a = {}, text) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (text) e.textContent = text; return e; };
 const $ = (s) => document.querySelector(s);
 const lang = root.lang, base = root.dataset.base, hub = root.dataset.hub.replace(/\/+$/, '');
-const { loads: LOADS, vans: VANS, t, names, unit } = JSON.parse($('#scene').textContent);
+const { samples, map: MAP, t, unit } = JSON.parse($('#scene').textContent), own = root.dataset.country;
 const say = (k, v = {}) => t[k].replace(/\{(\w+)\}/g, (_, x) => v[x]);
-const num = (n) => n.toLocaleString(root.dataset.locale, { maximumFractionDigits: 1 });
-/** Volumes in the unit the visitor knows: cubic feet for the USA, cubic metres everywhere else. */
-const space = (m3) => (pick.value === 'US' ? `${Math.round(m3 * 35.3147)} ${unit.ft3}` : `${num(m3)} ${unit.m3}`);
+const w = await world;
+/** Volumes and distances in the units people use in the country on the map. */
+const inUnits = () => writer(lang, pick.value, w, unit);
 const svg = $('#map svg'), live = svg.querySelector('.live'), buttons = [$('#play')], line = $('#say'), pick = $('#land'), body = $('#board'), note = $('#board-note');
-const home = { land: svg.querySelector('.land').getAttribute('d'), dots: [...svg.querySelectorAll('.dots circle')].map((c) => [c.getAttribute('cx'), c.getAttribute('cy')]), box: svg.getAttribute('viewBox') };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('a-motion');
 const ROWS = 7;
 
-/** The order of stops for loads that go the same way: along the common direction. */
-export function order(list) {
-  const dx = list.reduce((s, l) => s + l.b.x - l.a.x, 0), dy = list.reduce((s, l) => s + l.b.y - l.a.y, 0), at = (p) => p.x * dx + p.y * dy;
-  const stops = list.flatMap((l) => [{ load: l.i, up: true, at: at(l.a) }, { load: l.i, up: false, at: at(l.b) }]).sort((a, b) => a.at - b.at || b.up - a.up);
-  const ok = list.every((l) => at(l.a) < at(l.b));
-  return ok ? stops : [...stops.filter((s) => s.up), ...stops.filter((s) => !s.up)];
-}
-/** Simulated trips between the largest cities of another country: up to four vans that share, and three people still looking. */
-export function invent(cities, samples) {
-  const p = cities.map((c) => ({ x: c.x, y: c.y, n: c[lang] })), d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), loads = [], vans = [], seen = new Map();
-  const add = (a, b, van) => { const l = { ...samples[loads.length % samples.length], a, b, van, i: loads.length }; loads.push(l); for (const c of [a, b]) seen.set(c.n, (seen.get(c.n) || 0) + 1); return l; };
-  const taken = (a, b) => loads.some((l) => (l.a === a && l.b === b) || (l.a === b && l.b === a));
-  const pairs = p.flatMap((a, i) => p.slice(i + 1).map((b) => [a, b])).sort((x, y) => d(...y) - d(...x)), far = d(...pairs[0]);
-  // Cities that lie on the way, so sharing makes sense.
-  const way = (a, b) => p.filter((c) => c !== a && c !== b && d(a, c) + d(c, b) < d(a, b) * 1.3).sort((x, y) => d(a, x) - d(a, y));
-  const fresh = ([a, b]) => (seen.get(a.n) || 0) + (seen.get(b.n) || 0);
-  for (let v = 0; v < 4; v++) {
-    const [a, b] = pairs.filter(([x, y]) => !taken(x, y) && (d(x, y) > far * 0.35 || !v)).sort((x, y) => fresh(x) - fresh(y) || way(...y).length - way(...x).length || d(...y) - d(...x))[0] || [];
-    if (!a) break;
-    const w = way(a, b).filter((c) => !taken(a, c) || !taken(c, b)), list = [add(a, b, v)];
-    if (w.length > 1) list.push(add(a, w.at(-1), v), add(w[0], b, v)); else if (w.length) list.push(add(w[0], b, v)); else list.push(add(a, b, v));
-    vans.push({ stops: order(list) });
-    if (loads.length > 9) break;
-  }
-  for (const [a, b] of pairs.filter(([x, y]) => !taken(x, y)).sort((x, y) => fresh(x) - fresh(y)).slice(0, 3)) add(b, a, null);
-  return { loads, vans };
-}
-
-let scene = { loads: LOADS.map((l, i) => ({ ...l, i })), vans: VANS }, german = scene, shot, turn = 0, clock = 0, last = 0, playing = !calm, seen = true, alone = 0;
+let scene, shot, turn = 0, clock = 0, last = 0, playing = !calm, seen = true, alone = 0, real = [];
 
 function row(l, stage) {
   const tr = document.createElement('tr'); tr.dataset.load = l.i;
@@ -53,7 +26,7 @@ function row(l, stage) {
   const th = document.createElement('th'), way = document.createElement('span'); th.scope = 'row'; way.textContent = t.to; th.append(name(l.a.n), ' ', way, ' ', name(l.b.n)); tr.append(th);
   if (l.real) { const tag = document.createElement('i'); tag.className = 'tag'; tag.textContent = t.real; th.append(' ', tag); }
   const cell = (c, k, text) => { const td = document.createElement('td'); td.className = c; td.dataset.l = t[k]; td.append(text); tr.append(td); };
-  cell('w', 'th_what', l.what || ''); cell('m', 'th_m3', space(l.m3)); const free = document.createElement('span'); free.textContent = say('days', { n: l.days }); cell('d', 'th_days', free); tr.lastChild.dataset.l = say('days_m', { n: l.days });
+  cell('w', 'th_what', l.what || ''); cell('m', 'th_m3', inUnits().space(l.m3)); const free = document.createElement('span'); free.textContent = say('days', { n: l.days }); cell('d', 'th_days', free); tr.lastChild.dataset.l = say('days_m', { n: l.days });
   cell('s', 'th_state', document.createElement('b')); mark(tr, l, stage);
   return tr;
 }
@@ -117,7 +90,7 @@ function frame() {
   if (!s.single && free.length && clock > T2 + 1700) { s.single = true; enter(free[alone++ % free.length]); }
   for (const l of s.mine) find(l)?.classList.toggle('on', clock < T3 + 1500); for (const tr of body.rows) if (!s.mine.some((l) => l.i === +tr.dataset.load)) tr.classList.remove('on');
   const inside = s.van.stops.slice(0, stop + 1).reduce((m, e) => m + (e.up ? 1 : -1) * scene.loads[e.load].m3, 0);
-  const text = clock < T1 ? say('s_find', { n }) : clock < T2 ? say('s_bundle', { n }) : clock < T3 ? say('s_drive', { m: space(Math.max(0, inside)), cap: space(20) }) : s.van.saved ? say('s_saved', { km: `${num(s.van.saved)} ${unit.km}` }) : t.s_done;
+  const text = clock < T1 ? say('s_find', { n }) : clock < T2 ? say('s_bundle', { n }) : clock < T3 ? say('s_drive', { m: inUnits().space(Math.max(0, inside)), cap: inUnits().space(20) }) : s.van.saved ? say('s_saved', { km: inUnits().way(s.van.saved) }) : t.s_done;
   if (line.textContent !== text) line.textContent = text;
 }
 function tick(now) {
@@ -127,49 +100,44 @@ function tick(now) {
 }
 function label() { for (const b of buttons) { b.textContent = playing ? t.pause : t.play; b.hidden = false; } }
 
-function show(next, map, country) {
-  scene = next; const abroad = Boolean(country);
-  svg.setAttribute('viewBox', map ? `-20 -20 ${map.w + 40} ${map.h + 40}` : home.box); scene.w = map ? map.w : 752;
-  svg.querySelector('.land').setAttribute('d', map ? map.d : home.land);
-  svg.querySelector('.dots').replaceChildren(...(map ? map.cities.map((c) => [c.x, c.y]) : home.dots).map(([cx, cy]) => el('circle', { cx, cy, r: 3 })));
-  // The list starts with trips that came earlier. The first van's own requests come in from the top.
-  const first = new Set(scene.vans[0].stops.map((s) => s.load)), rest = scene.loads.filter((l) => !first.has(l.i)), stages = ['moving', 'done', 'done'];
-  body.replaceChildren(...[...rest, ...scene.loads.filter((l) => first.has(l.i))].slice(0, ROWS).map((l) => row(l, l.van === null || first.has(l.i) ? 'open' : stages[l.van % 3])));
-  $('.board').style.setProperty('--rows', Math.min(ROWS, scene.loads.length));
-  note.textContent = abroad ? say('board_abroad', { c: country }) : scene.loads.some((l) => l.real) ? t.board_mix : t.board_ex;
+function show(map) {
+  const mine = real.map((r) => ({ ...r, a: spot(map, r.from), b: spot(map, r.to) })).filter((r) => r.a && r.b && [r.from.country, r.to.country].includes(map.code)).slice(0, 20), n = mine.length, play = invent(map, samples, lang);
+  mine.forEach((l, i) => { l.i = i; });
+  const groups = [...new Set(mine.map((l) => l.group).filter(Boolean))].map((g) => mine.filter((l) => l.group === g)).filter((g) => g.length > 1);
+  scene = { w: map.w, loads: [...mine, ...play.loads.map((l) => ({ ...l, i: l.i + n }))], vans: [...groups.map((g) => ({ stops: order(g), saved: saved(g, order(g), map.u) })), ...play.vans.map((v) => ({ ...v, stops: v.stops.map((s) => ({ ...s, load: s.load + n })) }))] };
+  if (map.d) {
+    svg.setAttribute('viewBox', `-20 -20 ${map.w + 40} ${map.h + 40}`); svg.querySelector('.land').setAttribute('d', map.d);
+    svg.querySelector('.dots').replaceChildren(...map.cities.map((c) => el('circle', { cx: c.x, cy: c.y, r: 3 })));
+  }
+  const rows = opening(scene, ROWS); body.replaceChildren(...rows.map(([l, stage]) => row(l, stage)));
+  $('.board').style.setProperty('--rows', rows.length); note.textContent = n ? t.board_mix : t.board_ex;
   setUp(0); if (calm && !playing) { clock = shot.end; frame(); }
 }
 async function choose(code) {
-  if (code === 'DE') return show(german);
-  try { const map = await (await fetch(`${base}maps/${code.toLowerCase()}.json`)).json(); if (pick.value === code) show(invent(map.cities, LOADS), map, pick.selectedOptions[0].text); }
-  catch { pick.value = 'DE'; show(german); }
+  try { const map = await get(`maps/${code.toLowerCase()}.json`); if (pick.value === code) show(map); }
+  catch { pick.value = own; if (scene.w !== MAP.w) choose(own); }
 }
-/** Real requests, only from people who agreed. The service sends two digits, whole cubic metres and a stage. */
-async function real() {
-  const [list, map] = await Promise.all([fetch(`${hub}/hub/v1/map`).then((r) => r.json()), fetch(`${base}maps/de.json`).then((r) => r.json())]);
-  const spot = (a) => { const r = map.regions[a]; return r && { x: r[0], y: r[1], n: names[r[2]] || r[2] }; };
-  const got = list.requests.map((r) => ({ a: spot(r.from), b: spot(r.to), m3: +r.m3, days: +r.days, stage: ['open', 'bundled', 'confirmed'].includes(r.stage) ? r.stage : 'open', van: null, group: +r.van || 0, real: true })).filter((r) => r.a && r.b).slice(0, 20);
-  if (!got.length) return;
-  got.forEach((l, i) => { l.i = i; });
-  const groups = [...new Set(got.map((l) => l.group).filter(Boolean))].map((g) => got.filter((l) => l.group === g)).filter((g) => g.length > 1);
-  const n = got.length;
-  german = { loads: [...got, ...LOADS.map((l, i) => ({ ...l, i: n + i }))], vans: [...groups.map((g) => ({ stops: order(g) })), ...VANS.map((v) => ({ ...v, stops: v.stops.map((s) => ({ ...s, load: s.load + n })) }))] };
-  if (pick.value === 'DE') show(german);
+/** Where a town lies on a map, if it is on it. */
+function spot(map, { at: [lat, lon], town }) {
+  const [l, top, k] = map.p, x = Math.round(((lon * Math.PI) / 180 - l) * k), y = Math.round((-Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) - top) * k);
+  return x >= 0 && y >= 0 && x <= map.w && y <= map.h && { x, y, n: town };
+}
+/** Real requests, only from people who agreed. The service sends the larger town, whole cubic metres and a stage. */
+async function ask() {
+  const list = await fetch(`${hub}/hub/v1/map`).then((r) => r.json());
+  real = list.requests.map((r) => ({ from: r.from, to: r.to, m3: +r.m3, days: +r.days, stage: ['open', 'bundled', 'confirmed'].includes(r.stage) ? r.stage : 'open', van: null, group: +r.van || 0, real: true }));
+  if (real.length) choose(pick.value);
 }
 
 const run = (on) => { playing = on; if (on && clock >= shot.end) setUp(turn); label(); };
 for (const b of buttons) b.onclick = () => run(!playing);
 document.addEventListener('still', (e) => run(!e.detail));
+const names = new Intl.DisplayNames(lang, { type: 'region' });
+pick.replaceChildren(...w.maps.map((c) => [c, names.of(c)]).sort((a, b) => a[1].localeCompare(b[1], lang)).map(([c, n]) => new Option(n, c, c === own, c === own)));
 let moved = false; // somebody chose a country before the answer came
 pick.onchange = () => { moved = true; remember('country', pick.value); choose(pick.value); };
-label(); show(german);
+label(); show(MAP);
 const visible = new Set(), eye = new IntersectionObserver((list) => { for (const e of list) visible[e.isIntersecting ? 'add' : 'delete'](e.target); seen = visible.size > 0; }); eye.observe(svg); eye.observe(body);
 requestAnimationFrame((n) => { last = n; tick(n); });
-(async () => {
-  const json = (f) => fetch(`${base}${f}`).then((r) => r.json()), known = (c) => c && pick.querySelector(`[value="${c}"]`);
-  let code = recall('country') || (await json('country.php').catch(() => ({}))).country;
-  if (!known(code)) code = (await json('maps/index.json')).zones[Intl.DateTimeFormat().resolvedOptions().timeZone];
-  if (moved) return;
-  if (code !== 'DE' && known(code)) { pick.value = code; choose(code); }
-})().catch(() => {});
-if (hub) real().catch(() => {});
+visitor.then((code) => { if (!moved && code !== own && w.maps.includes(code)) { pick.value = code; choose(code); } });
+if (hub) ask().catch(() => {});

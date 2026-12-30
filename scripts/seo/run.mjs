@@ -7,7 +7,7 @@ import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { ROOT, localDay } from '../../src/core.mjs';
 import { loadKeys, SeoError, status } from './keys.mjs';
-import { budget, MODELS, PRICE, services, store } from './api.mjs';
+import { budget, COUNTRY, MODELS, PRICE, services, store } from './api.mjs';
 import { ownPages, passages, plain } from './text.mjs';
 
 const LANGS = ['de', 'en', 'ar', 'es', 'fr'];
@@ -19,7 +19,7 @@ const EMBED_BYTES = 30_000;
 export function readQuestions(file) {
   const list = JSON.parse(fs.readFileSync(file, 'utf8'));
   for (const [i, q] of list.entries()) {
-    if (!LANGS.includes(q.lang) || typeof q.question !== 'string' || !q.question.trim() || q.question.length > 200 || !(q.page === null || /^\/([a-z0-9-]+\/)*$/.test(q.page))) throw new SeoError('questions', `Entry ${i + 1} in the questions file needs "lang" (${LANGS.join(', ')}), "question" and "page" (an address like /en/ or null).`);
+    if (!LANGS.includes(q.lang) || typeof q.question !== 'string' || !q.question.trim() || q.question.length > 200 || (q.country && !COUNTRY[q.country]) || !(q.page === null || /^\/([a-z0-9-]+\/)*$/.test(q.page))) throw new SeoError('questions', `Entry ${i + 1} in the questions file needs "lang" (${LANGS.join(', ')}), "question" and "page" (an address like /de/ or null), and a "country" only from ${Object.keys(COUNTRY).join(', ')}.`);
   }
   return list;
 }
@@ -61,7 +61,7 @@ export async function analyse({ questions, site, api, pages = 5, log = () => {} 
     const r = { ...item, notes: [], rivals: [], gaps: [], open: [] };
     try {
       if (item.page && !own.some((p) => p.page === item.page)) throw new SeoError('page', `The page ${item.page} is not in _site.`);
-      const serp = await api.serp(item.question, item.lang), { all, line } = await language(item.lang);
+      const serp = await api.serp(item.question, item.lang, item.country), { all, line } = await language(item.lang);
       const ours = item.page ? all.filter((x) => x.page === item.page) : all, [q] = await api.embed([item.question], 'retrieval.query');
       Object.assign(r, { source: serp.source, ai: serp.ai, cited: serp.cited, organic: serp.organic });
       const chosen = pick(serp, pages), theirs = [];

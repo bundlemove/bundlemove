@@ -2,7 +2,7 @@
 
 <img src="../web/logo.svg" width="96" alt="">
 
-# Bundlemove: compartir furgoneta para mudanzas pequeñas en Alemania
+# Bundlemove: la app de mudanza compartida, en cualquier país
 
 **¿Solo unos pocos muebles? Comparta la furgoneta y los gastos.**
 
@@ -15,7 +15,7 @@
   <img src="images/check-es-light.png" alt="El formulario con recogida, entrega, fechas y muebles">
 </picture>
 
-Bundlemove es una aplicación gratuita y de código abierto para transportar pocos muebles dentro de Alemania. En alemán, esto se llama **Beiladung**: sus cosas viajan en una furgoneta que ya va en su dirección, y usted paga solo su parte. La aplicación funciona en su propio ordenador, en español, alemán, inglés, árabe y francés. No necesita inteligencia artificial, aunque también se puede usar desde Claude, Cursor o Codex.
+Bundlemove es una aplicación gratuita y de código abierto para transportar pocos muebles en cualquier país, o entre dos países si una furgoneta puede llegar. Es una **mudanza compartida**, también llamada grupaje: sus cosas viajan en una furgoneta que ya va en su dirección, y usted paga solo su parte. La aplicación funciona en su propio ordenador, en español, alemán, inglés, árabe y francés. No necesita inteligencia artificial, aunque también se puede usar desde Claude, Cursor o Codex.
 
 > [!NOTE]
 > Todavía no hay un servicio público de Bundlemove. Ya puede probar la demo, introducir su transporte y ver un precio orientativo. Para enviar solicitudes a transportistas hace falta que alguien ponga en marcha un servicio.
@@ -47,11 +47,11 @@ La demo se abre en el navegador, y nada de lo que escriba en ella sale de su ord
 
 ## Conviene saber
 
-- La recogida y la entrega tienen que estar en Alemania.
-- Los precios son estimaciones según el volumen y la distancia, no ofertas.
+- Una furgoneta tiene que poder ir de la recogida a la entrega. Los transbordadores cuentan.
+- Los precios son estimaciones en moneda local según el volumen y la distancia, no ofertas. Fuera de Alemania son un cálculo aproximado con cifras del Banco Mundial.
 - Está pensada para cargas de hasta unos 15 m³.
 - Bundlemove pone en contacto a personas y transportistas. No es una empresa de mudanzas: el contrato se firma con el transportista.
-- Los mensajes a los transportistas se escriben en alemán o en inglés.
+- Los mensajes a los transportistas se escriben en el idioma del país si es uno de los cinco de la app, y si no, en inglés.
 
 ## Más información
 

@@ -105,12 +105,20 @@ test('the public map shows only who agreed, and only a rough picture', async () 
   }
   const r = await map(), text = await r.text(), { requests } = JSON.parse(text);
   assert.equal(r.headers.get('access-control-allow-origin'), '*');
-  assert.deepEqual(requests, [{ from: '01', to: '80', m3: 2, days: 5, stage: 'open', van: null }]);
+  assert.deepEqual(requests, [{ from: { country: 'DE', town: 'Dresden', at: [51.05, 13.74] }, to: { country: 'DE', town: 'München', at: [48.14, 11.58] }, m3: 2, days: 5, stage: 'open', van: null }]);
   for (const c of ['010', 'sofa', soon(10), ...ids]) assert.ok(!text.includes(c), c);
   assert.equal((await fetch(`${hub.base}/hub/v1/briefs/${ids[0]}`)).headers.get('access-control-allow-origin'), null);
   assert.equal((await fetch(`${me.base}/hub/v1/map`)).status, 404, 'closed on a computer that is not a hub');
   for (const id of ids) await me.api('DELETE', `/moves/${id}`);
   assert.deepEqual((await (await map()).json()).requests, []);
+  // Abroad: a town of 50,000 people or more, or nothing at all.
+  const abroad = [];
+  for (const [area, country] of [['Lyon', 'FR'], ['Longyearbyen', 'SJ']]) {
+    const m = await me.api('POST', '/moves', { move: aMove({ from: { area, country, floor: 0, lift: 'none' }, to: { area: country === 'FR' ? 'Paris' : area, country, floor: 0, lift: 'none' } }) }); abroad.push(m.id);
+    await me.api('POST', `/moves/${m.id}/send`, { via: 'hub', consent: { share: true, broker: true, map: true } }).catch(() => {});
+  }
+  const far = (await (await map()).json()).requests; assert.deepEqual(far.map((x) => [x.from.country, x.from.town, x.to.town]), [['FR', 'Lyon', 'Paris']]);
+  for (const id of abroad) await me.api('DELETE', `/moves/${id}`);
 });
 test('a withdrawn load takes the requests about it along', async () => {
   const m = await me.api('POST', '/moves', { move: aMove({ from: { area: '24103', floor: 0, lift: 'none' } }) });

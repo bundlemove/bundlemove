@@ -54,7 +54,7 @@ export function publicMap(today = localDay()) {
   const vans = new Map(), van = {};
   for (const b of all("SELECT id,data FROM bundles WHERE status<>'declined'")) for (const m of JSON.parse(b.data).members) van[m] = b.id;
   const rows = all("SELECT id,status,data FROM briefs WHERE on_map='yes' AND status<>'done'").map((r) => ({ id: r.id, status: r.status, ...JSON.parse(r.data) })).filter((r) => r.date_to >= today);
-  const spot = (area) => { const p = regionOf(area); return countryAt(area) === 'DE' ? area.slice(0, 2) : p.pop >= 50_000 ? { country: p.cc, town: p.name, at: [p.lat, p.lon] } : null; };
+  const spot = (area) => { const p = regionOf(area); return countryAt(area) === 'DE' || p.pop >= 50_000 ? { country: countryAt(area), town: p.name, at: [p.lat, p.lon] } : null; };
   return { requests: rows.filter((r) => spot(r.from.area) && spot(r.to.area)).map((r) => {
     if (van[r.id] && !vans.has(van[r.id])) vans.set(van[r.id], vans.size + 1);
     return { from: spot(r.from.area), to: spot(r.to.area), m3: Math.max(1, Math.round(r.volume_m3)), days: daysBetween(r.date_from, r.date_to) + 1, stage: r.status === 'confirmed' ? 'confirmed' : r.status === 'open' ? 'open' : 'bundled', van: vans.get(van[r.id]) || null };

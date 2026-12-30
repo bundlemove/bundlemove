@@ -9,10 +9,10 @@ export const CITIES = {
 };
 
 export const text = {
-  title: 'Compartir furgoneta de mudanza en Alemania | Bundlemove',
-  desc: '¿Solo unos pocos muebles? Comparta la furgoneta con otras personas en Alemania. Calcule el precio y use la app gratis. Su dirección se queda con usted.',
+  title: 'Mudanzas pequeñas: comparta la furgoneta | Bundlemove',
+  desc: '¿Solo unos pocos muebles? Comparta la furgoneta con otras personas en la misma ruta. Calcule el precio en su país y use la app gratis. Su dirección es solo suya.',
   skip: 'Ir al contenido', nav_how: 'Cómo funciona', nav_price: 'Calcular precio', nav_guides: 'Guías',
-  h1: '¿Mudanza pequeña en Alemania? Comparta la furgoneta.',
+  h1: '¿Mudanza pequeña? Comparta la furgoneta.',
   lead: 'Bundlemove reúne en un solo vehículo varias mudanzas pequeñas con una ruta parecida. Usted paga solo su parte del viaje.',
   cta: 'Calcular precio', cta2: 'App en GitHub',
   map_label: 'Mapa', map_alt: 'Mapa animado: varias mudanzas pequeñas comparten una furgoneta', pause: 'Detener la animación', play: 'Iniciar la animación',
@@ -20,7 +20,7 @@ export const text = {
   board_h: 'Mudanzas que encajan entre sí',
   board_ex: 'El mapa y la lista muestran cómo Bundlemove reúne mudanzas pequeñas en una furgoneta. Los viajes son simulados. Las solicitudes reales llegarán cuando el servicio se ponga en marcha.',
   board_mix: 'Las solicitudes marcadas como «Real» son de personas que han aceptado que se muestren. Todos los demás viajes son simulados.',
-  board_abroad: 'Viajes simulados para este país: {c}. Por ahora, Bundlemove solo gestiona transportes dentro de Alemania.',
+  
   th_route: 'Ruta', th_what: 'Qué', th_m3: 'Volumen', th_days: 'Días posibles', th_state: 'Estado',
   days: '{n} días', real: 'Real', st_open: 'busca con quién compartir', st_bundled: 'comparte furgoneta', st_confirmed: 'furgoneta encontrada', st_moving: 'en camino', st_done: 'ha llegado', to: 'a',
   how_h: 'Cómo funciona Bundlemove',
@@ -31,14 +31,30 @@ export const text = {
   ],
   how_note: 'Si 14 días antes de la fecha no se ha encontrado furgoneta, la app le avisa. Así le queda tiempo para buscar otra solución.',
   how_soon: 'El servicio que reúne las solicitudes todavía no está en marcha. Ya puede introducir su transporte y ver el precio orientativo, pero aún no puede enviarlo.',
-  calc_h: '¿Cuánto costará su transporte?', calc_p: 'Elija origen, destino y muebles. La calculadora muestra el volumen y un precio orientativo. Ningún dato sale de su navegador.',
-  c_from: 'Desde', c_to: 'Hasta', c_boxes: 'Cajas de mudanza', c_vol: 'Volumen', c_km: 'Distancia', c_share: 'Su parte en una furgoneta compartida', c_own: 'Furgoneta solo para usted, desde unos', c_none: 'Elija al menos un mueble o una caja.', c_large: 'A partir de unos 15 m³ suele convenir más una furgoneta solo para usted.', c_note: 'Estimación según volumen y distancia, no es una oferta. Las escaleras, el montaje y la zona de prohibido estacionar (Halteverbot) se pagan aparte.', c_all: 'Mostrar todos los muebles', less: 'Menos', more: 'Más',
-  calc_title: 'Calculadora de mudanza en Alemania: volumen y precio | Bundlemove', calc_desc: 'Calcule el volumen de su mudanza en metros cúbicos y el precio del transporte: elija muebles y ruta y vea un precio orientativo. Gratis y sin registro.', calc_h1: 'Calculadora de mudanza: volumen y precio',
+  calc_h: '¿Cuánto costará su transporte?', calc_p: 'Elija país, localidades y muebles. La calculadora muestra el volumen y un precio orientativo en la moneda local. Lo que introduce no sale de su navegador.',
+  c_from: 'Desde', c_to: 'Hasta', c_boxes: 'Cajas de mudanza', c_vol: 'Volumen', c_km: 'Distancia', c_share: 'Su parte en una furgoneta compartida', c_own: 'Furgoneta solo para usted, desde unos', c_none: 'Elija al menos un mueble o una caja.', c_large: 'A partir de unos {v} suele convenir más una furgoneta solo para usted.', c_note: 'Estimación según volumen y distancia, no es una oferta. Las escaleras, el montaje y la reserva de aparcamiento se pagan aparte.', c_country: 'País',
+  c_town: 'Localidad',
+  c_rough: 'Cálculo aproximado, no es una oferta ni un precio de mercado comprobado: precios orientativos alemanes adaptados al nivel de precios local con datos del Banco Mundial de {y}. Las escaleras y el montaje se pagan aparte.',
+  c_choose: 'Elija las dos localidades de la lista. Si falta la suya, tome la siguiente más grande.',
+  c_sea: 'Entre estos dos lugares no puede circular ninguna furgoneta. Ese traslado va por barco o avión.',
+  c_nofig: 'Para este país no hay cifras fiables con las que calcular. Pida precio a dos o tres transportistas.',
+  c_customs: 'Este transporte cruza una frontera aduanera. [Qué documentos necesita](guide:zoll)',
+  g_world: 'Para todos los países',
+  g_de: 'Mudarse dentro de Alemania',
+  g_all: 'Ver todas las guías',
+  c_all: 'Mostrar todos los muebles', less: 'Menos', more: 'Más',
+  calc_title: 'Calculadora de mudanza: volumen y precio | Bundlemove', calc_desc: 'Calcule el volumen de su mudanza en metros cúbicos y el precio del transporte: elija país, localidades y muebles y vea un precio orientativo. Sin registro.', calc_h1: 'Calculadora de mudanza: volumen y precio',
   calc_more: `## ¿Cómo funciona la calculadora?
 
-Cada mueble tiene un volumen fijo en metros cúbicos. Los valores se basan en las listas de inventario que usan las empresas de mudanzas alemanas. A eso se suma la distancia entre las dos regiones. De ambos datos sale el precio orientativo de su parte.
+Cada mueble tiene un volumen fijo en metros cúbicos. Los valores se basan en las listas de inventario que usan las empresas de mudanzas alemanas. A eso se suma la distancia entre las dos localidades. De ambos datos sale el precio orientativo de su parte.
 
 {{volumes}}
+
+## ¿De dónde salen los precios?
+
+Para Alemania usamos nuestros propios precios orientativos. Para los demás países los convertimos con el nivel de precios y el tipo de cambio que da el [Banco Mundial](https://data.worldbank.org/indicator/PA.NUS.PPP) para {{year}}. Es un cálculo aproximado, no un precio de mercado. Este es el resultado en algunas rutas:
+
+{{world}}
 
 ## ¿Cuántos metros cúbicos ocupa una vivienda?
 
@@ -46,24 +62,23 @@ Como regla general, el portal alemán umziehen.de indica unos 20 m³ para una vi
 
 ## ¿Qué precisión tiene el precio?
 
-Sirve como orientación. El precio definitivo lo fija el transportista. También depende del piso, del ascensor, de la distancia hasta la furgoneta y de la fecha. Lo que cuesta una mudanza completa con una empresa se explica en [¿Cuánto cuesta una mudanza en Alemania?](guide:umzugskosten)`,
-  cmp_h: '¿Furgoneta compartida, taxi de muebles o empresa de mudanzas?',
-  cmp: `| | Furgoneta compartida | Taxi de muebles | Empresa de mudanzas |
+Sirve como orientación. El precio definitivo lo fija el transportista. También depende del piso, del ascensor, de la distancia hasta la furgoneta y de la fecha. Lo que cuesta una mudanza completa dentro de Alemania se explica en [¿Cuánto cuesta una mudanza en Alemania?](guide:umzugskosten)`,
+  cmp_h: '¿Furgoneta compartida, furgoneta con conductor o empresa de mudanzas?',
+  cmp: `| | Furgoneta compartida | Furgoneta con conductor | Empresa de mudanzas |
 | --- | --- | --- | --- |
 | Adecuado para | pocos muebles, ruta larga | pocos muebles dentro de la ciudad | una vivienda completa |
 | Fecha | varios días posibles | la que usted elija | día fijo |
-| Usted paga | su parte | todo el viaje | todo el viaje y el equipo |
-| Ejemplo de precio | desde unos 150 € | anunciado desde 29 € en Berlín | de 820 a 1.560 € para unos 30 m² |`,
-  cmp_src: 'Fuentes: fórmula de precios de Bundlemove, moebeltaxi-berlin.de, ImmoScout24. Comprobado el {{checked}}. La comparación completa está en la guía sobre [precios del transporte de muebles](guide:moebeltransport).',
+| Usted paga | su parte | todo el viaje | todo el viaje y el equipo |`,
+  cmp_src: 'Cómo se llama este servicio en cada país y quién paga si algo se rompe está en la guía [Mudanza compartida](guide:teilen). Los precios de las tres opciones en Alemania están en [precios del transporte de muebles](guide:moebeltransport).',
   ai_h: 'Describa su transporte con sus palabras en Claude Code, Cursor o Codex', ai_p: '¿Ya trabaja con un asistente de IA? Escríbale qué hay que llevar y adónde. El asistente rellena el formulario y pregunta lo que falta. Solo usted puede enviar la solicitud y aceptar una oferta.',
-  ai_said: 'Un sofá y seis cajas de Berlín a Múnich, tercer piso sin ascensor, a mediados de enero.', ai_got: 'Anotado: {v} m³, {km} km. En una furgoneta compartida cuesta aproximadamente de {lo} a {hi} €. ¿En qué piso está la nueva vivienda?', ai_cap: 'Conversación de ejemplo. Las cifras proceden de la app.',
+  ai_said: 'Un sofá y seis cajas de Madrid a Valencia, tercer piso sin ascensor, a mediados de enero.', ai_got: 'Anotado: {v}, {km}. Según un cálculo aproximado, compartir furgoneta cuesta {price}. ¿En qué piso está la nueva vivienda?', ai_cap: 'Conversación de ejemplo. Las cifras proceden de la app.',
   ai_steps: [["Claude Code","Descargue el proyecto, abra la carpeta y empiece. La conexión ya está configurada.","git clone {gh}.git\ncd {name}\nclaude"],["Cursor","Abra la misma carpeta en Cursor y active el servidor de Bundlemove en los ajustes de MCP.","git clone {gh}.git\ncursor {name}"],["Codex","Este comando muestra las líneas que debe añadir a la configuración de Codex.","git clone {gh}.git\ncd {name}\nnpm run connect"]],
   ai_warn: 'Lo que escribe en el chat llega al proveedor del asistente. No ponga ahí su nombre ni su dirección. Bundlemove no los necesita.',
-  guides_h: 'Guías de mudanza y transporte de muebles en Alemania', guides_title: 'Guías para su mudanza en Alemania | Bundlemove', guides_desc: 'Precios de mudanza, lista de tareas, Halteverbot, furgoneta compartida y lavadora: guías comprobadas con precios, plazos y fuentes para mudarse en Alemania.', guides_p: 'Precios, plazos y normas, siempre con su fuente. Todo comprobado el {{checked}}.',
+  guides_h: 'Guías de mudanza y transporte de muebles', guides_title: 'Guías de mudanza: precios, aduana y más | Bundlemove', guides_desc: 'Guías comprobadas y con fuentes: la mudanza compartida en cada país, la aduana al mudarse al extranjero, frigorífico, lavadora y mudarse dentro de Alemania.', guides_p: 'Precios, plazos y normas, siempre con su fuente. Todo comprobado el {{checked}}.',
   faq_h: 'Preguntas frecuentes',
   end_h: 'Calcule cuánto costaría su parte', end_p: 'Para usar la calculadora no hace falta registrarse ni dar un correo electrónico.',
-  toc: 'Contenido', short: 'En pocas palabras', sources: 'Fuentes', src_p: 'Todas las fuentes se comprobaron el {{checked}}. La mayoría están en alemán. Los precios y las tasas pueden cambiar.', updated: 'Comprobado el', by: 'Bundlemove', mins: '{n} minutos de lectura', more_h: 'Siga leyendo', home: 'Inicio', print: 'Imprimir la lista', reset: 'Borrar todas las marcas', tick_p: 'Si usted lo permite, este navegador recordará lo que ha marcado.', got: '{a} de {b} hechas',
-  f_about: 'Bundlemove es un intermediario para pequeños transportes de muebles dentro de Alemania. No es una empresa de transporte.', f_prod: 'Bundlemove', f_guides: 'Guías', f_legal: 'Información legal y contacto', imprint: 'Aviso legal', privacy: 'Privacidad', source: 'Código fuente', map_src: 'Datos del mapa: Natural Earth. Tipografía: Barlow (OFL).',
+  toc: 'Contenido', short: 'En pocas palabras', sources: 'Fuentes', src_p: 'Todas las fuentes se comprobaron el {{checked}}. Los precios, las tasas y las normas pueden cambiar.', updated: 'Comprobado el', by: 'Bundlemove', mins: '{n} minutos de lectura', more_h: 'Siga leyendo', home: 'Inicio', print: 'Imprimir la lista', reset: 'Borrar todas las marcas', tick_p: 'Si usted lo permite, este navegador recordará lo que ha marcado.', got: '{a} de {b} hechas',
+  f_about: 'Bundlemove es una aplicación para pequeños transportes de muebles compartidos. No es una empresa de transporte.', f_prod: 'Bundlemove', f_guides: 'Guías', f_legal: 'Información legal y contacto', imprint: 'Aviso legal', privacy: 'Privacidad', source: 'Código fuente', map_src: 'Datos del mapa: Natural Earth. Localidades: GeoNames (CC BY 4.0). Nivel de precios y tipos de cambio: Banco Mundial (CC BY 4.0). Tipografía: Barlow (OFL).',
   e404_h: 'Esta página no existe', e404_p: 'Quizá le ayude una de estas guías.',
   imprint_b: `## Información según el § 5 de la DDG (ley alemana de servicios digitales)
 
@@ -106,13 +121,13 @@ Solo si usted lo acepta, el navegador recuerda además, doce meses como máximo,
 
 ## Mapa
 
-El mapa muestra el país desde el que visita la página. Para ello, nuestro servidor compara su dirección IP con las listas públicas de los cinco registros de direcciones (RIPE NCC, ARIN, APNIC, LACNIC, AFRINIC). El resultado es solo el país, no su localidad. No guardamos la dirección IP para este fin ni la transmitimos a ningún servicio de localización. La base jurídica es el art. 6, apdo. 1, letra f) del RGPD. Nuestro interés es mostrarle el mapa adecuado.
+El mapa y la calculadora empiezan con el país desde el que visita la página. Para ello, nuestro servidor compara su dirección IP con las listas públicas de los cinco registros de direcciones (RIPE NCC, ARIN, APNIC, LACNIC, AFRINIC). El resultado es solo el país, no su localidad. No guardamos la dirección IP para este fin ni la transmitimos a ningún servicio de localización. La base jurídica es el art. 6, apdo. 1, letra f) del RGPD. Nuestro interés es mostrarle el mapa adecuado.
 
 Si no se encuentra ningún país, el mapa se guía por la zona horaria de su ordenador. También puede elegir el país usted mismo.
 
 ## Calculadora de mudanza
 
-La calculadora funciona en su navegador y no transmite nada de lo que introduce.
+La calculadora carga de nuestro servidor la lista de localidades del país elegido. Funciona en su navegador y no transmite nada más de lo que introduce.
 
 ## Si nos escribe
 
@@ -151,13 +166,20 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   a_tiles: ["Resaltar títulos","Resaltar enlaces","Letra para dislexia","Espacio entre letras","Interlineado","Texto en negrita","Centrar texto","Oscuro","Claro","Alto contraste","Colores intensos","Colores suaves","Escala de grises","Línea de lectura","Ventana de lectura","Cursor grande","Detener el movimiento","Ocultar imágenes","Resaltar el foco","Leer en voz alta"],
   hero_status: "El servicio todavía no está en marcha. Ya puede calcular el precio y probar la aplicación, pero aún no enviar solicitudes.",
   days_m: "{n} días posibles",
-  c_next: "**¿Y ahora?** Mientras nuestro servicio no esté en marcha, lo mejor es pedir una Beiladung (carga compartida) a dos o tres empresas de mudanzas. Indique el volumen, los códigos postales, los pisos y varios días posibles. [Qué debe incluir la solicitud](guide:beiladung)",
+  c_next: '**¿Y ahora?** Mientras nuestro servicio no esté en marcha, pida una carga compartida a dos o tres empresas de mudanzas. Indique el volumen, las dos localidades, los pisos y varios días posibles. [Cómo se llama en su país y qué preguntar](guide:teilen)',
   try_h: "Probar la aplicación",
   try_p: "Necesita un ordenador con Git y Node.js 22.13 o posterior. La aplicación no funciona en el móvil. La demostración se abre en el navegador, y lo que escriba allí se queda en su ordenador. Para su propio transporte, ejecute después `npm start`.",
   not_h: "Lo que todavía no funciona",
-  not_b: "- Enviar solicitudes. Todavía no hay un servicio público.\n- Usar la aplicación en el móvil.\n- Avisarle cuando la aplicación está cerrada.\n- Calcular distancias exactas. Se estiman a partir de las zonas de código postal.",
+  not_b: `- Enviar solicitudes. Todavía no hay un servicio público.
+- Usar la aplicación en el móvil.
+- Avisarle cuando la aplicación está cerrada.
+- Calcular distancias exactas. Se estiman de localidad a localidad.`,
   ready_h: "Qué conviene aclarar antes del transporte",
-  ready_b: "- **Carga y descarga:** Pregunte si el precio incluye llevar los muebles, desmontarlos y montarlos.\n- **Embalaje:** Embale con cuidado. Por lo general, la empresa no responde de los daños causados por un embalaje insuficiente hecho por usted.\n- **Lleve consigo:** Dinero, joyas, documentos y plantas. También aquí la responsabilidad es limitada.\n- **Responsabilidad:** En una mudanza, como máximo 620 € por metro cúbico. Para muebles de valor, pregunte por una cobertura mayor.\n\nBase legal: [§ 451d](https://www.gesetze-im-internet.de/hgb/__451d.html) y [§ 451e](https://www.gesetze-im-internet.de/hgb/__451e.html) del Código de Comercio alemán, en alemán.",
+  ready_b: `- **Carga y descarga:** Pregunte si el precio incluye llevar los muebles, desmontarlos y montarlos.
+- **Embalaje:** Embale con cuidado y pregunte qué se cubre si embala usted mismo.
+- **Lleve consigo:** Dinero, joyas, documentos y plantas.
+- **Responsabilidad:** Cuánto paga la empresa por los daños depende del país. [Las normas en seis países](guide:teilen)
+- **Aduana:** Si el transporte cruza una frontera aduanera, necesita documentos. [La aduana al mudarse al extranjero](guide:zoll)`,
   pro_h: "Para empresas de mudanzas",
   pro_b: "Bundlemove quiere reunir en una sola solicitud cargas pequeñas con una ruta parecida. Usted ve las regiones, los pisos, las fechas, la lista de muebles y el volumen, y da un precio por todo. El contrato lo firma directamente con los clientes. Ellos mismos le envían su nombre y dirección después de aceptar.\n\nEl servicio todavía no está en marcha. Respondemos a sus preguntas en {{email}}.",
   who_h: "Quién está detrás de Bundlemove",
@@ -176,7 +198,7 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   tn: 'Túnez',
   access_b: `## Qué ofrece este sitio web
 
-Bundlemove informa sobre transportes de muebles compartidos en Alemania. El sitio incluye un mapa, una calculadora de mudanza y guías.
+Bundlemove informa sobre transportes de muebles compartidos. El sitio incluye un mapa, una calculadora de mudanza y guías.
 
 ## Cómo evitamos las barreras
 
@@ -199,22 +221,121 @@ Fecha: {{checked}}`,
 };
 
 export const faq = [
-  ["¿Qué es una Beiladung?","Beiladung es la palabra alemana para enviar muebles como carga parcial: una furgoneta que ya va en su dirección se lleva también sus cosas, y cada persona paga solo su parte del viaje. Es adecuada para muebles sueltos, habitaciones de estudiantes y viviendas pequeñas. A cambio, conviene tener cierta flexibilidad con la fecha."],
-  ["¿Qué hace Bundlemove?","Bundlemove es una aplicación gratuita y de código abierto para pequeños transportes de muebles dentro de Alemania. Usted indica qué hay que llevar y adónde. La app busca otras cargas con la misma ruta y los mismos días, y reparte de forma justa el presupuesto del transportista."],
-  ["¿Cuánto cuesta un transporte de muebles compartido en Alemania?","Como orientación, de 3 a 5 m³ de muebles cuestan aproximadamente de {town_low} a {town_high} € dentro de una ciudad y de {far_low} a {far_high} € entre Berlín y Múnich. El precio depende del volumen y la distancia. Son estimaciones basadas en los precios orientativos de Bundlemove, no ofertas. El precio definitivo lo fija el transportista."],
-  ["¿Cuál es la forma más barata de transportar unos pocos muebles en Alemania?","Depende de la distancia. Para un trayecto corto, lo más barato suele ser alquilar una furgoneta y conducirla usted mismo, si tiene permiso de conducir y personas que ayuden a cargar. En rutas más largas, compartir furgoneta (Beiladung) suele salir más barato, porque paga solo el espacio que ocupa. Compare siempre dos o tres presupuestos."],
-  ["¿Qué me conviene más, una Beiladung o un taxi de muebles (Möbeltaxi)?","Un Möbeltaxi viaja solo para usted, normalmente dentro de una ciudad y a la hora que elija. En una Beiladung comparte la furgoneta con otras personas. Esto compensa sobre todo en rutas más largas y cuando la fecha es flexible. Bundlemove está pensado para el segundo caso."],
-  ["¿Ve Bundlemove mi nombre y mi dirección?","No. Su nombre, teléfono, correo electrónico y direcciones se guardan cifrados y solo en su ordenador. Bundlemove recibe un número aleatorio, las dos o tres primeras cifras de cada código postal, los pisos, las fechas y la lista de objetos. Usted mismo envía su dirección al transportista después de aceptar una oferta."],
-  ["¿Puedo usar la aplicación sin saber alemán?","Sí. La aplicación está disponible en alemán, inglés, árabe, español y francés. Las solicitudes a los transportistas se escriben en alemán. También el mensaje con el que al final envía su dirección, salvo que haya creado el transporte en inglés. Cuente con que el día del transporte quizá solo se hable alemán."],
+  ['¿Qué es una mudanza compartida?', 'Un vehículo lleva a la vez las cosas de varios clientes y cada uno paga solo su parte del viaje. En España también se llama grupaje, en Francia groupage, en el Reino Unido part load y en Alemania Beiladung. Es adecuada para muebles sueltos, habitaciones de estudiantes y viviendas pequeñas. A cambio, conviene ser algo flexible con la fecha.'],
+  ['¿Qué hace Bundlemove?', 'Bundlemove es una aplicación gratuita y de código abierto para pequeños transportes de muebles. Usted indica qué hay que llevar y adónde. La app busca otras cargas con la misma ruta y los mismos días, y reparte de forma justa el presupuesto del transportista.'],
+  ['¿Cuánto cuesta un transporte de muebles compartido?', 'Depende del país, del volumen y de la distancia. En Alemania, de 3 a 5 m³ de muebles cuestan aproximadamente de {town_low} a {town_high} € dentro de una ciudad y de {far_low} a {far_high} € entre Berlín y Múnich. Para otros países, la app y la calculadora dan una cifra aproximada en la moneda local. Son estimaciones, no ofertas. El precio definitivo lo fija el transportista.'],
+  ['¿Cuál es la forma más barata de transportar unos pocos muebles?', 'Depende de la distancia. Para un trayecto corto, lo más barato suele ser alquilar una furgoneta y conducirla usted mismo, si tiene permiso de conducir y personas que ayuden a cargar. En rutas más largas, compartir furgoneta suele salir más barato, porque paga solo el espacio que ocupa. Compare siempre dos o tres presupuestos.'],
+  ['¿Me conviene más compartir furgoneta o una furgoneta con conductor?', 'Una furgoneta con conductor viaja solo para usted, normalmente dentro de una ciudad y a la hora que elija. En una furgoneta compartida viajan también las cosas de otras personas. Esto compensa sobre todo en rutas más largas y cuando la fecha es flexible. Bundlemove está pensado para el segundo caso.'],
+  ['¿Ve Bundlemove mi nombre y mi dirección?', 'No. Su nombre, teléfono, correo electrónico y direcciones se guardan cifrados y solo en su ordenador. Bundlemove recibe un número aleatorio, la localidad o la ciudad mayor más cercana, los pisos, las fechas y la lista de objetos. En Alemania recibe las tres primeras cifras del código postal en lugar de la localidad. Usted mismo envía su dirección al transportista después de aceptar una oferta.'],
+  ['¿Qué idiomas habla la aplicación?', 'Español, inglés, alemán, árabe y francés. Los mensajes a los transportistas se escriben en el idioma del país si es uno de estos cinco, y en inglés en los demás. Cuente con que el día del transporte quizá solo se hable el idioma local.'],
   ["¿Qué pasa si no se encuentra furgoneta?","Si 14 días antes de la fecha no hay ninguna oferta, la app le avisa. Entonces puede cambiar las fechas, seguir buscando o reservar una furgoneta solo para usted. Si envía la solicitud con menos de 14 días de antelación, lo sabrá al día siguiente. Para ello la app tiene que estar abierta. Por eso también ofrece un recordatorio para el calendario."],
   ["¿Necesito una suscripción a Claude o ChatGPT?","No. La app funciona sin IA. Si tiene un plan de Claude o ChatGPT, también puede describir su transporte en Claude Code, Claude Desktop o Codex, y Bundlemove rellena el formulario a partir de ahí. No hace falta ninguna clave de API."],
   ["¿Puedo usarlo en la web de ChatGPT o de claude.ai?","Todavía no. Esas páginas no pueden acceder a una app instalada en su propio ordenador. Use Claude Code, Claude Desktop o Codex, o simplemente el panel de la app."],
-  ["¿Quién responde si algo se rompe?","La empresa de transporte con la que firma el contrato. Bundlemove solo actúa como intermediario. En las mudanzas, la ley alemana limita la responsabilidad del transportista a 620 € por metro cúbico (§ 451e del Código de Comercio alemán, HGB). Pregunte por una cobertura adicional para objetos de valor y comunique los daños visibles a más tardar el día siguiente a la entrega."],
+  ['¿Quién responde si algo se rompe?', 'La empresa de transporte con la que firma el contrato. Bundlemove solo actúa como intermediario. Cuánto paga la empresa depende del país: en Alemania, como máximo 620 € por metro cúbico, y en Estados Unidos solo 60 centavos por libra si renuncia a la protección total. Pregunte por una cobertura adicional para objetos de valor y comunique enseguida los daños visibles.'],
   ["¿Cuánto puedo enviar?","Bundlemove está pensado para cargas de hasta unos 15 m³, más o menos el contenido de una vivienda pequeña. Por encima de ese volumen suele convenir más una furgoneta solo para usted, y la app se lo indica."],
-  ["¿Funciona fuera de Alemania?","No. La recogida y la entrega deben estar en Alemania. Los precios, los códigos postales y la información legal se refieren a Alemania."],
+  ['¿En qué países funciona Bundlemove?', 'En todos, siempre que una furgoneta pueda ir de un lugar a otro. Los transbordadores cuentan: de Londres a París funciona, de Berlín a Nueva York no. La app conoce unas 65 000 localidades y muestra distancias y precios en las unidades y la moneda locales. Para 30 países no hay cifras fiables y allí no muestra ningún precio.'],
 ];
 
 export const guides = {
+teilen: { slug: 'mudanza-compartida', title: 'Mudanza compartida: cómo se llama en cada país y qué cuesta', short: 'Mudanza compartida', desc: 'Cómo se llama el transporte de muebles compartido en España, Francia, Reino Unido, EE. UU., Australia y Alemania, qué cuesta y quién paga los daños.',
+    answer: 'En una mudanza compartida, las cosas de varios clientes viajan en un mismo vehículo. En España se pide como mudanza compartida o grupaje, en Francia como groupage, en el Reino Unido como part load, en Estados Unidos como consolidated load, en Australia como backloading y en Alemania como Beiladung.',
+    faq: [['¿Qué diferencia hay entre part load y backload?', 'Part load significa que sus cosas ocupan solo una parte del vehículo. Backload significa que usted usa el espacio libre de un viaje que otra persona ya ha reservado. Para usted el resultado es el mismo: comparte el vehículo.'], ['¿Puedo exigir un día fijo?', 'En un vehículo compartido, normalmente no. Pida que el plazo de recogida y entrega figure en el contrato.'], ['¿Compensa para un solo mueble?', 'Sí, sobre todo en rutas largas. En un ejemplo de Alemania, dos cómodas en un trayecto de 220 km costaron 141,36 € en carga compartida y 465,71 € con un mensajero directo.']],
+    body: `## ¿Cómo se llama en cada país?
+
+| País | Qué pedir | Qué esperar sobre la fecha |
+| --- | --- | --- |
+| España | Mudanza compartida, grupaje | La fecha depende de las demás cargas |
+| Francia | Groupage, déménagement groupé | Más barato si la fecha es flexible |
+| Reino Unido | Part load, groupage | La empresa debe informar con claridad sobre los plazos |
+| Estados Unidos | Consolidated load | Un periodo de entrega en lugar de un día fijo |
+| Australia | Backloading | Un margen de días para la recogida |
+| Alemania | Beiladung | Algo de flexibilidad, a menudo se logra en pocos días |
+
+## ¿Cómo funciona?
+
+1. **Haga una lista.** Anote todos los muebles y el número de cajas. La [calculadora](page:calc) muestra el volumen.
+2. **Pida presupuestos.** Pregunte a dos o tres empresas e indique las dos localidades, los pisos y varios días posibles.
+3. **Fije el plazo.** El contrato debe indicar el primer y el último día para la recogida y la entrega.
+4. **Etiquete todo.** En el vehículo también van cosas de otras personas.
+5. **Revise en la entrega.** Anote los daños en el albarán antes de firmar.
+
+## ¿Cuánto cuesta?
+
+Estos ejemplos los publicaron las páginas citadas abajo. Son casos concretos y medias, no ofertas.
+
+| País | Ejemplo | Precio |
+| --- | --- | --- |
+| Alemania | Dos cómodas, 220 km | 141,36 € |
+| Australia | Media desde Canberra, por m³ | 147,24 dólares australianos |
+| Estados Unidos | Un cliente, de Brooklyn a Miami | 2181,60 dólares |
+
+Para una estimación aproximada de su ruta, use la [calculadora de mudanza](page:calc).
+
+## ¿Quién paga si algo se rompe?
+
+| País | Qué se aplica | Plazo |
+| --- | --- | --- |
+| Alemania | Como máximo 620 € por m³ | Daños visibles hasta el día siguiente, ocultos en 14 días |
+| Estados Unidos, entre estados | Valor total, salvo renuncia por escrito. Entonces, 60 centavos por libra y objeto | 9 meses |
+| Francia | Hasta el límite del contrato | Carta certificada en 10 días naturales |
+| España | Un máximo legal por m³ | Daños visibles en el momento, ocultos en 7 días sin domingos ni festivos |
+| Reino Unido | Los miembros de la asociación BAR deben ofrecer un seguro o responder según el valor que usted declare | Consulte el contrato |
+| Australia | La empresa no está obligada a asegurar sus cosas | Pregunte antes de reservar |
+
+## ¿Qué conviene preguntar antes?
+
+- ¿Entre qué días pueden cargar y entregar?
+- ¿El precio incluye llevar los muebles, desmontarlos y montarlos?
+- ¿Hasta qué importe responde la empresa y cuánto cuesta una cobertura mayor?
+- ¿Se cambiarán mis cosas de vehículo o se guardarán en un almacén?
+- ¿El viaje cruza una frontera? Entonces lea [la aduana al mudarse al extranjero](guide:zoll).
+` },
+zoll: { slug: 'mudanza-al-extranjero-aduana', title: 'Mudanza al extranjero: aduana, plazos y formularios', short: 'La aduana al mudarse al extranjero', desc: 'Cuándo entran sus muebles sin aranceles: plazos y formularios de la UE, Reino Unido, Suiza, EE. UU., Canadá y Túnez, comprobados con las autoridades.',
+    answer: 'Dentro de la UE no necesita documentos de aduana para sus muebles. Al cruzar una frontera aduanera, los enseres usados suelen entrar sin aranceles si usted se muda de verdad, los ha usado durante un tiempo y los declara. Para la UE: haber vivido al menos 12 meses fuera y haber usado las cosas 6 meses.',
+    faq: [['¿Necesito documentos de aduana para mudarme de Alemania a Francia?', 'No. La aduana francesa indica que no hay ninguna formalidad aduanera especial al mudarse desde un país de la UE.'], ['¿Puedo vender muebles que entraron sin aranceles?', 'En la UE y en el Reino Unido, solo después de 12 meses. En Canadá se pagan derechos si los vende antes de 12 meses.'], ['¿Valen las normas para muebles nuevos?', 'Normalmente no. Las cosas nuevas no cumplen la condición de haberse usado durante varios meses. Pregunte antes en la aduana.']],
+    body: `## ¿Cuándo hacen falta documentos de aduana?
+
+- **Dentro de la UE:** La aduana de Francia y el Ministerio de Hacienda de Austria indican que los enseres procedentes de un país de la UE no necesitan formalidades especiales.
+- **Para entrar en la UE o salir de ella:** Sí. Esto incluye el Reino Unido y Suiza.
+- **Entre dos países fuera de la UE:** Casi siempre. Pregunte en la aduana del país al que se muda.
+
+## ¿Qué condiciones hay?
+
+| Destino | Haber vivido fuera | Uso de las cosas | Entrada hasta | Después |
+| --- | --- | --- | --- | --- |
+| UE, ejemplo Alemania | 12 meses | 6 meses | 12 meses tras la mudanza | No vender ni prestar durante 12 meses |
+| Reino Unido | 12 meses seguidos | 6 meses en su poder | 12 meses tras la mudanza | No vender ni prestar durante 12 meses |
+| Suiza | Traslada su domicilio | 6 meses | 2 años tras la mudanza | Seguir usándolas usted mismo |
+| Estados Unidos | Sin datos | 1 año en el extranjero | Por regla general, 10 años tras su llegada | Ni para otras personas ni para vender |
+| Canadá, primera residencia | Sin datos | Antes de llegar | En su lista al llegar | No vender durante 12 meses |
+| Túnez, ciudadanos que regresan | 1 año | Sin datos | 2 años tras la última entrada | Sin datos |
+
+Quien regresa a Túnez puede llevar mobiliario por un valor de hasta 50.000 dinares. Otras páginas de la aduana tunecina dan otros importes, así que pregunte antes.
+
+## ¿Qué formulario necesita?
+
+| Destino | Formulario | Cuándo |
+| --- | --- | --- |
+| Alemania | 0350 | Al entrar las cosas |
+| Reino Unido | ToR1 | Antes de mudarse, necesita la aprobación |
+| Suiza | 18.44 | Dos días laborables antes de la frontera |
+| Estados Unidos | CBP 3299 | Al entrar las cosas |
+| Canadá | BSF186 y dos copias de su lista | Al llegar |
+| Túnez | 6.3.41 | En la oficina de aduanas |
+
+## ¿Qué no está libre de aranceles?
+
+En la UE y en el Reino Unido no se incluyen el alcohol, el tabaco ni los vehículos comerciales. En Estados Unidos, la ropa, las joyas, la electrónica y los vehículos no cuentan como enseres domésticos.
+
+## ¿Cómo prepararse?
+
+1. **Escriba una lista.** Anote todo con su valor aproximado. Canadá pide dos copias, y Francia también.
+2. **Reúna justificantes.** Las facturas y los contratos muestran desde cuándo es suyo algo.
+3. **Demuestre la mudanza.** Tenga a mano contratos de alquiler, la baja del padrón o el contrato de trabajo.
+4. **Pregunte a la empresa.** Aclare quién hace la declaración de aduana de su parte de la carga y cuánto cuesta.
+
+Si varias personas comparten un vehículo, cada carga necesita sus propios documentos. Cómo funciona lo demás está en [Mudanza compartida](guide:teilen).
+` },
 beiladung: { slug: 'beiladung-compartir-furgoneta-alemania', title: 'Beiladung: cómo compartir furgoneta de mudanza en Alemania', short: 'Qué es la Beiladung', desc: 'Con una Beiladung, sus muebles viajan en una furgoneta que ya va en su dirección. Cuánto cuesta, cuánto espacio necesita y qué dice la ley alemana sobre daños.',
   answer: 'Beiladung es la palabra alemana para una carga parcial. Sus muebles viajan en una furgoneta que ya va en su dirección, y usted paga solo el espacio que ocupa. Dentro de Alemania, transportar de 3 a 5 m³ cuesta aproximadamente {{range}}, según la ruta.',
   faq: [['¿Qué significa Beiladung?', 'Significa que sus cosas viajan junto con la carga de otra persona. La furgoneta hace el viaje de todos modos, por eso el espacio libre cuesta menos que un viaje propio.'], ['¿Cuánto se tarda en encontrar furgoneta?', 'Depende de cuándo haga alguien su ruta. Si solo le sirve un día concreto, es más difícil encontrar algo. Un margen de una semana ayuda mucho.'], ['¿Están asegurados mis muebles?', 'Por ley, el transportista responde con hasta 620 € por metro cúbico de espacio de carga. Para objetos de valor puede acordar una responsabilidad mayor o un seguro.']],

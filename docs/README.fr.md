@@ -2,7 +2,7 @@
 
 <img src="../web/logo.svg" width="96" alt="">
 
-# Bundlemove : partager un fourgon pour un petit déménagement en Allemagne
+# Bundlemove : l’appli de déménagement groupé, dans tous les pays
 
 **Seulement quelques meubles ? Partagez le fourgon et les frais.**
 
@@ -15,7 +15,7 @@
   <img src="images/check-fr-light.png" alt="Le formulaire avec l’enlèvement, la livraison, les dates et les meubles">
 </picture>
 
-Bundlemove est une application gratuite et open source pour transporter quelques meubles à l’intérieur de l’Allemagne. En allemand, cela s’appelle une **Beiladung** : vos affaires voyagent dans un fourgon qui va déjà dans votre direction, et vous ne payez que votre part. L’application fonctionne sur votre propre ordinateur, en français, allemand, anglais, arabe et espagnol. Elle n’a pas besoin d’intelligence artificielle, mais vous pouvez aussi l’utiliser depuis Claude, Cursor ou Codex.
+Bundlemove est une application gratuite et open source pour transporter quelques meubles dans tous les pays, ou d’un pays à l’autre si un fourgon peut y aller. C’est un **déménagement groupé**, aussi appelé groupage : vos affaires voyagent dans un fourgon qui va déjà dans votre direction, et vous ne payez que votre part. L’application fonctionne sur votre propre ordinateur, en français, allemand, anglais, arabe et espagnol. Elle n’a pas besoin d’intelligence artificielle, mais vous pouvez aussi l’utiliser depuis Claude, Cursor ou Codex.
 
 > [!NOTE]
 > Il n’existe pas encore de service public Bundlemove. Vous pouvez déjà essayer la démo, saisir votre transport et voir un prix indicatif. Pour envoyer des demandes aux transporteurs, il faut que quelqu’un mette un service en place.
@@ -47,11 +47,11 @@ La démo s’ouvre dans le navigateur, et rien de ce que vous y saisissez ne qui
 
 ## Bon à savoir
 
-- L’enlèvement et la livraison doivent se trouver en Allemagne.
-- Les prix sont des estimations selon le volume et la distance, pas des offres.
+- Un fourgon doit pouvoir rouler du lieu d’enlèvement au lieu de livraison. Les ferrys comptent.
+- Les prix sont des estimations en monnaie locale selon le volume et la distance, pas des offres. Hors d’Allemagne, c’est un calcul approximatif avec les chiffres de la Banque mondiale.
 - L’application est prévue pour des chargements jusqu’à environ 15 m³.
 - Bundlemove met en relation des particuliers et des transporteurs. Ce n’est pas une entreprise de déménagement : vous passez le contrat avec le transporteur.
-- Les messages aux transporteurs sont rédigés en allemand ou en anglais.
+- Les messages aux transporteurs sont rédigés dans la langue du pays si elle fait partie des cinq de l’appli, sinon en anglais.
 
 ## En savoir plus
 

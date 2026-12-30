@@ -4,7 +4,6 @@
 // ne_50m_admin_0_countries as c50.json, ne_10m_populated_places as p10.json.
 import fs from 'node:fs';
 import path from 'node:path';
-import { regions } from '../src/core.mjs';
 
 const src = process.argv[2], OUT = path.resolve(import.meta.dirname, '../site/maps');
 const load = (f) => JSON.parse(fs.readFileSync(path.join(src, f), 'utf8')).features;
@@ -33,29 +32,20 @@ for (const c of coarse) {
   const w = Math.round((r - l) * scale), h = Math.round((b - t) * scale);
   const d = rings.map((ring) => { const p = ring.map(([x, y]) => [(x - l) * scale, (y - t) * scale]), half = p.length >> 1; return [...thin(p.slice(0, half + 1), 1.1).slice(0, -1), ...thin(p.slice(half), 1.1)].map(([x, y]) => [Math.round(x), Math.round(y)]); }).filter((p) => p.length > 4)
     .map((p) => `M${p.map((q) => q.join(' ')).join('L')}Z`).join('');
-  const name = { de: c.properties.NAME_DE, en: c.properties.NAME_EN };
-  const map = { code, w, h, d };
-  if (code === 'DE') map.regions = Object.fromEntries(Object.entries(regions).map(([k, v]) => [k, [...at([v.lon, v.lat]), v.name]]));
-  else {
-    const near = Math.max(w, h) * 0.09, cities = [];
-    for (const p of places.filter((q) => q.properties.ISO_A2 === code || (code === 'FR' && q.properties.ADM0_A3 === 'FRA') || (code === 'NO' && q.properties.ADM0_A3 === 'NOR')).sort((a, z) => z.properties.POP_MAX - a.properties.POP_MAX)) {
-      const [x, y] = at(p.geometry.coordinates);
-      if (x < 0 || y < 0 || x > w || y > h || cities.some((q) => Math.hypot(q.x - x, q.y - y) < near)) continue;
-      cities.push({ ...Object.fromEntries(['de', 'en', 'es', 'fr', 'ar'].map((l) => [l, p.properties[`NAME_${l.toUpperCase()}`] || p.properties.NAME])), x, y });
-      if (cities.length === 9) break;
-    }
-    if (cities.length < 3) continue;
-    map.cities = cities;
+  // p: how a place with a latitude and longitude gets onto this map. u: kilometres per unit in the middle of it.
+  const mid = 2 * Math.atan(Math.exp(-(t + b) / 2)) - Math.PI / 2, map = { code, w, h, p: [l, t, scale].map((n) => +n.toPrecision(9)), u: +((6371 * Math.cos(mid)) / scale).toFixed(4), d };
+  const near = Math.max(w, h) * 0.09, cities = [];
+  for (const p of places.filter((q) => q.properties.ISO_A2 === code || (code === 'FR' && q.properties.ADM0_A3 === 'FRA') || (code === 'NO' && q.properties.ADM0_A3 === 'NOR')).sort((a, z) => z.properties.POP_MAX - a.properties.POP_MAX)) {
+    const [x, y] = at(p.geometry.coordinates);
+    if (x < 0 || y < 0 || x > w || y > h || cities.some((q) => Math.hypot(q.x - x, q.y - y) < near)) continue;
+    cities.push({ ...Object.fromEntries(['de', 'en', 'es', 'fr', 'ar'].map((l) => [l, p.properties[`NAME_${l.toUpperCase()}`] || p.properties.NAME])), x, y });
+    if (cities.length === 9) break;
   }
+  if (cities.length < 3) continue;
+  map.cities = cities;
   fs.writeFileSync(path.join(OUT, `${code.toLowerCase()}.json`), JSON.stringify(map));
-  index.push({ code, name });
+  index.push({ code });
 }
-index.sort((a, b) => a.name.en.localeCompare(b.name.en));
-const have = new Set(index.map((x) => x.code)), zones = {};
-for (const { code } of index) for (const z of new Intl.Locale(`und-${code}`).getTimeZones?.() || []) zones[z] ??= code;
-
-// Newer names for the same clocks, which some browsers report.
-Object.assign(zones, { 'Asia/Kolkata': 'IN', 'Europe/Kyiv': 'UA', 'America/Argentina/Buenos_Aires': 'AR', 'Asia/Ho_Chi_Minh': 'VN', 'Asia/Kathmandu': 'NP', 'Asia/Yangon': 'MM', 'America/Indiana/Indianapolis': 'US' });
-fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ countries: index.map((x) => x.code), zones }));
+for (const f of fs.readdirSync(OUT)) if (!index.some((x) => `${x.code.toLowerCase()}.json` === f)) fs.rmSync(path.join(OUT, f));
 const sizes = fs.readdirSync(OUT).map((f) => fs.statSync(path.join(OUT, f)).size);
-console.log(have.size, 'countries, largest', Math.max(...sizes), 'bytes; zones', Object.keys(zones).length);
+console.log(index.length, 'countries, largest', Math.max(...sizes), 'bytes');

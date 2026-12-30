@@ -7,13 +7,13 @@ export const CITIES = {
 };
 
 export const text = {
-  title: "Partager un camion de déménagement en Allemagne | Bundlemove",
-  desc: "Quelques meubles à transporter en Allemagne ? Partagez le fourgon avec d’autres sur le même trajet. Calculez le prix, l’appli est gratuite.",
+  title: 'Petit déménagement groupé : partager un fourgon | Bundlemove',
+  desc: 'Quelques meubles à transporter ? Partagez le fourgon avec d’autres sur le même trajet. Calculez le prix dans votre pays, l’appli est gratuite.',
   skip: "Aller au contenu",
   nav_how: "Comment ça marche",
   nav_price: "Calculer le prix",
   nav_guides: "Guides",
-  h1: "Quelques meubles à déménager en Allemagne ? Partagez le fourgon.",
+  h1: 'Un petit déménagement ? Partagez le fourgon.',
   lead: "Bundlemove réunit dans un seul fourgon les petits déménagements qui suivent un trajet proche. Vous ne payez que votre part du trajet.",
   cta: "Calculer le prix",
   cta2: "L’appli sur GitHub",
@@ -29,7 +29,7 @@ export const text = {
   board_h: "Des déménagements qui vont ensemble",
   board_ex: "La carte et la liste montrent comment Bundlemove réunit de petits déménagements dans un fourgon. Les trajets sont simulés. De vraies demandes suivront dès le lancement du service.",
   board_mix: "Les demandes marquées « Réel » viennent de personnes qui ont accepté leur publication. Tous les autres trajets sont simulés.",
-  board_abroad: "Trajets simulés pour ce pays : {c}. Pour le moment, Bundlemove n’organise que des transports à l’intérieur de l’Allemagne.",
+  
   th_route: "Trajet",
   th_what: "Quoi",
   th_m3: "Volume",
@@ -48,7 +48,7 @@ export const text = {
   how_note: "Si aucun fourgon n’est trouvé 14 jours avant la date prévue, l’appli vous prévient. Il vous reste alors du temps pour une autre solution.",
   how_soon: "Le service qui réunit les demandes n’est pas encore lancé. Vous pouvez déjà saisir votre transport et voir le prix indicatif, mais pas encore envoyer la demande.",
   calc_h: "Combien coûtera votre transport ?",
-  calc_p: "Choisissez le départ, l’arrivée et les meubles. Le calculateur affiche le volume et un prix indicatif. Rien ne quitte votre navigateur.",
+  calc_p: 'Choisissez le pays, les villes et les meubles. Le calculateur affiche le volume et un prix indicatif en monnaie locale. Ce que vous saisissez ne quitte pas votre navigateur.',
   c_from: "De",
   c_to: "À",
   c_boxes: "Cartons de déménagement",
@@ -57,28 +57,60 @@ export const text = {
   c_share: "Votre part dans un fourgon partagé",
   c_own: "Un fourgon pour vous seul, à partir d’environ",
   c_none: "Choisissez au moins un meuble ou un carton.",
-  c_large: "Au-delà d’environ 15 m³, un fourgon pour vous seul est souvent préférable.",
-  c_note: "Estimation selon le volume et la distance, pas une offre. Les escaliers, le montage et la réservation du stationnement (Halteverbot) coûtent en plus.",
+  c_large: 'Au-delà d’environ {v}, un fourgon pour vous seul est souvent préférable.',
+  c_note: 'Estimation selon le volume et la distance, pas une offre. Les escaliers, le montage et la réservation du stationnement coûtent en plus.',
+  c_country: 'Pays',
+  c_town: 'Ville',
+  c_rough: 'Calcul approximatif, ni une offre ni un prix de marché vérifié : des prix indicatifs allemands ramenés au niveau de prix local avec les chiffres de la Banque mondiale pour {y}. Les escaliers et le montage coûtent en plus.',
+  c_choose: 'Choisissez les deux villes dans la liste. Si la vôtre manque, prenez la ville plus grande la plus proche.',
+  c_sea: 'Aucun fourgon ne peut relier ces deux lieux. Un tel déménagement se fait par bateau ou par avion.',
+  c_nofig: 'Pour ce pays, il n’existe pas de chiffres fiables pour calculer. Demandez un prix à deux ou trois transporteurs.',
+  c_customs: 'Ce transport franchit une frontière douanière. [Les documents nécessaires](guide:zoll)',
+  g_world: 'Pour tous les pays',
+  g_de: 'Déménager en Allemagne',
+  g_all: 'Voir tous les guides',
   c_all: "Afficher tous les meubles",
   less: "Moins",
   more: "Plus",
-  calc_title: "Calcul du volume et du prix d’un déménagement | Bundlemove",
-  calc_desc: "Calculez votre volume de déménagement en m³ et le coût du transport en Allemagne : choisissez meubles et trajet, voyez un prix indicatif. Sans inscription.",
-  calc_h1: "Calculateur de déménagement en Allemagne : volume et prix",
-  calc_more: "## Comment fonctionne le calculateur ?\n\nChaque meuble a un volume fixe en mètres cubes. Les valeurs s’inspirent des listes d’inventaire des déménageurs allemands. S’y ajoute la distance entre les deux régions. Le prix indicatif de votre part résulte des deux.\n\n{{volumes}}\n\n## Combien de mètres cubes contient un appartement ?\n\nEn règle générale, le portail allemand umziehen.de compte environ 20 m³ pour un logement de 60 m² et 30 m³ pour 75 m². Une chambre en colocation reste nettement en dessous. Le résultat est plus précis si vous saisissez vos meubles un par un.\n\n## Le prix est-il précis ?\n\nC’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci dépend aussi de l’étage, de l’ascenseur, de la distance jusqu’au véhicule et de la date. Pour le coût d’un déménagement complet avec une entreprise, lisez [Combien coûte un déménagement en Allemagne ?](guide:umzugskosten)",
-  cmp_h: "Fourgon partagé, Möbeltaxi ou déménageurs ?",
-  cmp: "| | Fourgon partagé | Möbeltaxi (fourgon avec chauffeur) | Entreprise de déménagement |\n| --- | --- | --- | --- |\n| Convient pour | quelques meubles, long trajet | quelques meubles en ville | un logement entier |\n| Date | quelques jours de marge | à votre choix | jour fixe |\n| Vous payez | votre part | tout le trajet | tout le trajet et l’équipe |\n| Exemple de prix | à partir d’environ 150 € | publicité à partir de 29 € à Berlin | 820 à 1 560 € pour environ 30 m² |",
-  cmp_src: "Sources : formule de prix de Bundlemove, moebeltaxi-berlin.de, ImmoScout24. Vérifié le {{checked}}. La comparaison complète se trouve dans notre guide [Transport de meubles : les prix comparés](guide:moebeltransport).",
+  calc_title: 'Calculateur de volume et prix de déménagement | Bundlemove',
+  calc_desc: 'Calculez votre volume de déménagement en m³ et le coût du transport : choisissez pays, villes et meubles, voyez un prix indicatif. Sans inscription.',
+  calc_h1: "Calculateur de déménagement : volume et prix",
+  calc_more: `## Comment fonctionne le calculateur ?
+
+Chaque meuble a un volume fixe en mètres cubes. Les valeurs s’inspirent des listes d’inventaire des déménageurs allemands. S’y ajoute la distance entre les deux villes. Le prix indicatif de votre part résulte des deux.
+
+{{volumes}}
+
+## D’où viennent les prix ?
+
+Pour l’Allemagne, nous utilisons nos propres prix indicatifs. Pour les autres pays, nous les convertissons avec le niveau de prix et le taux de change que donne la [Banque mondiale](https://data.worldbank.org/indicator/PA.NUS.PPP) pour {{year}}. C’est un calcul approximatif, pas un prix de marché. Voici le résultat pour quelques trajets :
+
+{{world}}
+
+## Combien de mètres cubes contient un appartement ?
+
+En règle générale, le portail allemand umziehen.de compte environ 20 m³ pour un logement de 60 m² et 30 m³ pour 75 m². Une chambre en colocation reste nettement en dessous. Le résultat est plus précis si vous saisissez vos meubles un par un.
+
+## Le prix est-il précis ?
+
+C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci dépend aussi de l’étage, de l’ascenseur, de la distance jusqu’au véhicule et de la date. Pour le coût d’un déménagement complet en Allemagne, lisez [Combien coûte un déménagement en Allemagne ?](guide:umzugskosten)`,
+  cmp_h: 'Fourgon partagé, fourgon avec chauffeur ou déménageur ?',
+  cmp: `| | Fourgon partagé | Fourgon avec chauffeur | Entreprise de déménagement |
+| --- | --- | --- | --- |
+| Convient pour | quelques meubles, long trajet | quelques meubles en ville | un logement entier |
+| Date | quelques jours de marge | à votre choix | jour fixe |
+| Vous payez | votre part | tout le trajet | tout le trajet et l’équipe |`,
+  cmp_src: 'Le nom de ce service selon les pays, et qui paie en cas de casse, se trouvent dans le guide [Déménagement groupé](guide:teilen). Les prix des trois solutions en Allemagne sont dans [Transport de meubles : les prix comparés](guide:moebeltransport).',
   ai_h: "Décrivez simplement votre transport : avec Claude Code, Cursor ou Codex",
   ai_p: "Vous utilisez déjà un assistant IA ? Dites-lui ce qui doit aller où. Il remplit le formulaire et demande ce qui manque. Vous seul pouvez envoyer la demande et accepter une offre.",
-  ai_said: "Un canapé et six cartons de Berlin à Munich, troisième étage sans ascenseur, mi-janvier.",
-  ai_got: "C’est noté : {v} m³, {km} km. En partageant le fourgon, cela coûte environ {lo} à {hi} €. À quel étage se trouve le nouvel appartement ?",
+  ai_said: 'Un canapé et six cartons de Lyon à Paris, troisième étage sans ascenseur, mi-janvier.',
+  ai_got: 'C’est noté : {v}, {km}. D’après un calcul approximatif, partager le fourgon coûte {price}. À quel étage se trouve le nouvel appartement ?',
   ai_cap: "Exemple de conversation. Les chiffres viennent de l’appli.",
   ai_steps: [["Claude Code","Téléchargez le projet, ouvrez le dossier et commencez. La connexion est déjà configurée.","git clone {gh}.git\ncd {name}\nclaude"],["Cursor","Ouvrez le même dossier dans Cursor et activez le serveur Bundlemove dans les réglages MCP.","git clone {gh}.git\ncursor {name}"],["Codex","Cette commande affiche les lignes à ajouter aux réglages de Codex.","git clone {gh}.git\ncd {name}\nnpm run connect"]],
   ai_warn: "Ce que vous écrivez dans la conversation est transmis au fournisseur de l’assistant. N’y mettez ni votre nom ni votre adresse. Bundlemove n’en a pas besoin.",
-  guides_h: "Guides pour déménager et transporter des meubles en Allemagne",
-  guides_title: "Guides du déménagement en Allemagne | Bundlemove",
-  guides_desc: "Prix d’un déménagement, checklist, stationnement, transport groupé, lave-linge : des guides vérifiés avec prix, délais et sources pour l’Allemagne.",
+  guides_h: 'Guides pour déménager et transporter des meubles',
+  guides_title: 'Guides : déménagement groupé, douane, prix | Bundlemove',
+  guides_desc: 'Des guides vérifiés, avec leurs sources : le déménagement groupé selon les pays, la douane, le réfrigérateur, le lave-linge et déménager en Allemagne.',
   guides_p: "Prix, délais et règles, avec leurs sources. Tout a été vérifié le {{checked}}.",
   faq_h: "Questions fréquentes",
   end_h: "Calculez le prix de votre part",
@@ -86,7 +118,7 @@ export const text = {
   toc: "Sommaire",
   short: "En bref",
   sources: "Sources",
-  src_p: "Toutes les sources ont été vérifiées le {{checked}}. La plupart sont en allemand. Les prix et les frais peuvent changer.",
+  src_p: 'Toutes les sources ont été vérifiées le {{checked}}. Les prix, les frais et les règles peuvent changer.',
   updated: "Vérifié le",
   by: "Bundlemove",
   mins: "{n} min de lecture",
@@ -96,18 +128,18 @@ export const text = {
   reset: "Tout décocher",
   tick_p: "Avec votre accord, ce navigateur garde vos cases cochées en mémoire.",
   got: "{a} sur {b} faits",
-  f_about: "Bundlemove est un intermédiaire pour les petits transports de meubles en Allemagne. Ce n’est pas une entreprise de transport.",
+  f_about: 'Bundlemove est une application pour les petits transports de meubles partagés. Ce n’est pas une entreprise de transport.',
   f_prod: "Bundlemove",
   f_guides: "Guides",
   f_legal: "Mentions légales et contact",
   imprint: "Mentions légales",
   privacy: "Confidentialité",
   source: "Code source",
-  map_src: "Données cartographiques : Natural Earth. Police : Barlow (OFL).",
+  map_src: 'Données cartographiques : Natural Earth. Communes : GeoNames (CC BY 4.0). Niveaux de prix et taux de change : Banque mondiale (CC BY 4.0). Police : Barlow (OFL).',
   e404_h: "Cette page n’existe pas",
   e404_p: "L’un de ces guides vous aidera peut-être.",
   imprint_b: "## Informations selon l’article 5 de la loi allemande DDG\n\n{{company}}\n\n{{register}}\n\n## Contact\n\nE-mail : {{email}}\n\nC’est aussi le point de contact pour les autorités et les utilisateurs au sens des articles 11 et 12 du règlement européen sur les services numériques (DSA). Vous pouvez nous écrire en allemand et en anglais.\n\n## Litiges de consommation\n\nNous ne sommes ni tenus ni disposés à participer à une procédure de règlement des litiges devant un organisme de médiation de la consommation (article 36 de la loi allemande VSBG).\n\n## Responsabilité pour les transports\n\nBundlemove sert uniquement d’intermédiaire. Vous concluez le contrat de transport avec l’entreprise de transport.",
-  privacy_b: "## Responsable du traitement\n\n{{company}}\n\nE-mail : {{email}}\n\nNotre entreprise a son siège en Tunisie. La Commission européenne n’a pas adopté de décision constatant que la Tunisie offre un niveau de protection des données équivalent. Pour ce site, nous respectons le Règlement général sur la protection des données (RGPD).\n\n## Ce qui se passe quand vous visitez ce site\n\nCe site ne dépose aucun cookie publicitaire ou statistique et ne mesure pas les visites. Les polices, les cartes et les images viennent du même serveur. Aucun service de Google ou de réseaux sociaux n’est chargé.\n\nNotre hébergeur ({{host}}) traite votre adresse IP pour afficher la page. Des fichiers journaux peuvent être créés à cette occasion. La base juridique est l’article 6, paragraphe 1, point f), du RGPD.\n\n## Stockage dans votre navigateur\n\nVotre navigateur enregistre sur votre appareil votre réponse dans la fenêtre « Cookies et réglages », avec la date. C’est nécessaire pour ne pas vous reposer la question à chaque page (article 25, paragraphe 2, de la loi allemande TDDDG).\n\nSi vous acceptez, et seulement dans ce cas, votre navigateur retient aussi, pendant douze mois au plus, le pays de la carte, les cases cochées de la checklist, les réglages d’affichage et le fait que vous avez fermé le message proposant une autre langue. La base juridique est votre consentement (article 25, paragraphe 1, de la TDDDG). Ces informations restent sur votre appareil et ne nous sont pas envoyées. Vous pouvez retirer votre consentement en bas de chaque page, sous « Paramètres des cookies ». Les informations sont alors supprimées.\n\n## Carte\n\nLa carte montre le pays depuis lequel vous consultez la page. Pour le trouver, notre serveur compare votre adresse IP aux listes publiques des cinq registres d’adresses (RIPE NCC, ARIN, APNIC, LACNIC, AFRINIC). Le résultat indique seulement le pays, pas votre ville. Nous n’enregistrons pas l’adresse IP à cette fin et ne la transmettons à aucun service de localisation. La base juridique est l’article 6, paragraphe 1, point f), du RGPD. Notre intérêt est de vous montrer la bonne carte.\n\nSi aucun pays n’est trouvé, la carte se règle sur le fuseau horaire de votre ordinateur. Vous pouvez aussi choisir le pays vous-même.\n\n## Calculateur de déménagement\n\nLe calculateur fonctionne dans votre navigateur et ne transmet rien de ce que vous saisissez.\n\n## Quand vous nous écrivez\n\nNous utilisons votre e-mail uniquement pour répondre à votre question. La base juridique est l’article 6, paragraphe 1, point b) ou f), du RGPD. Nous le supprimons une fois la question réglée, si aucune loi ne nous oblige à le conserver.\n\n## L’appli\n\nCe que l’appli enregistre et envoie est décrit dans la [page sur la protection des données de l’appli]({{gh}}/blob/main/docs/privacy.md) (en anglais).\n\n## Vos droits\n\nVous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition. Vous pouvez retirer un consentement à tout moment pour l’avenir. Vous pouvez aussi déposer une réclamation auprès d’une autorité de protection des données, par exemple celle de votre lieu de résidence.",
+  privacy_b: "## Responsable du traitement\n\n{{company}}\n\nE-mail : {{email}}\n\nNotre entreprise a son siège en Tunisie. La Commission européenne n’a pas adopté de décision constatant que la Tunisie offre un niveau de protection des données équivalent. Pour ce site, nous respectons le Règlement général sur la protection des données (RGPD).\n\n## Ce qui se passe quand vous visitez ce site\n\nCe site ne dépose aucun cookie publicitaire ou statistique et ne mesure pas les visites. Les polices, les cartes et les images viennent du même serveur. Aucun service de Google ou de réseaux sociaux n’est chargé.\n\nNotre hébergeur ({{host}}) traite votre adresse IP pour afficher la page. Des fichiers journaux peuvent être créés à cette occasion. La base juridique est l’article 6, paragraphe 1, point f), du RGPD.\n\n## Stockage dans votre navigateur\n\nVotre navigateur enregistre sur votre appareil votre réponse dans la fenêtre « Cookies et réglages », avec la date. C’est nécessaire pour ne pas vous reposer la question à chaque page (article 25, paragraphe 2, de la loi allemande TDDDG).\n\nSi vous acceptez, et seulement dans ce cas, votre navigateur retient aussi, pendant douze mois au plus, le pays de la carte, les cases cochées de la checklist, les réglages d’affichage et le fait que vous avez fermé le message proposant une autre langue. La base juridique est votre consentement (article 25, paragraphe 1, de la TDDDG). Ces informations restent sur votre appareil et ne nous sont pas envoyées. Vous pouvez retirer votre consentement en bas de chaque page, sous « Paramètres des cookies ». Les informations sont alors supprimées.\n\n## Carte\n\nLa carte et le calculateur partent du pays depuis lequel vous consultez la page. Pour le trouver, notre serveur compare votre adresse IP aux listes publiques des cinq registres d’adresses (RIPE NCC, ARIN, APNIC, LACNIC, AFRINIC). Le résultat indique seulement le pays, pas votre ville. Nous n’enregistrons pas l’adresse IP à cette fin et ne la transmettons à aucun service de localisation. La base juridique est l’article 6, paragraphe 1, point f), du RGPD. Notre intérêt est de vous montrer la bonne carte.\n\nSi aucun pays n’est trouvé, la carte se règle sur le fuseau horaire de votre ordinateur. Vous pouvez aussi choisir le pays vous-même.\n\n## Calculateur de déménagement\n\nLe calculateur charge depuis notre serveur la liste des villes du pays choisi. Il fonctionne dans votre navigateur et ne transmet rien d’autre de ce que vous saisissez.\n\n## Quand vous nous écrivez\n\nNous utilisons votre e-mail uniquement pour répondre à votre question. La base juridique est l’article 6, paragraphe 1, point b) ou f), du RGPD. Nous le supprimons une fois la question réglée, si aucune loi ne nous oblige à le conserver.\n\n## L’appli\n\nCe que l’appli enregistre et envoie est décrit dans la [page sur la protection des données de l’appli]({{gh}}/blob/main/docs/privacy.md) (en anglais).\n\n## Vos droits\n\nVous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition. Vous pouvez retirer un consentement à tout moment pour l’avenir. Vous pouvez aussi déposer une réclamation auprès d’une autorité de protection des données, par exemple celle de votre lieu de résidence.",
   lang_label: "Langue",
   lang_offer: "Cette page existe aussi en français.",
   lang_go: "Lire en français",
@@ -134,13 +166,20 @@ export const text = {
   a_tiles: ["Titres en évidence","Liens en évidence","Police pour dyslexie","Espacement des lettres","Interligne","Texte en gras","Centrer le texte","Sombre","Clair","Contraste élevé","Couleurs vives","Couleurs pâles","Niveaux de gris","Ligne de lecture","Fenêtre de lecture","Grand curseur","Arrêter le mouvement","Masquer les images","Focus en évidence","Lire à voix haute"],
   hero_status: "Le service n’est pas encore lancé. Vous pouvez déjà calculer un prix et essayer l’appli, mais pas encore envoyer de demande.",
   days_m: "possible sur {n} jours",
-  c_next: "**Et maintenant ?** Tant que notre service n’est pas lancé, demandez une Beiladung (transport groupé) à deux ou trois entreprises de déménagement. Indiquez le volume, les codes postaux, les étages et plusieurs jours possibles. [Que mettre dans la demande](guide:beiladung)",
+  c_next: '**Et maintenant ?** Tant que notre service n’est pas lancé, demandez un transport groupé à deux ou trois entreprises de déménagement. Indiquez le volume, les deux villes, les étages et plusieurs jours possibles. [Son nom dans votre pays et les questions à poser](guide:teilen)',
   try_h: "Essayer l’appli",
   try_p: "Il vous faut un ordinateur avec Git et Node.js 22.13 ou plus récent. L’appli ne fonctionne pas sur un téléphone. La démo s’ouvre dans votre navigateur, et ce que vous y saisissez reste sur votre ordinateur. Pour votre propre transport, lancez ensuite `npm start`.",
   not_h: "Ce qui ne marche pas encore",
-  not_b: "- Envoyer une demande. Il n’y a pas encore de service public.\n- Utiliser l’appli sur un téléphone.\n- Vous prévenir quand l’appli est fermée.\n- Calculer des distances exactes. Elles sont estimées à partir des zones de code postal.",
+  not_b: `- Envoyer une demande. Il n’y a pas encore de service public.
+- Utiliser l’appli sur un téléphone.
+- Vous prévenir quand l’appli est fermée.
+- Calculer des distances exactes. Elles sont estimées de ville à ville.`,
   ready_h: "Ce qu’il faut régler avant le transport",
-  ready_b: "- **Portage :** Demandez si le portage, le démontage et le remontage sont compris dans le prix.\n- **Emballage :** Emballez avec soin. En règle générale, l’entreprise ne répond pas des dommages dus à votre propre emballage insuffisant.\n- **À garder avec vous :** Argent, bijoux, documents et plantes. Là aussi, la responsabilité est limitée.\n- **Responsabilité :** Pour un déménagement, 620 € au plus par mètre cube. Pour des meubles de valeur, demandez une meilleure protection.\n\nBase légale : [§ 451d](https://www.gesetze-im-internet.de/hgb/__451d.html) et [§ 451e](https://www.gesetze-im-internet.de/hgb/__451e.html) du Code de commerce allemand, en allemand.",
+  ready_b: `- **Portage :** Demandez si le portage, le démontage et le remontage sont compris dans le prix.
+- **Emballage :** Emballez avec soin et demandez ce qui est couvert si vous emballez vous-même.
+- **À garder avec vous :** Argent, bijoux, documents et plantes.
+- **Responsabilité :** Ce que l’entreprise paie en cas de dommage dépend du pays. [Les règles dans six pays](guide:teilen)
+- **Douane :** Si le transport franchit une frontière douanière, il faut des documents. [La douane quand on déménage à l’étranger](guide:zoll)`,
   pro_h: "Pour les entreprises de déménagement",
   pro_b: "Bundlemove doit réunir en une seule demande de petits chargements sur un trajet proche. Vous voyez les régions, les étages, les dates, la liste des meubles et le volume, et vous donnez un prix pour l’ensemble. Le contrat se conclut directement avec les clients. Ils vous envoient eux-mêmes leur nom et leur adresse après avoir accepté.\n\nLe service n’est pas encore lancé. Posez vos questions à {{email}}.",
   who_h: "Qui est derrière Bundlemove",
@@ -157,27 +196,126 @@ export const text = {
   i_cap: "Capital social",
   i_eu: "Représentant dans l’Union européenne",
   tn: "Tunisie",
-  access_b: "## Ce que propose ce site\n\nBundlemove informe sur le transport partagé de meubles en Allemagne. Le site comprend une carte, un calculateur de déménagement et des guides.\n\n## Comment nous évitons les obstacles\n\nNous suivons les règles WCAG 2.2, niveau AA. Toutes les fonctions sont utilisables au clavier. La carte a une description, et les mêmes informations figurent dans la liste en dessous. Vous pouvez arrêter les mouvements. Si votre appareil est réglé pour réduire les animations, celle de la carte ne démarre pas toute seule.\n\nLe symbole en bas de l’écran ouvre un menu. Vous pouvez y changer la taille et la police du texte, les espacements, les couleurs et le contraste, arrêter le mouvement, afficher une ligne de lecture ou écouter la page. La lecture à voix haute utilise uniquement les voix installées sur votre appareil.\n\n## Ce qui n’est pas encore accessible\n\nLes images de l’appli contiennent de petits textes. Ce qu’ils disent d’important figure aussi dans le texte à côté. Nous avons vérifié le site nous-mêmes. Il n’a pas encore été contrôlé par un organisme indépendant.\n\n## Signaler un obstacle\n\nÉcrivez-nous si vous ne pouvez pas utiliser ou lire quelque chose : {{email}}\n\nSi votre signalement reste sans effet, vous pouvez vous adresser à l’autorité allemande de surveillance de l’accessibilité des produits et services (Marktüberwachungsstelle der Länder, MLBF) à Magdebourg.\n\nMise à jour : {{checked}}",
+  access_b: "## Ce que propose ce site\n\nBundlemove informe sur le transport partagé de meubles. Le site comprend une carte, un calculateur de déménagement et des guides.\n\n## Comment nous évitons les obstacles\n\nNous suivons les règles WCAG 2.2, niveau AA. Toutes les fonctions sont utilisables au clavier. La carte a une description, et les mêmes informations figurent dans la liste en dessous. Vous pouvez arrêter les mouvements. Si votre appareil est réglé pour réduire les animations, celle de la carte ne démarre pas toute seule.\n\nLe symbole en bas de l’écran ouvre un menu. Vous pouvez y changer la taille et la police du texte, les espacements, les couleurs et le contraste, arrêter le mouvement, afficher une ligne de lecture ou écouter la page. La lecture à voix haute utilise uniquement les voix installées sur votre appareil.\n\n## Ce qui n’est pas encore accessible\n\nLes images de l’appli contiennent de petits textes. Ce qu’ils disent d’important figure aussi dans le texte à côté. Nous avons vérifié le site nous-mêmes. Il n’a pas encore été contrôlé par un organisme indépendant.\n\n## Signaler un obstacle\n\nÉcrivez-nous si vous ne pouvez pas utiliser ou lire quelque chose : {{email}}\n\nSi votre signalement reste sans effet, vous pouvez vous adresser à l’autorité allemande de surveillance de l’accessibilité des produits et services (Marktüberwachungsstelle der Länder, MLBF) à Magdebourg.\n\nMise à jour : {{checked}}",
   missing: "Cette information manque encore et doit être ajoutée avant la publication.",
 };
 
 export const faq = [
-  ["Qu’est-ce que la Beiladung ?","La Beiladung est le mot allemand pour le transport groupé : un fourgon qui va déjà dans votre direction emporte vos meubles, et chacun ne paie que sa part du trajet. Cela convient aux meubles isolés, aux chambres d’étudiant et aux petits logements. En échange, il faut un peu de souplesse sur la date."],
-  ["Que fait Bundlemove ?","Bundlemove est une appli gratuite et open source pour les petits transports de meubles en Allemagne. Vous indiquez ce qui doit aller où. L’appli trouve d’autres chargements sur le même trajet et aux mêmes jours, puis répartit équitablement le devis du transporteur."],
-  ["Combien coûte un transport de meubles partagé en Allemagne ?","À titre indicatif, 3 à 5 m³ de meubles coûtent environ {town_low} à {town_high} € dans une même ville et environ {far_low} à {far_high} € entre Berlin et Munich. Le volume et la distance déterminent le prix. Ce sont des estimations d’après les prix indicatifs de Bundlemove, pas des offres. Le transporteur fixe le prix définitif."],
-  ["Comment transporter quelques meubles au meilleur prix en Allemagne ?","Cela dépend de la distance. Pour un trajet court, louer un fourgon et conduire vous-même est souvent le moins cher, si vous avez le permis et de l’aide pour porter. Sur les longs trajets, partager un fourgon (Beiladung) revient souvent moins cher, car vous ne payez que la place utilisée. Comparez toujours deux ou trois devis."],
-  ["Faut-il choisir la Beiladung ou un Möbeltaxi ?","Un Möbeltaxi est un fourgon avec chauffeur qui roule pour vous seul, le plus souvent dans une même ville et à l’heure de votre choix. Avec la Beiladung, vous partagez le fourgon avec d’autres. C’est surtout intéressant sur les longs trajets et si votre date est souple. Bundlemove est fait pour ce second cas."],
-  ["Bundlemove voit-il mon nom et mon adresse ?","Non. Votre nom, votre numéro de téléphone, votre e-mail et vos adresses sont chiffrés et enregistrés uniquement sur votre ordinateur. Bundlemove reçoit un numéro aléatoire, les deux ou trois premiers chiffres de chaque code postal, les étages, les dates et la liste des objets. Vous envoyez vous-même votre adresse au transporteur après avoir accepté une offre."],
-  ["Puis-je utiliser l’appli sans parler allemand ?","Oui. L’appli existe en allemand, anglais, arabe, espagnol et français. Les demandes aux transporteurs sont rédigées en allemand. Le message qui leur donne votre adresse à la fin l’est aussi, sauf si vous avez créé le transport en anglais. Le jour du transport, l’équipe ne parlera peut-être qu’allemand."],
+  ['Qu’est-ce qu’un déménagement groupé ?', 'Un véhicule transporte en même temps les affaires de plusieurs clients, et chacun ne paie que sa part du trajet. On parle aussi de groupage. Au Royaume-Uni, cela s’appelle part load, en Espagne mudanza compartida et en Allemagne Beiladung. Cela convient pour des meubles isolés, des chambres d’étudiant et de petits logements. En échange, il faut un peu de souplesse sur la date.'],
+  ['Que fait Bundlemove ?', 'Bundlemove est une appli gratuite et open source pour les petits transports de meubles. Vous indiquez ce qui doit aller où. L’appli trouve d’autres chargements sur le même trajet et aux mêmes jours, puis répartit équitablement le devis du transporteur.'],
+  ['Combien coûte un transport de meubles partagé ?', 'Cela dépend du pays, du volume et de la distance. En Allemagne, 3 à 5 m³ de meubles coûtent environ {town_low} à {town_high} € dans une même ville et environ {far_low} à {far_high} € entre Berlin et Munich. Pour les autres pays, l’appli et le calculateur donnent un chiffre approximatif en monnaie locale. Ce sont des estimations, pas des offres. Le transporteur fixe le prix définitif.'],
+  ['Comment transporter quelques meubles au meilleur prix ?', 'Cela dépend de la distance. Pour un trajet court, louer un fourgon et conduire vous-même est souvent le moins cher, si vous avez le permis et de l’aide pour porter. Sur les longs trajets, partager un fourgon revient souvent moins cher, car vous ne payez que la place utilisée. Comparez toujours deux ou trois devis.'],
+  ['Fourgon partagé ou fourgon avec chauffeur ?', 'Un fourgon avec chauffeur roule pour vous seul, le plus souvent dans une même ville et à l’heure de votre choix. Dans un fourgon partagé, vos affaires voyagent avec celles d’autres personnes. C’est surtout intéressant sur les longs trajets et si votre date est souple. Bundlemove est fait pour ce second cas.'],
+  ['Bundlemove voit-il mon nom et mon adresse ?', 'Non. Votre nom, votre numéro de téléphone, votre e-mail et vos adresses sont chiffrés et enregistrés uniquement sur votre ordinateur. Bundlemove reçoit un numéro aléatoire, la ville ou la grande ville la plus proche, les étages, les dates et la liste des objets. En Allemagne, il reçoit les trois premiers chiffres du code postal au lieu de la ville. Vous envoyez vous-même votre adresse au transporteur après avoir accepté une offre.'],
+  ['Quelles langues l’appli parle-t-elle ?', 'Le français, l’anglais, l’allemand, l’arabe et l’espagnol. Les messages aux transporteurs sont rédigés dans la langue du pays si elle fait partie de ces cinq, et en anglais partout ailleurs. Le jour du transport, l’équipe ne parlera peut-être que la langue locale.'],
   ["Que se passe-t-il si aucun fourgon n’est trouvé ?","S’il n’y a pas d’offre 14 jours avant votre transport, votre appli vous prévient. Vous pouvez alors changer les dates, continuer à chercher ou réserver un fourgon pour vous seul. Si vous envoyez la demande moins de 14 jours avant, vous le saurez dès le lendemain. L’appli doit être ouverte pour cela. C’est pourquoi elle propose aussi un rappel dans votre agenda."],
   ["Faut-il un abonnement à Claude ou ChatGPT ?","Non. L’appli fonctionne sans IA. Si vous avez un abonnement Claude ou ChatGPT, vous pouvez aussi décrire votre transport dans Claude Code, Claude Desktop ou Codex, et Bundlemove remplit le formulaire à partir de là. Aucune clé API n’est nécessaire."],
   ["Puis-je l’utiliser sur le site de ChatGPT ou claude.ai ?","Pas encore. Ces sites ne peuvent pas accéder à une appli sur votre propre ordinateur. Utilisez Claude Code, Claude Desktop ou Codex, ou simplement le tableau de bord."],
-  ["Qui est responsable en cas de casse ?","L’entreprise de transport avec laquelle vous concluez le contrat. Bundlemove sert uniquement d’intermédiaire. Pour un déménagement, la loi allemande limite la responsabilité du transporteur à 620 € par mètre cube (article 451e du Code de commerce, HGB). Pour les objets de valeur, demandez une protection supplémentaire. Signalez les dommages visibles au plus tard le lendemain de la livraison."],
+  ['Qui est responsable en cas de casse ?', 'L’entreprise de transport avec laquelle vous concluez le contrat. Bundlemove sert uniquement d’intermédiaire. Ce que l’entreprise doit payer dépend du pays : en Allemagne au plus 620 € par mètre cube, et aux États-Unis seulement 60 cents par livre si vous renoncez à la protection complète. Pour les objets de valeur, demandez une protection supplémentaire et signalez tout de suite les dommages visibles.'],
   ["Quelle quantité puis-je faire transporter ?","Bundlemove est prévu pour des chargements allant jusqu’à environ 15 m³, soit à peu près le contenu d’un petit appartement. Au-delà, un fourgon pour vous seul est souvent préférable, et l’appli vous le signale."],
-  ["Est-ce que cela fonctionne hors d’Allemagne ?","Non. L’enlèvement et la livraison doivent tous deux se trouver en Allemagne. Les prix, les codes postaux et les informations juridiques sont valables pour l’Allemagne."],
+  ['Dans quels pays Bundlemove fonctionne-t-il ?', 'Dans tous les pays, tant qu’un fourgon peut rouler d’un lieu à l’autre. Les ferrys comptent : Londres à Paris est possible, Berlin à New York non. L’appli connaît environ 65 000 communes et affiche distances et prix dans les unités et la monnaie locales. Pour 30 pays, il n’existe pas de chiffres fiables, et l’appli n’y affiche aucun prix.'],
 ];
 
 export const guides = {
+teilen: { slug: 'demenagement-groupe', title: 'Déménagement groupé : son nom et son prix selon les pays', short: 'Déménagement groupé', desc: 'Comment s’appelle le transport de meubles partagé en France, au Royaume-Uni, aux États-Unis, en Australie, en Espagne et en Allemagne, et qui paie la casse.',
+    answer: 'Dans un déménagement groupé, les affaires de plusieurs clients voyagent dans un même véhicule. En France, demandez un groupage, en Espagne une mudanza compartida, au Royaume-Uni un part load, aux États-Unis un consolidated load, en Australie du backloading et en Allemagne une Beiladung.',
+    faq: [['Quelle est la différence entre part load et backload ?', 'Part load veut dire que vos affaires remplissent seulement une partie du véhicule. Backload veut dire que vous utilisez la place libre d’un trajet déjà réservé par quelqu’un d’autre. Pour vous, le résultat est le même : vous partagez le véhicule.'], ['Puis-je exiger un jour fixe ?', 'Avec un véhicule partagé, en général non. Faites inscrire la période d’enlèvement et de livraison dans le contrat.'], ['Est-ce intéressant pour un seul meuble ?', 'Oui, surtout sur les longs trajets. Dans un exemple allemand, deux commodes sur 220 km ont coûté 141,36 € en transport groupé et 465,71 € avec un coursier direct.']],
+    body: `## Comment dit-on dans chaque pays ?
+
+| Pays | À demander | À quoi s’attendre pour la date |
+| --- | --- | --- |
+| France | Groupage, déménagement groupé | Moins cher si vos dates sont souples |
+| Espagne | Mudanza compartida, grupaje | La date dépend des autres chargements |
+| Royaume-Uni | Part load, groupage | L’entreprise doit donner des informations claires sur les délais |
+| États-Unis | Consolidated load | Une période de livraison au lieu d’un jour fixe |
+| Australie | Backloading | Un créneau de plusieurs jours pour l’enlèvement |
+| Allemagne | Beiladung | Un peu de souplesse, souvent possible en quelques jours |
+
+## Comment cela se passe-t-il ?
+
+1. **Faites une liste.** Notez tous les meubles et le nombre de cartons. Le [calculateur](page:calc) affiche le volume.
+2. **Demandez des devis.** Interrogez deux ou trois entreprises et indiquez les deux villes, les étages et plusieurs jours possibles.
+3. **Fixez la période.** Le contrat doit indiquer le premier et le dernier jour possibles pour l’enlèvement et la livraison.
+4. **Étiquetez tout.** Les affaires d’autres personnes sont aussi dans le véhicule.
+5. **Vérifiez à la livraison.** Notez les dommages sur le bon de livraison avant de signer.
+
+## Combien cela coûte-t-il ?
+
+Ces exemples ont été publiés par les pages citées plus bas. Ce sont des cas isolés et des moyennes, pas des offres.
+
+| Pays | Exemple | Prix |
+| --- | --- | --- |
+| Allemagne | Deux commodes, 220 km | 141,36 € |
+| Australie | Moyenne au départ de Canberra, par m³ | 147,24 dollars australiens |
+| États-Unis | Un client, de Brooklyn à Miami | 2 181,60 dollars |
+
+Pour une estimation approximative de votre trajet, utilisez le [calculateur de déménagement](page:calc).
+
+## Qui paie en cas de casse ?
+
+| Pays | Ce qui s’applique | Délai |
+| --- | --- | --- |
+| Allemagne | 620 € au plus par m³ | Dommages visibles le lendemain au plus tard, cachés dans les 14 jours |
+| États-Unis, entre États | Valeur totale, sauf renoncement écrit. Alors 60 cents par livre et par objet | 9 mois |
+| France | Jusqu’à la limite fixée au contrat | Lettre recommandée dans les 10 jours calendaires |
+| Espagne | Un maximum légal par m³ | Dommages visibles tout de suite, cachés dans les 7 jours hors dimanches et jours fériés |
+| Royaume-Uni | Les membres de l’association BAR doivent proposer une assurance ou répondre selon la valeur que vous déclarez | Voir le contrat |
+| Australie | L’entreprise n’est pas obligée d’assurer vos affaires | Demandez avant de réserver |
+
+## Que demander avant ?
+
+- Entre quels jours pouvez-vous charger et livrer ?
+- Le portage, le démontage et le remontage sont-ils compris ?
+- Jusqu’à quel montant l’entreprise est-elle responsable, et combien coûte une meilleure couverture ?
+- Mes affaires changeront-elles de véhicule ou seront-elles stockées en route ?
+- Le trajet passe-t-il une frontière ? Lisez alors [la douane quand on déménage à l’étranger](guide:zoll).
+` },
+zoll: { slug: 'demenagement-etranger-douane', title: 'Déménager à l’étranger : douane, délais et formulaires', short: 'La douane quand on déménage', desc: 'Quand vos meubles entrent sans droits de douane : délais et formulaires pour l’UE, le Royaume-Uni, la Suisse, les États-Unis, le Canada et la Tunisie.',
+    answer: 'Dans l’UE, vos meubles n’ont besoin d’aucun document de douane. Au passage d’une frontière douanière, les biens usagés entrent en général sans droits si vous déménagez vraiment, si vous les utilisez depuis un certain temps et si vous les déclarez. Pour l’UE : au moins 12 mois de résidence hors de l’UE et 6 mois d’utilisation.',
+    faq: [['Faut-il des documents de douane pour déménager d’Allemagne en France ?', 'Non. La douane française indique qu’il n’y a aucune formalité douanière particulière en venant d’un pays de l’UE.'], ['Puis-je vendre des meubles entrés sans droits ?', 'Dans l’UE et au Royaume-Uni, seulement après 12 mois. Au Canada, des droits sont dus en cas de vente avant 12 mois.'], ['Les règles valent-elles pour des meubles neufs ?', 'En général non. Des objets neufs ne remplissent pas la condition d’avoir été utilisés plusieurs mois. Renseignez-vous d’abord auprès de la douane.']],
+    body: `## Quand faut-il des documents de douane ?
+
+- **Dans l’UE :** La douane française et le ministère des Finances autrichien indiquent tous deux que les biens venant d’un pays de l’UE ne demandent aucune formalité particulière.
+- **Pour entrer dans l’UE ou en sortir :** Oui. Cela vaut aussi pour le Royaume-Uni et la Suisse.
+- **Entre deux pays hors de l’UE :** Presque toujours. Renseignez-vous auprès de la douane du pays d’arrivée.
+
+## Quelles sont les conditions ?
+
+| Destination | Résidence à l’étranger | Utilisation des biens | Entrée au plus tard | Ensuite |
+| --- | --- | --- | --- | --- |
+| UE, exemple de l’Allemagne | 12 mois | 6 mois | 12 mois après le déménagement | Ni vente ni prêt pendant 12 mois |
+| Royaume-Uni | 12 mois d’affilée | 6 mois de possession | 12 mois après le déménagement | Ni vente ni prêt pendant 12 mois |
+| Suisse | Transfert du domicile | 6 mois | 2 ans après le déménagement | Continuer à les utiliser soi-même |
+| États-Unis | Non précisé | 1 an à l’étranger | En règle générale, 10 ans après votre arrivée | Ni pour autrui ni pour la vente |
+| Canada, première résidence | Non précisé | Avant l’arrivée | Sur votre liste à l’arrivée | Pas de vente pendant 12 mois |
+| Tunisie, retour définitif | 1 an | Non précisé | 2 ans après la dernière entrée | Non précisé |
+
+Pour un retour définitif en Tunisie, le mobilier est admis jusqu’à 50 000 dinars. D’autres pages de la douane tunisienne donnent d’autres montants. Renseignez-vous donc avant.
+
+## Quel formulaire vous faut-il ?
+
+| Destination | Formulaire | Quand |
+| --- | --- | --- |
+| Allemagne | 0350 | À l’entrée des biens |
+| Royaume-Uni | ToR1 | Avant le déménagement, il faut l’accord |
+| Suisse | 18.44 | Deux jours ouvrables avant la frontière |
+| États-Unis | CBP 3299 | À l’entrée des biens |
+| Canada | BSF186 et deux copies de votre liste | À l’arrivée |
+| Tunisie | 6.3.41 | Au bureau de douane |
+
+## Qu’est-ce qui n’est pas exonéré ?
+
+Dans l’UE et au Royaume-Uni, l’alcool, le tabac et les véhicules commerciaux sont exclus. Aux États-Unis, les vêtements, les bijoux, l’électronique et les véhicules ne comptent pas comme effets de ménage.
+
+## Comment se préparer ?
+
+1. **Écrivez une liste.** Notez tout avec une valeur approximative. Le Canada demande deux copies, la France aussi.
+2. **Rassemblez des preuves.** Les factures et les contrats montrent depuis quand un objet vous appartient.
+3. **Prouvez le déménagement.** Gardez à portée de main les baux, un certificat de changement de résidence ou un contrat de travail.
+4. **Interrogez l’entreprise.** Voyez qui fait la déclaration en douane pour votre part du chargement et combien cela coûte.
+
+Si plusieurs personnes partagent un véhicule, chaque chargement a besoin de ses propres documents. Le reste est expliqué dans [Déménagement groupé](guide:teilen).
+` },
 beiladung: { slug: 'beiladung-transport-groupe-allemagne', title: 'Beiladung : le déménagement groupé en Allemagne expliqué', short: 'La Beiladung expliquée', desc: 'Avec la Beiladung, vos meubles partagent un fourgon qui va déjà dans votre direction. Prix, place nécessaire et règles allemandes en cas de dommage.',
   answer: 'La Beiladung est le nom allemand du transport groupé. Vos meubles voyagent dans un fourgon qui va déjà dans votre direction, et vous ne payez que la place utilisée. En Allemagne, le prix indicatif pour 3 à 5 m³ est d’environ {{range}} selon le trajet.',
   faq: [['Que veut dire Beiladung ?', 'Vos meubles ou vos cartons voyagent en plus d’un autre chargement. Le fourgon roule de toute façon, la place libre coûte donc moins cher qu’un trajet rien que pour vous.'], ['Combien de temps faut-il pour trouver un fourgon ?', 'Cela dépend des fourgons qui passent sur votre trajet. Si un seul jour vous convient, il est plus difficile de trouver. Une période d’une semaine aide beaucoup.'], ['Mes meubles sont-ils assurés ?', 'La loi rend le transporteur responsable jusqu’à 620 € par mètre cube de volume de chargement. Pour les objets de valeur, vous pouvez convenir d’une responsabilité plus élevée ou d’une assurance.']],

@@ -3,6 +3,10 @@ Options -Indexes
 AddType font/woff2 .woff2
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# English moved from /en/ to the main address, German from there to /de/. One step each, for good.
+RewriteRule ^en/?$ https://bundlemove.com/ [R=301,L]
+RewriteRule ^en/(.*)$ https://bundlemove.com/$1 [R=301,L]
+RewriteRule ^((?:ratgeber|umzugsrechner|impressum|datenschutz|barrierefreiheit)(?:/.*)?)$ https://bundlemove.com/de/$1 [R=301,L]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://bundlemove.com%{REQUEST_URI} [R=301,L]

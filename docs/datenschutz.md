@@ -22,7 +22,8 @@ Unter **Ihre Daten** auf der Seite Heute speichern Sie alle Transporte in einer 
 ## Was der Dienst und Transporteure erhalten
 
 - Eine Zufallsnummer wie `BM-7K2M-Q4XT`, die nur für einen Transport gilt und zu keinem Konto gehört
-- Die ersten zwei oder drei Ziffern der Postleitzahlen und den Namen der Region
+- In Deutschland die ersten zwei oder drei Ziffern der Postleitzahlen und den Namen der Region, in anderen Ländern den Ort. Hat er weniger als 50.000 Einwohner, steht dort die nächste größere Stadt im Umkreis von 30 km. Gibt es keine, steht dort der Ort selbst
+- Ob der Transport über eine Zollgrenze geht, denn dann braucht der Transporteur Papiere. Das ergibt sich aus den beiden Ländern und verrät nichts Neues über Sie
 - Stockwerke, Aufzüge, Art des Gebäudes, Weg zum Fahrzeug
 - Termine, Möbelliste, gewünschte Hilfe und Ihren Hinweis
 
@@ -30,7 +31,7 @@ Die App zeigt Ihnen diese Liste vor dem Abschicken und bittet um Ihre Einwilligu
 
 Außerdem vermerkt der Dienst, wann Ihre App die Nachricht abgeholt hat, dass kein Transporter gefunden wurde.
 
-Wenn Sie das zusätzliche Häkchen setzen, zeigt die Karte auf der Website Ihre Anfrage allen Besuchern: zwei Regionen (zwei Ziffern der Postleitzahl), ganze Kubikmeter, wie viele Tage passen und ob ein Transporter gefunden ist. Ohne Häkchen erscheint sie dort nicht. Löschen Sie den Transport, verschwindet sie wieder.
+Wenn Sie das zusätzliche Häkchen setzen, zeigt die Karte auf der Website Ihre Anfrage allen Besuchern: die zwei Regionen in Deutschland oder die zwei Städte in anderen Ländern, ganze Kubikmeter, wie viele Tage passen und ob ein Transporter gefunden ist. Außerhalb Deutschlands erscheinen nur Städte ab 50.000 Einwohnern. Ohne Häkchen erscheint sie dort nicht. Löschen Sie den Transport, verschwindet sie wieder.
 
 Der Dienst speichert keine IP-Adressen. Gegen Massenanfragen zählt er eine Minute lang im Arbeitsspeicher mit, wie oft eine Adresse anfragt.
 
