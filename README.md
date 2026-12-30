@@ -32,7 +32,7 @@ Pick-up, delivery, days, furniture and boxes, and any help you would like. **Tod
 
 ### 2. See exactly what leaves your computer
 
-Name, phone number and addresses stay with you. Movers see a random number, a rough area, floors, dates and the list of things.
+Name, phone number and addresses stay with you, stored encrypted. Movers see a random number, a rough area, floors, dates and the list of things.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/privacy-en-dark.png">
@@ -122,7 +122,7 @@ As a guide, 3 to 5 m³ of furniture cost about €150 to €175 within a city an
 
 ### Does Bundlemove see my name and address?
 
-No. Your name, phone number, email and addresses are stored only on your computer. Bundlemove receives a random number, the first two or three digits of each postal code, floors, dates and the list of things. You send your address to the mover yourself after you accept an offer.
+No. Your name, phone number, email and addresses are stored encrypted, and only on your computer. Bundlemove receives a random number, the first two or three digits of each postal code, floors, dates and the list of things. You send your address to the mover yourself after you accept an offer.
 
 ### What happens if no van is found?
 

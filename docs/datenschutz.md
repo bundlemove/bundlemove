@@ -6,7 +6,16 @@ Bundlemove ist so gebaut, dass der Dienst die Angaben, die Sie erkennbar machen,
 
 ## Was auf Ihrem Computer bleibt
 
-Name, Telefonnummer, E-Mail-Adresse, Straßen, vollständige Postleitzahlen und Orte liegen in einer einzigen Datei, `data/private.db`. Nur das Dashboard auf Ihrem Computer liest sie. Tests schlagen fehl, sobald der Teil der App, der mit dem Dienst oder Ihrem Agenten spricht, darauf zugreift.
+Name, Telefonnummer, E-Mail-Adresse, Straßen, vollständige Postleitzahlen und Orte liegen in einer einzigen verschlüsselten Datei, `private.db`, im Ordner `.bundlemove` in Ihrem Benutzerordner. Nur das Dashboard auf Ihrem Computer liest sie. Tests schlagen fehl, sobald der Teil der App, der mit dem Dienst oder Ihrem Agenten spricht, darauf zugreift.
+
+## Wie die Daten geschützt sind
+
+- **Verschlüsselt gespeichert.** Persönliche Angaben, Transporte, Anfragen, Angebote und Kontaktdaten der Transporteure sind mit AES-256-GCM verschlüsselt. Lesbar bleiben Zufallsnummern, Status, Zeitpunkte und Beträge.
+- **Der Schlüssel bleibt bei Ihrem Computer.** Ihn schützt der Windows-Datenschutz (DPAPI), der macOS-Schlüsselbund oder der Secret Service unter Linux. Eine Kopie des Ordners, etwa aus einer Datensicherung oder von einer gestohlenen Festplatte, lässt sich anderswo nicht lesen. Fehlt so ein Dienst, weist die App beim Start darauf hin. Der Schlüssel liegt dann neben den Daten.
+- **Nicht im Cloud-Ordner.** Die Daten liegen getrennt vom Programm, weil der Desktop oft nach OneDrive oder iCloud kopiert wird.
+- **Verschlüsselt gesendet.** Anfragen gehen nur über HTTPS hinaus.
+
+Die Verschlüsselung hilft nicht gegen jemanden, der Ihren entsperrten Computer unter Ihrem Konto benutzt. Auf einem neuen Computer lassen sich die alten Daten nicht öffnen.
 
 ## Was der Dienst und Transporteure erhalten
 
@@ -27,7 +36,7 @@ Sobald alle im Bündel zugesagt haben, erhalten Sie die Kontaktdaten des Transpo
 
 ## Löschen
 
-Wenn Sie einen Transport löschen, verschwindet er von Ihrem Computer, und die Anfrage wird beim Dienst samt Entwürfen dazu zurückgezogen. Von selbst werden Anfragen 30 Tage nach ihrem letzten möglichen Termin gelöscht. Einen bestätigten Transport können Sie beim Dienst nicht mehr zurückziehen, Ihre eigene Kopie aber jederzeit löschen.
+Wenn Sie einen Transport löschen, verschwindet er von Ihrem Computer, und die Anfrage wird beim Dienst samt Entwürfen dazu zurückgezogen. Von selbst werden Anfragen 30 Tage nach ihrem letzten möglichen Termin gelöscht, das Protokoll der Ereignisse nach 90 Tagen. Einen bestätigten Transport können Sie beim Dienst nicht mehr zurückziehen, Ihre eigene Kopie aber jederzeit löschen.
 
 ## Wann Daten an andere gehen können
 

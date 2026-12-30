@@ -1,11 +1,13 @@
 // Shared basics: where files live, reference data, errors, small helpers.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const home = () => process.env.BUNDLEMOVE_HOME || path.join(ROOT, 'data');
+/** Not next to the program: people keep that on the desktop, which OneDrive or iCloud often copies to the cloud. */
+export const home = () => process.env.BUNDLEMOVE_HOME || path.join(os.homedir(), '.bundlemove');
 export function ensureHome() { fs.mkdirSync(home(), { recursive: true, mode: 0o700 }); return home(); }
 
 const ref = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'reference', f), 'utf8'));

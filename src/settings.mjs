@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { AppError, ensureHome } from './core.mjs';
 
-// There is no settings page. These are changed with commands (see bin/bundlemove.mjs) or in data/settings.json.
+// There is no settings page. These are changed with commands (see bin/bundlemove.mjs) or in settings.json in the data folder.
 export const DEFAULTS = {
   hub_url: '',             // the Bundlemove hub that finds a van for you
   operator: false,         // the owner's side; only `npm run owner` switches it on

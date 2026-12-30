@@ -25,6 +25,7 @@ flowchart LR
 | `src/scrub.mjs` | Finds and removes names, streets, phone numbers, emails and links |
 | `src/move.mjs` | The allowlist for a move, volume, price estimate, open questions, and `toBrief`, the only thing that is ever sent |
 | `src/vault.mjs` | The private vault in its own file |
+| `src/seal.mjs` | Encrypts what is stored, and gets the key from the system's own key store |
 | `src/match.mjs` | Which loads fit together, the order of stops, and the fair split |
 | `src/moves.mjs` | Your own moves: draft, send, answer, delete |
 | `src/notice.mjs` | The 14-day rule, worked out the same way on both sides |

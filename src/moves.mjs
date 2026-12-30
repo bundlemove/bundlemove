@@ -16,13 +16,13 @@ export const getMove = (id) => parse(row(id));
 export function blank() { const move = cleanMove({}); return { id: '', status: 'draft', move, offer: null, missing: missing(move), estimate: null, brief: toBrief('', move), notice: null }; }
 export function createMove(input, actor = 'you') {
   const id = newMoveId();
-  run('INSERT INTO moves (id,status,data,secret,created) VALUES (?,?,?,?,?)', id, 'draft', JSON.stringify(cleanMove(input)), newSecret(), now());
+  run('INSERT INTO moves (id,status,data,secret,created) VALUES (?,?,seal(?),seal(?),?)', id, 'draft', JSON.stringify(cleanMove(input)), newSecret(), now());
   log(actor, 'move_created', id);
   return getMove(id);
 }
 export function updateMove(id, input, actor = 'you') {
   if (row(id).status !== 'draft') throw new AppError('already_sent', 409);
-  run('UPDATE moves SET data=? WHERE id=?', JSON.stringify(cleanMove(input)), id);
+  run('UPDATE moves SET data=seal(?) WHERE id=?', JSON.stringify(cleanMove(input)), id);
   if (actor !== 'you') log(actor, 'move_updated', id);
   return getMove(id);
 }
@@ -56,7 +56,7 @@ function cleanOffer(o) {
 }
 function store(id, p) {
   if (!STATES.includes(p.status)) throw new AppError('hub_unreachable', 502);
-  run('UPDATE moves SET status=?, offer=?, notice_early=? WHERE id=?', p.status, p.offer ? JSON.stringify(cleanOffer(p.offer)) : null, p.notice === true ? 'yes' : null, id);
+  run('UPDATE moves SET status=?, offer=seal(?), notice_early=? WHERE id=?', p.status, p.offer ? JSON.stringify(cleanOffer(p.offer)) : null, p.notice === true ? 'yes' : null, id);
   // Once there was an offer, a later "nothing found" is news again.
   if (!['open', 'bundled'].includes(p.status)) run('UPDATE moves SET notice_ack=NULL WHERE id=?', id);
 }

@@ -6,7 +6,16 @@ Bundlemove is built so that the service never receives the details that identify
 
 ## What stays on your computer
 
-Your name, phone number, email address, streets, full postal codes and cities are stored in one file, `data/private.db`. Only the dashboard on your computer reads it. Tests fail if the code that talks to the service or to your agent starts to read it.
+Your name, phone number, email address, streets, full postal codes and cities are stored in one encrypted file, `private.db`, in the folder `.bundlemove` in your user folder. Only the dashboard on your computer reads it. Tests fail if the code that talks to the service or to your agent starts to read it.
+
+## How it is protected
+
+- **Stored encrypted.** Personal details, moves, requests, offers and movers' contact details are encrypted with AES-256-GCM. What stays readable are random numbers, stages, times and amounts.
+- **The key stays with your computer.** Windows data protection, the macOS keychain or the Linux secret service guards it. A copy of the folder, from a backup or a stolen disk, cannot be read elsewhere. If a system has none of these, the app says so when it starts, and the key then lies next to the data.
+- **Not in a cloud folder.** The data is kept apart from the program, because the desktop is often copied to OneDrive or iCloud.
+- **Sent encrypted.** Requests go out over HTTPS only.
+
+Encryption does not help against someone who uses your unlocked computer under your account. And if you move to a new computer, the old data cannot be opened there.
 
 ## What the service and movers receive
 
@@ -27,7 +36,7 @@ After everyone in the bundle has accepted, you get the mover's contact details. 
 
 ## Deleting
 
-Deleting a move removes it from your computer and withdraws the request from the service, with any drafts about it. Requests are deleted by themselves 30 days after their last possible day. A confirmed transport can no longer be withdrawn from the service, but you can still delete your own copy.
+Deleting a move removes it from your computer and withdraws the request from the service, with any drafts about it. Requests are deleted by themselves 30 days after their last possible day, and the log of what happened after 90 days. A confirmed transport can no longer be withdrawn from the service, but you can still delete your own copy.
 
 ## Where data can go to others
 

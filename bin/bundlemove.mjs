@@ -12,7 +12,7 @@ process.emitWarning = (w, ...a) => (String(w).includes('SQLite') ? undefined : w
 const [cmd = 'start', ...args] = process.argv.slice(2);
 const self = fileURLToPath(import.meta.url);
 const flag = (n) => args.includes(`--${n}`);
-const { ROOT } = await import('../src/core.mjs');
+const { home } = await import('../src/core.mjs');
 
 const openBrowser = (url) => {
   const [bin, a] = process.platform === 'win32' ? ['rundll32', ['url.dll,FileProtocolHandler', url]] : process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
@@ -20,6 +20,12 @@ const openBrowser = (url) => {
 };
 const link = (port, token) => `http://127.0.0.1:${port}/${cmd === 'demo' && !flag('owner') ? '' : `#token=${token}`}`;
 async function start(port) {
+  const { key, keyIsBare } = await import('../src/seal.mjs');
+  try { key(); } catch (e) {
+    if (!['no_key', 'bad_key'].includes(e.code)) throw e;
+    console.error(e.code === 'bad_key' ? 'BUNDLEMOVE_KEY must be 64 hexadecimal characters.' : `The data in ${home()} is encrypted, and its key is not available here.\nIt opens only for the user account and computer it was created on. Nothing was changed.`); process.exit(1);
+  }
+  if (keyIsBare()) console.log('\n  Note: this system offers no key store, so the key lies next to the data. Turn on disk encryption, or set BUNDLEMOVE_KEY.');
   const { createServer, listen, dashboardToken } = await import('../src/server.mjs');
   const { purge } = await import('../src/operate.mjs');
   purge(); setInterval(() => purge(), 864e5).unref();
@@ -47,7 +53,7 @@ else if (cmd === 'owner') {
   if (flag('off')) console.log('The owner\'s side is off.'); else await start(port);
 }
 else if (cmd === 'demo') {
-  process.env.BUNDLEMOVE_HOME = process.env.BUNDLEMOVE_DEMO_HOME || path.join(ROOT, 'data', 'demo');
+  process.env.BUNDLEMOVE_HOME = process.env.BUNDLEMOVE_DEMO_HOME || path.join(home(), 'demo');
   await (await import('../src/demo.mjs')).seed();
   await start(port);
 } else if (cmd === 'service') {

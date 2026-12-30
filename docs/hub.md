@@ -4,9 +4,10 @@ A service, called a hub in the code, is the same app on a server. It collects an
 
 ## Set it up
 
-1. On a server with Node.js 22.13 or newer, clone the repository and run `node bin/bundlemove.mjs owner --host=hub.example.com --no-open`, with the public host name of your service. From then on it takes requests from other people's apps. This switches on the owner's side, which nobody else gets to see: there is no button for it in the app. Keep it running with systemd or a similar tool. It listens on `127.0.0.1:5252` only.
-2. Open the dashboard from your own computer through an SSH tunnel: `ssh -L 5252:127.0.0.1:5252 you@server`, then the link the server printed.
-3. Put an HTTPS proxy in front that passes on **only** `/hub/v1/`. With Caddy:
+1. Rent a server in the EU and turn on its disk encryption if offered. Make a key with `openssl rand -hex 32`, keep a copy in your password manager, and give it to the service as `BUNDLEMOVE_KEY`, for example through a systemd `EnvironmentFile` only root can read. The stored data is encrypted with it. Without it, the data is lost for good.
+2. On that server, with Node.js 22.13 or newer, clone the repository and run `node bin/bundlemove.mjs owner --host=hub.example.com --no-open`, with the public host name of your service. From then on it takes requests from other people's apps. This switches on the owner's side, which nobody else gets to see: there is no button for it in the app. Keep it running with systemd or a similar tool. It listens on `127.0.0.1:5252` only.
+3. Open the dashboard from your own computer through an SSH tunnel: `ssh -L 5252:127.0.0.1:5252 you@server`, then the link the server printed.
+4. Put an HTTPS proxy in front that passes on **only** `/hub/v1/`. With Caddy:
 
    ```caddy
    hub.example.com {
@@ -18,8 +19,8 @@ A service, called a hub in the code, is the same app on a server. It collects an
    ```
 
    The dashboard also refuses requests under a public host name, so it stays closed if the proxy is set up wrongly. The proxy must set `X-Forwarded-For`; Caddy does.
-4. Turn off or shorten the proxy's access log. Otherwise it keeps the IP addresses the app avoids storing.
-5. Senders run `npm run service https://hub.example.com` once. To make your service the default for everyone, set `hub_url` in `src/settings.mjs`.
+5. Turn off or shorten the proxy's access log. Otherwise it keeps the IP addresses the app avoids storing.
+6. Senders run `npm run service https://hub.example.com` once. To make your service the default for everyone, set `hub_url` in `src/settings.mjs`.
 
 Check it from outside: `curl https://hub.example.com/hub/v1/briefs/BM-AAAA-AAAA` should answer `{"error":"not_found"}`, and `https://hub.example.com/api/moves` should answer 404.
 
@@ -65,4 +66,4 @@ Fields outside the allowlist in `readBrief` (`src/move.mjs`) never get stored. E
 
 ## Before you open it to the public
 
-You need an imprint, a privacy notice, terms that say you only introduce people, and hosting in line with the GDPR. See [privacy](privacy.md). Back up `data/`, and treat it as confidential.
+You need an imprint, a privacy notice, terms that say you only introduce people, and hosting in line with the GDPR. See [privacy](privacy.md). That includes a data processing agreement (Art. 28 GDPR) with your hosting company, a record of processing (Art. 30) and a plan for data breaches. Back up the folder `~/.bundlemove`, and keep the key somewhere else.

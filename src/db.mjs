@@ -1,12 +1,17 @@
 // Everything that is not personal. Personal details live in vault.mjs.
+// Contents are encrypted: write them with seal(?) in the SQL; reading opens them by itself.
+// Numbers, stages and times stay readable, because the database sorts and searches by them.
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { ensureHome } from './core.mjs';
+import { key, seal, unseal } from './seal.mjs';
 
 let db;
 export function open() {
   if (db) return db;
+  key();
   db = new DatabaseSync(path.join(ensureHome(), 'bundlemove.db'));
+  db.function('seal', (v) => seal(v));
   db.exec(`
     PRAGMA busy_timeout=4000; PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON;
     CREATE TABLE IF NOT EXISTS moves (id TEXT PRIMARY KEY, status TEXT NOT NULL, via TEXT, hub TEXT, secret TEXT, data TEXT NOT NULL, offer TEXT, created TEXT NOT NULL);
@@ -22,8 +27,9 @@ export function open() {
     if (!db.prepare(`PRAGMA table_info(${table})`).all().some((c) => c.name === col)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} TEXT`);
   return db;
 }
-export const all = (sql, ...a) => open().prepare(sql).all(...a);
-export const one = (sql, ...a) => open().prepare(sql).get(...a);
+const clear = (row) => { if (row) for (const k of Object.keys(row)) row[k] = unseal(row[k]); return row; };
+export const all = (sql, ...a) => open().prepare(sql).all(...a).map(clear);
+export const one = (sql, ...a) => clear(open().prepare(sql).get(...a));
 export const run = (sql, ...a) => open().prepare(sql).run(...a);
 export const now = () => new Date().toISOString();
 export const log = (actor, kind, ref = '') => run('INSERT INTO events (at,actor,kind,ref) VALUES (?,?,?,?)', now(), actor, kind, String(ref));

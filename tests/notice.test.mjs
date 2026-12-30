@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { notice } from '../src/notice.mjs';
+import { seal, unseal } from '../src/seal.mjs';
 import { handle } from '../src/mcp.mjs';
 
 const sent = '2026-12-01T12:00:00.000Z', at = (today, o = {}) => notice({ status: 'open', date_from: '2027-01-30', sent, ...o }, today);
@@ -43,8 +44,8 @@ test('person and organiser both see it, and the organiser sees whether it arrive
 
     // Time passes: the request went out weeks ago and the move is now 12 days away. The hub is not asked.
     const old = await send({ date_from: soon(30), date_to: soon(33) }), f = new DatabaseSync(path.join(me.home, 'bundlemove.db'));
-    const row = JSON.parse(f.prepare('SELECT data FROM moves WHERE id=?').get(old.id).data);
-    f.prepare('UPDATE moves SET data=?, sent=? WHERE id=?').run(JSON.stringify({ ...row, date_from: soon(12), date_to: soon(15) }), new Date(Date.now() - 30 * 864e5).toISOString(), old.id); f.close();
+    const row = JSON.parse(unseal(f.prepare('SELECT data FROM moves WHERE id=?').get(old.id).data));
+    f.prepare('UPDATE moves SET data=?, sent=? WHERE id=?').run(seal(JSON.stringify({ ...row, date_from: soon(12), date_to: soon(15) })), new Date(Date.now() - 30 * 864e5).toISOString(), old.id); f.close();
     assert.ok((await me.api('GET', '/overview')).needs.some((n) => n.kind === 'notfound' && n.id === old.id));
 
     const again = await me.api('POST', `/moves/${m.id}/reopen`, {});

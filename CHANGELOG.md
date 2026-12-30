@@ -6,7 +6,7 @@ First version.
 
 - A form for your move, in German and English; edit or delete a request later, also after sending
 - Price estimates, and bundling by route, dates and space
-- Private vault on your computer; anonymous requests under a random number
+- Private vault on your computer; everything stored is encrypted, with the key in the system's key store; anonymous requests under a random number
 - A notice 14 days before the move if no van was found, and a dashboard of all requests
 - A separate side for the owner of a service, closed to everyone else: OpenStreetMap search, requests with approval, quotes, fair split
 - Describe a move in your own words inside Claude Code, Claude desktop and Codex

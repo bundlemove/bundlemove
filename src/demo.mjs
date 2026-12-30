@@ -27,7 +27,7 @@ export async function seed() {
   const pair = [], solo = [];
   for (const [from, to, date_from, date_to, items, boxes, kind] of others) {
     const id = newMoveId();
-    run('INSERT INTO briefs (id,source,status,key_hash,data,offer,created) VALUES (?,?,?,?,?,?,?)', id, 'hub', 'open', null, JSON.stringify(toBrief(id, cleanMove({ from, to, date_from, date_to, items, boxes }))), null, now());
+    run('INSERT INTO briefs (id,source,status,key_hash,data,offer,created) VALUES (?,?,?,?,seal(?),?,?)', id, 'hub', 'open', null, JSON.stringify(toBrief(id, cleanMove({ from, to, date_from, date_to, items, boxes }))), null, now());
     run('UPDATE briefs SET created=? WHERE id=?', `${d(-12)}T10:00:00.000Z`, id);
     if (kind === 'pair') pair.push(id);
     if (kind === 'done') solo.push(id);

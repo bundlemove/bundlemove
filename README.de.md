@@ -32,7 +32,7 @@ Abholung, Lieferung, Tage, Möbel und Kartons und gewünschte Hilfe. Unter **Heu
 
 ### 2. Sehen Sie genau, was Ihren Computer verlässt
 
-Name, Telefonnummer und Adressen bleiben bei Ihnen. Transporteure sehen eine Zufallsnummer, die ungefähre Gegend, Stockwerke, Termine und die Möbelliste.
+Name, Telefonnummer und Adressen bleiben bei Ihnen und sind verschlüsselt gespeichert. Transporteure sehen eine Zufallsnummer, die ungefähre Gegend, Stockwerke, Termine und die Möbelliste.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/privacy-de-dark.png">
@@ -122,7 +122,7 @@ Als Richtwert kosten 3 bis 5 m³ Möbel innerhalb einer Stadt etwa 150 bis 175 �
 
 ### Sieht Bundlemove meinen Namen und meine Adresse?
 
-Nein. Name, Telefonnummer, E-Mail und Adressen liegen nur auf Ihrem Computer. Bundlemove erhält eine Zufallsnummer, die ersten zwei oder drei Ziffern der Postleitzahlen, Stockwerke, Termine und die Möbelliste. Ihre Adresse schicken Sie dem Transporteur selbst, nachdem Sie ein Angebot angenommen haben.
+Nein. Name, Telefonnummer, E-Mail und Adressen liegen verschlüsselt und nur auf Ihrem Computer. Bundlemove erhält eine Zufallsnummer, die ersten zwei oder drei Ziffern der Postleitzahlen, Stockwerke, Termine und die Möbelliste. Ihre Adresse schicken Sie dem Transporteur selbst, nachdem Sie ein Angebot angenommen haben.
 
 ### Was passiert, wenn kein Transporter gefunden wird?
 

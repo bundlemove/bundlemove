@@ -24,7 +24,7 @@ export function receive(body, source = 'hub') {
       if (!sameSecret(known.key_hash || '', key)) throw new AppError('id_taken', 409);
       return { id: brief.id, status: known.status };
     }
-    run('INSERT INTO briefs (id,source,status,key_hash,data,offer,created) VALUES (?,?,?,?,?,?,?)', brief.id, source, 'open', key, JSON.stringify(brief), null, now());
+    run('INSERT INTO briefs (id,source,status,key_hash,data,offer,created) VALUES (?,?,?,?,seal(?),?,?)', brief.id, source, 'open', key, JSON.stringify(brief), null, now());
     log(source, 'brief_received', brief.id);
     return { id: brief.id, status: 'open' };
   });

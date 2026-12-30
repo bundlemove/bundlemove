@@ -16,6 +16,7 @@ Without the MCP tools, start the dashboard with `npm start`. `npm run demo` is f
 
 - Node.js 22.13 or newer, no dependencies, no build step. Run `npm test` before you finish.
 - Personal details belong in `src/vault.mjs` only. `src/hub.mjs` and `src/mcp.mjs` must never read them. `tests/privacy.test.mjs` checks this; do not loosen it.
+- Everything stored is encrypted. Write contents with `seal(?)` in the SQL (`src/db.mjs`); a new column with contents belongs in `tests/seal.test.mjs`.
 - `toBrief` in `src/move.mjs` decides what leaves the computer. A new field there needs a reason, a line in `docs/privacy.md` and `docs/datenschutz.md`, and a place in the preview in `web/app.js`.
 - Other people's requests belong to the owner's side only. New API paths for them go into `OWNER_ONLY` in `src/server.mjs`, and nothing in the app may switch that side on.
 - Every text the person sees exists in English and German, in `web/i18n.js` or `src/messages.mjs`. German uses "Sie".

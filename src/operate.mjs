@@ -1,6 +1,6 @@
 // The organiser's side: bundle briefs, ask movers, compare quotes, make offers.
 // Whoever runs the hub does this, and so can anyone organising their own van.
-import { AppError, isDate, localDay } from './core.mjs';
+import { AppError, addDays, isDate, localDay } from './core.mjs';
 import { all, one, run, now, log, tx } from './db.mjs';
 import { findBundles, planBundle, split } from './match.mjs';
 import { km, regionOf, isGermanArea } from './geo.mjs';
@@ -42,7 +42,7 @@ export function createBundle(ids) {
   const plan = planBundle(members, settings().van_m3);
   if (!plan) throw new AppError('cannot_share');
   return tx(() => {
-    const { lastInsertRowid } = run('INSERT INTO bundles (status,data,created) VALUES (?,?,?)', 'planned', JSON.stringify(plan), now());
+    const { lastInsertRowid } = run('INSERT INTO bundles (status,data,created) VALUES (?,seal(?),?)', 'planned', JSON.stringify(plan), now());
     for (const id of uniq) run("UPDATE briefs SET status='bundled' WHERE id=?", id);
     log('you', 'bundle_created', lastInsertRowid);
     return Number(lastInsertRowid);
@@ -76,11 +76,11 @@ export function cleanMover(m) {
   const website = /^https?:\/\/\S+$/i.test(m.website || '') ? clip(m.website, 300) : '';
   return { name, area, city: clip(m.city, 80) || regionOf(area).name, email, phone: clip(m.phone, 60), website, capacity: Number(m.capacity) > 0 ? Math.min(200, Number(m.capacity)) : null, licensed: m.licensed ? 1 : 0, insured: m.insured ? 1 : 0, no_contact: m.no_contact ? 1 : 0 };
 }
-export const movers = () => all('SELECT * FROM movers ORDER BY name COLLATE NOCASE');
+export const movers = () => all('SELECT * FROM movers').sort((a, b) => a.name.localeCompare(b.name, 'de'));
 export function saveMover(input, id) {
   const m = cleanMover(input), v = [m.name, m.area, m.city, m.email, m.phone, m.website, m.capacity, m.licensed, m.insured, m.no_contact];
-  if (id) { run('UPDATE movers SET name=?,area=?,city=?,email=?,phone=?,website=?,capacity=?,licensed=?,insured=?,no_contact=? WHERE id=?', ...v, id); return id; }
-  return Number(run('INSERT INTO movers (name,area,city,email,phone,website,capacity,licensed,insured,no_contact,source,source_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', ...v, input.source === 'osm' ? 'osm' : 'manual', input.source_id || null).lastInsertRowid);
+  if (id) { run('UPDATE movers SET name=seal(?),area=seal(?),city=seal(?),email=seal(?),phone=seal(?),website=seal(?),capacity=?,licensed=?,insured=?,no_contact=? WHERE id=?', ...v, id); return id; }
+  return Number(run('INSERT INTO movers (name,area,city,email,phone,website,capacity,licensed,insured,no_contact,source,source_id) VALUES (seal(?),seal(?),seal(?),seal(?),seal(?),seal(?),?,?,?,?,?,?)', ...v, input.source === 'osm' ? 'osm' : 'manual', input.source_id || null).lastInsertRowid);
 }
 export const removeMover = (id) => run('DELETE FROM movers WHERE id=?', id);
 
@@ -125,7 +125,7 @@ export function askMovers(id, moverIds) {
       const m = one('SELECT * FROM movers WHERE id=? AND no_contact=0', mid);
       if (!m || b.messages.some((x) => x.mover_id === m.id && x.kind === 'request' && x.status !== 'rejected')) continue;
       const { subject, body } = quoteRequest(b, 'de');
-      run('INSERT INTO messages (bundle_id,mover_id,kind,language,subject,body,status,created) VALUES (?,?,?,?,?,?,?,?)', id, m.id, 'request', 'de', subject, body, 'draft', now());
+      run('INSERT INTO messages (bundle_id,mover_id,kind,language,subject,body,status,created) VALUES (?,?,?,?,seal(?),seal(?),?,?)', id, m.id, 'request', 'de', subject, body, 'draft', now());
       written++;
     }
     if (written) { run("UPDATE bundles SET status='asking' WHERE id=?", id); log('you', 'requests_written', id); }
@@ -139,7 +139,7 @@ export function moveMessage(id, { status, subject, body }) {
   if (!m) throw new AppError('not_found', 404);
   if (subject !== undefined || body !== undefined) {
     if (m.status !== 'draft') throw new AppError('wrong_step', 409);
-    run('UPDATE messages SET subject=?, body=? WHERE id=?', clip(subject ?? m.subject, 200), String(body ?? m.body).slice(0, 5000), id);
+    run('UPDATE messages SET subject=seal(?), body=seal(?) WHERE id=?', clip(subject ?? m.subject, 200), String(body ?? m.body).slice(0, 5000), id);
   }
   if (status) {
     if (!STEPS[m.status].includes(status)) throw new AppError('wrong_step', 409);
@@ -153,7 +153,7 @@ export function addQuote(id, { mover_id, euros, day, insured, note }) {
   if (!['planned', 'asking'].includes(b.status)) throw new AppError('wrong_step', 409);
   if (!one('SELECT 1 x FROM movers WHERE id=?', mover_id) || !(cents > 0 && cents < 1e8)) throw new AppError('bad_quote');
   if (!isDate(day) || day < b.data.date_from || day > b.data.date_to) throw new AppError('quote_day');
-  run('INSERT INTO quotes (bundle_id,mover_id,cents,day,insured,note,created) VALUES (?,?,?,?,?,?,?)', id, mover_id, cents, day, insured ? 1 : 0, clip(note, 300), now());
+  run('INSERT INTO quotes (bundle_id,mover_id,cents,day,insured,note,created) VALUES (?,?,?,?,?,seal(?),?)', id, mover_id, cents, day, insured ? 1 : 0, clip(note, 300), now());
   if (b.status === 'planned') run("UPDATE bundles SET status='asking' WHERE id=?", id);
   log('you', 'quote_added', id);
 }
@@ -166,7 +166,7 @@ export function chooseQuote(quoteId) {
   if (b.status !== 'asking') throw new AppError('wrong_step', 409);
   const m = one('SELECT * FROM movers WHERE id=?', q.mover_id), shares = split(q.cents, b.members);
   tx(() => {
-    for (const x of b.members) run("UPDATE briefs SET status='offered', offer=?, notice_early=NULL, notice_seen=NULL WHERE id=?", JSON.stringify({ cents: shares[x.id], day: q.day, mover: m.name, city: m.city, insured: !!q.insured, licensed: !!m.licensed, loads: b.members.length, note: q.note || '', contact: { email: m.email || '', phone: m.phone || '', website: m.website || '' } }), x.id);
+    for (const x of b.members) run("UPDATE briefs SET status='offered', offer=seal(?), notice_early=NULL, notice_seen=NULL WHERE id=?", JSON.stringify({ cents: shares[x.id], day: q.day, mover: m.name, city: m.city, insured: !!q.insured, licensed: !!m.licensed, loads: b.members.length, note: q.note || '', contact: { email: m.email || '', phone: m.phone || '', website: m.website || '' } }), x.id);
     run("UPDATE bundles SET status='offered', quote_id=? WHERE id=?", q.id, b.id);
     log('you', 'offers_made', b.id);
   });
@@ -191,7 +191,7 @@ export function answerOffer(id, accept) {
       run("UPDATE bundles SET status='confirmed' WHERE id=?", found.id);
       const full = bundle(found.id), q = full.quotes.find((x) => x.id === full.quote_id);
       const { subject, body } = confirmation(full, q, 'de');
-      run('INSERT INTO messages (bundle_id,mover_id,kind,language,subject,body,status,created) VALUES (?,?,?,?,?,?,?,?)', found.id, q.mover_id, 'confirm', 'de', subject, body, 'draft', now());
+      run('INSERT INTO messages (bundle_id,mover_id,kind,language,subject,body,status,created) VALUES (?,?,?,?,seal(?),seal(?),?,?)', found.id, q.mover_id, 'confirm', 'de', subject, body, 'draft', now());
       log('bundlemove', 'bundle_confirmed', found.id);
     }
   });
@@ -204,9 +204,9 @@ export function finish(id) {
 
 /** Quotes and requests go with their bundle (see the foreign keys in db.mjs). */
 export const eraseBundle = (id) => run('DELETE FROM bundles WHERE id=?', id);
-/** Data nobody needs any more goes 30 days after its last possible day. Runs at the start and once a day. */
+/** Data nobody needs any more goes 30 days after its last possible day. The log of what happened goes after 90 days. Runs at the start and once a day. */
 export function purge(today = localDay()) {
   const gone = (x) => (Date.parse(today) - Date.parse(x.date_to)) / 864e5 > 30, old = briefs().filter(gone);
-  tx(() => { for (const b of bundles().filter(gone)) eraseBundle(b.id); for (const b of old) run('DELETE FROM briefs WHERE id=?', b.id); });
+  tx(() => { for (const b of bundles().filter(gone)) eraseBundle(b.id); for (const b of old) run('DELETE FROM briefs WHERE id=?', b.id); run('DELETE FROM events WHERE at<?', `${addDays(today, -90)}T00:00:00.000Z`); });
   return old.length;
 }
