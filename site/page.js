@@ -13,7 +13,27 @@ if ($('#scene')) import('./map.js');
 
 if ($('.calc')) import('./calc.js');
 
-// ---- checklist
+// ---- checklist: the reader's own dates, next to the headings, as a list and for the calendar
+function days({ noon, notice, deadlines, stages, calendar }) {
+  const field = $('#day'), box = $('#dates'), { locale, list, when, past, file } = JSON.parse(tools.dataset.dates);
+  const say = (d) => d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }), today = noon(new Date().toLocaleDateString('sv'));
+  const heads = [...document.querySelectorAll('.prose .ticks')].slice(0, when.length).map((u) => { let h = u; while (h.tagName !== 'H2') h = h.previousElementSibling; const p = document.createElement('p'); p.className = 'when'; p.hidden = true; h.after(p); return p; });
+  let entries = [];
+  const draw = () => {
+    const ok = /^20\d\d-\d\d-\d\d$/.test(field.value), move = ok && noon(field.value);
+    box.hidden = !ok; for (const p of heads) p.hidden = !ok; if (!ok) return;
+    entries = deadlines(move).map((d, i) => [list[i].replace('{d}', say(notice(move).ends)), d]).sort((a, b) => a[1] - b[1]);
+    $('ul', box).replaceChildren(...entries.map(([name, d]) => { const li = document.createElement('li'), b = document.createElement('strong'); b.textContent = say(d); li.append(b, ` ${name}${d < today ? ` (${past})` : ''}`); return li; }));
+    stages(move).forEach(([a, b], i) => { heads[i].textContent = when[i].replace('{a}', say(a)).replace('{b}', b ? say(b) : ''); });
+  };
+  field.value = recall('day') || ''; draw();
+  field.addEventListener('change', () => { draw(); remember('day', field.value); });
+  $('#ics').onclick = () => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([calendar(entries)], { type: 'text/calendar' })); a.download = `${file}.ics`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+}
+
+// ---- checklist: ticks
 const tools = document.querySelector('.tools');
 if (tools) {
   const boxes = [...document.querySelectorAll('[data-tick]')], on = recall('ticks') || [];
@@ -24,4 +44,5 @@ if (tools) {
   document.querySelector('#reset').onclick = () => { boxes.forEach((b) => { b.checked = false; }); save(); };
   document.querySelector('#print').onclick = () => print();
   show();
+  days(await import('./dates.js'));
 }

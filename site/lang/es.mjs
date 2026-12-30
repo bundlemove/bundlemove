@@ -85,7 +85,15 @@ Sirve como orientación. El precio definitivo lo fija el transportista. También
   guides_h: 'Guías de mudanza y transporte de muebles', guides_title: 'Guías de mudanza: precios, aduana y más | Bundlemove', guides_desc: 'Guías comprobadas y con fuentes: la mudanza compartida en cada país, la aduana al mudarse al extranjero, frigorífico, lavadora y mudarse dentro de Alemania.', guides_p: 'Precios, plazos y normas, siempre con su fuente. Todo comprobado el {{checked}}.',
   faq_h: 'Preguntas frecuentes',
   end_h: 'Calcule cuánto costaría su parte', end_p: 'Para usar la calculadora no hace falta registrarse ni dar un correo electrónico.',
-  toc: 'Contenido', short: 'En pocas palabras', sources: 'Fuentes', src_p: 'Todas las fuentes se comprobaron el {{checked}}. Los precios, las tasas y las normas pueden cambiar.', updated: 'Comprobado el', by: 'Bundlemove', mins: '{n} minutos de lectura', more_h: 'Siga leyendo', home: 'Inicio', print: 'Imprimir la lista', reset: 'Borrar todas las marcas', tick_p: 'Si usted lo permite, este navegador recordará lo que ha marcado.', got: '{a} de {b} hechas',
+  day_h: "¿Cuándo se muda?",
+  day_list: ["La rescisión debe estar en manos del casero, el contrato termina el {d}","Solicitar la zona de Halteverbot","Encargar el reenvío del correo","Último día para comunicar daños visibles","Último día para comunicar daños ocultos","Último día para empadronarse"],
+  day_when: ["Rescisión hasta el {a}","del {a} al {b}","desde el {a}","{a}","{a}","Empadronamiento hasta el {a}"],
+  day_past: "ya ha pasado, lo antes posible",
+  day_p: "La fecha de rescisión se basa en el plazo legal de unos tres meses. Los sábados cuentan y los festivos no se tienen en cuenta, así que la fecha es más bien temprana. Revise también su contrato de alquiler.",
+  day_ics: "Añadir al calendario",
+  pdf: "Descargar en PDF",
+  pdf_day: "Día de la mudanza:",
+  toc: 'Contenido', short: 'En pocas palabras', sources: 'Fuentes', src_p: 'Todas las fuentes se comprobaron el {{checked}}. Los precios, las tasas y las normas pueden cambiar.', updated: 'Comprobado el', by: 'Bundlemove', mins: '{n} minutos de lectura', more_h: 'Siga leyendo', home: 'Inicio', print: 'Imprimir la lista', reset: 'Borrar todas las marcas', tick_p: 'Si usted lo permite, este navegador recordará lo que ha marcado y el día de la mudanza.', got: '{a} de {b} hechas',
   f_about: 'Bundlemove es una aplicación para pequeños transportes de muebles compartidos. No es una empresa de transporte.', f_prod: 'Bundlemove', f_guides: 'Guías', f_legal: 'Información legal y contacto', imprint: 'Aviso legal', privacy: 'Privacidad', source: 'Código fuente', map_src: 'Datos del mapa: Natural Earth. Localidades: GeoNames (CC BY 4.0). Nivel de precios y tipos de cambio: Banco Mundial (CC BY 4.0). Tipografía: Barlow (OFL).',
   e404_h: 'Esta página no existe', e404_p: 'Quizá le ayude una de estas guías.',
   imprint_b: `## Información según el § 5 de la DDG (ley alemana de servicios digitales)
@@ -125,7 +133,7 @@ Nuestro proveedor de alojamiento ({{host}}) trata su dirección IP para mostrarl
 
 Su respuesta en la ventana «Cookies y ajustes» se guarda con la fecha en su dispositivo a través del navegador. Es necesario para no volver a preguntarle en cada página (§ 25, apdo. 2 de la ley alemana TDDDG).
 
-Solo si usted lo acepta, el navegador recuerda además, doce meses como máximo, el país del mapa, las marcas de la lista de tareas, los ajustes de visualización y si ha cerrado el aviso sobre otro idioma. La base jurídica es su consentimiento (§ 25, apdo. 1 de la TDDDG). Estos datos se quedan en su dispositivo y no se nos envían. Puede retirar su consentimiento en «Ajustes de cookies», al final de cada página. Entonces se borran los datos.
+Solo si usted lo acepta, el navegador recuerda además, doce meses como máximo, el país del mapa, las marcas y el día de la mudanza de la lista de tareas, los ajustes de visualización y si ha cerrado el aviso sobre otro idioma. La base jurídica es su consentimiento (§ 25, apdo. 1 de la TDDDG). Estos datos se quedan en su dispositivo y no se nos envían. Puede retirar su consentimiento en «Ajustes de cookies», al final de cada página. Entonces se borran los datos.
 
 ## Mapa
 
@@ -163,7 +171,7 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   ck_always: "Siempre activo",
   ck_unused: "No se usa",
   ck_details: "Qué se guarda",
-  ck_cats: [["Necesarias","Guarda solo lo que ha decidido en esta ventana.","bundlemove-consent: su elección y la fecha, doce meses"],["Funciones","Recuerda el país del mapa, las marcas de la lista de tareas y si ha cerrado el aviso sobre otro idioma.","bundlemove-settings: country, ticks, offer, doce meses como máximo"],["Visualización","Recuerda lo que ha elegido en el menú de accesibilidad para aplicarlo en todas las páginas.","bundlemove-settings: look, doce meses como máximo"],["Estadísticas","No contamos las visitas ni analizamos su comportamiento."],["Publicidad","Este sitio web no muestra publicidad ni cede datos a redes publicitarias."]],
+  ck_cats: [["Necesarias","Guarda solo lo que ha decidido en esta ventana.","bundlemove-consent: su elección y la fecha, doce meses"],["Funciones","Recuerda el país del mapa, las marcas y el día de la mudanza de la lista de tareas y si ha cerrado el aviso sobre otro idioma.","bundlemove-settings: country, ticks, day, offer, doce meses como máximo"],["Visualización","Recuerda lo que ha elegido en el menú de accesibilidad para aplicarlo en todas las páginas.","bundlemove-settings: look, doce meses como máximo"],["Estadísticas","No contamos las visitas ni analizamos su comportamiento."],["Publicidad","Este sitio web no muestra publicidad ni cede datos a redes publicitarias."]],
   a_prof: "Perfiles listos",
   a_profs: ["Baja visión","Dislexia","Concentración","Epilepsia","Uso con teclado"],
   a_text: "Texto y lectura",
@@ -602,32 +610,37 @@ Si se muda por trabajo, puede declarar los gastos de la empresa de mudanzas adem
 5. Comparta furgoneta si tiene pocas cosas.
 ` },
 
-checkliste: { slug: 'lista-mudanza-alemania', title: 'Lista de tareas para su mudanza en Alemania, para imprimir', short: 'Lista de tareas para la mudanza', desc: 'Lista para su mudanza en Alemania con todos los plazos: aviso al casero, Halteverbot, internet, correo y Anmeldung. Márquela en línea o imprímala, sin registro.',
+checkliste: { slug: 'lista-mudanza-alemania', title: 'Lista para su mudanza en Alemania con fechas y PDF', short: 'Lista de tareas para la mudanza', desc: 'Lista para mudarse en Alemania: indique el día y vea sus plazos para el alquiler, el aparcamiento, el correo y el empadronamiento. PDF gratis, sin registro.',
   answer: 'Empiece tres meses antes con la rescisión del contrato de alquiler y los presupuestos. Cuatro semanas antes, solicite la zona de Halteverbot y el reenvío del correo. Después de entrar en la nueva vivienda tiene dos semanas para empadronarse (Anmeldung).',
-  faq: [['¿Qué plazo tengo para la Anmeldung?', 'Dos semanas después de entrar en la vivienda. Necesita una confirmación de su casero, llamada Wohnungsgeberbestätigung.'], ['¿Cuándo tengo que rescindir el contrato de alquiler?', 'Como máximo el tercer día laborable de un mes, con efecto al final del segundo mes siguiente. En la práctica son unos tres meses.'], ['¿Qué pasa con mi contrato de internet?', 'Su proveedor debe seguir prestando el servicio en la nueva dirección si lo ofrece allí. Si no puede, usted puede rescindir el contrato con un mes de preaviso.']],
+  faq: [['¿Qué plazo tengo para la Anmeldung?', 'Dos semanas después de entrar en la vivienda. Necesita una confirmación de su casero, llamada Wohnungsgeberbestätigung.'], ['¿Cuándo tengo que rescindir el contrato de alquiler?', 'Como máximo el tercer día laborable de un mes, con efecto al final del segundo mes siguiente. En la práctica son unos tres meses.'], ['¿Qué pasa con mi contrato de internet?', 'Su proveedor debe seguir prestando el servicio en la nueva dirección si lo ofrece allí. Si no puede, usted puede rescindir el contrato con un mes de preaviso.'], ["¿Hay un PDF de la lista de la mudanza?","Sí. Puede descargarlo al principio de esta página, gratis y sin registrarse. Para imprimir la lista con sus propias fechas, use el botón de imprimir."]],
   body: `
 ## ¿Qué debe incluir una lista para la mudanza?
 
-Una lista para la mudanza tiene seis partes: tres meses antes, la rescisión del contrato y los presupuestos; de cuatro a seis semanas antes, la reserva de aparcamiento y el reenvío del correo; dos semanas antes, el embalaje; el día anterior, las últimas comprobaciones; el día de la mudanza, la entrega de la vivienda, y después, el empadronamiento en un plazo de dos semanas.
+Una lista para la mudanza tiene seis partes: tres meses antes, la rescisión del contrato y los presupuestos; de cuatro a seis semanas antes, la reserva de aparcamiento y el reenvío del correo; dos semanas antes, el embalaje; el día anterior, las últimas comprobaciones; el día de la mudanza, la entrega de la vivienda, y después, el empadronamiento en un plazo de dos semanas. Indique arriba el día de la mudanza y cada parte mostrará su propia fecha.
 
 ## Tres meses antes
 
-[ ] Rescindir el contrato de alquiler, a más tardar el tercer día laborable del mes
+[ ] Fijar el día de la mudanza
+[ ] Rescindir por escrito el contrato de alquiler, a más tardar el tercer día laborable del mes
+[ ] Revisar el nuevo contrato de alquiler y reservar dinero para la fianza
 [ ] Calcular cuánto tiene: muebles, cajas, metros cúbicos
 [ ] Pedir al menos tres presupuestos o mirar una [furgoneta compartida](guide:beiladung)
 [ ] Pedir libre el día de la mudanza
 [ ] Hacer limpieza: vender, regalar, solicitar la recogida de trastos (Sperrmüll)
 
-Si avisa como máximo el tercer día laborable de enero, el contrato termina a finales de marzo. Así lo establece el Código Civil alemán.
+Si avisa como máximo el tercer día laborable de enero, el contrato termina a finales de marzo. Así lo establece el Código Civil alemán. La carta debe estar en manos del casero en esa fecha. La ley exige la forma escrita, es decir, normalmente papel con su firma. Un simple correo electrónico no basta.
 
 ## De cuatro a seis semanas antes
 
 [ ] Solicitar la [zona de Halteverbot](guide:halteverbot), que en Berlín tarda unas cuatro semanas
 [ ] Informar de la mudanza a su proveedor de internet
-[ ] Encargar el reenvío del correo (Nachsendeauftrag)
-[ ] Trasladar o contratar de nuevo la electricidad y el gas
+[ ] Encargar el reenvío del correo (Nachsendeauftrag), al menos cinco días laborables antes
+[ ] Contratar la electricidad y el gas de la nueva vivienda y cancelar o trasladar los contratos antiguos
+[ ] Aclarar qué hay que pintar o reparar en las dos viviendas
 [ ] Conseguir cajas, mantas y cinta adhesiva
 [ ] Pedir ayuda a amigos y repartir las tareas
+
+La electricidad no se puede dar de alta con efecto retroactivo. Firme el contrato de la nueva vivienda antes de entrar; si no, pasará al suministrador básico local (Grundversorgung). Así lo indica la Agencia Federal de Redes.
 
 ## Dos semanas antes
 
@@ -635,20 +648,29 @@ Si avisa como máximo el tercer día laborable de enero, el contrato termina a f
 [ ] Escribir en cada caja la habitación y el contenido
 [ ] Medir los muebles: ¿pasa el armario por la escalera?
 [ ] Acordar la fecha de entrega de la vivienda anterior
-[ ] Informar al banco, al seguro, a la empresa donde trabaja y al seguro médico (Krankenkasse)
+[ ] Dibujar un plano: ¿dónde va cada mueble?
+[ ] Informar de la mudanza al seguro del hogar
+[ ] Gastar las provisiones y los congelados
+[ ] Comunicar la nueva dirección, vea la lista de direcciones más abajo
 
 ## El día anterior
 
 [ ] Descongelar el [frigorífico](guide:kuehlschrank)
 [ ] [Asegurar la lavadora](guide:waschmaschine) y vaciar el agua
 [ ] Poner documentos, joyas y cargadores en una bolsa aparte
+[ ] Preparar una bolsa para la primera noche: ropa de cama, toallas, cepillo de dientes, papel higiénico
+[ ] Tener a mano herramientas, una lámpara y bolsas de basura
+[ ] Anotar los teléfonos del transportista, los ayudantes y el casero
 [ ] Comprar comida y bebida para los ayudantes
 [ ] Comprobar que las señales de Halteverbot están colocadas
 
 ## El día de la mudanza
 
+[ ] Proteger los suelos y la escalera
 [ ] Fotografiar los contadores de las dos viviendas
+[ ] Revisar el sótano, el desván, el balcón y el buzón
 [ ] Rellenar el acta de entrega (Übergabeprotokoll) y pedir que la firmen
+[ ] Entregar todas las llaves y anotar cuántas son en el acta
 [ ] Revisar si los muebles tienen daños al descargarlos
 [ ] Anotar y fotografiar enseguida cualquier daño
 
@@ -658,10 +680,24 @@ Si avisa como máximo el tercer día laborable de enero, el contrato termina a f
 
 [ ] Empadronarse en el Bürgeramt en un plazo de dos semanas (Anmeldung)
 [ ] Llevar la confirmación del casero
-[ ] Actualizar el registro del coche y [comunicar la nueva dirección](guide:ummelden)
-[ ] Cambiar la dirección de la cuota de radio y televisión (Rundfunkbeitrag)
+[ ] Enviar la lectura de los contadores a las compañías
 [ ] Poner su nombre en el timbre y en el buzón
 [ ] Guardar las facturas para la declaración de impuestos
+[ ] Preguntar al casero anterior por la fianza
+
+## Cambio de dirección: ¿a quién hay que avisar?
+
+[ ] Bürgeramt, para el empadronamiento y el documento de identidad
+[ ] Oficina de matriculación, si tiene coche
+[ ] Cuota de radio y televisión (Rundfunkbeitrag)
+[ ] Empresa, colegio, universidad o guardería
+[ ] Banco y seguros
+[ ] Seguro médico (Krankenkasse) y consultas médicas
+[ ] Teléfono móvil, suscripciones, asociaciones y tiendas en línea
+[ ] Ayuntamiento, si paga el impuesto sobre perros
+[ ] Familia y amigos
+
+Los plazos y documentos para cada caso están en [A quién avisar cuando se muda](guide:ummelden). Si se va al extranjero, dese de baja en Alemania: como pronto una semana antes de dejar la vivienda y como tarde dos semanas después.
 
 ## Los plazos de un vistazo
 
@@ -669,10 +705,24 @@ Si avisa como máximo el tercer día laborable de enero, el contrato termina a f
 | --- | --- | --- |
 | Rescindir el alquiler | hasta el tercer día laborable, con efecto al final del segundo mes siguiente | § 573c BGB |
 | Halteverbot en Berlín | unas cuatro semanas antes | Portal de servicios de Berlín |
+| Reenvío del correo | al menos cinco días laborables antes | Deutsche Post |
+| Contrato de electricidad de la nueva vivienda | antes de entrar | Agencia Federal de Redes |
 | Comunicar daños visibles | hasta el día siguiente a la entrega | § 451f HGB |
 | Comunicar daños ocultos | 14 días | § 451f HGB |
 | Empadronarse (Anmeldung) | dos semanas después de entrar en la vivienda | § 17 BMG |
 | Contrato de internet, si el proveedor no puede prestar el servicio | un mes de preaviso | § 60 TKG |
+
+## ¿Qué se embala primero en una mudanza?
+
+Embale primero lo que menos usa: sótano, desván, libros, decoración y ropa de otra temporada. La cocina, el baño y la ropa de cama van al final. Lo pesado, como los libros, va en cajas pequeñas, y lo ligero, en cajas grandes.
+
+## Mudanza pequeña: ¿qué puede omitir?
+
+Para una habitación de estudiante o unos pocos muebles, la lista es más corta. Un sofá, una cama y unas cajas rara vez necesitan una furgoneta entera. A menudo basta una [furgoneta compartida](guide:beiladung), y normalmente no hace falta una zona de Halteverbot. La rescisión, el empadronamiento y el cambio de dirección son iguales. La [calculadora de mudanza](page:calc) muestra cuánto espacio ocupan sus muebles.
+
+## Mudarse con niños o mascotas
+
+Busque plaza en la guardería o el colegio en cuanto sepa la nueva dirección. Pida a alguien que cuide de los niños y los animales el día de la mudanza. Ponga juguetes, comida y medicinas en una bolsa que se quede con usted. Monte primero la habitación de los niños.
 
 ## ¿Hay un día libre por mudanza en Alemania?
 

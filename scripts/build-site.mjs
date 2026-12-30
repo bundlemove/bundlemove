@@ -9,6 +9,7 @@ import { cleanMove, estimate, volume } from '../src/move.mjs';
 import { countries, zones, towns, PRICE_YEAR, PLACE_LANGS } from '../src/places.mjs';
 import { findArea, areaName, regionOf, areaOf } from '../src/geo.mjs';
 import { invent, opening } from '../site/trips.js';
+import { checklistPdf } from './pdf.mjs';
 import { estimate as quote, tripKm, start, writer, townOf, nameOf } from '../site/estimate.js';
 import { CHECKED } from '../site/guides.mjs';
 import { INDEXNOW } from './indexnow.mjs';
@@ -72,6 +73,8 @@ function fill(l, s) {
 }
 const company = (l, whole) => { const g = site.legal; return [`<bdi>${esc(g.name)}${g.form ? ` ${esc(g.form)}` : whole ? ` ${lost(l)}` : ''}</bdi>`, `<bdi>${esc(g.street)}</bdi>`, `<bdi>${esc(g.city)}</bdi>`, country(l, g.country)].join('<br>'); };
 const register = (l) => { const g = site.legal, t = texts[l]; return [[t.i_rep, g.represented_by], [t.i_reg, g.register], [t.i_tax, g.tax], [t.i_cap, g.capital], [t.i_eu, g.eu_representative]].filter((x) => x[1]).map(([k, v]) => `${k}: <bdi>${esc(v)}</bdi>`).join('<br>'); };
+/** The headings of a text that have check boxes, with their tasks. */
+const tasks = (body) => body.split('\n## ').map((s) => [s.split('\n')[0], [...s.matchAll(/^\[ \] (.+)$/gm)].map((m) => m[1].replace(/\[(.+?)\]\(.+?\)/g, '$1'))]).filter(([, t]) => t.length);
 function md(l, src) {
   const out = [], lines = fill(l, src).trim().split('\n'), row = (s) => s.replace(/^\||\|$/g, '').split('|').map((c) => inline(l, c.trim()));
   let n = 0, part = 0;
@@ -189,7 +192,7 @@ ${all ? rooms.map((r) => `<fieldset><legend>${esc(room(l, r))}</legend>${list(ca
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, 'docs/images'), path.join(OUT, 'images'), { recursive: true });
 for (const d of ['maps', 'fonts', 'ip']) fs.cpSync(path.join(ROOT, 'site', d), path.join(OUT, d), { recursive: true });
-for (const f of ['site.css', 'page.js', 'map.js', 'early.js', 'consent.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'calc.js', 'country.php', '.htaccess']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
+for (const f of ['site.css', 'page.js', 'map.js', 'early.js', 'consent.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'calc.js', 'dates.js', 'country.php', '.htaccess']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
 fs.copyFileSync(path.join(ROOT, 'web/logo.svg'), path.join(OUT, 'logo.svg'));
 for (const f of ['favicon.ico', 'icon.png']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
 fs.writeFileSync(path.join(OUT, 'world.json'), JSON.stringify(WORLD)); fs.mkdirSync(path.join(OUT, 'places'));
@@ -231,14 +234,16 @@ for (const l of L) {
     const at = guides.indexOf(g), next = [1, 2, 3].map((k) => guides[(at + k) % guides.length]);
     const ld = [{ '@type': 'Article', headline: a.title, description: a.desc, inLanguage: l, datePublished: CHECKED, dateModified: CHECKED, image: `${SITE}images/${social(l)}`, author: { '@id': `${SITE}#org` }, publisher: { '@id': `${SITE}#org` }, mainEntityOfPage: SITE + url[g.id][l], wordCount: words, ...(g.world ? {} : { contentLocation: { '@type': 'Country', name: 'Germany' } }), citation: g.sources.map(([n, u]) => ({ '@type': 'WebPage', name: n, url: u })), speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.answer'] } }, faqLd(l, a.faq)];
     if (g.howto) { const ol = /<ol>([\s\S]*?)<\/ol>/.exec(body)[1]; ld.push({ '@type': 'HowTo', name: a.title, inLanguage: l, step: [...ol.matchAll(/<li><strong>(.+?)<\/strong> ?([\s\S]*?)<\/li>/g)].map((m, i) => ({ '@type': 'HowToStep', position: i + 1, name: m[1].replace(/\.$/, ''), text: m[2].replace(/<[^>]+>/g, '') })) }); }
+    const pdfs = g.check && l !== 'ar'; // the fonts every PDF reader has don't cover Arabic
     page(l, g.id, { title: a.title.length <= 48 ? `${a.title} | Bundlemove` : a.title, desc: a.desc, type: 'article', crumbs: [[t('nav_guides'), SITE + url.guides[l]], [a.short, SITE + url[g.id][l]]], ld, body: `
 <article class="in guide${g.check ? ' check' : ''}"><header class="head"><p class="crumbs"><a href="${to('home', l)}">${t('home')}</a> / <a href="${to('guides', l)}">${t('nav_guides')}</a></p><h1>${esc(a.title)}</h1><p class="meta">${t('by')}, ${t('updated').toLowerCase()} <time datetime="${CHECKED}">${day(l)}</time>, ${t('mins').replace('{n}', Math.max(2, Math.round(words / 200)))}</p></header>
 <div class="answer"><h2>${t('short')}</h2><p>${esc(answer)}</p></div>
 <nav class="toc" aria-label="${t('toc')}"><h2>${t('toc')}</h2><ol>${heads.map((h) => `<li><a href="#${h[1]}">${h[2]}</a></li>`).join('')}</ol></nav>
-<div class="prose">${g.check ? `<div class="tools" data-got="${esc(t('got'))}"><p id="got"></p><button type="button" class="btn small" id="print">${t('print')}</button><button type="button" class="btn small line" id="reset">${t('reset')}</button><p class="tiny">${t('tick_p')}</p></div>` : ''}${body}
+<div class="prose">${g.check ? `<div class="tools" data-got="${esc(t('got'))}" data-dates="${esc(JSON.stringify({ locale: LANG[l].locale, list: t('day_list'), when: t('day_when'), past: t('day_past'), file: a.slug }))}"><p class="day"><label for="day">${t('day_h')}</label> <input type="date" id="day"></p><div id="dates" aria-live="polite" hidden><ul></ul><p class="tiny">${t('day_p')}</p><button type="button" class="btn small line" id="ics">${t('day_ics')}</button></div><p id="got"></p>${pdfs ? `<a class="btn small" href="${a.slug}.pdf" download>${t('pdf')}</a>` : ''}<button type="button" class="btn small line" id="print">${t('print')}</button><button type="button" class="btn small line" id="reset">${t('reset')}</button><p class="tiny">${t('tick_p')}</p></div>` : ''}${body}
 <h2 id="faq">${t('faq_h')}</h2>${faqHtml(a.faq)}
 <h2 id="sources">${t('sources')}</h2><p>${fill(l, t('src_p'))}</p><ul class="sources">${g.sources.map(([n, u]) => `<li><a href="${u}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul></div></article>
 <section class="in more"><h2>${t('more_h')}</h2>${cards(l, next)}</section>` });
+    if (pdfs) fs.writeFileSync(path.join(OUT, url[g.id][l], `${a.slug}.pdf`), checklistPdf({ lang: l, title: a.short, day: t('pdf_day'), parts: tasks(a.body), link: SITE + url[g.id][l], foot: `${(SITE + url[g.id][l]).replace('https://', '')}  |  ${t('updated')} ${day(l)}` }));
   }
   page(l, 'about', { title: t('about').length <= 48 ? `${t('about')} | Bundlemove` : t('about'), desc: t('about_d'), crumbs: [[t('about'), SITE + url.about[l]]], ld: [{ '@type': 'AboutPage', name: t('about'), url: SITE + url.about[l], inLanguage: l, mainEntity: { '@id': `${SITE}#org` } }], body: `<div class="in head"><h1>${t('about')}</h1></div><div class="in prose">${md(l, t('about_b'))}</div>` });
   for (const k of ['imprint', 'privacy', 'access']) page(l, k, { title: `${t(k)} | Bundlemove`, desc: `${t(k)}: Bundlemove`, noindex: true, body: `<div class="in head"><h1>${t(k)}</h1></div><div class="in prose">${md(l, t(`${k}_b`))}</div>` });

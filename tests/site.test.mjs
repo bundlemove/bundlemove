@@ -54,7 +54,7 @@ test('the moving list shows trips without prices and says that they are simulate
 });
 test('every page asks before it remembers settings, with two equal buttons, and has the display panel', () => {
   for (const { f, s } of pages) { const [a, b] = [...s.matchAll(/<button type="button" class="([^"]+)" data-ck="(?:yes|no)">/g)].map((m) => m[1]); assert.ok(a && a === b, f); assert.match(s, /id="ck-open"/); assert.match(s, /id="ease"/); }
-  for (const f of ['page.js', 'map.js', 'early.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'calc.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8'), /setItem|document\.cookie|sessionStorage/, f);
+  for (const f of ['page.js', 'map.js', 'early.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'calc.js', 'dates.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8'), /setItem|document\.cookie|sessionStorage/, f);
 });
 test('the consent window switches nothing on by itself, and the accessibility menu names every button', () => {
   for (const { f, s } of pages) {
@@ -66,7 +66,7 @@ test('the consent window switches nothing on by itself, and the accessibility me
 });
 test('nothing on the website is loaded from another address', () => {
   for (const { f, s } of pages) assert.doesNotMatch(s, /<(?:script|img|iframe)[^>]+(?:src)="https?:|<link rel="(?:stylesheet|preload|preconnect)"[^>]+href="https?:/, f);
-  for (const f of ['site.css', 'page.js', 'map.js', 'consent.js', 'ease.js', 'early.js', 'estimate.js', 'trips.js', 'visitor.js', 'calc.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8').replaceAll('http://www.w3.org/2000/svg', ''), /https?:/, f);
+  for (const f of ['site.css', 'page.js', 'map.js', 'consent.js', 'ease.js', 'early.js', 'estimate.js', 'trips.js', 'visitor.js', 'calc.js', 'dates.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8').replaceAll('http://www.w3.org/2000/svg', ''), /https?:/, f);
 });
 const read = (f) => JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')), world = read('world.json');
 const town = (cc, name) => { const t = read(`places/${cc.toLowerCase()}.json`).map(townOf).find((x) => x.n === name); return { ...t, cc }; };

@@ -8,6 +8,9 @@ const S = {
   mybuilder: ['MyBuilder: man with a van costs (United Kingdom)', 'https://www.mybuilder.com/moving-services/price-guides/man-with-a-van-costs'],
   homerem: ['The Home Removals Company: part loads (United Kingdom)', 'https://www.thehomeremovalscompany.co.uk/long-distance-moves-special-offers.html'],
   onebed: ['moveBuddha: Ship a one-bedroom cross-country (USA)', 'https://www.movebuddha.com/blog/ship-one-bedroom-cross-country/'],
+  bgb568: ['§ 568 BGB (Form der Kündigung)', 'https://www.gesetze-im-internet.de/bgb/__568.html'],
+  bgb126: ['§ 126 BGB (Schriftform)', 'https://www.gesetze-im-internet.de/bgb/__126.html'],
+  bnetza: ['Bundesnetzagentur, Stromvertrag beim Umzug', 'https://www.bundesnetzagentur.de/DE/Vportal/Energie/KuendigungLieferantenwechsel/Lieferantenwechsel/start.html'],
   bgb616: ['BGB § 616 (gesetze-im-internet.de)', 'https://www.gesetze-im-internet.de/bgb/__616.html'],
   frei: ['Immowelt: Sonderurlaub beim Umzug', 'https://www.immowelt.de/ratgeber/umziehen/umzug-sonderurlaub'],
   bar: ['BAR Code of Practice (United Kingdom)', 'https://www.tradingstandards.uk/media/3178663/bar-code-of-practice-2023.pdf'],
@@ -782,33 +785,38 @@ If you move for work, you can claim the moving company on top of the flat rate. 
 5. Share a van if you don't have much.
 ` } },
 
-{ id: 'checkliste', check: true, sources: src('bgb573c', 'be', 'tkg60', 'post', 'bmg17', 'bmg19', 'hgb451f', 'bgb616', 'frei'),
-  de: { slug: 'umzug-checkliste', title: 'Umzug Checkliste zum Abhaken und Ausdrucken', short: 'Umzug Checkliste', desc: 'Die Umzug Checkliste mit allen Fristen: Kündigung, Halteverbot, Internet, Post und Anmeldung. Online abhaken oder als eine Seite ausdrucken, ohne Anmeldung.',
+{ id: 'checkliste', check: true, sources: src('bgb573c', 'bgb568', 'bgb126', 'be', 'tkg60', 'post', 'bnetza', 'bmg17', 'bmg19', 'hgb451f', 'fzv15', 'rund', 'bgb616', 'frei'),
+  de: { slug: 'umzug-checkliste', title: 'Umzug Checkliste mit Terminen, zum Abhaken und als PDF', short: 'Umzug Checkliste', desc: 'Umzug Checkliste zum Abhaken: Umzugstag eingeben, eigene Fristen für Kündigung, Halteverbot, Post und Anmeldung sehen. Kostenlos als PDF, ohne Anmeldung.',
     answer: 'Beginnen Sie drei Monate vorher mit der Kündigung und den Angeboten. Vier Wochen vorher beantragen Sie das Halteverbot und die Nachsendung der Post. Nach dem Einzug haben Sie zwei Wochen Zeit, sich anzumelden.',
-    faq: [['Wann sollte ich mit der Umzugsplanung anfangen?', 'Drei Monate vorher. So lange dauert in der Regel auch die Kündigungsfrist für Ihre Mietwohnung.'], ['Wie schnell muss ich mich ummelden?', 'Innerhalb von zwei Wochen nach dem Einzug. Sie brauchen dafür eine Bestätigung Ihres Vermieters, die Wohnungsgeberbestätigung.'], ['Was passiert mit meinem Internetvertrag?', 'Der Anbieter muss die Leistung in der neuen Wohnung weiter liefern, wenn er sie dort anbietet. Kann er das nicht, dürfen Sie mit einem Monat Frist kündigen.']],
+    faq: [['Wann sollte ich mit der Umzugsplanung anfangen?', 'Drei Monate vorher. So lange dauert in der Regel auch die Kündigungsfrist für Ihre Mietwohnung.'], ['Wie schnell muss ich mich ummelden?', 'Innerhalb von zwei Wochen nach dem Einzug. Sie brauchen dafür eine Bestätigung Ihres Vermieters, die Wohnungsgeberbestätigung.'], ['Was passiert mit meinem Internetvertrag?', 'Der Anbieter muss die Leistung in der neuen Wohnung weiter liefern, wenn er sie dort anbietet. Kann er das nicht, dürfen Sie mit einem Monat Frist kündigen.'], ["Gibt es die Umzug Checkliste als PDF?","Ja. Sie laden die Checkliste oben auf dieser Seite kostenlos und ohne Anmeldung als PDF herunter. Mit Ihren eigenen Terminen drucken Sie sie direkt aus dem Browser."]],
     body: `
 ## Was gehört auf eine Umzug Checkliste?
 
-Eine Umzug Checkliste hat sechs Abschnitte: drei Monate vorher Kündigung und Angebote, vier bis sechs Wochen vorher Halteverbot und Nachsendeauftrag, zwei Wochen vorher Packen, am Tag davor die letzten Kontrollen, am Umzugstag die Übergabe und nach dem Einzug die Anmeldung innerhalb von zwei Wochen.
+Eine Umzug Checkliste hat sechs Abschnitte: drei Monate vorher Kündigung und Angebote, vier bis sechs Wochen vorher Halteverbot und Nachsendeauftrag, zwei Wochen vorher Packen, am Tag davor die letzten Kontrollen, am Umzugstag die Übergabe und nach dem Einzug die Anmeldung innerhalb von zwei Wochen. Geben Sie oben Ihren Umzugstag ein, dann steht an jedem Abschnitt Ihr eigenes Datum.
 
 ## Drei Monate vorher
 
-[ ] Mietvertrag kündigen, spätestens am dritten Werktag des Monats
+[ ] Umzugstag festlegen
+[ ] Mietvertrag schriftlich kündigen, spätestens am dritten Werktag des Monats
+[ ] Neuen Mietvertrag prüfen und Geld für die Kaution einplanen
 [ ] Umfang schätzen: Möbel, Kartons, Kubikmeter
 [ ] Mindestens drei Angebote einholen oder [Beiladung](guide:beiladung) prüfen
 [ ] Urlaub für den Umzugstag beantragen
 [ ] Aussortieren: verkaufen, verschenken, Sperrmüll anmelden
 
-Kündigen Sie bis zum dritten Werktag im Januar, endet der Vertrag Ende März. So steht es im Bürgerlichen Gesetzbuch.
+Kündigen Sie bis zum dritten Werktag im Januar, endet der Vertrag Ende März. So steht es im Bürgerlichen Gesetzbuch. Der Brief muss bis dahin beim Vermieter sein. Das Gesetz verlangt die Schriftform, also in der Regel Papier mit Ihrer Unterschrift. Eine einfache E-Mail reicht nicht.
 
 ## Vier bis sechs Wochen vorher
 
 [ ] [Halteverbotszone](guide:halteverbot) beantragen, in Berlin dauert das etwa vier Wochen
 [ ] Internetanbieter über den Umzug informieren
-[ ] Nachsendeauftrag bei der Post stellen
-[ ] Strom und Gas ummelden oder neu abschließen
+[ ] Nachsendeauftrag bei der Post stellen, spätestens fünf Werktage vorher
+[ ] Strom und Gas für die neue Wohnung abschließen, alte Verträge kündigen oder mitnehmen
+[ ] Klären, was in beiden Wohnungen renoviert oder repariert werden muss
 [ ] Kartons, Decken und Klebeband besorgen
 [ ] Helfer fragen und Aufgaben verteilen
+
+Strom können Sie nicht rückwirkend anmelden. Schließen Sie den Vertrag für die neue Wohnung vor dem Einzug ab, sonst landen Sie in der Grundversorgung. Darauf weist die Bundesnetzagentur hin.
 
 ## Zwei Wochen vorher
 
@@ -816,20 +824,29 @@ Kündigen Sie bis zum dritten Werktag im Januar, endet der Vertrag Ende März. S
 [ ] Kartons mit Zimmer und Inhalt beschriften
 [ ] Möbel ausmessen: Passt der Schrank durch das Treppenhaus?
 [ ] Termin für die Übergabe der alten Wohnung machen
-[ ] Bank, Versicherung, Arbeitgeber und Krankenkasse informieren
+[ ] Plan zeichnen: Welches Möbelstück kommt wohin?
+[ ] Hausratversicherung über den Umzug informieren
+[ ] Vorräte und Tiefkühlware aufbrauchen
+[ ] Neue Adresse mitteilen, siehe Adressliste weiter unten
 
 ## Am Tag davor
 
 [ ] [Kühlschrank](guide:kuehlschrank) abtauen
 [ ] [Waschmaschine sichern](guide:waschmaschine) und Wasser ablassen
 [ ] Wichtige Papiere, Schmuck und Ladegeräte in eine eigene Tasche
+[ ] Tasche für die erste Nacht packen: Bettwäsche, Handtücher, Zahnbürste, Toilettenpapier
+[ ] Werkzeug, Lampe und Müllbeutel griffbereit legen
+[ ] Telefonnummern von Transporteur, Helfern und Vermieter notieren
 [ ] Essen und Getränke für die Helfer einkaufen
 [ ] Prüfen, ob die Halteverbotsschilder stehen
 
 ## Am Umzugstag
 
+[ ] Böden und Treppenhaus schützen
 [ ] Zählerstände in beiden Wohnungen fotografieren
+[ ] Keller, Dachboden, Balkon und Briefkasten kontrollieren
 [ ] Übergabeprotokoll ausfüllen und unterschreiben lassen
+[ ] Alle Schlüssel übergeben und die Anzahl ins Protokoll schreiben
 [ ] Möbel beim Ausladen auf Schäden prüfen
 [ ] Schäden sofort notieren und fotografieren
 
@@ -839,10 +856,24 @@ Kündigen Sie bis zum dritten Werktag im Januar, endet der Vertrag Ende März. S
 
 [ ] Innerhalb von zwei Wochen beim Bürgeramt anmelden
 [ ] Bestätigung des Vermieters mitnehmen
-[ ] Auto und Verträge [ummelden](guide:ummelden)
-[ ] Rundfunkbeitrag auf die neue Adresse ändern
+[ ] Zählerstände an die Versorger melden
 [ ] Namen an Klingel und Briefkasten anbringen
 [ ] Rechnungen für die Steuer aufheben
+[ ] Beim alten Vermieter nach der Kaution fragen
+
+## Adressänderung beim Umzug: Wer braucht die neue Adresse?
+
+[ ] Bürgeramt, für Anmeldung und Personalausweis
+[ ] Zulassungsbehörde, wenn Sie ein Auto haben
+[ ] Rundfunkbeitrag
+[ ] Arbeitgeber, Schule, Hochschule oder Kita
+[ ] Bank und Versicherungen
+[ ] Krankenkasse und Arztpraxen
+[ ] Mobilfunk, Abos, Vereine und Onlineshops
+[ ] Stadt oder Gemeinde, wenn Sie Hundesteuer zahlen
+[ ] Familie und Freunde
+
+Welche Fristen gelten und welche Unterlagen Sie brauchen, steht unter [Was muss ich alles ummelden?](guide:ummelden) Ziehen Sie ins Ausland, melden Sie sich in Deutschland ab: frühestens eine Woche vor dem Auszug, spätestens zwei Wochen danach.
 
 ## Die wichtigsten Fristen auf einen Blick
 
@@ -850,41 +881,60 @@ Kündigen Sie bis zum dritten Werktag im Januar, endet der Vertrag Ende März. S
 | --- | --- | --- |
 | Wohnung kündigen | bis zum dritten Werktag, zum Ende des übernächsten Monats | § 573c BGB |
 | Halteverbot in Berlin | etwa vier Wochen vorher | Service-Portal Berlin |
+| Nachsendeauftrag | spätestens fünf Werktage vorher | Deutsche Post |
+| Stromvertrag für die neue Wohnung | vor dem Einzug | Bundesnetzagentur |
 | Sichtbare Schäden melden | bis zum Tag nach der Lieferung | § 451f HGB |
 | Versteckte Schäden melden | 14 Tage | § 451f HGB |
 | Anmelden | zwei Wochen nach dem Einzug | § 17 BMG |
 | Internetvertrag, wenn der Anbieter nicht liefern kann | ein Monat Kündigungsfrist | § 60 TKG |
 
+## Was packt man beim Umzug zuerst?
+
+Packen Sie zuerst, was Sie am seltensten brauchen: Keller, Dachboden, Bücher, Dekoration und Kleidung für die andere Jahreszeit. Küche, Bad und Bettzeug kommen zuletzt. Schwere Dinge wie Bücher gehören in kleine Kartons, leichte Dinge in große.
+
+## Kleiner Umzug: Was fällt weg?
+
+Bei einem WG-Zimmer oder wenigen Möbeln wird die Liste kürzer. Für ein Sofa, ein Bett und ein paar Kartons brauchen Sie selten einen ganzen Transporter. Oft reicht eine [Beiladung](guide:beiladung), und eine Halteverbotszone ist meist nicht nötig. Kündigung, Anmeldung und Adressänderung bleiben gleich. Wie viel Platz Ihre Möbel brauchen, zeigt der [Umzugsrechner](page:calc).
+
+## Umzug mit Kindern oder Haustieren
+
+Suchen Sie einen neuen Platz in Kita oder Schule, sobald die neue Adresse feststeht. Organisieren Sie für den Umzugstag jemanden, der auf Kinder und Tiere aufpasst. Packen Sie Spielzeug, Futter und Medikamente in eine Tasche, die bei Ihnen bleibt. Richten Sie das Kinderzimmer als Erstes ein.
+
 ## Gibt es Sonderurlaub für den Umzug?
 
 Einen gesetzlichen Anspruch auf Sonderurlaub für den Umzug gibt es in Deutschland nicht. Bezahlt frei bekommen Sie nur, wenn es im Arbeitsvertrag, im Tarifvertrag oder in einer Betriebsvereinbarung steht. Im öffentlichen Dienst ist es ein Arbeitstag, wenn Sie aus dienstlichem oder betrieblichem Grund an einen anderen Ort ziehen (§ 29 TVöD). Beim privaten Umzug fragen Sie Ihren Arbeitgeber früh oder nehmen Urlaub.
 ` },
-  en: { slug: 'moving-checklist-germany', title: 'Moving checklist for Germany, to tick off and print', short: 'Moving checklist', desc: 'A moving checklist for Germany with every deadline: notice, no-parking zone, internet, mail and Anmeldung. Tick it off online or print it, no sign-up.',
+  en: { slug: 'moving-checklist-germany', title: 'Moving checklist for Germany with your own dates and PDF', short: 'Moving checklist', desc: 'Moving checklist for Germany: enter your moving day and see your own deadlines for notice, no-parking zone, mail and Anmeldung. Free PDF, no sign-up.',
     answer: 'Start three months ahead with your notice and quotes. Four weeks ahead, apply for a no-parking zone and mail forwarding. After you move in, you have two weeks to register your address (Anmeldung).',
-    faq: [['How long do I have for the Anmeldung?', 'Two weeks after you move in. You need a confirmation from your landlord, called Wohnungsgeberbestätigung.'], ['When do I have to give notice on my flat?', 'By the third working day of a month, for the end of the month after next. In practice that is about three months.'], ['What happens to my internet contract?', 'Your provider has to keep supplying you at the new address if it offers the service there. If it can\'t, you can cancel with one month\'s notice.']],
+    faq: [['How long do I have for the Anmeldung?', 'Two weeks after you move in. You need a confirmation from your landlord, called Wohnungsgeberbestätigung.'], ['When do I have to give notice on my flat?', 'By the third working day of a month, for the end of the month after next. In practice that is about three months.'], ['What happens to my internet contract?', 'Your provider has to keep supplying you at the new address if it offers the service there. If it can\'t, you can cancel with one month\'s notice.'], ["Is there a PDF of the moving checklist?","Yes. You can download it at the top of this page, free and without signing up. To print it with your own dates, use the print button."]],
     body: `
 ## What belongs on a moving checklist?
 
-A moving checklist covers six stages: giving notice and getting quotes three months before, the no-parking zone and mail forwarding four to six weeks before, packing two weeks before, the last checks on the day before, the handover on moving day, and registering your new address within two weeks.
+A moving checklist covers six stages: giving notice and getting quotes three months before, the no-parking zone and mail forwarding four to six weeks before, packing two weeks before, the last checks on the day before, the handover on moving day, and registering your new address within two weeks. Enter your moving day above and each stage shows your own date.
 
 ## Three months before
 
-[ ] Give notice on your flat, no later than the third working day of the month
+[ ] Fix the moving day
+[ ] Give written notice on your flat, no later than the third working day of the month
+[ ] Check the new rental contract and set money aside for the deposit
 [ ] Estimate how much you have: furniture, boxes, cubic metres
 [ ] Get at least three quotes, or look at a [shared van](guide:beiladung)
 [ ] Ask for the day off
 [ ] Sort things out: sell, give away, book bulky waste collection
 
-If you give notice by the third working day of January, the contract ends at the end of March. This is set out in the German Civil Code.
+If you give notice by the third working day of January, the contract ends at the end of March. This is set out in the German Civil Code. The letter has to reach the landlord by then. The law asks for written form, which usually means paper with your signature. A plain email is not enough.
 
 ## Four to six weeks before
 
 [ ] Apply for a [no-parking zone](guide:halteverbot), which takes about four weeks in Berlin
 [ ] Tell your internet provider about the move
-[ ] Order mail forwarding (Nachsendeauftrag)
-[ ] Move or renew your electricity and gas contracts
+[ ] Order mail forwarding (Nachsendeauftrag), at least five working days ahead
+[ ] Sign electricity and gas contracts for the new flat, cancel the old ones or take them along
+[ ] Settle what has to be painted or repaired in both flats
 [ ] Get boxes, blankets and tape
 [ ] Ask friends to help and share out the jobs
+
+You can't register for electricity in arrears. Sign the contract for the new flat before you move in, or you end up with the local default supplier (Grundversorgung). The Federal Network Agency points this out.
 
 ## Two weeks before
 
@@ -892,20 +942,29 @@ If you give notice by the third working day of January, the contract ends at the
 [ ] Write the room and contents on each box
 [ ] Measure the furniture: does the wardrobe fit through the stairwell?
 [ ] Arrange a date to hand over the old flat
-[ ] Tell your bank, insurance, employer and health insurer
+[ ] Draw a plan: which piece of furniture goes where?
+[ ] Tell your home contents insurer about the move
+[ ] Use up supplies and frozen food
+[ ] Pass on your new address, see the address list below
 
 ## The day before
 
 [ ] Defrost the [fridge](guide:kuehlschrank)
 [ ] [Secure the washing machine](guide:waschmaschine) and drain the water
 [ ] Put papers, jewellery and chargers in a bag of their own
+[ ] Pack a bag for the first night: bedding, towels, toothbrush, toilet paper
+[ ] Keep tools, a lamp and bin bags within reach
+[ ] Write down the phone numbers of the mover, the helpers and the landlord
 [ ] Buy food and drinks for the helpers
 [ ] Check that the no-parking signs are up
 
 ## On the day
 
+[ ] Protect the floors and the stairwell
 [ ] Photograph the meters in both flats
+[ ] Check the cellar, attic, balcony and letterbox
 [ ] Fill in the handover record (Übergabeprotokoll) and have it signed
+[ ] Hand over all keys and write the number in the record
 [ ] Check the furniture for damage as it is unloaded
 [ ] Write down and photograph any damage at once
 
@@ -915,10 +974,24 @@ If you give notice by the third working day of January, the contract ends at the
 
 [ ] Register at the Bürgeramt within two weeks (Anmeldung)
 [ ] Take the landlord's confirmation with you
-[ ] Re-register your car and [tell everyone else](guide:ummelden)
-[ ] Change the address for your broadcasting fee (Rundfunkbeitrag)
+[ ] Send the meter readings to the suppliers
 [ ] Put your name on the bell and letterbox
 [ ] Keep the invoices for your tax return
+[ ] Ask your old landlord about the deposit
+
+## Change of address: who needs to know?
+
+[ ] Bürgeramt, for your registration and ID card
+[ ] Vehicle registration office, if you have a car
+[ ] Broadcasting fee (Rundfunkbeitrag)
+[ ] Employer, school, university or nursery
+[ ] Bank and insurers
+[ ] Health insurer and doctors
+[ ] Mobile phone, subscriptions, clubs and online shops
+[ ] Town or city, if you pay dog tax
+[ ] Family and friends
+
+The deadlines and papers for each are in [Who to tell when you move](guide:ummelden). If you move abroad, deregister in Germany: one week before you move out at the earliest, two weeks after at the latest.
 
 ## The deadlines at a glance
 
@@ -926,10 +999,24 @@ If you give notice by the third working day of January, the contract ends at the
 | --- | --- | --- |
 | Give notice on the flat | by the third working day, for the end of the month after next | § 573c BGB |
 | No-parking zone in Berlin | about four weeks before | Berlin service portal |
+| Mail forwarding | at least five working days before | Deutsche Post |
+| Electricity contract for the new flat | before you move in | Federal Network Agency |
 | Report visible damage | by the day after delivery | § 451f HGB |
 | Report hidden damage | 14 days | § 451f HGB |
 | Register your address | two weeks after moving in | § 17 BMG |
 | Internet contract, if the provider can't deliver | one month's notice | § 60 TKG |
+
+## What should you pack first when moving?
+
+Pack what you need least often first: cellar, attic, books, decorations and clothes for the other season. The kitchen, bathroom and bedding come last. Heavy things such as books go in small boxes, light things in large ones.
+
+## Small move: what can you leave out?
+
+For a student room or a few pieces of furniture, the list gets shorter. A sofa, a bed and a few boxes rarely need a whole van. A [shared van](guide:beiladung) is often enough, and you usually don't need a no-parking zone. Notice, registration and the change of address stay the same. The [moving calculator](page:calc) shows how much space your furniture takes.
+
+## Moving with children or pets
+
+Look for a new nursery or school place as soon as you know the new address. Find someone to look after children and animals on moving day. Pack toys, food and medicine in a bag that stays with you. Set up the children's room first.
 
 ## Do you get a day off work for moving in Germany?
 

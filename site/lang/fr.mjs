@@ -123,6 +123,14 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   faq_h: "Questions fréquentes",
   end_h: "Calculez le prix de votre part",
   end_p: "Le calculateur ne demande ni inscription ni adresse e-mail.",
+  day_h: "Quand déménagez-vous ?",
+  day_list: ["Le préavis doit être chez le bailleur, le bail se termine le {d}","Demander le stationnement réservé","Demander la réexpédition du courrier","Dernier jour pour signaler les dommages visibles","Dernier jour pour signaler les dommages cachés","Dernier jour pour l’Anmeldung"],
+  day_when: ["Préavis jusqu’au {a}","du {a} au {b}","à partir du {a}","{a}","{a}","Anmeldung jusqu’au {a}"],
+  day_past: "déjà passé, dès que possible",
+  day_p: "La date du préavis suit le délai légal d’environ trois mois. Les samedis comptent et les jours fériés sont ignorés : la date est donc plutôt trop tôt que trop tard. Vérifiez aussi votre bail.",
+  day_ics: "Ajouter au calendrier",
+  pdf: "Télécharger en PDF",
+  pdf_day: "Jour du déménagement :",
   toc: "Sommaire",
   short: "En bref",
   sources: "Sources",
@@ -134,7 +142,7 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   home: "Accueil",
   print: "Imprimer la checklist",
   reset: "Tout décocher",
-  tick_p: "Avec votre accord, ce navigateur garde vos cases cochées en mémoire.",
+  tick_p: "Avec votre accord, ce navigateur garde en mémoire vos cases cochées et le jour du déménagement.",
   got: "{a} sur {b} faits",
   f_about: 'Bundlemove est une application pour les petits transports de meubles partagés. Ce n’est pas une entreprise de transport.',
   f_prod: "Bundlemove",
@@ -147,7 +155,7 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   e404_h: "Cette page n’existe pas",
   e404_p: "L’un de ces guides vous aidera peut-être.",
   imprint_b: "## Informations selon l’article 5 de la loi allemande DDG\n\n{{company}}\n\n{{register}}\n\n## Contact\n\nE-mail : {{email}}\n\nC’est aussi le point de contact pour les autorités et les utilisateurs au sens des articles 11 et 12 du règlement européen sur les services numériques (DSA). Vous pouvez nous écrire en allemand et en anglais.\n\n## Litiges de consommation\n\nNous ne sommes ni tenus ni disposés à participer à une procédure de règlement des litiges devant un organisme de médiation de la consommation (article 36 de la loi allemande VSBG).\n\n## Responsabilité pour les transports\n\nBundlemove sert uniquement d’intermédiaire. Vous concluez le contrat de transport avec l’entreprise de transport.",
-  privacy_b: "## Responsable du traitement\n\n{{company}}\n\nE-mail : {{email}}\n\nNotre entreprise a son siège en Tunisie. La Commission européenne n’a pas adopté de décision constatant que la Tunisie offre un niveau de protection des données équivalent. Pour ce site, nous respectons le Règlement général sur la protection des données (RGPD).\n\n## Ce qui se passe quand vous visitez ce site\n\nCe site ne dépose aucun cookie publicitaire ou statistique et ne mesure pas les visites. Les polices, les cartes et les images viennent du même serveur. Aucun service de Google ou de réseaux sociaux n’est chargé.\n\nNotre hébergeur ({{host}}) traite votre adresse IP pour afficher la page. Des fichiers journaux peuvent être créés à cette occasion. La base juridique est l’article 6, paragraphe 1, point f), du RGPD.\n\n## Stockage dans votre navigateur\n\nVotre navigateur enregistre sur votre appareil votre réponse dans la fenêtre « Cookies et réglages », avec la date. C’est nécessaire pour ne pas vous reposer la question à chaque page (article 25, paragraphe 2, de la loi allemande TDDDG).\n\nSi vous acceptez, et seulement dans ce cas, votre navigateur retient aussi, pendant douze mois au plus, le pays de la carte, les cases cochées de la checklist, les réglages d’affichage et le fait que vous avez fermé le message proposant une autre langue. La base juridique est votre consentement (article 25, paragraphe 1, de la TDDDG). Ces informations restent sur votre appareil et ne nous sont pas envoyées. Vous pouvez retirer votre consentement en bas de chaque page, sous « Paramètres des cookies ». Les informations sont alors supprimées.\n\n## Carte\n\nLa carte et le calculateur partent du pays depuis lequel vous consultez la page. Pour le trouver, notre serveur compare votre adresse IP aux listes publiques des cinq registres d’adresses (RIPE NCC, ARIN, APNIC, LACNIC, AFRINIC). Le résultat indique seulement le pays, pas votre ville. Nous n’enregistrons pas l’adresse IP à cette fin et ne la transmettons à aucun service de localisation. La base juridique est l’article 6, paragraphe 1, point f), du RGPD. Notre intérêt est de vous montrer la bonne carte.\n\nSi aucun pays n’est trouvé, la carte se règle sur le fuseau horaire de votre ordinateur. Vous pouvez aussi choisir le pays vous-même.\n\n## Calculateur de déménagement\n\nLe calculateur charge depuis notre serveur la liste des villes du pays choisi. Il fonctionne dans votre navigateur et ne transmet rien d’autre de ce que vous saisissez.\n\n## Quand vous nous écrivez\n\nNous utilisons votre e-mail uniquement pour répondre à votre question. La base juridique est l’article 6, paragraphe 1, point b) ou f), du RGPD. Nous le supprimons une fois la question réglée, si aucune loi ne nous oblige à le conserver.\n\n## L’appli\n\nCe que l’appli enregistre et envoie est décrit dans la [page sur la protection des données de l’appli]({{gh}}/blob/main/docs/privacy.md) (en anglais).\n\n## Vos droits\n\nVous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition. Vous pouvez retirer un consentement à tout moment pour l’avenir. Vous pouvez aussi déposer une réclamation auprès d’une autorité de protection des données, par exemple celle de votre lieu de résidence.",
+  privacy_b: "## Responsable du traitement\n\n{{company}}\n\nE-mail : {{email}}\n\nNotre entreprise a son siège en Tunisie. La Commission européenne n’a pas adopté de décision constatant que la Tunisie offre un niveau de protection des données équivalent. Pour ce site, nous respectons le Règlement général sur la protection des données (RGPD).\n\n## Ce qui se passe quand vous visitez ce site\n\nCe site ne dépose aucun cookie publicitaire ou statistique et ne mesure pas les visites. Les polices, les cartes et les images viennent du même serveur. Aucun service de Google ou de réseaux sociaux n’est chargé.\n\nNotre hébergeur ({{host}}) traite votre adresse IP pour afficher la page. Des fichiers journaux peuvent être créés à cette occasion. La base juridique est l’article 6, paragraphe 1, point f), du RGPD.\n\n## Stockage dans votre navigateur\n\nVotre navigateur enregistre sur votre appareil votre réponse dans la fenêtre « Cookies et réglages », avec la date. C’est nécessaire pour ne pas vous reposer la question à chaque page (article 25, paragraphe 2, de la loi allemande TDDDG).\n\nSi vous acceptez, et seulement dans ce cas, votre navigateur retient aussi, pendant douze mois au plus, le pays de la carte, les cases cochées et le jour du déménagement de la checklist, les réglages d’affichage et le fait que vous avez fermé le message proposant une autre langue. La base juridique est votre consentement (article 25, paragraphe 1, de la TDDDG). Ces informations restent sur votre appareil et ne nous sont pas envoyées. Vous pouvez retirer votre consentement en bas de chaque page, sous « Paramètres des cookies ». Les informations sont alors supprimées.\n\n## Carte\n\nLa carte et le calculateur partent du pays depuis lequel vous consultez la page. Pour le trouver, notre serveur compare votre adresse IP aux listes publiques des cinq registres d’adresses (RIPE NCC, ARIN, APNIC, LACNIC, AFRINIC). Le résultat indique seulement le pays, pas votre ville. Nous n’enregistrons pas l’adresse IP à cette fin et ne la transmettons à aucun service de localisation. La base juridique est l’article 6, paragraphe 1, point f), du RGPD. Notre intérêt est de vous montrer la bonne carte.\n\nSi aucun pays n’est trouvé, la carte se règle sur le fuseau horaire de votre ordinateur. Vous pouvez aussi choisir le pays vous-même.\n\n## Calculateur de déménagement\n\nLe calculateur charge depuis notre serveur la liste des villes du pays choisi. Il fonctionne dans votre navigateur et ne transmet rien d’autre de ce que vous saisissez.\n\n## Quand vous nous écrivez\n\nNous utilisons votre e-mail uniquement pour répondre à votre question. La base juridique est l’article 6, paragraphe 1, point b) ou f), du RGPD. Nous le supprimons une fois la question réglée, si aucune loi ne nous oblige à le conserver.\n\n## L’appli\n\nCe que l’appli enregistre et envoie est décrit dans la [page sur la protection des données de l’appli]({{gh}}/blob/main/docs/privacy.md) (en anglais).\n\n## Vos droits\n\nVous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition. Vous pouvez retirer un consentement à tout moment pour l’avenir. Vous pouvez aussi déposer une réclamation auprès d’une autorité de protection des données, par exemple celle de votre lieu de résidence.",
   lang_label: "Langue",
   lang_offer: "Cette page existe aussi en français.",
   lang_go: "Lire en français",
@@ -163,7 +171,7 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   ck_always: "Toujours actif",
   ck_unused: "Non utilisé",
   ck_details: "Ce qui est enregistré",
-  ck_cats: [["Nécessaires","Enregistre uniquement votre décision dans cette fenêtre.","bundlemove-consent : votre choix et la date, douze mois"],["Fonctions","Retient le pays de la carte, les cases cochées de la liste et si vous avez fermé le message sur une autre langue.","bundlemove-settings : country, ticks, offer, douze mois au plus"],["Affichage","Retient vos choix dans le menu d’accessibilité pour les appliquer à chaque page.","bundlemove-settings : look, douze mois au plus"],["Statistiques","Nous ne comptons pas les visites et n’analysons pas votre comportement."],["Publicité","Ce site n’affiche aucune publicité et ne transmet aucune donnée à des réseaux publicitaires."]],
+  ck_cats: [["Nécessaires","Enregistre uniquement votre décision dans cette fenêtre.","bundlemove-consent : votre choix et la date, douze mois"],["Fonctions","Retient le pays de la carte, les cases cochées et le jour du déménagement de la liste et si vous avez fermé le message sur une autre langue.","bundlemove-settings : country, ticks, day, offer, douze mois au plus"],["Affichage","Retient vos choix dans le menu d’accessibilité pour les appliquer à chaque page.","bundlemove-settings : look, douze mois au plus"],["Statistiques","Nous ne comptons pas les visites et n’analysons pas votre comportement."],["Publicité","Ce site n’affiche aucune publicité et ne transmet aucune donnée à des réseaux publicitaires."]],
   a_prof: "Profils prêts à l’emploi",
   a_profs: ["Vision réduite","Dyslexie","Concentration","Épilepsie","Navigation au clavier"],
   a_text: "Texte et lecture",
@@ -582,32 +590,37 @@ Pour un déménagement professionnel, vous pouvez déclarer les frais de l’ent
 5. Partagez un fourgon si vous avez peu de choses.
 ` },
 
-checkliste: { slug: 'checklist-demenagement-allemagne', title: 'Checklist de déménagement en Allemagne, à cocher ou imprimer', short: 'Checklist de déménagement', desc: 'La checklist pour déménager en Allemagne avec tous les délais : préavis, stationnement, internet, courrier et Anmeldung. À cocher en ligne ou à imprimer.',
+checkliste: { slug: 'checklist-demenagement-allemagne', title: 'Checklist de déménagement en Allemagne, dates et PDF', short: 'Checklist de déménagement', desc: 'Checklist de déménagement en Allemagne : indiquez le jour et voyez vos délais pour le bail, le stationnement, le courrier et l’Anmeldung. PDF gratuit.',
   answer: 'Commencez trois mois avant avec le préavis et les devis. Quatre semaines avant, demandez la réservation du stationnement (Halteverbot) et la réexpédition du courrier. Après l’emménagement, vous avez deux semaines pour déclarer votre adresse (Anmeldung).',
-  faq: [['Quel est le délai pour l’Anmeldung ?', 'Deux semaines après l’emménagement. Il vous faut une attestation de votre bailleur, la Wohnungsgeberbestätigung.'], ['Quand dois-je donner mon préavis ?', 'Au plus tard le troisième jour ouvrable d’un mois, pour la fin du deuxième mois suivant. En pratique, cela fait environ trois mois.'], ['Que devient mon contrat internet ?', 'Votre fournisseur doit maintenir le service à la nouvelle adresse s’il le propose à cet endroit. S’il ne le peut pas, vous pouvez résilier avec un préavis d’un mois.']],
+  faq: [['Quel est le délai pour l’Anmeldung ?', 'Deux semaines après l’emménagement. Il vous faut une attestation de votre bailleur, la Wohnungsgeberbestätigung.'], ['Quand dois-je donner mon préavis ?', 'Au plus tard le troisième jour ouvrable d’un mois, pour la fin du deuxième mois suivant. En pratique, cela fait environ trois mois.'], ['Que devient mon contrat internet ?', 'Votre fournisseur doit maintenir le service à la nouvelle adresse s’il le propose à cet endroit. S’il ne le peut pas, vous pouvez résilier avec un préavis d’un mois.'], ["Existe-t-il un PDF de la checklist de déménagement ?","Oui. Vous pouvez le télécharger en haut de cette page, gratuitement et sans inscription. Pour imprimer la liste avec vos propres dates, utilisez le bouton d’impression."]],
   body: `
 ## Que contient une checklist de déménagement ?
 
-Une checklist de déménagement comporte six étapes : trois mois avant, la résiliation du bail et les devis ; quatre à six semaines avant, la réservation du stationnement et la réexpédition du courrier ; deux semaines avant, les cartons ; la veille, les dernières vérifications ; le jour même, l’état des lieux ; puis la déclaration de domicile dans les deux semaines.
+Une checklist de déménagement comporte six étapes : trois mois avant, la résiliation du bail et les devis ; quatre à six semaines avant, la réservation du stationnement et la réexpédition du courrier ; deux semaines avant, les cartons ; la veille, les dernières vérifications ; le jour même, l’état des lieux ; puis la déclaration de domicile dans les deux semaines. Indiquez plus haut le jour du déménagement et chaque étape affiche votre propre date.
 
 ## Trois mois avant
 
-[ ] Résilier le bail, au plus tard le troisième jour ouvrable du mois
+[ ] Fixer le jour du déménagement
+[ ] Résilier le bail par écrit, au plus tard le troisième jour ouvrable du mois
+[ ] Vérifier le nouveau bail et prévoir l’argent de la caution
 [ ] Estimer la quantité : meubles, cartons, mètres cubes
 [ ] Demander au moins trois devis ou envisager un [fourgon partagé](guide:beiladung)
 [ ] Poser un jour de congé pour le déménagement
 [ ] Trier : vendre, donner, demander l’enlèvement des encombrants (Sperrmüll)
 
-Si vous donnez votre préavis au plus tard le troisième jour ouvrable de janvier, le bail se termine fin mars. C’est ce que prévoit le Code civil allemand (BGB).
+Si vous donnez votre préavis au plus tard le troisième jour ouvrable de janvier, le bail se termine fin mars. C’est ce que prévoit le Code civil allemand (BGB). La lettre doit être chez le bailleur à cette date. La loi exige la forme écrite, donc en général du papier avec votre signature. Un simple e-mail ne suffit pas.
 
 ## Quatre à six semaines avant
 
 [ ] Demander une [zone de stationnement réservé](guide:halteverbot), ce qui prend environ quatre semaines à Berlin
 [ ] Prévenir votre fournisseur internet
-[ ] Demander la réexpédition du courrier (Nachsendeauftrag)
-[ ] Transférer ou renouveler les contrats d’électricité et de gaz
+[ ] Demander la réexpédition du courrier (Nachsendeauftrag), au moins cinq jours ouvrables avant
+[ ] Souscrire l’électricité et le gaz du nouveau logement, résilier ou transférer les anciens contrats
+[ ] Décider ce qu’il faut peindre ou réparer dans les deux logements
 [ ] Se procurer des cartons, des couvertures et du ruban adhésif
 [ ] Demander de l’aide et répartir les tâches
+
+L’électricité ne peut pas être souscrite rétroactivement. Signez le contrat du nouveau logement avant d’emménager, sinon vous passez chez le fournisseur local par défaut (Grundversorgung). L’Agence fédérale des réseaux le rappelle.
 
 ## Deux semaines avant
 
@@ -615,20 +628,29 @@ Si vous donnez votre préavis au plus tard le troisième jour ouvrable de janvie
 [ ] Noter la pièce et le contenu sur chaque carton
 [ ] Mesurer les meubles : l’armoire passe-t-elle dans la cage d’escalier ?
 [ ] Fixer un rendez-vous pour rendre l’ancien logement
-[ ] Prévenir la banque, l’assurance, l’employeur et la caisse d’assurance maladie (Krankenkasse)
+[ ] Dessiner un plan : quel meuble va où ?
+[ ] Prévenir l’assurance habitation du déménagement
+[ ] Finir les provisions et les surgelés
+[ ] Communiquer la nouvelle adresse, voir la liste plus bas
 
 ## La veille
 
 [ ] Dégivrer le [réfrigérateur](guide:kuehlschrank)
 [ ] [Bloquer le lave-linge](guide:waschmaschine) et vider l’eau
 [ ] Mettre les papiers, les bijoux et les chargeurs dans un sac à part
+[ ] Préparer un sac pour la première nuit : draps, serviettes, brosse à dents, papier toilette
+[ ] Garder des outils, une lampe et des sacs-poubelle à portée de main
+[ ] Noter les numéros du transporteur, des personnes qui aident et du bailleur
 [ ] Acheter à manger et à boire pour les personnes qui vous aident
 [ ] Vérifier que les panneaux de stationnement sont en place
 
 ## Le jour même
 
+[ ] Protéger les sols et la cage d’escalier
 [ ] Photographier les compteurs dans les deux logements
+[ ] Contrôler la cave, le grenier, le balcon et la boîte aux lettres
 [ ] Remplir l’état des lieux (Übergabeprotokoll) et le faire signer
+[ ] Rendre toutes les clés et noter leur nombre dans l’état des lieux
 [ ] Vérifier l’état des meubles au déchargement
 [ ] Noter et photographier aussitôt les dommages
 
@@ -638,10 +660,24 @@ Si vous donnez votre préavis au plus tard le troisième jour ouvrable de janvie
 
 [ ] Faire l’Anmeldung au Bürgeramt (bureau des citoyens) dans les deux semaines
 [ ] Apporter l’attestation du bailleur
-[ ] Mettre à jour l’immatriculation de la voiture et [donner la nouvelle adresse](guide:ummelden)
-[ ] Changer l’adresse pour la redevance audiovisuelle (Rundfunkbeitrag)
+[ ] Transmettre les relevés de compteurs aux fournisseurs
 [ ] Mettre votre nom sur la sonnette et la boîte aux lettres
 [ ] Garder les factures pour la déclaration d’impôts
+[ ] Demander la caution à l’ancien bailleur
+
+## Changement d’adresse : qui faut-il prévenir ?
+
+[ ] Bürgeramt, pour l’Anmeldung et la carte d’identité
+[ ] Service des immatriculations, si vous avez une voiture
+[ ] Redevance audiovisuelle (Rundfunkbeitrag)
+[ ] Employeur, école, université ou crèche
+[ ] Banque et assurances
+[ ] Caisse d’assurance maladie (Krankenkasse) et médecins
+[ ] Téléphone mobile, abonnements, associations et boutiques en ligne
+[ ] Commune, si vous payez la taxe sur les chiens
+[ ] Famille et amis
+
+Les délais et les papiers pour chaque démarche sont dans [Qui prévenir quand on déménage](guide:ummelden). Si vous partez à l’étranger, désinscrivez-vous en Allemagne : au plus tôt une semaine avant le départ, au plus tard deux semaines après.
 
 ## Les délais en un coup d’œil
 
@@ -649,10 +685,24 @@ Si vous donnez votre préavis au plus tard le troisième jour ouvrable de janvie
 | --- | --- | --- |
 | Résilier le bail | au plus tard le troisième jour ouvrable, pour la fin du deuxième mois suivant | § 573c BGB |
 | Stationnement réservé à Berlin | environ quatre semaines avant | portail de services de Berlin |
+| Réexpédition du courrier | au moins cinq jours ouvrables avant | Deutsche Post |
+| Contrat d’électricité du nouveau logement | avant d’emménager | Agence fédérale des réseaux |
 | Signaler les dommages visibles | au plus tard le lendemain de la livraison | § 451f HGB |
 | Signaler les dommages cachés | 14 jours | § 451f HGB |
 | Déclarer votre adresse (Anmeldung) | deux semaines après l’emménagement | § 17 BMG |
 | Contrat internet, si le fournisseur ne peut pas assurer le service | préavis d’un mois | § 60 TKG |
+
+## Que faut-il emballer en premier ?
+
+Emballez d’abord ce qui sert le moins : cave, grenier, livres, décoration et vêtements de l’autre saison. La cuisine, la salle de bains et la literie viennent en dernier. Les objets lourds comme les livres vont dans de petits cartons, les objets légers dans de grands cartons.
+
+## Petit déménagement : que peut-on laisser de côté ?
+
+Pour une chambre d’étudiant ou quelques meubles, la liste est plus courte. Un canapé, un lit et quelques cartons demandent rarement un fourgon entier. Un [fourgon partagé](guide:beiladung) suffit souvent, et une zone de stationnement réservé est en général inutile. Le préavis, l’Anmeldung et le changement d’adresse restent les mêmes. Le [calculateur de déménagement](page:calc) montre la place que prennent vos meubles.
+
+## Déménager avec des enfants ou des animaux
+
+Cherchez une place en crèche ou à l’école dès que la nouvelle adresse est connue. Trouvez quelqu’un pour garder les enfants et les animaux le jour du déménagement. Mettez jouets, nourriture et médicaments dans un sac qui reste avec vous. Installez d’abord la chambre des enfants.
 
 ## A-t-on droit à un jour de congé pour déménager en Allemagne ?
 

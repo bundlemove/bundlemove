@@ -137,7 +137,7 @@ main a{overflow-wrap:anywhere}.btn{overflow-wrap:normal}h1,h2,h3,.prose{overflow
 .scroll th,.scroll td{text-align:start;padding:.65rem .9rem;border:1px solid var(--rule);vertical-align:top}
 .scroll thead th{background:var(--deep);color:#fff;border-color:var(--deep);font-weight:600}.scroll tbody th{font-weight:600}
 .ticks{list-style:none;padding:0;margin:.8rem 0}.ticks li{margin:0;border-bottom:1px solid var(--rule)}.ticks span{min-width:0;overflow-wrap:break-word;hyphens:auto}.ticks label{display:flex;gap:.8rem;padding:.55rem 0;cursor:pointer}.ticks input{width:1.4rem;height:1.4rem;flex:none;margin:.2rem 0 0;accent-color:#d9531e}.ticks input:checked+span{color:var(--soft);text-decoration:line-through}
-.tools{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:1.8rem}.tools p{margin:0}#got{font:700 1.4rem Sign,Plex,sans-serif;margin-inline-end:auto}.tools .tiny{width:100%}
+.tools{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:1.8rem}.tools p{margin:0}#got{font:700 1.4rem Sign,Plex,sans-serif;margin-inline-end:auto}.tools .tiny{width:100%}.tools .day{width:100%;font-weight:600}.tools .day input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:.5rem .7rem;margin-inline-start:.4rem;color-scheme:light dark}#dates{width:100%;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.2rem}#dates[hidden]{display:none}#dates ul{margin:0 0 .8rem;padding-inline-start:1.2rem}#dates .btn{margin-top:.8rem}.when{margin:.2rem 0 0;font-weight:600;color:var(--link)}
 .sources li{overflow-wrap:anywhere}.more{padding-top:3.5rem}mark{background:var(--amber);color:#1b1230;padding:.1rem .4rem}
 
 footer{background:var(--board);color:#fff;margin-top:clamp(3rem,7vw,5.5rem);padding-block:3rem}.end+footer,main:has(.end:last-child)+footer{margin-top:0}
@@ -212,8 +212,8 @@ footer button{background:none;border:0;padding:0;color:#fff;font:inherit;cursor:
 @media print{
   :root{--bg:#fff;--card:#fff;--ink:#000;--soft:#333;--link:#000;--tint:#fff}
   .top,footer,.ask,.ease,.ck-box,.offer,.toc,.more,.tools,.crumbs,.meta,.answer,#faq,.faq,#sources,#sources~*{display:none!important}
-  .check .prose>p,.check .prose>.scroll,.check .prose>h2:has(+.scroll),.check .prose>h2:has(+p+.scroll){display:none}
+  .check .prose>p:not(.when),.check .prose>.scroll,.check .prose>h2:not(:has(+.ticks),:has(+.when)){display:none}
   body{font-size:9.5pt;line-height:1.3}h1{font-size:18pt}.guide{display:block;width:100%}.head{padding:0 0 4mm}
-  .check .prose{max-width:none;columns:2;column-gap:10mm}.check .prose h2{font-size:12pt;margin:0 0 1mm;break-after:avoid}.check .ticks{margin:0 0 4mm}.check .ticks li{break-inside:avoid}.check .ticks label{padding:1mm 0;gap:2mm}.ticks input{width:3.5mm;height:3.5mm}
+  .check .prose{max-width:none;columns:2;column-gap:10mm}.check .prose h2{font-size:12pt;margin:0 0 .5mm;break-after:avoid}.when{margin:0;break-after:avoid;color:#000}.check .ticks{margin:0 0 2.5mm}.check .ticks li{break-inside:avoid}.check .ticks label{padding:.55mm 0;gap:2mm;line-height:1.2}.ticks input{width:3.5mm;height:3.5mm}
   a{text-decoration:none}
 }

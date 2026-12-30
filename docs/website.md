@@ -14,7 +14,8 @@ The source is in `site/`, the builder is `scripts/build-site.mjs`. `npm run site
 | `site/visitor.js` | The visitor's country, for map and calculator |
 | `site/consent.js` | What the browser may remember, by category |
 | `site/ease.js`, `site/early.js` | The accessibility menu |
-| `site/page.js` | Language offer, checklist |
+| `site/page.js`, `site/dates.js` | Language offer, checklist with the reader's own dates and a calendar file |
+| `scripts/pdf.mjs` | Writes the checklist as a PDF from the same text, in every language but Arabic |
 | `site/maps/` | 159 country outlines, made by `scripts/build-maps.mjs` from Natural Earth (public domain) |
 | `world.json`, `places/` | Made by the builder: currencies and price levels, and the 3,000 largest towns of each country |
 | `site/country.php` | Finds the visitor's country for the map and the calculator |
@@ -36,7 +37,7 @@ The dashboard has the same languages (`web/i18n.js`, `web/lang/`). Messages to m
 
 ## What the browser may remember
 
-Without a yes, only the answer to the question is stored, with its date. Visitors choose by category: functions (country on the map, ticks of the checklist, closed language offer) and display (accessibility menu). After twelve months we ask again. Everything is in `localStorage`; nothing is sent. Use `remember` and `recall` from `consent.js` for anything new, give it a category there, and add it to `ck_cats` and the privacy notice in every language. Statistics and advertising are listed as not used. If you ever add statistics, they need a switch of their own that is off by default.
+Without a yes, only the answer to the question is stored, with its date. Visitors choose by category: functions (country on the map, ticks and moving day of the checklist, closed language offer) and display (accessibility menu). After twelve months we ask again. Everything is in `localStorage`; nothing is sent. Use `remember` and `recall` from `consent.js` for anything new, give it a category there, and add it to `ck_cats` and the privacy notice in every language. Statistics and advertising are listed as not used. If you ever add statistics, they need a switch of their own that is off by default.
 
 ## Rules for texts
 
