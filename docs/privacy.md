@@ -31,6 +31,8 @@ The app shows this list before you send it, and asks for your consent. Names, st
 
 If you tick the extra box, the map on the website shows your request to everyone: the two regions in Germany or the two towns elsewhere, whole cubic metres, how many days would suit, and whether a van was found. Outside Germany, only towns with at least 50,000 people appear there. Without the tick it stays off the map. Deleting the move takes it off again.
 
+Whoever runs the service can get an email about each new request. It holds the points above without your note, and it can stay in their mailbox after you withdraw the request.
+
 The service also notes when your app picked up the message that no van was found.
 
 The service stores no IP addresses. To limit floods, it counts requests per address in memory for one minute.

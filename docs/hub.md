@@ -51,6 +51,18 @@ Start with **Requests**. It lists everything with its deadline, 14 days before t
 
 Movers found on OpenStreetMap have not asked for your email. German law is strict about unsolicited advertising, to businesses as well (section 7 of the Act against Unfair Competition, UWG). Other countries have rules of their own. Get advice before writing to companies you have no contact with, or call or sign up partners first.
 
+## An email for every new move
+
+Your service can email you when somebody posts a move. Run this on the server, with your address and your mail provider's server for outgoing mail:
+
+```sh
+node bin/bundlemove.mjs alert you@example.com smtp.example.com
+```
+
+It asks for the mailbox password without showing it, sends an example, and stores the password encrypted only if that worked. The connection is encrypted (port 465). `--lang=de`, `es`, `fr` or `ar` changes the language, `--to=` sends to another address, `--show` prints an example without sending anything, and `--off` ends the emails and deletes the password.
+
+Several moves within a minute come in one email. If the mail server cannot be reached, the service tries again every five minutes. The email holds the number, the two regions or towns, floors, dates, furniture, volume, guide price and deadline. The sender's note is left out. A copy stays in your mailbox even if the request is withdrawn, so delete the email then. Your mail provider processes the email for you: add it to your record of processing and your privacy notice.
+
 ## The protocol
 
 All bodies are JSON. The sender's app makes a secret and sends only its SHA-256 hash as `key`. Later calls carry the secret as `Authorization: Bearer <secret>`.

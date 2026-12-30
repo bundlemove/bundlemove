@@ -38,6 +38,7 @@ async function start(port) {
   }
   const { refreshAll } = await import('../src/moves.mjs');
   refreshAll(); setInterval(refreshAll, 36e5).unref();
+  if (cmd !== 'demo') (await import('../src/alert.mjs')).ring(); // what came in while it could not be sent
   const url = link(port, dashboardToken());
   console.log(`\n  Bundlemove is running on this computer.\n\n  Open:  ${url}\n  Stop:  Ctrl+C\n`);
   if (!flag('no-open')) openBrowser(url);
@@ -60,6 +61,24 @@ else if (cmd === 'demo') {
   const { saveSettings } = await import('../src/settings.mjs');
   try { const { hub_url } = saveSettings({ hub_url: args[0] || '' }); console.log(hub_url ? `Requests now go to ${hub_url}` : 'No service connected. Requests stay on this computer.'); }
   catch { console.error('That address does not work. It has to start with https://'); process.exitCode = 1; }
+} else if (cmd === 'alert') {
+  const alert = await import('../src/alert.mjs'), { posted } = await import('../src/messages.mjs'), opt = (n) => args.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
+  const lang = opt('lang') || 'en', [user, host] = args.filter((a) => !a.startsWith('--'));
+  const WHY = { bad_email: 'That is not an email address.', bad_mailbox: 'Name the mail server too, for example smtp.example.com, and enter the password.', mail_password: 'The mail server did not accept the address or password.', mail_unreachable: 'The mail server cannot be reached over an encrypted connection (port 465).', mail_refused: 'The mail server refused the email.' };
+  try {
+    if (flag('off')) { alert.forgetMailbox(); console.log('No more emails about new moves. The stored password is deleted.'); }
+    else if (flag('show')) { const m = posted([alert.example()], lang); console.log(`${m.subject}\n\n${m.body}`); }
+    else if (!user) { const b = alert.mailbox(); console.log(b ? `New moves are reported to ${b.to}.` : 'Emails about new moves are off. Turn them on with your address and mail server:\n  node bin/bundlemove.mjs alert you@example.com smtp.example.com'); }
+    else {
+      const { keyIsBare, key } = await import('../src/seal.mjs'); key();
+      if (keyIsBare()) { console.error('This computer has no key store, so the password would lie next to the data. Set BUNDLEMOVE_KEY first, see docs/hub.md.'); process.exit(1); }
+      if (!process.stdin.isTTY) { console.error('Run this in a terminal window, so that the password stays hidden.'); process.exit(1); }
+      const pass = await (await import('../scripts/seo/key.mjs')).askHidden(`Password of ${user} (nothing is shown): `);
+      const box = alert.check({ user, host, pass, to: opt('to'), lang });
+      await alert.send(box, posted([alert.example()], lang)); // stored only once it works
+      alert.saveMailbox(box); console.log(`It works. An example is on its way to ${box.to}. From now on every new move is reported there.`);
+    }
+  } catch (e) { console.error(WHY[e.code] || (e.code === 'stopped' ? 'Stopped.' : 'That did not work.'), 'Nothing was stored.'); process.exitCode = 1; }
 } else if (cmd === 'mcp') (await import('../src/mcp.mjs')).serve();
 else if (cmd === 'connect') {
   const j = (s) => JSON.stringify(s.replaceAll('\\', '/')); // works in every shell, JSON and TOML
@@ -89,6 +108,7 @@ Then say: "I need to move a sofa and six boxes from Berlin to Munich in mid-Janu
 bundlemove demo      try it out; nothing leaves this computer
 bundlemove owner     your side, if you run the service (--off hides it again,
                      --host=hub.example.com takes requests from others)
+bundlemove alert     an email to you for every new move, if you run the service
 bundlemove service   choose where requests go: service https://hub.example.com
 bundlemove connect   how to connect Claude, Cursor or Codex
 bundlemove mcp       the MCP server your agent starts

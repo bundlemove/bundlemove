@@ -23,7 +23,7 @@ export function open() {
     CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, at TEXT NOT NULL, actor TEXT NOT NULL, kind TEXT NOT NULL, ref TEXT);
   `);
   // Columns added after 0.1.0's first tables, for data folders that already exist.
-  for (const [table, col] of [['moves', 'sent'], ['moves', 'notice_early'], ['moves', 'notice_ack'], ['moves', 'handed'], ['briefs', 'notice_early'], ['briefs', 'notice_seen'], ['briefs', 'on_map']])
+  for (const [table, col] of [['moves', 'sent'], ['moves', 'notice_early'], ['moves', 'notice_ack'], ['moves', 'handed'], ['briefs', 'notice_early'], ['briefs', 'notice_seen'], ['briefs', 'on_map'], ['briefs', 'alerted']])
     if (!db.prepare(`PRAGMA table_info(${table})`).all().some((c) => c.name === col)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} TEXT`);
   return db;
 }

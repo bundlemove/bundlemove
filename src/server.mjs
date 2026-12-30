@@ -14,6 +14,7 @@ import { regionOf, countryAt, areaName, talk } from './geo.mjs';
 import * as moves from './moves.mjs';
 import * as ops from './operate.mjs';
 import * as hub from './hub.mjs';
+import { ring } from './alert.mjs';
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml' };
 const CSP = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
@@ -132,7 +133,7 @@ const routes = [
 ];
 const hubRoutes = [
   ['GET', '/map', () => hub.publicMap()],
-  ['POST', '/briefs', (_, b) => hub.receive(b)],
+  ['POST', '/briefs', (_, b) => { const r = hub.receive(b); ring(); return r; }],
   ['GET', '/briefs/:id', ([id], _, __, s) => hub.progress(id, s)],
   ['POST', '/briefs/:id/answer', ([id], b, _, s) => hub.answer(id, s, b.accept === true)],
   ['DELETE', '/briefs/:id', ([id], _, __, s) => hub.withdraw(id, s)],

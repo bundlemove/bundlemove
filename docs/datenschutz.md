@@ -29,6 +29,8 @@ Unter **Ihre Daten** auf der Seite Heute speichern Sie alle Transporte in einer 
 
 Die App zeigt Ihnen diese Liste vor dem Abschicken und bittet um Ihre Einwilligung. Erkannte Namen, Straßen, E-Mail-Adressen, Telefonnummern und Links werden aus dem Hinweis entfernt. Alles erkennt die App nicht. Lesen Sie den Hinweis deshalb noch einmal durch.
 
+Wer den Dienst betreibt, kann sich jede neue Anfrage per E-Mail melden lassen. Die E-Mail enthält die Angaben oben ohne Ihren Hinweis und kann im Postfach bleiben, auch wenn Sie die Anfrage zurückziehen.
+
 Außerdem vermerkt der Dienst, wann Ihre App die Nachricht abgeholt hat, dass kein Transporter gefunden wurde.
 
 Wenn Sie das zusätzliche Häkchen setzen, zeigt die Karte auf der Website Ihre Anfrage allen Besuchern: die zwei Regionen in Deutschland oder die zwei Städte in anderen Ländern, ganze Kubikmeter, wie viele Tage passen und ob ein Transporter gefunden ist. Außerhalb Deutschlands erscheinen nur Städte ab 50.000 Einwohnern. Ohne Häkchen erscheint sie dort nicht. Löschen Sie den Transport, verschwindet sie wieder.
