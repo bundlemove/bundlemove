@@ -32,7 +32,8 @@ async function post({ refuse = '' } = {}) {
   return { got, say, state, port: server.address().port, stop: () => server.close() };
 }
 const body = (mail) => Buffer.from(mail.split('\r\n\r\n')[1], 'base64').toString();
-const until = async (f, ms = 8000) => { for (const end = Date.now() + ms; Date.now() < end;) { if (f()) return true; await new Promise((r) => { setTimeout(r, 50); }); } return false; };
+/** Returns as soon as it is there. The limit is long because a busy test computer took 9 seconds for one email. */
+const until = async (f, ms = 60_000) => { for (const end = Date.now() + ms; Date.now() < end;) { if (f()) return true; await new Promise((r) => { setTimeout(r, 50); }); } return false; };
 
 test('the email shows the listing in every language, without the note and without gaps', () => {
   const b = { ...toBrief(newMoveId(), aMove({ note: 'Wasserbett' })), sent: new Date().toISOString() };
@@ -57,7 +58,7 @@ test('a refused password is named without repeating it', async () => {
 test('a posted move reaches the owner once, and one that could not be sent is not lost', async () => {
   const m = await post(), [me, hub] = await Promise.all([instance(5501), instance(5502)]);
   const inHub = (code) => spawnSync(process.execPath, ['--input-type=module', '-e', code], { cwd: ROOT, env: { ...process.env, BUNDLEMOVE_HOME: hub.home }, encoding: 'utf8' });
-  const go = async () => { const x = await me.api('POST', '/moves', { move: aMove({ note: 'Wasserbett' }), private: { name: 'Zora Zitrone', from_street: 'Geheimgasse 7', from_plz: '10437' } }); await me.api('POST', `/moves/${x.id}/send`, { via: 'hub', consent: { share: true, broker: true } }); return x.id; };
+  const go = async () => { const x = await me.api('POST', '/moves', { move: aMove({ note: 'Wasserbett' }), private: { name: 'Zora Zitrone', from_street: 'Geheimgasse 7', from_plz: '10437' } }); const r = await me.api('POST', `/moves/${x.id}/send`, { via: 'hub', consent: { share: true, broker: true } }); assert.equal(r.status, 'open', `the request did not arrive: ${r.error}`); return x.id; };
   try {
     await hub.own(); hub.set({ accept_briefs: true }); me.set({ hub_url: hub.base });
     const before = await go(); await new Promise((r) => { setTimeout(r, 900); }); assert.equal(m.say.length, 0, 'off until switched on');
