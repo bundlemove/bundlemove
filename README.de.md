@@ -237,6 +237,6 @@ Die App hat keine Abhängigkeiten und keinen Build-Schritt. Einstieg: [Architekt
 
 Bundlemove vermittelt und ist kein Transportunternehmen. Den Vertrag schließen Sie mit dem Transporteur. Der Aufbau hält persönliche Angaben vom Dienst fern, ersetzt aber keine Rechtsberatung für alle, die einen Dienst betreiben.
 
-Die Orte stammen von [GeoNames](https://www.geonames.org), die Preisniveaus von der [Weltbank](https://data.worldbank.org), beide unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) und für die App gekürzt. Die Umrisse der Länder kommen von [Natural Earth](https://www.naturalearthdata.com), die Transporteure von [OpenStreetMap](https://www.openstreetmap.org/copyright), © dessen Mitwirkende. Der Aufbau des Projekts ist von [Sellbird](https://github.com/ethanplusai/sellbird) inspiriert, der Code ist eigenständig.
+Die Orte stammen von [GeoNames](https://www.geonames.org), die Preisniveaus von der [Weltbank](https://data.worldbank.org), beide unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) und für die App gekürzt. Die Umrisse der Länder kommen von [Natural Earth](https://www.naturalearthdata.com), die Transporteure von [OpenStreetMap](https://www.openstreetmap.org/copyright), © dessen Mitwirkende.
 
 [AGPL-3.0](LICENSE): nutzen, ändern, weitergeben. Wer eine geänderte Fassung als Dienst anbietet, veröffentlicht auch die Änderungen.

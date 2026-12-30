@@ -249,6 +249,6 @@ There are no dependencies, and the app has no build step. Start with [the archit
 
 Bundlemove introduces people and movers. It is not a moving company, and your contract is with the mover. The privacy design keeps personal details away from the service, but it does not replace legal advice for anyone who runs one.
 
-Towns come from [GeoNames](https://www.geonames.org) and price levels from the [World Bank](https://data.worldbank.org), both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and shortened for the app. Country outlines come from [Natural Earth](https://www.naturalearthdata.com). Movers come from [OpenStreetMap](https://www.openstreetmap.org/copyright), © its contributors. The structure of this project was inspired by [Sellbird](https://github.com/ethanplusai/sellbird); the code is its own.
+Towns come from [GeoNames](https://www.geonames.org) and price levels from the [World Bank](https://data.worldbank.org), both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and shortened for the app. Country outlines come from [Natural Earth](https://www.naturalearthdata.com). Movers come from [OpenStreetMap](https://www.openstreetmap.org/copyright), © its contributors.
 
 [AGPL-3.0](LICENSE): use it, change it, share it. If you offer a changed version as a service, publish your changes too.
