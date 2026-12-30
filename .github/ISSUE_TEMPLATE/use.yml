@@ -1,0 +1,18 @@
+name: I use Bundlemove / Ich nutze Bundlemove
+description: The app reports nothing, so we only know if you tell us. / Die App meldet nichts, wir wissen es nur, wenn Sie es uns sagen.
+title: 'I use Bundlemove'
+body:
+  - type: markdown
+    attributes: { value: 'This page is public. Please leave out real names, streets and phone numbers. / Diese Seite ist öffentlich. Bitte keine echten Namen, Straßen und Telefonnummern.' }
+  - type: dropdown
+    id: how
+    attributes:
+      label: What do you use it for? / Wofür nutzen Sie es?
+      options: [Trying the demo / Demo ausprobieren, Planning my own move / Eigenen Umzug planen, 'With Claude, Cursor or Codex / Mit Claude, Cursor oder Codex', Running a service for others / Dienst für andere betreiben, Something else / Etwas anderes]
+    validations: { required: true }
+  - type: input
+    id: country
+    attributes: { label: Country / Land }
+  - type: textarea
+    id: missing
+    attributes: { label: What was hard, or what is missing? / Was war schwierig oder was fehlt? }

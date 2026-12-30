@@ -4,6 +4,7 @@
 
 First version.
 
+- Try it without downloading anything first: `npx github:bundlemove/bundlemove demo`
 - Works in every country: about 65,000 towns, local currency and units, moves across borders with a customs notice, messages to movers in the language of the country where we have it
 - A form for your move, in German, English, Arabic, Spanish and French; edit or delete a request later, also after sending
 - Price estimates, and bundling by route, dates and space

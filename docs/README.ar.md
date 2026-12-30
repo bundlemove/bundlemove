@@ -40,7 +40,17 @@
 
 ## التجربة
 
-المطلوب هو [Node.js](https://nodejs.org) بالإصدار 22.13 أو أحدث. الأوامر نفسها تعمل على Windows وmacOS وLinux.
+المطلوب هو [Node.js](https://nodejs.org) بالإصدار 22.13 أو أحدث. وإذا كان Git مثبتًا يكفي سطر واحد:
+
+</div>
+
+```bash
+npx github:bundlemove/bundlemove demo
+```
+
+<div dir="rtl">
+
+أو يمكن تنزيل المشروع كاملًا. الأوامر نفسها تعمل على Windows وmacOS وLinux.
 
 </div>
 

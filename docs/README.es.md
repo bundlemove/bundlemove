@@ -35,7 +35,13 @@ Si 14 días antes de la fecha no hay ninguna oferta, la aplicación le avisa. Pa
 
 ## Probarla
 
-Necesita [Node.js](https://nodejs.org) 22.13 o posterior. Los comandos son iguales en Windows, macOS y Linux.
+Necesita [Node.js](https://nodejs.org) 22.13 o posterior. Con Git instalado, basta una línea:
+
+```bash
+npx github:bundlemove/bundlemove demo
+```
+
+O descargue el proyecto completo. Los comandos son iguales en Windows, macOS y Linux.
 
 ```bash
 git clone https://github.com/bundlemove/bundlemove.git

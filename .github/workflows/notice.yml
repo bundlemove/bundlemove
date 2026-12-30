@@ -1,0 +1,33 @@
+# Tells the owner about a new star or a new copy (fork): it writes a comment in one issue, and GitHub emails it.
+# It names nobody and knows nothing about people who only run the app. The app itself reports nothing to anyone.
+name: Notice
+on:
+  watch: { types: [started] } # this is what GitHub calls a star
+  fork:
+  workflow_dispatch: # by hand, to test the email
+permissions: {}
+concurrency: { group: notice }
+jobs:
+  tell:
+    if: ${{ github.repository == 'bundlemove/bundlemove' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { issues: write }
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          EVENT: ${{ github.event_name }}
+          STARS: ${{ github.event.repository.stargazers_count }}
+          FORKS: ${{ github.event.repository.forks_count }}
+        run: |
+          case "$EVENT" in
+            watch) what="New star." ;;
+            fork) what="Somebody copied the repository to change it (fork)." ;;
+            *) what="This is a test." ;;
+          esac
+          text="@$OWNER $what Stars: $STARS. Forks: $FORKS."
+          title="Stars and forks"
+          number=$(gh issue list --state open --limit 200 --json number,title,author --jq "[.[] | select(.title == \"$title\" and .author.is_bot)][0].number // empty")
+          if [ -n "$number" ]; then gh issue comment "$number" --body "$text"; else gh issue create --title "$title" --body "$text"; fi

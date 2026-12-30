@@ -91,6 +91,12 @@ test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
         assert.equal(wide, '', `${h} ${l}`); assert.ok((await pg.run('document.documentElement.scrollWidth')) <= 375, `${h} ${l} scrolls`);
       }
     }
+    // Other systems have wider letters than this one. The form must fit there too, also on a very narrow phone.
+    await p.run(`(()=>{const s=new CSSStyleSheet();s.replaceSync('body{font-family:Verdana,"DejaVu Sans",sans-serif!important}');document.adoptedStyleSheets=[s]})()`);
+    for (const l of ['de', 'en', 'ar', 'es', 'fr']) for (const w of [320, 375]) {
+      await p.size(w, 800, 1); await p.run(tongue(l));
+      for (const h of ['today', 'new', `move/${two.id}`]) { await p.run(`location.hash='#${h}'`); await new Promise((r) => setTimeout(r, 180)); assert.ok((await p.run('document.documentElement.scrollWidth')) <= w, `${h} ${l} ${w} with wide letters scrolls`); }
+    }
     // The browser logs every refused answer; those are expected (no consent, page not for this user). Script errors are not.
     assert.deepEqual(p.errors.filter((e) => !/Failed to load resource/.test(e)), []);
   } finally { await Promise.all([me.stop(), hub.stop()]); }

@@ -21,6 +21,14 @@ Tragen Sie ein, was wohin soll. Bundlemove findet andere mit derselben Strecke u
   <img src="docs/images/today-de-light.png" alt="Die Startseite: die eigenen Transporte mit Platzbedarf, Preisschätzung und Knöpfen zum Bearbeiten und Löschen">
 </picture>
 
+**In einer Zeile ausprobieren.** Sie brauchen [Node.js](https://nodejs.org) 22.13 oder neuer und Git:
+
+```bash
+npx github:bundlemove/bundlemove demo
+```
+
+Die Demo öffnet sich im Browser. Ihre Eingaben bleiben auf Ihrem Computer, und Sie müssen sich nicht registrieren.
+
 Bundlemove ist eine kostenlose Open-Source-App für **Beiladungen**, also für geteilte Möbeltransporte: Ihre Möbel fahren in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist.
 
 Die App funktioniert in Deutschland und in jedem anderen Land, auch über Grenzen, solange ein Transporter von einem Ort zum anderen fahren kann. Preise zeigt sie in der Währung vor Ort. Sie läuft auf Ihrem eigenen Computer, auf Deutsch, Englisch, Arabisch, Spanisch und Französisch. Sie funktioniert ohne KI, aber auch in Claude, Cursor oder Codex.
@@ -172,6 +180,8 @@ Von außen geprüft wurde das Projekt noch nicht. Auch die Grenzen stehen unter 
 - **Genaue Entfernungen kennen.** Sie werden aus den Orten geschätzt, in Deutschland aus den Postleitzahlgebieten.
 
 Ideen und Korrekturen sind als [Issue](https://github.com/bundlemove/bundlemove/issues) willkommen. Änderungen stehen im [Changelog](CHANGELOG.md) (auf Englisch).
+
+Die App meldet nichts, deshalb wissen wir nicht, wer sie nutzt. Wenn Sie Bundlemove verwenden, [sagen Sie es uns](https://github.com/bundlemove/bundlemove/issues/new?template=use.yml). Zwei Zeilen genügen.
 
 ## Häufige Fragen
 

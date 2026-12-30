@@ -21,6 +21,14 @@ Fill in what goes where. Bundlemove finds others going the same way and splits t
   <img src="docs/images/today-en-light.png" alt="The start page: your moves with the space they take, a price estimate, and buttons to edit and delete">
 </picture>
 
+**Try it in one line.** You need [Node.js](https://nodejs.org) 22.13 or newer and Git:
+
+```bash
+npx github:bundlemove/bundlemove demo
+```
+
+It opens in your browser. Nothing you enter leaves your computer, and there is no sign-up.
+
 Bundlemove is a free, open-source moving app for small furniture transports. Your things travel in a van with other people's, and you pay only for your share. In the UK this is called a **part load**, in Australia **backloading**, in France **groupage**, in Spain **mudanza compartida** and in Germany **Beiladung**.
 
 The app works in every country where a van can drive from one place to the other. It finds your country, shows prices in local money, and uses miles and cubic feet where people do. It runs on your own computer, in English, German, Arabic, Spanish and French. It works without AI, and also inside Claude, Cursor or Codex.
@@ -172,6 +180,8 @@ Nobody outside the project has audited it yet. [Privacy](docs/privacy.md) descri
 - **Know exact distances.** It estimates them from the towns, or from postal areas in Germany.
 
 Ideas and corrections are welcome as [issues](https://github.com/bundlemove/bundlemove/issues). Changes are listed in the [changelog](CHANGELOG.md).
+
+The app reports nothing, so we don't know who uses it. If you do, [tell us](https://github.com/bundlemove/bundlemove/issues/new?template=use.yml). Two lines are enough.
 
 ## Questions and answers
 
