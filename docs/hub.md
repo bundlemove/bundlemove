@@ -4,10 +4,9 @@ A service, called a hub in the code, is the same app on a server. It collects an
 
 ## Set it up
 
-1. On a server with Node.js 22.13 or newer, clone the repository and run `node bin/bundlemove.mjs owner --no-open`. This switches on the owner's side, which nobody else gets to see: there is no button for it in the app. Keep it running with systemd or a similar tool. It listens on `127.0.0.1:5252` only.
+1. On a server with Node.js 22.13 or newer, clone the repository and run `node bin/bundlemove.mjs owner --host=hub.example.com --no-open`, with the public host name of your service. From then on it takes requests from other people's apps. This switches on the owner's side, which nobody else gets to see: there is no button for it in the app. Keep it running with systemd or a similar tool. It listens on `127.0.0.1:5252` only.
 2. Open the dashboard from your own computer through an SSH tunnel: `ssh -L 5252:127.0.0.1:5252 you@server`, then the link the server printed.
-3. Switch to **Owner** at the top. Under **Settings**, let the service accept requests and enter the public host name, for example `hub.example.com`.
-4. Put an HTTPS proxy in front that passes on **only** `/hub/v1/`. With Caddy:
+3. Put an HTTPS proxy in front that passes on **only** `/hub/v1/`. With Caddy:
 
    ```caddy
    hub.example.com {
@@ -19,8 +18,8 @@ A service, called a hub in the code, is the same app on a server. It collects an
    ```
 
    The dashboard also refuses requests under a public host name, so it stays closed if the proxy is set up wrongly. The proxy must set `X-Forwarded-For`; Caddy does.
-5. Turn off or shorten the proxy's access log. Otherwise it keeps the IP addresses the app avoids storing.
-6. Senders enter `https://hub.example.com` under **Settings**. To make it the default for everyone, set `hub_url` in `src/settings.mjs`.
+4. Turn off or shorten the proxy's access log. Otherwise it keeps the IP addresses the app avoids storing.
+5. Senders run `npm run service https://hub.example.com` once. To make your service the default for everyone, set `hub_url` in `src/settings.mjs`.
 
 Check it from outside: `curl https://hub.example.com/hub/v1/briefs/BM-AAAA-AAAA` should answer `{"error":"not_found"}`, and `https://hub.example.com/api/moves` should answer 404.
 

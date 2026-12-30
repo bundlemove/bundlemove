@@ -40,13 +40,20 @@ async function start(port) {
 const port = Number(process.env.PORT) || (cmd === 'demo' ? 5253 : 5252);
 if (cmd === 'start') await start(port);
 else if (cmd === 'owner') {
-  (await import('../src/settings.mjs')).saveSettings({ operator: !flag('off') });
+  // --host=hub.example.com opens the service to other people's apps under that name.
+  const host = args.find((a) => a.startsWith('--host='))?.slice(7);
+  const s = (await import('../src/settings.mjs')).saveSettings({ operator: !flag('off'), ...(host === undefined ? {} : { public_host: host, accept_briefs: !!host }) });
+  if (host && s.public_host !== host.toLowerCase()) { console.error('That is not a host name. Example: --host=hub.example.com'); process.exit(1); }
   if (flag('off')) console.log('The owner\'s side is off.'); else await start(port);
 }
 else if (cmd === 'demo') {
   process.env.BUNDLEMOVE_HOME = process.env.BUNDLEMOVE_DEMO_HOME || path.join(ROOT, 'data', 'demo');
   await (await import('../src/demo.mjs')).seed();
   await start(port);
+} else if (cmd === 'service') {
+  const { saveSettings } = await import('../src/settings.mjs');
+  try { const { hub_url } = saveSettings({ hub_url: args[0] || '' }); console.log(hub_url ? `Requests now go to ${hub_url}` : 'No service connected. Requests stay on this computer.'); }
+  catch { console.error('That address does not work. It has to start with https://'); process.exitCode = 1; }
 } else if (cmd === 'mcp') (await import('../src/mcp.mjs')).serve();
 else if (cmd === 'connect') {
   const j = (s) => JSON.stringify(s.replaceAll('\\', '/')); // works in every shell, JSON and TOML
@@ -70,7 +77,9 @@ Then say: "I need to move a sofa and six boxes from Berlin to Munich in mid-Janu
 } else {
   console.log(`bundlemove start     open the dashboard (default)
 bundlemove demo      try it out; nothing leaves this computer
-bundlemove owner     your side, if you run the service (--off hides it again)
+bundlemove owner     your side, if you run the service (--off hides it again,
+                     --host=hub.example.com takes requests from others)
+bundlemove service   choose where requests go: service https://hub.example.com
 bundlemove connect   how to connect Claude or Codex
 bundlemove mcp       the MCP server your agent starts
 

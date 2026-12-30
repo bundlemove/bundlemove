@@ -26,7 +26,7 @@ test('the organiser can say so sooner', () => assert.equal(at('2026-12-05', { ea
 test('person and organiser both see it, and the organiser sees whether it arrived', async () => {
   const [me, hub] = await Promise.all([instance(5481), instance(5482)]);
   try {
-    await hub.own(); await hub.api('PUT', '/settings', { accept_briefs: true }); await me.api('PUT', '/settings', { hub_url: hub.base });
+    await hub.own(); hub.set({ accept_briefs: true }); me.set({ hub_url: hub.base });
     const send = async (o) => { const m = await me.api('POST', '/moves', { move: aMove(o) }); return me.api('POST', `/moves/${m.id}/send`, { via: 'hub', consent: { share: true, broker: true } }); };
     const m = await send({ date_from: soon(30), date_to: soon(33) }), at = async () => (await hub.api('GET', '/requests')).requests.find((r) => r.id === m.id);
     assert.equal(m.notice.due, false); assert.equal((await me.api('POST', `/moves/${m.id}/keep`, {})).error, 'wrong_step');

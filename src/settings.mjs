@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { AppError, ensureHome } from './core.mjs';
 
+// There is no settings page. These are changed with commands (see bin/bundlemove.mjs) or in data/settings.json.
 export const DEFAULTS = {
-  language: '',            // '' follows the browser
   hub_url: '',             // the Bundlemove hub that finds a van for you
   operator: false,         // the owner's side; only `npm run owner` switches it on
   accept_briefs: false,    // lets other people's apps send briefs to this one
@@ -23,7 +23,6 @@ export function hubUrl(value) {
 }
 export function saveSettings(patch) {
   const s = settings();
-  if ('language' in patch) s.language = ['de', 'en'].includes(patch.language) ? patch.language : '';
   if ('hub_url' in patch) s.hub_url = hubUrl(patch.hub_url);
   for (const k of ['operator', 'accept_briefs']) if (k in patch) s[k] = patch[k] === true;
   if ('public_host' in patch) s.public_host = /^[a-z0-9.-]*$/i.test(patch.public_host || '') ? (patch.public_host || '').toLowerCase() : s.public_host;

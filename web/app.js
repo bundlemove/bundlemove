@@ -75,7 +75,7 @@ const OWNER_NEEDS = ['deadline', 'bundles', 'approve', 'mail', 'quotes'];
 function frame(active, n = {}) {
   document.documentElement.lang = getLang(); $('#skip').textContent = t('skip');
   const owner = view === 'owner';
-  const links = [['today', n.needs], ...(owner ? [['requests'], ['bundles'], ['movers'], ['outbox', n.outbox]] : [['new']]), ['setup']];
+  const links = [['today', n.needs], ...(owner ? [['requests'], ['bundles'], ['movers'], ['outbox', n.outbox]] : [['new']])];
   $('#top').innerHTML = html`<div class="bar"><a class="brand" href="#today"><img src="logo.svg" alt="">Bundlemove</a><nav>${unlocked ? links.map(([k, c]) => html`<a href="#${k}" ${k === active ? raw('aria-current="page"') : ''}>${t(`nav_${k}`)}${c ? html`<span class="n">${c}</span>` : ''}</a>`) : ''}</nav>${unlocked && conf?.operator ? html`<div class="lang view" role="group" aria-label="${t('view')}">${['customer', 'owner'].map((v) => html`<button data-view="${v}" aria-pressed="${view === v}">${t(`view_${v}`)}</button>`)}</div>` : ''}<div class="lang" role="group" aria-label="Sprache / Language">${['de', 'en'].map((l) => html`<button lang="${l}" aria-pressed="${getLang() === l}">${l.toUpperCase()}</button>`)}</div></div>`.s;
   on('[data-view]', 'click', (_, b) => { setView(b.dataset.view); if (['', '#today'].includes(location.hash)) go(); else location.hash = '#today'; }, $('#top'));
   on('.lang button[lang]', 'click', (_, b) => { setLang(b.lang); try { localStorage.setItem('language', b.lang); } catch { /* private mode */ } go(); }, $('#top'));
@@ -95,7 +95,7 @@ async function today() {
   show(html`${head(o.needs.length === 0 ? t('today_quiet') : o.needs.length === 1 ? t('today_need1') : t('today_needs', { n: o.needs.length }), '', owner ? html`<a class="btn main" href="#requests">${t('rq_h')}</a>` : html`<a class="btn main" href="#new">${t('nav_new')}</a>`)}
   <div class="cols"><div class="stack">
     ${o.needs.length ? html`<section class="card"><h2>${t('needs_h')}</h2><ul class="list gap">${o.needs.map((x, i) => html`<li><b>${needText(x)}</b><a class="btn sm ${i ? '' : 'main'}" href="${needLink(x)}">${t('open')}</a></li>`)}</ul></section>` : ''}
-    ${o.moves.length && !owner ? html`<section class="card"><h2>${t('moves_h')}</h2><ul class="list gap">${o.moves.map((m) => html`<li><div><a href="#move/${m.id}"><b>${route(m.move)}</b></a><div class="soft small">${span(m.move.date_from, m.move.date_to)} · ${nr(m.brief.volume_m3)} m³${m.offer ? ` · ${eur(m.offer.cents / 100, true)}` : m.estimate ? ` · ${eur(m.estimate.low)} – ${eur(m.estimate.high)}` : ''}</div></div><div class="row">${pill(m.status)}${canEdit(m) ? html`<button class="btn sm" data-edit="${m.id}">${t('edit')}</button>` : ''}<button class="btn sm quiet danger" data-del="${m.id}">${t('del')}</button></div></li>`)}</ul></section>` : ''}
+    ${o.moves.length && !owner ? html`<h2>${t('moves_h')}</h2>${o.moves.map((m) => html`<section class="card"><div class="between wrap"><div><a href="#move/${m.id}"><b>${m.move.from.region || m.move.to.region ? route(m.move) : t('nav_new')}</b></a><div class="soft small">${span(m.move.date_from, m.move.date_to)}${m.offer ? ` · ${eur(m.offer.cents / 100, true)}` : ''}</div></div><div class="row">${pill(m.status)}${canEdit(m) ? html`<button class="btn sm" data-edit="${m.id}">${t('edit')}</button>` : ''}<button class="btn sm quiet danger" data-del="${m.id}">${t('del')}</button></div></div>${m.offer ? '' : summary(m)}</section>`)}` : ''}
   </div><aside class="stack">
     ${owner ? html`<section class="card"><div class="big">${o.pool.open}</div><div class="soft">${t('stat_open')}</div><div class="big gap">${nr(o.saved_km, 0)} km</div><div class="soft">${t('stat_saved')}</div></section>` : ''}
     <section class="card"><h2>${t('events_h')}</h2><ul class="list gap small">${o.events.slice(0, 7).map((e) => html`<li><span>${t(`ev_${e.kind}`)}</span><span class="soft">${new Intl.DateTimeFormat(loc(), { day: 'numeric', month: 'short' }).format(new Date(e.at))}</span></li>`)}</ul></section>
@@ -118,27 +118,31 @@ function deleteMove(id, btn) {
 }
 
 // ---- the form
+let unsaved = () => {};
 async function fresh() { draft(await api('GET', '/blank')); }
 const sel = (name, value, opts) => html`<select name="${name}">${opts.map(([v, l]) => html`<option value="${v}" ${String(v) === String(value ?? '') ? raw('selected') : ''}>${l}</option>`)}</select>`;
 const field = (label, input, cls = '') => html`<label class="f ${cls}"><span>${label}</span>${input}</label>`;
 const chips = (name, list, chosen, type = 'checkbox') => html`<div class="chips">${list.map(([v, l]) => html`<label><input type="${type}" name="${name}" value="${v}" ${chosen.includes(v) ? raw('checked') : ''}><span>${l}</span></label>`)}</div>`;
 const stepper = (key, label, n) => html`<div class="step"><button type="button" data-step="${key}" data-by="-1" aria-label="${t('less', { x: label })}">−</button><output>${n}</output><button type="button" data-step="${key}" data-by="1" aria-label="${t('more', { x: label })}">+</button></div>`;
 
+/** On the Today page: how full the van gets, the estimate, and what is still missing. */
 function summary(m) {
   const e = m.estimate;
-  return html`<section class="card">${van([{ m3: m.brief.volume_m3 }].filter((x) => x.m3), conf.van_m3)}<p class="small soft num">${t('vol', { v: nr(m.brief.volume_m3), max: conf.van_m3 })}${m.brief.distance_km ? ` · ${t('km', { n: nr(m.brief.distance_km, 0) })}` : ''}</p>
-    <h2 class="gap">${t('est_h')}</h2>${e ? html`<div class="big">${eur(e.low)} – ${eur(e.high)}</div><p class="soft small">${t('est_own', { eur: eur(e.dedicated) })}<br>${t('est_note')}</p>${e.large ? html`<p class="note warn gap">${t('est_large')}</p>` : ''}` : html`<p class="soft">${t('est_none')}</p>`}
-    ${m.missing.length ? html`<h3 class="gap">${t('miss_h')}</h3><ul class="small">${m.missing.map((k) => html`<li>· ${t(`miss_${k.replace('.', '_')}`)}</li>`)}</ul>` : ''}
-    <a class="btn wide gap ${m.missing.length ? '' : 'main'}" href="#send/${m.id}" ${m.missing.length ? raw('aria-disabled="true"') : ''} id="next">${t('check_send')}</a></section>`;
+  return html`<div class="half gap"><div>${van([{ m3: m.brief.volume_m3 }].filter((x) => x.m3), conf.van_m3)}<p class="small soft num">${t('vol', { v: nr(m.brief.volume_m3), max: conf.van_m3 })}${m.brief.distance_km ? ` · ${t('km', { n: nr(m.brief.distance_km, 0) })}` : ''}</p></div>
+    <div><h3>${t('est_h')}</h3>${e ? html`<div class="big">${eur(e.low)} – ${eur(e.high)}</div><p class="soft small">${t('est_own', { eur: eur(e.dedicated) })}<br>${t('est_note')}</p>${e.large ? html`<p class="note warn gap">${t('est_large')}</p>` : ''}` : html`<p class="soft">${t('est_none')}</p>`}
+    ${m.status === 'draft' && m.missing.length ? missingList(m) : ''}</div></div>`;
 }
+const missingList = (m) => html`<h3 class="gap">${t('miss_h')}</h3><ul class="small">${m.missing.map((k) => html`<li>· ${t(`miss_${k.replace('.', '_')}`)}</li>`)}</ul>`;
 function draft(m) {
   let mv = m.move, priv = m.private, timer = 0, saving = Promise.resolve();
   const started = !!m.id;
   // One save at a time: the first one creates the move, and the next must find it.
   const push = () => { clearTimeout(timer); timer = setTimeout(flush, 250); };
   const flush = () => { if (timer) { clearTimeout(timer); timer = 0; saving = saving.then(save); } return saving; };
-  const save = async () => { try { const isNew = !m.id, r = await (isNew ? api('POST', '/moves', { move: { ...mv, language: getLang() }, private: priv }) : api('PUT', `/moves/${m.id}`, { move: mv, private: priv })); m = r; if (isNew && f.isConnected) { history.replaceState(null, '', `#move/${r.id}`); $('#del').hidden = false; } mv = { ...r.move, note: mv.note, from: { ...r.move.from, area: mv.from.area || r.move.from.area }, to: { ...r.move.to, area: mv.to.area || r.move.to.area } }; if (f.isConnected) { $('#sum').innerHTML = summary(r).s; bindNext(); } } catch (e) { toast(errText(e)); } };
-  const bindNext = () => { $('#next').onclick = async (e) => { e.preventDefault(); await flush(); if (m.missing.length) toast(t('e_incomplete')); else location.hash = `#send/${m.id}`; }; };
+  const save = async () => { try { const isNew = !m.id, r = await (isNew ? api('POST', '/moves', { move: { ...mv, language: getLang() }, private: priv }) : api('PUT', `/moves/${m.id}`, { move: mv, private: priv })); m = r; if (isNew && location.hash === '#new') history.replaceState(null, '', `#move/${r.id}`); if (f.isConnected) $('#del').hidden = false; mv = { ...r.move, note: mv.note, from: { ...r.move.from, area: mv.from.area || r.move.from.area }, to: { ...r.move.to, area: mv.to.area || r.move.to.area } }; if (f.isConnected && !$('#gaps').hidden) gaps(); } catch (e) { toast(errText(e)); } };
+  unsaved = flush;
+  // Only after "Continue": what still has to be filled in before it can go out.
+  const gaps = () => { const el = $('#gaps'); el.hidden = !m.missing.length; el.innerHTML = put(m.missing.length ? missingList(m) : ''); };
   const end = (s, title) => { const e = mv[s]; return html`<fieldset class="card" data-end="${s}"><legend class="skip">${title}</legend><h2>${title}</h2><div class="grid gap">
     ${field(t('area'), html`<input name="area" autocomplete="off" value="${priv[`${s}_plz`] || priv[`${s}_city`] || e.region}">`, 'all')}
     ${field(t('floor'), sel('floor', e.floor, [['', t('floor_none')], [-1, t('fl_b')], [0, t('fl_0')], ...[1, 2, 3, 4, 5].map((n) => [n, t('fl_n', { n })]), [6, t('fl_6')]]))}
@@ -147,12 +151,13 @@ function draft(m) {
     ${field(t('carry'), html`<input name="carry_m" type="number" min="0" max="200" step="5" value="${e.carry_m || ''}">`)}
     <label class="check all"><input type="checkbox" name="parking" ${e.parking ? raw('checked') : ''}><span>${t('parking')}</span></label></div></fieldset>`; };
   frame(started ? 'today' : 'new');
-  show(html`<a class="back" href="#today">← ${t('back')}</a>${head(t(started ? 'edit_h' : 'nav_new'), started ? '' : t('new_p'))}<div class="cols"><form class="stack" autocomplete="off"><div class="half">${end('from', t('from_h'))}${end('to', t('to_h'))}</div>
+  show(html`<a class="back" href="#today">← ${t('back')}</a>${head(t(started ? 'edit_h' : 'nav_new'), started ? '' : t('new_p'))}<form class="stack" autocomplete="off"><div class="half">${end('from', t('from_h'))}${end('to', t('to_h'))}</div>
     <section class="card"><h2>${t('when_h')}</h2><div class="grid four gap">${field(t('date_from'), html`<input type="date" name="date_from" min="${cat.today}" value="${mv.date_from}">`)}${field(t('date_to'), html`<input type="date" name="date_to" min="${cat.today}" value="${mv.date_to}">`)}${field(t('slot'), sel('slot', mv.slot, ['any', 'morning', 'midday', 'evening'].map((v) => [v, t(`slot_${v}`)])))}${field(t('stops'), sel('stops', mv.stops, [0, 1, 2, 3].map((n) => [n, n])))}</div><p class="soft small gap">${t('when_hint')}</p></section>
     <section class="card"><h2>${t('what_h')}</h2><div class="add gap">${field(t('add_item'), html`<input id="add" placeholder="${t('add_ph')}" autocomplete="off">`)}<div class="opts" id="opts" hidden></div></div><ul class="list gap" id="items"></ul><h3 class="gap">${t('special_h')}</h3><div class="gap">${chips('special', ['over80', 'piano', 'sbs_fridge', 'glass'].map((v) => [v, t(`sp_${v}`)]), mv.special)}</div></section>
     <section class="card"><h2>${t('extra_h')}</h2><div class="gap">${chips('services', ['pack', 'unpack', 'dismantle', 'reassemble', 'storage', 'disposal'].map((v) => [v, t(`sv_${v}`)]), mv.services)}</div><div class="gap">${field(html`${t('note')} <small>${t('note_hint')}</small>`, html`<textarea name="note" rows="2" maxlength="500">${mv.note}</textarea>`)}</div></section></form>
-    <aside class="side"><div id="sum">${summary(m)}</div><button class="btn quiet danger wide gap" id="del" ${started ? '' : raw('hidden')}>${t('del_move')}</button></aside></div>`);
-  bindNext(); $('#del').onclick = (e) => deleteMove(m.id, e.target);
+    <div id="gaps" class="note warn gap" role="status" hidden></div><div class="row gap"><button class="btn main" id="next">${t('check_send')}</button><button class="btn quiet danger" id="del" ${started ? '' : raw('hidden')}>${t('del_move')}</button></div>`);
+  $('#next').onclick = (e) => busy(e.target, async () => { await flush(); if (m.missing.length) gaps(); else location.hash = `#send/${m.id}`; });
+  $('#del').onclick = (e) => deleteMove(m.id, e.target);
   const f = $('form'); f.onsubmit = (e) => e.preventDefault();
 
   const items = () => {
@@ -353,14 +358,6 @@ async function outboxPage(editing) {
   on('[data-copy]', 'click', (_, b) => navigator.clipboard.writeText(list.find((m) => m.id === Number(b.dataset.copy)).body).then(() => toast(t('copied'))));
   on('[data-save]', 'submit', (e, f) => { e.preventDefault(); busy(e.submitter, async () => { await api('PUT', `/messages/${f.dataset.save}`, Object.fromEntries(new FormData(f))); await outboxPage(); }); });
 }
-function setupPage() {
-  frame('setup');
-  const c = conf, check = (k, l) => html`<label class="check"><input type="checkbox" name="${k}" ${c[k] ? raw('checked') : ''}><span>${l}</span></label>`;
-  show(html`${head(t('setup_h'))}<form class="stack" id="set"><section class="card"><h2>${t('s_hub')}</h2><p class="soft gap">${t('s_hub_p')}</p><div class="gap">${field('URL', html`<input name="hub_url" placeholder="https://" value="${c.hub_url}">`)}</div></section>
-  <section class="card"><h2>${t('s_agent')}</h2><p class="soft gap">${t('s_agent_p')}</p></section>
-  ${c.operator ? html`<section class="card"><h2>${t('s_op')}</h2><p class="soft gap">${t('s_op_p')}</p><div class="gap">${check('accept_briefs', t('s_accept'))}</div><div class="grid gap">${field(t('s_van'), html`<input name="van_m3" type="number" min="3" max="100" value="${c.van_m3}">`)}${field(t('s_host'), html`<input name="public_host" placeholder="hub.example.com" value="${c.public_host}">`)}</div></section>` : ''}<button class="btn main">${t('save')}</button></form>`);
-  $('#set').onsubmit = (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); busy(e.submitter, async () => { conf = await api('PUT', '/settings', { ...v, accept_briefs: v.accept_briefs === 'on' }); toast(t('saved')); setupPage(); }); };
-}
 
 // ---- go
 const locked = () => { unlocked = false; frame(''); show(html`<div class="card empty"><h1>${t('locked_h')}</h1><p class="gap">${t('locked_p')}</p></div>`); };
@@ -369,11 +366,13 @@ let turn = 0, drawing = Promise.resolve();
 function go() { const mine = ++turn; return (drawing = drawing.then(() => (mine === turn ? draw() : undefined))); }
 async function draw() {
   try {
+    // Whatever was typed last is stored before the next page asks for it.
+    await unsaved(); unsaved = () => {};
     cat ??= await api('GET', '/catalog'); conf ??= await api('GET', '/settings'); unlocked = true;
     const [page, id] = location.hash.slice(1).split('/');
     if (page === 'main') return;
     if (!conf.operator) view = 'customer'; else if (SIDE[page] && SIDE[page] !== view) setView(SIDE[page]);
-    await ({ new: fresh, requests: () => requestsPage(id), move: () => movePage(id), send: () => sendPage(id), bundles: bundlesPage, bundle: () => bundlePage(id), movers: () => moversPage(), outbox: () => outboxPage(), setup: setupPage }[page] || today)();
+    await ({ new: fresh, requests: () => requestsPage(id), move: () => movePage(id), send: () => sendPage(id), bundles: bundlesPage, bundle: () => bundlePage(id), movers: () => moversPage(), outbox: () => outboxPage()}[page] || today)();
     document.title = `${$('h1')?.textContent || ''} · Bundlemove`;
   } catch (e) { if (e.message === 'locked') return locked(); toast(errText(e)); if (e.message === 'not_found' && location.hash !== '#today') location.replace('#today'); }
 }

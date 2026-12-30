@@ -14,7 +14,7 @@ Fill in what goes where. Bundlemove finds others going the same way and splits t
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/today-en-dark.png">
-  <img src="docs/images/today-en-light.png" alt="The start page: an offer that is waiting, and your moves with buttons to edit and delete">
+  <img src="docs/images/today-en-light.png" alt="The start page: your moves with the space they take, a price estimate, and buttons to edit and delete">
 </picture>
 
 Bundlemove is a free, open-source app for **Beiladung**, the German name for sending furniture as a part load in a van that is already going your way. It runs on your own computer, in English and German. It works without AI, and also inside Claude or Codex on the Claude or ChatGPT plan you already have.
@@ -23,11 +23,11 @@ Bundlemove is a free, open-source app for **Beiladung**, the German name for sen
 
 ### 1. Fill in your move
 
-Pick-up, delivery, days, furniture and boxes, and any help you would like. You see the volume and a price estimate as you go. You can edit or delete a request later, even after sending it, as long as there is no offer yet.
+Pick-up, delivery, days, furniture and boxes, and any help you would like. **Today** then shows how much of a van it fills, a price estimate and what is still missing. You can edit or delete a request later, even after sending it, as long as there is no offer yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/check-en-dark.png">
-  <img src="docs/images/check-en-light.png" alt="The form with pick-up, delivery, dates, furniture and a price estimate">
+  <img src="docs/images/check-en-light.png" alt="The form with pick-up, delivery, dates and furniture">
 </picture>
 
 ### 2. See exactly what leaves your computer

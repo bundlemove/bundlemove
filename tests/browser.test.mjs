@@ -11,7 +11,7 @@ const chrome = await launch().catch(() => null);
 test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no Chrome', timeout: 90_000 }, async () => {
   const [me, hub] = await Promise.all([instance(5471), instance(5472)]);
   try {
-    await hub.own(); await hub.api('PUT', '/settings', { accept_briefs: true }); await me.api('PUT', '/settings', { hub_url: hub.base });
+    await hub.own(); hub.set({ accept_briefs: true }); me.set({ hub_url: hub.base });
     const p = await chrome.page(); await p.size(1240, 900, 1);
     const click = (s) => p.run(`(()=>{const e=document.querySelector(${JSON.stringify(s)});if(!e)throw Error('no ${s.replace(/['"]/g, '')}');e.click()})()`);
     const type = (s, v) => p.run(`(()=>{const e=document.querySelector(${JSON.stringify(s)});e.value=${JSON.stringify(v)};e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
@@ -27,6 +27,9 @@ test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
     await type('[data-end=from] [name=area]', '10437'); await type('[data-end=from] [name=floor]', '3'); await type('[data-end=from] [name=lift]', 'none');
     await type('[data-end=to] [name=area]', 'München'); await type('[data-end=to] [name=floor]', '1');
     for (const id of ['sofa3', 'desk']) { await type('#add', ''); await click(`#opts [data-id=${id}]`); }
+    // Continue with gaps says what is missing; the van and the price are on Today, not here.
+    await click('#next'); await p.until("document.querySelector('#gaps').innerText.includes('days')"); assert.ok(!(await p.run("!!document.querySelector('main .van')")));
+    await p.run("location.hash='#today'"); await p.until("document.querySelector('main .van')"); assert.match(await p.run("document.querySelector('main').innerText"), /Still missing[\s\S]*days/i); await click('[data-edit]'); await p.until("document.querySelector('form')");
     for (let i = 0; i < 10; i++) await click('[data-step=boxes][data-by="1"]');
     await type('[name=date_from]', soon(20)); await type('[name=date_to]', soon(24)); await type('[data-end=to] [name=lift]', 'small');
     await click('[data-step=boxes][data-by="1"]');
@@ -75,7 +78,7 @@ test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
     // No page may scroll sideways on a phone, in either language.
     for (const [pg, l] of [[p, 'de'], [o, 'de'], [o, 'en']]) {
       await pg.size(375, 800, 1); await pg.run(`document.querySelector('.lang [lang=${l}]').click()`);
-      for (const h of ['today', 'new', `move/${two.id}`, 'requests', 'bundles', 'bundle/1', 'movers', 'outbox', 'setup']) {
+      for (const h of ['today', 'new', `move/${two.id}`, 'requests', 'bundles', 'bundle/1', 'movers', 'outbox']) {
         await pg.run(`location.hash='#${h}'`); await new Promise((r) => setTimeout(r, 180));
         const wide = await pg.run("[...document.querySelectorAll('main *')].filter(e=>!e.closest('.table')&&!e.closest('svg')&&e.getBoundingClientRect().right>innerWidth+1).map(e=>e.className||e.tagName).slice(0,4).join()");
         assert.equal(wide, '', `${h} ${l}`); assert.ok((await pg.run('document.documentElement.scrollWidth')) <= 375, `${h} ${l} scrolls`);
@@ -96,23 +99,25 @@ test('demo: the customer starts empty, edits and deletes; only the owner sees th
     const set = (s, v) => p.run(`(()=>{const e=document.querySelector(${JSON.stringify(s)});e.value=${JSON.stringify(v)};e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
     const text = (pg) => pg.run("document.querySelector('main').innerText"), nav = (pg) => pg.run("[...document.querySelectorAll('nav a')].map(a=>a.getAttribute('href')).join(' ')");
     for (const x of [p, o]) { await click(x, '.lang [lang=en]'); await x.until("document.documentElement.lang==='en'&&document.querySelector('nav a')"); }
-    assert.equal(await nav(p), '#today #new #setup'); await p.until("document.querySelector('main').innerText.includes('No moves yet')");
+    assert.equal(await nav(p), '#today #new'); await p.until("document.querySelector('main').innerText.includes('No moves yet')");
     assert.ok(!(await p.run("!!document.querySelector('[data-view]')")), 'the switch is the owner\'s');
     await p.run("location.hash='#requests'"); await new Promise((r) => setTimeout(r, 400)); assert.ok(!(await text(p)).includes('Düsseldorf'), 'typing the address does not help');
 
     await p.run("location.hash='#new'"); await p.until("document.querySelector('form')");
     for (const s of ['from', 'to']) { await set(`[data-end=${s}] [name=area]`, s === 'from' ? '28195' : 'Dresden'); await set(`[data-end=${s}] [name=floor]`, '0'); }
     await set('[name=date_from]', soon(40)); await set('[name=date_to]', soon(44)); await click(p, '[data-step=boxes][data-by="1"]');
-    const send = async () => { await p.until("document.querySelector('#next')?.classList.contains('main')"); await click(p, '#next'); await click(p, '#c1'); await click(p, '#c2'); await click(p, '[data-via]'); await p.until("document.querySelector('.track')"); };
+    // Straight to Today after the last click: it is already counted there.
+    await p.run("location.hash='#today'"); await p.until("document.querySelector('main .van')"); assert.match(await text(p), /0\.1 of 20 m³[\s\S]*Estimated price, shared\s+€/); await click(p, '[data-edit]'); await p.until("document.querySelector('form')");
+    const send = async () => { await p.until("document.querySelector('#next')"); await click(p, '#next'); await click(p, '#c1'); await click(p, '#c2'); await click(p, '[data-via]'); await p.until("document.querySelector('.track')"); };
     await send(); const id = await p.run("location.hash.split('/')[1]");
 
-    await click(o, '[data-view=owner]'); await o.until("document.querySelector('nav a[href=\"#requests\"]')"); assert.equal(await nav(o), '#today #requests #bundles #movers #outbox #setup');
+    await click(o, '[data-view=owner]'); await o.until("document.querySelector('nav a[href=\"#requests\"]')"); assert.equal(await nav(o), '#today #requests #bundles #movers #outbox');
     const requests = async () => { await o.run("location.hash='#today'"); await new Promise((r) => setTimeout(r, 200)); await click(o, 'nav a[href="#requests"]'); await o.until("document.querySelector('#rows tr')"); return o.run("document.querySelector('main').textContent"); };
     const seen = await requests(); assert.ok(seen.includes(id)); assert.match(seen, /Bremen – Dresden/); assert.ok(!seen.includes('28195'));
 
     // Edit what was sent: it comes back, is changed, and goes out again. Then delete it.
     await p.run("location.hash='#today'"); await click(p, `[data-edit=${id}]`); await p.until("document.querySelector('form')"); assert.ok(!(await requests()).includes(id), 'taken back');
-    await p.until("document.querySelector('#next')?.classList.contains('main')"); await click(p, '[data-step=boxes][data-by="1"]'); await send(); // at once: the last change must still count
+    await p.until("document.querySelector('#next')"); await click(p, '[data-step=boxes][data-by="1"]'); await send(); // at once: the last change must still count
     assert.match(await requests(), new RegExp(id)); assert.match(await p.run("document.querySelector('.kv').textContent"), /2× Moving boxes/);
     await p.run("location.hash='#today'"); await p.until(`document.querySelector('[data-del=${id}]')`);
     await p.size(375, 800, 1); await new Promise((r) => setTimeout(r, 100)); assert.ok((await p.run('document.documentElement.scrollWidth')) <= 375);

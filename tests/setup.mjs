@@ -20,7 +20,9 @@ export async function instance(port) {
   const api = async (method, p, body) => { const r = await fetch(`${base}/api${p}`, { method, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: body && JSON.stringify(body) }); return { status: r.status, ...await r.json().then((j) => (Array.isArray(j) ? { list: j } : j)) }; };
   /** Switches the owner's side on, with the command the owner uses. */
   const own = () => new Promise((ok, bad) => { spawn(process.execPath, [path.join(ROOT, 'bin/bundlemove.mjs'), 'owner', '--no-open'], { env: { ...process.env, PORT: port, BUNDLEMOVE_HOME: home }, stdio: 'ignore' }).on('exit', (c) => (c ? bad(new Error('owner')) : ok())); });
-  return { own, home, token, base, api, stop: () => new Promise((r) => { child.once('exit', r); child.kill(); }) };
+  /** The settings file, as the start commands write it. */
+  const set = (v) => { const file = path.join(home, 'settings.json'); let s = {}; try { s = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* none yet */ } fs.writeFileSync(file, JSON.stringify({ ...s, ...v })); };
+  return { own, set, home, token, base, api, stop: () => new Promise((r) => { child.once('exit', r); child.kill(); }) };
 }
 /** Everything written to disk in a data folder, as one string. */
 export const onDisk = (home, skip = []) => fs.readdirSync(home).filter((f) => !skip.some((s) => f.startsWith(s))).map((f) => fs.readFileSync(path.join(home, f), 'latin1')).join('');

@@ -50,7 +50,7 @@ const each = (fn, owner) => Promise.all(['de', 'en'].flatMap((l) => ['light', 'd
 const { suggestions } = await api('GET', '/bundles'), fit = suggestions.find((x) => x.members.includes(mine.id));
 if (!fit) throw new Error('nothing to share a van with');
 await each(async (snap, l) => {
-  await snap('check', `#move/${draft[l]}`, { ready: '#sum', max: 1000 });
+  await snap('check', `#move/${draft[l]}`, { ready: '#next' });
   await snap('privacy', `#send/${draft[l]}`, { ready: '#c1' });
   await snap('notice', `#move/${late.id}`, { ready: '#keep' });
 });
@@ -58,13 +58,14 @@ await each(async (snap) => {
   await snap('requests', '#requests', { ready: '#rows tr' });
   await snap('bundle', '#bundle/1', { ready: '.stops' });
 }, true);
-// Now play the user's own move through to an offer.
 for (const l of ['de', 'en']) await api('DELETE', `/moves/${draft[l]}`);
+await each((snap) => snap('today', '#today', { ready: '[data-del]' }));
+// Now play the user's own move through to an offer.
 const b = await api('POST', '/bundles', { ids: fit.members }), mover = b.movers.find((m) => m.insured) || b.movers[0];
 await api('POST', `/bundles/${b.id}/ask`, { movers: [mover.id] });
 const q = await api('POST', `/bundles/${b.id}/quotes`, { mover_id: mover.id, euros: 720, day: b.date_from, insured: true });
 await api('POST', `/quotes/${q.quotes[0].id}/choose`, {}); await api('GET', `/moves/${mine.id}?refresh=1`);
-await each(async (snap) => { await snap('offer', `#move/${mine.id}`, { ready: '#yes' }); await snap('today', '#today', { ready: '[data-del]' }); });
+await each((snap) => snap('offer', `#move/${mine.id}`, { ready: '#yes' }));
 
 // What the agent sees, built from the MCP server's real answer.
 const { handle } = await import('../src/mcp.mjs');

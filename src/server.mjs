@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { AppError, ROOT, catalog, regions, ensureHome, sameSecret, localDay } from './core.mjs';
-import { settings, saveSettings } from './settings.mjs';
+import { settings } from './settings.mjs';
 import { all, one } from './db.mjs';
 import { readPrivate, putPrivate, forgetPrivate } from './vault.mjs';
 import { handover } from './messages.mjs';
@@ -39,8 +39,7 @@ const full = (m) => {
 };
 let demo = false;
 /** What the page may know. The owner's side is not even mentioned to anyone else. */
-const publicSettings = (owner) => { const { language, hub_url, van_m3, accept_briefs, public_host } = settings(); return { language, hub_url, van_m3, demo, operator: owner, ...(owner ? { accept_briefs, public_host } : {}) }; };
-const CUSTOMER_KEYS = ['language', 'hub_url'], OWNER_KEYS = [...CUSTOMER_KEYS, 'van_m3', 'accept_briefs', 'public_host'];
+const publicSettings = (owner) => { const { hub_url, van_m3 } = settings(); return { hub_url, van_m3, demo, operator: owner }; };
 const CUSTOMER_EVENTS = ['move_created', 'move_updated', 'move_deleted', 'move_reopened', 'sent_hub', 'sent_self', 'offer_accepted', 'offer_declined'];
 
 function overview(owner) {
@@ -73,7 +72,6 @@ const routes = [
   ['GET', '/overview', (_, __, ___, owner) => overview(owner)],
   ['GET', '/catalog', () => ({ rooms: catalog.rooms, items: catalog.items.map(({ syn, ...i }) => i), box_m3: catalog.box_m3, small_m3: catalog.small_m3, today: localDay(), regions })],
   ['GET', '/settings', (_, __, ___, owner) => publicSettings(owner)],
-  ['PUT', '/settings', (_, b, __, owner) => { saveSettings(Object.fromEntries(Object.entries(b).filter(([k]) => (owner ? OWNER_KEYS : CUSTOMER_KEYS).includes(k)))); return publicSettings(owner); }],
   ['GET', '/blank', () => full(moves.blank())],
   ['GET', '/moves', () => moves.listMoves()],
   ['POST', '/moves', (_, b) => { const m = moves.createMove(b.move); putPrivate(m.id, b.private); return full(m); }],

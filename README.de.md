@@ -14,7 +14,7 @@ Tragen Sie ein, was wohin soll. Bundlemove findet andere mit derselben Strecke u
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/today-de-dark.png">
-  <img src="docs/images/today-de-light.png" alt="Die Startseite: ein Angebot wartet, darunter die eigenen Transporte mit Knöpfen zum Bearbeiten und Löschen">
+  <img src="docs/images/today-de-light.png" alt="Die Startseite: die eigenen Transporte mit Platzbedarf, Preisschätzung und Knöpfen zum Bearbeiten und Löschen">
 </picture>
 
 Bundlemove ist eine kostenlose Open-Source-App für **Beiladungen** in Deutschland: Ihre Möbel fahren in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist. Die App läuft auf Ihrem eigenen Computer, auf Deutsch und Englisch. Sie funktioniert ohne KI, aber auch in Claude oder Codex mit dem Claude- oder ChatGPT-Tarif, den Sie schon haben.
@@ -23,11 +23,11 @@ Bundlemove ist eine kostenlose Open-Source-App für **Beiladungen** in Deutschla
 
 ### 1. Füllen Sie das Formular aus
 
-Abholung, Lieferung, Tage, Möbel und Kartons und gewünschte Hilfe. Volumen und geschätzter Preis stehen immer daneben. Sie können eine Anfrage später bearbeiten oder löschen, auch nach dem Abschicken, solange noch kein Angebot vorliegt.
+Abholung, Lieferung, Tage, Möbel und Kartons und gewünschte Hilfe. Unter **Heute** sehen Sie dann, wie viel Platz das braucht, was es ungefähr kostet und was noch fehlt. Sie können eine Anfrage später bearbeiten oder löschen, auch nach dem Abschicken, solange noch kein Angebot vorliegt.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/check-de-dark.png">
-  <img src="docs/images/check-de-light.png" alt="Das Formular mit Abholung, Lieferung, Termin, Möbeln und Preisschätzung">
+  <img src="docs/images/check-de-light.png" alt="Das Formular mit Abholung, Lieferung, Termin und Möbeln">
 </picture>
 
 ### 2. Sehen Sie genau, was Ihren Computer verlässt

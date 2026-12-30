@@ -11,6 +11,7 @@
     "demo": "node bin/bundlemove.mjs demo",
     "owner": "node bin/bundlemove.mjs owner",
     "owner:demo": "node bin/bundlemove.mjs demo --owner",
+    "service": "node bin/bundlemove.mjs service",
     "connect": "node bin/bundlemove.mjs connect",
     "test": "node --test",
     "screenshots": "node scripts/screenshots.mjs",

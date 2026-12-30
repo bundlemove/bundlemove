@@ -1,7 +1,8 @@
 // Two separate Bundlemoves talking over HTTP: one person's, and one acting as the hub.
 import { instance, aMove, onDisk, soon, tmp, ROOT } from './setup.mjs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -41,11 +42,17 @@ test('the demo opens without a key, starting twice opens it again, and other sit
 test('the hub is off until switched on', async () => {
   assert.equal((await fetch(`${hub.base}/hub/v1/briefs/BM-AAAA-AAAA`)).status, 404);
   assert.equal((await hub.api('GET', '/bundles')).error, 'operator_off');
-  assert.equal((await me.api('PUT', '/settings', { hub_url: 'http://example.com' })).error, 'bad_hub');
+});
+test('the service and the public name are set with commands', () => {
+  const home = tmp(), run = (...a) => spawnSync(process.execPath, [path.join(ROOT, 'bin/bundlemove.mjs'), ...a], { env: { ...process.env, BUNDLEMOVE_HOME: home }, encoding: 'utf8' }), saved = () => JSON.parse(fs.readFileSync(path.join(home, 'settings.json'), 'utf8'));
+  assert.equal(run('service', 'https://hub.example.com/x').status, 0); assert.equal(saved().hub_url, 'https://hub.example.com');
+  assert.equal(run('service', 'http://example.com').status, 1); assert.equal(saved().hub_url, 'https://hub.example.com');
+  assert.equal(run('service').status, 0); assert.equal(saved().hub_url, '');
+  assert.equal(run('owner', '--host=hub.example.com', '--off').status, 0); assert.deepEqual([saved().public_host, saved().accept_briefs, saved().operator], ['hub.example.com', true, false]);
+  assert.equal(run('owner', '--host=not a host', '--off').status, 1);
 });
 test('nobody gets the owner side from inside the app', async () => {
-  const s = await me.api('PUT', '/settings', { operator: true, accept_briefs: true, public_host: 'x.example' });
-  assert.equal(s.operator, false); assert.equal('accept_briefs' in s, false);
+  assert.equal((await me.api('PUT', '/settings', { operator: true })).status, 404); assert.equal((await me.api('GET', '/settings')).operator, false);
   for (const p of ['/requests', '/bundles', '/bundles/1', '/movers', '/messages']) assert.equal((await me.api('GET', p)).error, 'operator_off', p);
   const m = await me.api('POST', '/moves', { move: aMove() });
   assert.equal((await me.api('POST', `/moves/${m.id}/send`, { via: 'self', consent: { share: true, broker: true } })).error, 'no_hub');
@@ -53,8 +60,8 @@ test('nobody gets the owner side from inside the app', async () => {
   await me.api('DELETE', `/moves/${m.id}`);
 });
 test('from request to confirmed van, without personal details at the hub', async () => {
-  await hub.own(); await hub.api('PUT', '/settings', { accept_briefs: true });
-  await me.api('PUT', '/settings', { hub_url: hub.base });
+  await hub.own(); hub.set({ accept_briefs: true });
+  me.set({ hub_url: hub.base });
   const priv = { name: 'Zora Zitrone', phone: '01701234567', email: 'zora@example.com', from_street: 'Geheimgasse 7', from_plz: '10437', from_city: 'Berlin', to_street: 'Stillweg 1', to_plz: '80331', to_city: 'München' };
   const one = await me.api('POST', '/moves', { move: aMove(), private: priv }), two = await me.api('POST', '/moves', { move: aMove({ from: { area: '04109', floor: 0, lift: 'none' } }) });
   assert.equal((await me.api('POST', `/moves/${one.id}/send`, { via: 'hub', consent: { share: true } })).error, 'consent');
