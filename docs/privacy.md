@@ -6,7 +6,7 @@ Bundlemove is built so that the service never receives the details that identify
 
 ## What stays on your computer
 
-Your name, phone number, email address, streets, full postal codes and cities are stored in one file, `data/private.db`. Only the dashboard on your computer reads it. Tests fail if the code that talks to the service, to your agent or to an AI starts to read it.
+Your name, phone number, email address, streets, full postal codes and cities are stored in one file, `data/private.db`. Only the dashboard on your computer reads it. Tests fail if the code that talks to the service or to your agent starts to read it.
 
 ## What the service and movers receive
 
@@ -31,8 +31,7 @@ Deleting a move removes it from your computer and withdraws the request from the
 
 ## Where data can go to others
 
-- **AI.** If you use *Fill in with Claude* or *ChatGPT*, your text goes to that provider after recognised names, streets, emails and numbers are removed. If you talk to Bundlemove in Claude Code, Claude desktop or Codex, the provider sees what you write there.
-- **Speaking.** The app uses speech recognition on your computer where the browser offers it. Where it doesn't, the app tells you that the recording would go to the browser's maker, and asks first.
+- **Your agent.** If you use Bundlemove in Claude Code, Claude desktop or Codex, the provider sees what you write there. The dashboard itself uses no AI.
 - **Searching for movers.** The area you search in goes to OpenStreetMap's Overpass service.
 
 ## If you run a service

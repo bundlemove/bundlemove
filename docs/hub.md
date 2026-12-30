@@ -4,9 +4,9 @@ A service, called a hub in the code, is the same app on a server. It collects an
 
 ## Set it up
 
-1. On a server with Node.js 22.13 or newer, clone the repository and run `node bin/bundlemove.mjs start --no-open`. Keep it running with systemd or a similar tool. It listens on `127.0.0.1:5252` only.
+1. On a server with Node.js 22.13 or newer, clone the repository and run `node bin/bundlemove.mjs owner --no-open`. This switches on the owner's side, which nobody else gets to see: there is no button for it in the app. Keep it running with systemd or a similar tool. It listens on `127.0.0.1:5252` only.
 2. Open the dashboard from your own computer through an SSH tunnel: `ssh -L 5252:127.0.0.1:5252 you@server`, then the link the server printed.
-3. Under **Settings**, switch on both options under **Organise vans** and enter the public host name, for example `hub.example.com`.
+3. Switch to **Owner** at the top. Under **Settings**, let the service accept requests and enter the public host name, for example `hub.example.com`.
 4. Put an HTTPS proxy in front that passes on **only** `/hub/v1/`. With Caddy:
 
    ```caddy
@@ -24,9 +24,25 @@ A service, called a hub in the code, is the same app on a server. It collects an
 
 Check it from outside: `curl https://hub.example.com/hub/v1/briefs/BM-AAAA-AAAA` should answer `{"error":"not_found"}`, and `https://hub.example.com/api/moves` should answer 404.
 
+## The owner's side
+
+`npm run owner` opens your dashboard with a **Customer | Owner** switch at the top. `npm run owner -- --off` hides it again. To try it with invented requests, run `npm run owner:demo`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/requests-en-dark.png">
+  <img src="images/requests-en-light.png" alt="All requests in one table with stage, days left and whether the person has been told">
+</picture>
+
+The code is public, so anyone can run a service of their own. They see the requests sent to theirs, never the ones sent to yours. Keep the link with your key to yourself: whoever has it, and access to the server, sees everything.
+
 ## The daily work
 
 Start with **Requests**. It lists everything with its deadline, 14 days before the earliest moving day. A week before the deadline a request shows up under *Today*. If there is still no offer on that day, the notice goes out by itself; *Tell them now* sends it sooner. You cannot reach people directly, because you don't know who they are: their app asks the hub once an hour while it runs. The table shows whether it has picked the notice up.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/bundle-en-dark.png">
+  <img src="images/bundle-en-light.png" alt="A bundle with loads in a van, two quotes and each load&apos;s share of the price">
+</picture>
 
 1. **Bundles** suggests loads that fit together. Create a bundle.
 2. Pick movers. Drafts appear in the **Outbox**. Approve them and send them from your mail app.

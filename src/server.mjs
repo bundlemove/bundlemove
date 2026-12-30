@@ -7,8 +7,6 @@ import crypto from 'node:crypto';
 import { AppError, ROOT, catalog, regions, ensureHome, sameSecret, localDay } from './core.mjs';
 import { settings, saveSettings } from './settings.mjs';
 import { all, one } from './db.mjs';
-import { understand } from './dictation.mjs';
-import { understandWithAi, provider } from './ai.mjs';
 import { readPrivate, putPrivate, forgetPrivate } from './vault.mjs';
 import { handover } from './messages.mjs';
 import * as moves from './moves.mjs';
@@ -40,17 +38,20 @@ const full = (m) => {
   return { ...m, private: priv, handover: text, handover_missing: text ? ['name', 'phone', 'from_street', 'from_plz', 'from_city', 'to_street', 'to_plz', 'to_city'].filter((k) => !priv[k]) : [] };
 };
 let demo = false;
-const publicSettings = () => { const p = provider(); return { ...settings(), ai_ready: p?.name || null, demo }; };
+/** What the page may know. The owner's side is not even mentioned to anyone else. */
+const publicSettings = (owner) => { const { language, hub_url, van_m3, accept_briefs, public_host } = settings(); return { language, hub_url, van_m3, demo, operator: owner, ...(owner ? { accept_briefs, public_host } : {}) }; };
+const CUSTOMER_KEYS = ['language', 'hub_url'], OWNER_KEYS = [...CUSTOMER_KEYS, 'van_m3', 'accept_briefs', 'public_host'];
+const CUSTOMER_EVENTS = ['move_created', 'move_updated', 'move_deleted', 'move_reopened', 'sent_hub', 'sent_self', 'offer_accepted', 'offer_declined'];
 
-function overview() {
-  const s = settings(), mine = moves.listMoves(), needs = [];
+function overview(owner) {
+  const mine = moves.listMoves(), needs = [];
   for (const m of mine) {
     if (m.status === 'draft') needs.push({ kind: m.missing.length ? 'finish' : 'send', id: m.id, count: m.missing.length, move: m });
     if (m.status === 'offered') needs.push({ kind: 'offer', id: m.id, move: m });
     if (m.notice?.due && !m.notice.acked) needs.push({ kind: 'notfound', id: m.id, move: m });
     if (m.status === 'confirmed') needs.push({ kind: 'handover', id: m.id, move: m });
   }
-  if (s.operator) {
+  if (owner) {
     const drafts = one("SELECT count(*) n FROM messages WHERE status='draft'").n, ready = one("SELECT count(*) n FROM messages WHERE status='approved'").n;
     const sug = ops.suggestions();
     const soon = ops.requests().filter((r) => r.notice.soon && !r.expired).length;
@@ -60,46 +61,46 @@ function overview() {
     if (ready) needs.push({ kind: 'mail', count: ready });
     for (const b of ops.bundles().filter((x) => x.status === 'asking')) { const q = one('SELECT count(*) n FROM quotes WHERE bundle_id=?', b.id).n; if (q) needs.push({ kind: 'quotes', id: b.id, count: q }); }
   }
-  const pool = s.operator ? ops.briefs() : [];
+  const pool = owner ? ops.briefs() : [];
   return { needs, moves: mine, pool: { open: pool.filter((b) => b.status === 'open').length, total: pool.length },
-    saved_km: ops.bundles().filter((b) => ['confirmed', 'done'].includes(b.status)).reduce((a, b) => a + b.saved_km, 0),
-    events: all('SELECT * FROM events ORDER BY id DESC LIMIT 60') };
+    saved_km: !owner ? 0 : ops.bundles().filter((b) => ['confirmed', 'done'].includes(b.status)).reduce((a, b) => a + b.saved_km, 0),
+    events: all('SELECT * FROM events ORDER BY id DESC LIMIT 60').map((e) => ({ ...e, owner: !(CUSTOMER_EVENTS.includes(e.kind) && ['you', 'agent'].includes(e.actor)) })).filter((e) => owner || !e.owner) };
 }
 
-const need = (s) => { if (!settings()[s]) throw new AppError('operator_off', 403); };
+/** Everyone's requests. Answered only to the owner: the switch set with `npm run owner`, and the key of this computer. */
+const OWNER_ONLY = /^\/(requests|bundles|quotes|movers|messages)(\/|$)/;
 const routes = [
-  ['GET', '/overview', () => overview()],
+  ['GET', '/overview', (_, __, ___, owner) => overview(owner)],
   ['GET', '/catalog', () => ({ rooms: catalog.rooms, items: catalog.items.map(({ syn, ...i }) => i), box_m3: catalog.box_m3, small_m3: catalog.small_m3, today: localDay(), regions })],
-  ['GET', '/settings', () => publicSettings()],
-  ['PUT', '/settings', (_, b) => { saveSettings(b); return publicSettings(); }],
-  ['POST', '/understand', (_, b) => understand(b.text)],
-  ['POST', '/understand-ai', (_, b) => understandWithAi(b.text)],
+  ['GET', '/settings', (_, __, ___, owner) => publicSettings(owner)],
+  ['PUT', '/settings', (_, b, __, owner) => { saveSettings(Object.fromEntries(Object.entries(b).filter(([k]) => (owner ? OWNER_KEYS : CUSTOMER_KEYS).includes(k)))); return publicSettings(owner); }],
+  ['GET', '/blank', () => full(moves.blank())],
   ['GET', '/moves', () => moves.listMoves()],
   ['POST', '/moves', (_, b) => { const m = moves.createMove(b.move); putPrivate(m.id, b.private); return full(m); }],
   ['GET', '/moves/:id', async ([id], _, q) => full(q.get('refresh') ? await moves.refresh(id) : moves.getMove(id))],
   ['PUT', '/moves/:id', ([id], b) => { const m = b.move ? moves.updateMove(id, b.move) : moves.getMove(id); if (b.private) putPrivate(id, b.private); return full(m); }],
   ['DELETE', '/moves/:id', async ([id], _, q) => { await moves.remove(id, { hereOnly: q.get('here') === '1' }); forgetPrivate(id); return { ok: true }; }],
-  ['POST', '/moves/:id/send', async ([id], b) => full(await moves.send(id, b))],
+  ['POST', '/moves/:id/send', async ([id], b, _, owner) => { if (b.via === 'self' && !owner && !demo) throw new AppError('no_hub', 409); return full(await moves.send(id, b)); }],
   ['POST', '/moves/:id/answer', async ([id], b) => full(await moves.answer(id, b.accept === true))],
   ['POST', '/moves/:id/keep', ([id]) => full(moves.keepLooking(id))],
   ['POST', '/moves/:id/reopen', async ([id]) => full(await moves.reopen(id))],
-  ['GET', '/requests', () => { need('operator'); return { requests: ops.requests(), van_m3: settings().van_m3 }; }],
-  ['POST', '/requests/:id/tell', ([id]) => { need('operator'); ops.tellNow(id); return { ok: true }; }],
-  ['GET', '/bundles', () => { need('operator'); return { bundles: ops.bundles(), suggestions: ops.suggestions(), briefs: ops.briefs(), van_m3: settings().van_m3 }; }],
-  ['POST', '/bundles', (_, b) => { need('operator'); return ops.bundle(ops.createBundle(b.ids)); }],
-  ['GET', '/bundles/:id', ([id]) => { need('operator'); return { ...ops.bundle(id), van_m3: settings().van_m3 }; }],
-  ['DELETE', '/bundles/:id', ([id]) => { need('operator'); ops.dissolve(id); return { ok: true }; }],
-  ['POST', '/bundles/:id/ask', ([id], b) => { need('operator'); return { written: ops.askMovers(id, b.movers) }; }],
-  ['POST', '/bundles/:id/quotes', ([id], b) => { need('operator'); ops.addQuote(id, b); return ops.bundle(id); }],
-  ['POST', '/bundles/:id/done', ([id]) => { need('operator'); ops.finish(id); return ops.bundle(id); }],
-  ['POST', '/quotes/:id/choose', ([id]) => { need('operator'); ops.chooseQuote(id); return { ok: true }; }],
-  ['GET', '/movers', () => { need('operator'); return ops.movers(); }],
-  ['POST', '/movers', (_, b) => { need('operator'); return { id: ops.saveMover({ ...b, source: 'manual', source_id: null }) }; }],
-  ['PUT', '/movers/:id', ([id], b) => { need('operator'); return { id: ops.saveMover(b, id) }; }],
-  ['DELETE', '/movers/:id', ([id]) => { need('operator'); ops.removeMover(id); return { ok: true }; }],
-  ['POST', '/movers/search', (_, b) => { need('operator'); return ops.searchMovers(b.area); }],
-  ['GET', '/messages', () => { need('operator'); return ops.messages(); }],
-  ['PUT', '/messages/:id', ([id], b) => { need('operator'); ops.moveMessage(id, b); return { ok: true }; }],
+  ['GET', '/requests', () => { return { requests: ops.requests(), van_m3: settings().van_m3 }; }],
+  ['POST', '/requests/:id/tell', ([id]) => { ops.tellNow(id); return { ok: true }; }],
+  ['GET', '/bundles', () => { return { bundles: ops.bundles(), suggestions: ops.suggestions(), briefs: ops.briefs(), van_m3: settings().van_m3 }; }],
+  ['POST', '/bundles', (_, b) => { return ops.bundle(ops.createBundle(b.ids)); }],
+  ['GET', '/bundles/:id', ([id]) => { return { ...ops.bundle(id), van_m3: settings().van_m3 }; }],
+  ['DELETE', '/bundles/:id', ([id]) => { ops.dissolve(id); return { ok: true }; }],
+  ['POST', '/bundles/:id/ask', ([id], b) => { return { written: ops.askMovers(id, b.movers) }; }],
+  ['POST', '/bundles/:id/quotes', ([id], b) => { ops.addQuote(id, b); return ops.bundle(id); }],
+  ['POST', '/bundles/:id/done', ([id]) => { ops.finish(id); return ops.bundle(id); }],
+  ['POST', '/quotes/:id/choose', ([id]) => { ops.chooseQuote(id); return { ok: true }; }],
+  ['GET', '/movers', () => { return ops.movers(); }],
+  ['POST', '/movers', (_, b) => { return { id: ops.saveMover({ ...b, source: 'manual', source_id: null }) }; }],
+  ['PUT', '/movers/:id', ([id], b) => { return { id: ops.saveMover(b, id) }; }],
+  ['DELETE', '/movers/:id', ([id]) => { ops.removeMover(id); return { ok: true }; }],
+  ['POST', '/movers/search', (_, b) => { return ops.searchMovers(b.area); }],
+  ['GET', '/messages', () => { return ops.messages(); }],
+  ['PUT', '/messages/:id', ([id], b) => { ops.moveMessage(id, b); return { ok: true }; }],
 ];
 const hubRoutes = [
   ['POST', '/briefs', (_, b) => hub.receive(b)],
@@ -128,7 +129,7 @@ function limited(req) {
   return n > 60;
 }
 
-/** `open` drops the key, for the demo and its invented data. The host and origin checks stay. */
+/** `open` drops the key for the customer's side of the demo. The owner's side needs it there too. The host and origin checks stay. */
 export function createServer({ token = dashboardToken(), open = false } = {}) {
   demo = open;
   return http.createServer(async (req, res) => {
@@ -153,11 +154,13 @@ export function createServer({ token = dashboardToken(), open = false } = {}) {
       if (req.headers.origin && req.headers.origin !== `http://${req.headers.host}`) throw new AppError('not_allowed', 403);
 
       if (url.pathname.startsWith('/api/')) {
-        if (!open && (!bearer || !sameSecret(bearer, token))) throw new AppError('locked', 401);
+        const keyed = !!bearer && sameSecret(bearer, token), owner = keyed && settings().operator;
+        if (!open && !keyed) throw new AppError('locked', 401);
+        if (OWNER_ONLY.test(url.pathname.slice(4)) && !owner) throw new AppError('operator_off', 403);
         const hit = find(routes, req.method, url.pathname.slice(4));
         if (!hit) throw new AppError('not_found', 404);
         const body = ['POST', 'PUT'].includes(req.method) ? await readJson(req) : {};
-        return reply(200, await hit[0](hit[1], body, url.searchParams));
+        return reply(200, await hit[0](hit[1], body, url.searchParams, owner));
       }
       if (req.method !== 'GET') throw new AppError('not_found', 404);
       const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);

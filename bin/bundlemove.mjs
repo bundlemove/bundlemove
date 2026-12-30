@@ -18,7 +18,7 @@ const openBrowser = (url) => {
   const [bin, a] = process.platform === 'win32' ? ['rundll32', ['url.dll,FileProtocolHandler', url]] : process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
   spawn(bin, a, { stdio: 'ignore', detached: true }).on('error', () => {}).unref();
 };
-const link = (port, token) => `http://127.0.0.1:${port}/${cmd === 'demo' ? '' : `#token=${token}`}`;
+const link = (port, token) => `http://127.0.0.1:${port}/${cmd === 'demo' && !flag('owner') ? '' : `#token=${token}`}`;
 async function start(port) {
   const { createServer, listen, dashboardToken } = await import('../src/server.mjs');
   const { purge } = await import('../src/operate.mjs');
@@ -39,6 +39,10 @@ async function start(port) {
 
 const port = Number(process.env.PORT) || (cmd === 'demo' ? 5253 : 5252);
 if (cmd === 'start') await start(port);
+else if (cmd === 'owner') {
+  (await import('../src/settings.mjs')).saveSettings({ operator: !flag('off') });
+  if (flag('off')) console.log('The owner\'s side is off.'); else await start(port);
+}
 else if (cmd === 'demo') {
   process.env.BUNDLEMOVE_HOME = process.env.BUNDLEMOVE_DEMO_HOME || path.join(ROOT, 'data', 'demo');
   await (await import('../src/demo.mjs')).seed();
@@ -65,7 +69,8 @@ Codex (ChatGPT plan)
 Then say: "I need to move a sofa and six boxes from Berlin to Munich in mid-January."`);
 } else {
   console.log(`bundlemove start     open the dashboard (default)
-bundlemove demo      the same, with invented data
+bundlemove demo      try it out; nothing leaves this computer
+bundlemove owner     your side, if you run the service (--off hides it again)
 bundlemove connect   how to connect Claude or Codex
 bundlemove mcp       the MCP server your agent starts
 

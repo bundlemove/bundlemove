@@ -1,35 +1,20 @@
-// Invented data for trying things out and for the screenshots.
+// Invented requests from other people, for the owner's side of the demo and the
+// screenshots. The customer's side starts empty, as it does for everyone.
 import { addDays, localDay, newMoveId } from './core.mjs';
 import { saveSettings } from './settings.mjs';
-import { understand } from './dictation.mjs';
-import { putPrivate } from './vault.mjs';
-import { createMove, send, listMoves, refresh } from './moves.mjs';
 import { toBrief, cleanMove } from './move.mjs';
 import { run, one, now } from './db.mjs';
 import * as ops from './operate.mjs';
 
 const e = (area, floor, building, lift, carry_m = 10) => ({ area, floor, building, lift, carry_m });
-/** Makes a sent move look as if it went out earlier, for a move that is closer now. */
-function backdate(id, sent, date) {
-  for (const t of ['moves', 'briefs']) { const r = one(`SELECT data FROM ${t} WHERE id=?`, id), v = JSON.parse(r.data); run(`UPDATE ${t} SET data=? WHERE id=?`, JSON.stringify({ ...v, date_from: date, date_to: addDays(date, 1) }), id); }
-  run('UPDATE moves SET sent=? WHERE id=?', `${sent}T10:00:00.000Z`, id); run('UPDATE briefs SET created=? WHERE id=?', `${sent}T10:00:00.000Z`, id);
-}
 export async function seed() {
-  if (listMoves().length) return;
-  const d = (n) => addDays(localDay(), n), consent = { share: true, broker: true };
+  if (one('SELECT 1 FROM briefs')) return;
+  const d = (n) => addDays(localDay(), n);
   saveSettings({ operator: true });
-  const dictated = understand('Ich heiße Mia Beispiel. Ich habe ein Sofa, einen Schreibtisch, zwei Stühle und zehn Kartons in Berlin, dritter Stock ohne Aufzug im Hinterhaus. Es geht nach München, erster Stock mit kleinem Aufzug. Bitte den Schreibtisch abbauen.');
-  const mine = createMove({ ...dictated.move, date_from: d(17), date_to: d(21) });
-  putPrivate(mine.id, { ...dictated.private, from_plz: '10437', to_plz: '80331' });
-  await send(mine.id, { via: 'self', consent });
-  createMove({ from: e('201', 2, 'front', 'medium'), to: e('506', null, '', 'unknown'), items: [{ id: 'bicycle', qty: 2 }, { id: 'bookcase', qty: 1 }], boxes: 6, date_from: d(30), date_to: d(33) });
-
-  // One of your own that has run into the 14-day notice.
-  const late = createMove({ from: e('701', 1, 'front', 'none'), to: e('791', 0, 'house', 'none'), items: [{ id: 'desk', qty: 1 }, { id: 'bookcase', qty: 2 }], boxes: 4, date_from: d(16), date_to: d(17) });
-  await send(late.id, { via: 'self', consent });
-  backdate(late.id, d(-9), d(12));
 
   const others = [
+    [e('104', 3, 'back', 'none'), e('803', 1, 'front', 'small'), d(17), d(21), [{ id: 'sofa3', qty: 1 }, { id: 'desk', qty: 1 }, { id: 'dining_chair', qty: 2 }], 10, 'open'],
+    [e('701', 1, 'front', 'none'), e('791', 0, 'house', 'none'), d(12), d(13), [{ id: 'desk', qty: 1 }, { id: 'bookcase', qty: 2 }], 4, 'open'],
     [e('043', 2, 'front', 'medium'), e('904', 0, 'house', 'none', 20), d(18), d(23), [{ id: 'wardrobe_s', qty: 1 }, { id: 'washer', qty: 1 }], 6, 'open'],
     [e('101', 4, 'side', 'none', 30), e('850', 2, 'front', 'small'), d(15), d(20), [{ id: 'bed', qty: 1 }, { id: 'mattress', qty: 1 }, { id: 'drawers', qty: 1 }], 8, 'open'],
     [e('200', 1, 'front', 'large'), e('101', 3, 'back', 'none'), d(9), d(13), [{ id: 'armchair', qty: 2 }, { id: 'coffee_table', qty: 1 }], 4, 'open'],
@@ -59,5 +44,4 @@ export async function seed() {
   const c = ops.createBundle(solo);
   ops.addQuote(c, { mover_id: m[1], euros: 190, day: d(25), insured: true });
   ops.chooseQuote(ops.bundle(c).quotes[0].id); ops.answerOffer(solo[0], true);
-  await refresh(mine.id); await refresh(late.id);
 }

@@ -25,7 +25,13 @@ test('the demo opens without a key, starting twice opens it again, and other sit
   const demo = run('demo');
   try {
     assert.ok(!(await says(demo, 'Stop:')).includes('token'));
-    assert.equal((await fetch('http://127.0.0.1:5463/api/moves')).status, 200);
+    const ask = async (p, key) => { const r = await fetch(`http://127.0.0.1:5463/api${p}`, { headers: key ? { authorization: `Bearer ${key}` } : {} }); return { status: r.status, body: await r.json() }; };
+    assert.deepEqual((await ask('/moves')).body, [], 'no invented moves on the customer side');
+    // Without the key, the demo neither shows nor mentions the owner's side.
+    for (const p of ['/requests', '/bundles', '/movers', '/messages']) { assert.equal((await ask(p)).status, 403, p); assert.equal((await ask(p, 'wrong')).status, 403, p); }
+    const o = (await ask('/overview')).body; assert.deepEqual([o.needs, o.events, o.pool.total, (await ask('/settings')).body.operator], [[], [], 0, false]);
+    const key = /#token=([\w-]+)/.exec(await says(spawn(process.execPath, [path.join(ROOT, 'bin/bundlemove.mjs'), 'demo', '--owner', '--no-open'], { env }), 'already running'))[1];
+    assert.equal((await ask('/requests', key)).body.requests.length, 10); assert.equal((await ask('/settings', key)).body.operator, true);
     assert.equal(await rawGet(5463, '/api/moves', { origin: 'https://evil.example' }), 403);
     assert.equal(await rawGet(5463, '/api/moves', { host: 'evil.example' }), 404);
     await says(run('demo'), 'already running');
@@ -37,8 +43,17 @@ test('the hub is off until switched on', async () => {
   assert.equal((await hub.api('GET', '/bundles')).error, 'operator_off');
   assert.equal((await me.api('PUT', '/settings', { hub_url: 'http://example.com' })).error, 'bad_hub');
 });
+test('nobody gets the owner side from inside the app', async () => {
+  const s = await me.api('PUT', '/settings', { operator: true, accept_briefs: true, public_host: 'x.example' });
+  assert.equal(s.operator, false); assert.equal('accept_briefs' in s, false);
+  for (const p of ['/requests', '/bundles', '/bundles/1', '/movers', '/messages']) assert.equal((await me.api('GET', p)).error, 'operator_off', p);
+  const m = await me.api('POST', '/moves', { move: aMove() });
+  assert.equal((await me.api('POST', `/moves/${m.id}/send`, { via: 'self', consent: { share: true, broker: true } })).error, 'no_hub');
+  assert.equal((await me.api('POST', '/bundles', { ids: [m.id] })).error, 'operator_off');
+  await me.api('DELETE', `/moves/${m.id}`);
+});
 test('from request to confirmed van, without personal details at the hub', async () => {
-  await hub.api('PUT', '/settings', { operator: true, accept_briefs: true });
+  await hub.own(); await hub.api('PUT', '/settings', { accept_briefs: true });
   await me.api('PUT', '/settings', { hub_url: hub.base });
   const priv = { name: 'Zora Zitrone', phone: '01701234567', email: 'zora@example.com', from_street: 'Geheimgasse 7', from_plz: '10437', from_city: 'Berlin', to_street: 'Stillweg 1', to_plz: '80331', to_city: 'München' };
   const one = await me.api('POST', '/moves', { move: aMove(), private: priv }), two = await me.api('POST', '/moves', { move: aMove({ from: { area: '04109', floor: 0, lift: 'none' } }) });

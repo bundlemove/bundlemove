@@ -6,40 +6,31 @@
 
 **Moving a few things within Germany? Share the van and split the cost.**
 
-Say what goes where. Bundlemove fills in the form, finds others going the same way and splits the mover's price fairly.<br>Your name and address stay on your computer.
+Fill in what goes where. Bundlemove finds others going the same way and splits the mover's price fairly.<br>Your name and address stay on your computer.
 
 [Deutsch](README.de.md) · [Try the demo](#try-it) · [Questions](#questions-and-answers) · [Privacy](docs/privacy.md)
 
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/bundles-en-dark.png">
-  <img src="docs/images/bundles-en-light.png" alt="Bundlemove dashboard: loads that can share a van, how full it gets, and the route on a map of Germany">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/today-en-dark.png">
+  <img src="docs/images/today-en-light.png" alt="The start page: an offer that is waiting, and your moves with buttons to edit and delete">
 </picture>
 
 Bundlemove is a free, open-source app for **Beiladung**, the German name for sending furniture as a part load in a van that is already going your way. It runs on your own computer, in English and German. It works without AI, and also inside Claude or Codex on the Claude or ChatGPT plan you already have.
 
 ## How it works
 
-### 1. Tell it about your move
+### 1. Fill in your move
 
-Speak or type. "A sofa, a desk and ten boxes from Berlin, third floor without a lift, to Munich, any day between 15 and 19 January" is enough to fill in most of the form.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dictate-en-dark.png">
-  <img src="docs/images/dictate-en-light.png" alt="A box to describe the move in your own words, with a button to speak">
-</picture>
-
-### 2. Fill the gaps
-
-Bundlemove asks only for what is missing: floors, lifts, dates, anything heavy or fragile, help with packing or taking furniture apart. You see the volume and a price estimate as you go.
+Pick-up, delivery, days, furniture and boxes, and any help you would like. You see the volume and a price estimate as you go. You can edit or delete a request later, even after sending it, as long as there is no offer yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/check-en-dark.png">
-  <img src="docs/images/check-en-light.png" alt="The filled-in form with pick-up, delivery, dates, furniture and a price estimate">
+  <img src="docs/images/check-en-light.png" alt="The form with pick-up, delivery, dates, furniture and a price estimate">
 </picture>
 
-### 3. See exactly what leaves your computer
+### 2. See exactly what leaves your computer
 
 Name, phone number and addresses stay with you. Movers see a random number, a rough area, floors, dates and the list of things.
 
@@ -48,7 +39,7 @@ Name, phone number and addresses stay with you. Movers see a random number, a ro
   <img src="docs/images/privacy-en-light.png" alt="Two columns: what stays on this computer, and what goes to Bundlemove and movers">
 </picture>
 
-### 4. Get your share of one price
+### 3. Get your share of one price
 
 Loads that fit together go into one bundle. Movers quote for the whole van, and each load gets its share. You accept or decline. Only when everyone has accepted do you learn how to reach the mover, and you send them your address from your own mailbox.
 
@@ -78,10 +69,10 @@ cd bundlemove
 npm run demo
 ```
 
-The demo opens in your browser with invented data. For your own move, run `npm start`.
+The demo opens in your browser, and nothing you enter there leaves your computer. For your own move, run `npm start`.
 
 > [!NOTE]
-> There is no public Bundlemove service yet. Until there is one, the app does not send your request anywhere. You can look for a van yourself with the built-in tools, or [run a service](docs/hub.md) for others.
+> There is no public Bundlemove service yet. Until there is one, you can fill in your move and see the estimate, but not send it. Anyone can [run a service](docs/hub.md).
 
 ## Use it in Claude or ChatGPT
 
@@ -114,26 +105,6 @@ The app is free. For the transport, these are guide figures for your share of a 
 
 They are estimated from volume and distance and are not offers.
 
-## Organise vans yourself
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/requests-en-dark.png">
-  <img src="docs/images/requests-en-light.png" alt="All requests in one table with stage, days left and whether the person has been told">
-</picture>
-
-If you run a moving business, a student group or a Bundlemove service, switch on **Organise vans** in the settings. A **Customer | Owner** switch then appears at the top. The demo has it too: send a move as the customer, switch, and find it under **Requests**.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/bundle-en-dark.png">
-  <img src="docs/images/bundle-en-light.png" alt="A bundle with two loads in a van, two quotes and each load's share of the price">
-</picture>
-
-- **Requests** shows everything that came in, the most pressing first, who still needs an offer before the 14-day limit, and whether the notice has reached the person's app.
-- **Bundles** are suggested from route, dates and space, with the kilometres they save.
-- **Movers** come from a free OpenStreetMap search, or you add your own.
-- **Emails to movers** are written for you in German. Nothing goes out until you approve it and send it from your own mail app.
-- **Quotes** are compared side by side and split to the cent.
-
 ## Questions and answers
 
 <!-- faq -->
@@ -143,7 +114,7 @@ Beiladung is the German word for sending your furniture as a part load: a van th
 
 ### What does Bundlemove do?
 
-Bundlemove is a free, open-source app for small furniture transports within Germany. You describe your move in your own words, it fills in the form, finds other loads on the same route and days, and splits a mover's quote fairly between them.
+Bundlemove is a free, open-source app for small furniture transports within Germany. You fill in what goes where, and it finds other loads on the same route and days, and splits a mover's quote fairly between them.
 
 ### How much does a shared furniture transport in Germany cost?
 
@@ -159,7 +130,7 @@ If there is no offer 14 days before your move, your app tells you. You can then 
 
 ### Do I need a Claude or ChatGPT subscription?
 
-No. The app works without AI, dictation included. If you have a Claude or ChatGPT plan, you can also use Bundlemove inside Claude Code, Claude desktop or Codex, or let them read your description. No API key is needed.
+No. The app works without AI. If you have a Claude or ChatGPT plan, you can also describe your move inside Claude Code, Claude desktop or Codex, and Bundlemove fills in the form from there. No API key is needed.
 
 ### Can I use it in the ChatGPT or claude.ai website?
 
@@ -183,7 +154,7 @@ No. Pick-up and delivery must both be in Germany. Prices, postal codes and the l
 | Command | What it does |
 | --- | --- |
 | `npm start` | Opens your dashboard on port 5252 |
-| `npm run demo` | The same with invented data, on port 5253 |
+| `npm run demo` | Try it out on port 5253; nothing is sent |
 | `npm test` | All tests, including a click-through in a real Chrome if one is installed |
 | `npm run screenshots` | Retakes every picture in this README |
 | `npm run site` | Builds the website and refreshes the questions and prices here |

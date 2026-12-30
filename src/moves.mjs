@@ -12,6 +12,8 @@ const row = (id) => { const r = one('SELECT * FROM moves WHERE id=?', id); if (!
 export const listMoves = () => all('SELECT * FROM moves ORDER BY created DESC').map(parse);
 export const getMove = (id) => parse(row(id));
 
+/** An empty form. Nothing is stored until something is filled in. */
+export function blank() { const move = cleanMove({}); return { id: '', status: 'draft', move, offer: null, missing: missing(move), estimate: null, brief: toBrief('', move), notice: null }; }
 export function createMove(input, actor = 'you') {
   const id = newMoveId();
   run('INSERT INTO moves (id,status,data,secret,created) VALUES (?,?,?,?,?)', id, 'draft', JSON.stringify(cleanMove(input)), newSecret(), now());

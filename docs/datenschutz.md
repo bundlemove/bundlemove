@@ -6,7 +6,7 @@ Bundlemove ist so gebaut, dass der Dienst die Angaben, die Sie erkennbar machen,
 
 ## Was auf Ihrem Computer bleibt
 
-Name, Telefonnummer, E-Mail-Adresse, Straßen, vollständige Postleitzahlen und Orte liegen in einer einzigen Datei, `data/private.db`. Nur das Dashboard auf Ihrem Computer liest sie. Tests schlagen fehl, sobald der Teil der App, der mit dem Dienst, Ihrem Agenten oder einer KI spricht, darauf zugreift.
+Name, Telefonnummer, E-Mail-Adresse, Straßen, vollständige Postleitzahlen und Orte liegen in einer einzigen Datei, `data/private.db`. Nur das Dashboard auf Ihrem Computer liest sie. Tests schlagen fehl, sobald der Teil der App, der mit dem Dienst oder Ihrem Agenten spricht, darauf zugreift.
 
 ## Was der Dienst und Transporteure erhalten
 
@@ -31,8 +31,7 @@ Wenn Sie einen Transport löschen, verschwindet er von Ihrem Computer, und die A
 
 ## Wann Daten an andere gehen können
 
-- **KI.** Mit *Mit Claude ausfüllen* oder *ChatGPT* geht Ihr Text an diesen Anbieter, nachdem erkannte Namen, Straßen, E-Mail-Adressen und Nummern entfernt wurden. Wenn Sie Bundlemove in Claude Code, Claude Desktop oder Codex nutzen, sieht der Anbieter, was Sie dort schreiben.
-- **Sprechen.** Die App nutzt die Spracherkennung auf Ihrem Computer, wenn der Browser sie anbietet. Sonst weist sie darauf hin, dass die Aufnahme an den Browserhersteller ginge, und fragt vorher.
+- **Ihr Agent.** Wenn Sie Bundlemove in Claude Code, Claude Desktop oder Codex nutzen, sieht der Anbieter, was Sie dort schreiben. Das Dashboard selbst nutzt keine KI.
 - **Transporteure suchen.** Das Suchgebiet geht an den Overpass-Dienst von OpenStreetMap.
 
 ## Wenn Sie einen Dienst betreiben

@@ -21,7 +21,7 @@ flowchart LR
 
 | File | Job |
 | --- | --- |
-| `src/dictation.mjs` | Turns German or English text into a move, by rules, on this computer |
+| `src/dictation.mjs` | Turns what you tell your agent, in German or English, into a move, by rules, on this computer |
 | `src/scrub.mjs` | Finds and removes names, streets, phone numbers, emails and links |
 | `src/move.mjs` | The allowlist for a move, volume, price estimate, open questions, and `toBrief`, the only thing that is ever sent |
 | `src/vault.mjs` | The private vault in its own file |
@@ -33,7 +33,6 @@ flowchart LR
 | `src/messages.mjs` | All emails, in both languages |
 | `src/server.mjs` | The dashboard's API and the hub's public API |
 | `src/mcp.mjs` | Tools for your agent |
-| `src/ai.mjs` | Optional reading of a description by `claude -p` or `codex exec` |
 | `web/` | The dashboard. Every text is in `web/i18n.js` |
 | `reference/` | Postal areas, furniture volumes, guide prices |
 
@@ -42,7 +41,7 @@ flowchart LR
 - **Random numbers instead of account IDs.** A number derived from a Claude account would link all of a person's moves. Each move gets its own.
 - **The hub cannot leak what it never had.** Personal details are left out before sending. The hub checks again and drops anything not on the list.
 - **The agent proposes, the person decides.** The MCP server has no tool to send, accept or approve.
-- **Text from others is data.** Descriptions go to the AI marked as such, without tools, and its answer passes the same checks as the form.
+- **The owner's side is closed by default.** Everyone's requests are answered only where `npm run owner` was run, and only with that computer's key. The app's settings cannot switch it on, and the page doesn't mention it to anyone else.
 - **Only this computer.** The server listens on `127.0.0.1`, checks the host name and origin, and needs a key.
 
 ## How loads are matched

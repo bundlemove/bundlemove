@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { launch } from './chrome.mjs';
+import { understand } from '../src/dictation.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..'), OUT = path.join(ROOT, 'docs/images'), PORT = 5263;
 const home = fs.mkdtempSync(path.join(os.tmpdir(), 'bm-shots-'));
@@ -20,14 +21,21 @@ const SAY = {
   en: 'I am Jana Beispiel, 0151 23456789. A sofa, a desk and ten boxes from Musterstraße 12, 10437 Berlin, third floor without a lift, to Munich, first floor with a small lift. Any day between 15 and 19 January.',
 };
 const draft = {};
-for (const l of ['de', 'en']) { const u = await api('POST', '/understand', { text: SAY[l] }); const m = await api('POST', '/moves', { move: { ...u.move, language: l }, private: u.private }); if (m.missing.length) throw new Error(`demo text ${l} leaves gaps: ${m.missing}`); draft[l] = m.id; }
+for (const l of ['de', 'en']) { const u = understand(SAY[l]); const m = await api('POST', '/moves', { move: { ...u.move, language: l }, private: u.private }); if (m.missing.length) throw new Error(`demo text ${l} leaves gaps: ${m.missing}`); draft[l] = m.id; }
 
-const late = (await api('GET', '/moves')).find((m) => m.notice?.due);
+// The customer's side starts empty, so its pictures need moves of their own: one that found no van, and one that gets an offer.
+const consent = { share: true, broker: true }, day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const flat = (area, floor, lift, building = 'front') => ({ area, floor, lift, building, carry_m: 10 });
+const sent = async (move) => { const m = await api('POST', '/moves', { move }); await api('POST', `/moves/${m.id}/send`, { via: 'self', consent }); return m; };
+const late = await sent({ from: flat('30159', 1, 'none'), to: flat('28195', 0, 'none', 'house'), items: [{ id: 'desk', qty: 1 }, { id: 'bookcase', qty: 2 }], boxes: 4, date_from: day(15), date_to: day(16) });
+await api('POST', `/requests/${late.id}/tell`, {}); await api('GET', `/moves/${late.id}?refresh=1`);
+const mine = await sent({ from: flat('10437', 3, 'none', 'back'), to: flat('80331', 1, 'small'), items: [{ id: 'sofa2', qty: 1 }, { id: 'desk', qty: 1 }], boxes: 8, date_from: day(17), date_to: day(21) });
 const chrome = await launch();
 const jobs = [];
-async function session(l, scheme) {
+// The owner's key stays on 127.0.0.1; at localhost the page is what a customer sees.
+async function session(l, scheme, owner) {
   const p = await chrome.page(); await p.size(1240, 900, 1.5); await p.scheme(scheme);
-  await p.goto(`${base}/#token=${token}`); await p.until("document.querySelector('h1')");
+  await p.goto(owner ? `${base}/#token=${token}` : `http://localhost:${PORT}/`); await p.until("document.querySelector('h1')");
   await p.run(`document.querySelector('.lang [lang=${l}]').click()`); await p.until(`document.documentElement.lang==='${l}'`);
   return async (name, hash, { ready, before, max = 1100 } = {}) => {
     await p.run(`location.hash='${hash}'`); await p.until(`document.querySelector('${ready}')`); await new Promise((r) => setTimeout(r, 150));
@@ -38,24 +46,25 @@ async function session(l, scheme) {
     jobs.push([`${name}-${l}-${scheme}`, buf, height]);
   };
 }
-const each = (fn) => Promise.all(['de', 'en'].flatMap((l) => ['light', 'dark'].map(async (s) => fn(await session(l, s), l))));
+const each = (fn, owner) => Promise.all(['de', 'en'].flatMap((l) => ['light', 'dark'].map(async (s) => fn(await session(l, s, owner), l))));
+const { suggestions } = await api('GET', '/bundles'), fit = suggestions.find((x) => x.members.includes(mine.id));
+if (!fit) throw new Error('nothing to share a van with');
 await each(async (snap, l) => {
-  await snap('bundles', '#bundles', { ready: '[data-make]' });
-  await snap('dictate', '#new', { ready: '#said', before: `document.querySelector('#said').value=${JSON.stringify(SAY[l])}` });
   await snap('check', `#move/${draft[l]}`, { ready: '#sum', max: 1000 });
   await snap('privacy', `#send/${draft[l]}`, { ready: '#c1' });
-  await snap('requests', '#requests', { ready: '#rows tr' });
   await snap('notice', `#move/${late.id}`, { ready: '#keep' });
-  await snap('bundle', '#bundle/1', { ready: '.stops' });
 });
+await each(async (snap) => {
+  await snap('requests', '#requests', { ready: '#rows tr' });
+  await snap('bundle', '#bundle/1', { ready: '.stops' });
+}, true);
 // Now play the user's own move through to an offer.
 for (const l of ['de', 'en']) await api('DELETE', `/moves/${draft[l]}`);
-const { suggestions } = await api('GET', '/bundles'), mine = (await api('GET', '/moves')).find((m) => m.status === 'open' && !m.notice.due);
-const s = suggestions.find((x) => x.members.includes(mine.id)), b = await api('POST', '/bundles', { ids: s.members }), mover = b.movers.find((m) => m.insured) || b.movers[0];
+const b = await api('POST', '/bundles', { ids: fit.members }), mover = b.movers.find((m) => m.insured) || b.movers[0];
 await api('POST', `/bundles/${b.id}/ask`, { movers: [mover.id] });
 const q = await api('POST', `/bundles/${b.id}/quotes`, { mover_id: mover.id, euros: 720, day: b.date_from, insured: true });
 await api('POST', `/quotes/${q.quotes[0].id}/choose`, {}); await api('GET', `/moves/${mine.id}?refresh=1`);
-await each((snap) => snap('offer', `#move/${mine.id}`, { ready: '#yes' }));
+await each(async (snap) => { await snap('offer', `#move/${mine.id}`, { ready: '#yes' }); await snap('today', '#today', { ready: '[data-del]' }); });
 
 // What the agent sees, built from the MCP server's real answer.
 const { handle } = await import('../src/mcp.mjs');
@@ -90,7 +99,7 @@ for (const l of ['de', 'en']) for (const dark of [false, true]) {
   draw(`agent-${l}-${dark ? 'dark' : 'light'}.png`, 1000, 520, `<div style="margin:24px 34px;height:462px;box-sizing:border-box;border-radius:14px;box-shadow:0 14px 32px #1b123035,0 0 0 1px ${c.line};background:${c.bg};color:${c.ink};${font};font-size:17px;line-height:1.5;padding:30px 44px;display:flex;flex-direction:column"><div style="align-self:end;max-width:560px;background:${c.user};border-radius:16px;padding:12px 18px">${said}</div><div style="margin:20px 0 12px;font-size:14px;color:${c.soft};border:1px solid ${c.line};border-radius:9px;padding:6px 12px;align-self:start">bundlemove · start_move</div><div>${got(agent[l].estimate_eur)}</div><div style="margin-top:10px">${ask}</div><div style="margin-top:auto;border:1px solid ${c.line};background:${c.card};border-radius:14px;padding:12px 18px;color:${c.soft}">${ph}</div></div>`);
 }
 const logo = `data:image/svg+xml;base64,${fs.readFileSync(path.join(ROOT, 'web/logo.svg')).toString('base64')}`;
-const hero = (l) => b64(jobs.find(([n]) => n === `bundles-${l}-light`)[1]);
+const hero = (l) => b64(jobs.find(([n]) => n === `today-${l}-light`)[1]);
 for (const [l, h, p] of [['en', 'Share the van.<br>Split the cost.', 'Open-source Beiladung for Germany. Your name and address stay on your computer.'], ['de', 'Transporter teilen.<br>Kosten teilen.', 'Beiladung für Deutschland, Open Source. Name und Adresse bleiben auf Ihrem Computer.']])
   draw(`social-${l}.png`, 1280, 640, `<div style="width:1280px;height:640px;background:#401966;color:#fff;${font};position:relative;overflow:hidden"><div style="position:absolute;left:70px;top:70px;width:490px"><div style="display:flex;align-items:center;gap:16px;font-size:34px;font-weight:700"><img src="${logo}" style="width:76px">Bundlemove</div><div style="font-size:58px;line-height:1.1;font-weight:750;letter-spacing:-1.5px;margin-top:76px">${h}</div><div style="font-size:25px;line-height:1.4;margin-top:28px;color:#e4d8f3">${p}</div></div><img src="${hero(l)}" style="position:absolute;left:620px;top:80px;width:1000px;border-radius:14px;box-shadow:0 20px 60px #0008"></div>`, '#401966');
 await Promise.all(drawing);

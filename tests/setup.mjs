@@ -18,7 +18,9 @@ export async function instance(port) {
   await new Promise((ok, bad) => { child.stdout.on('data', (d) => { if (String(d).includes('Open:')) ok(); }); child.on('exit', () => bad(new Error('did not start'))); });
   const token = fs.readFileSync(path.join(home, 'dashboard-token'), 'utf8').trim(), base = `http://127.0.0.1:${port}`;
   const api = async (method, p, body) => { const r = await fetch(`${base}/api${p}`, { method, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: body && JSON.stringify(body) }); return { status: r.status, ...await r.json().then((j) => (Array.isArray(j) ? { list: j } : j)) }; };
-  return { home, token, base, api, stop: () => new Promise((r) => { child.once('exit', r); child.kill(); }) };
+  /** Switches the owner's side on, with the command the owner uses. */
+  const own = () => new Promise((ok, bad) => { spawn(process.execPath, [path.join(ROOT, 'bin/bundlemove.mjs'), 'owner', '--no-open'], { env: { ...process.env, PORT: port, BUNDLEMOVE_HOME: home }, stdio: 'ignore' }).on('exit', (c) => (c ? bad(new Error('owner')) : ok())); });
+  return { own, home, token, base, api, stop: () => new Promise((r) => { child.once('exit', r); child.kill(); }) };
 }
 /** Everything written to disk in a data folder, as one string. */
 export const onDisk = (home, skip = []) => fs.readdirSync(home).filter((f) => !skip.some((s) => f.startsWith(s))).map((f) => fs.readFileSync(path.join(home, f), 'latin1')).join('');

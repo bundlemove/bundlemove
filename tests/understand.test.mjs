@@ -2,7 +2,6 @@ import './setup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { understand } from '../src/dictation.mjs';
-import { understandWithAi, parseAnswer } from '../src/ai.mjs';
 import { extractPrivate, scrub } from '../src/scrub.mjs';
 
 const today = '2026-12-29';
@@ -29,11 +28,4 @@ test('names, streets, phones and emails are taken out of free text', () => {
   for (const x of ['Ich bin Max Muster und ziehe um', 'I am Max Muster, hello', "Hi, I'm Max Muster"]) assert.ok(!scrub(x).includes('Muster'), x);
   assert.equal(scrub('Ich bin Student in Berlin'), 'Ich bin Student in Berlin');
   assert.ok(extractPrivate('mail: a@example.com').found.email);
-});
-test('the AI gets scrubbed text and its answer passes the same checks', async () => {
-  let seen = '';
-  const r = await understandWithAi('Ich heiße Max Muster, Beispielweg 4, ein Sofa von Berlin nach Köln', async (prompt) => { seen = prompt; return 'Sure!\n{"from":{"city":"Berlin","floor":99},"to":{"area":"50667"},"items":[{"id":"nonsense","qty":1}],"evil":"x"}'; });
-  assert.ok(!seen.includes('Beispielweg') && !seen.includes('Muster'));
-  assert.equal(r.move.to.area, '506'); assert.equal(r.move.from.region, 'Berlin'); assert.equal(r.move.evil, undefined); assert.ok(!r.move.items.some((i) => i.id === 'nonsense'));
-  assert.throws(() => parseAnswer('no json'), /ai_failed/);
 });
