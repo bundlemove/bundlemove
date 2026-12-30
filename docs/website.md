@@ -10,6 +10,13 @@ The source is in `site/`, the builder is `scripts/build-site.mjs`. `npm run site
 | `site/map.js` | The animated map |
 | `site/maps/` | 159 country outlines, made by `scripts/build-maps.mjs` from Natural Earth (public domain) |
 
+| `site/country.php` | Finds the visitor's country for the map |
+| `site/ip/` | Which country each IP address was given to, made by `scripts/build-ip.mjs` from the public lists of the five address registries. Renew it a few times a year |
+
+## The visitor's country
+
+`country.php` runs on our own web server and compares the visitor's IP address with `site/ip/`. It stores nothing and asks no outside service. If it finds no country, the browser's time zone decides. It names the country only, and it can be wrong behind a VPN or a company network, so visitors can change it.
+
 ## Rules for texts
 
 - German uses "Sie". Every page exists in both languages.
@@ -25,5 +32,5 @@ Set `hub` in `site/config.mjs` to the address of the running service. The page t
 ## Before it goes online
 
 1. Fill in `legal` in `site/config.mjs` and have the imprint and privacy notice checked. The workflow stops while something is missing.
-2. In the repository settings, choose GitHub Actions under Pages and enter bundlemove.com as the custom domain. Point the domain at GitHub Pages.
+2. Every push to `main` builds the site into the branch `website`. In Hostinger's hPanel, open the website, then Advanced, GIT. Connect GitHub, choose the branch `website` and the folder `public_html`. Hostinger replaces what is in that folder. Point the domain at this website.
 3. Register the domain in Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`.

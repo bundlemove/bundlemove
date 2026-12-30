@@ -1,6 +1,6 @@
 import { tripKm, estimate } from './estimate.js';
 const root = document.documentElement, de = root.lang === 'de';
-if (document.querySelector('#map')) import('./map.js');
+if (document.querySelector('#scene')) import('./map.js');
 
 // ---- calculator
 const calc = document.querySelector('.calc');

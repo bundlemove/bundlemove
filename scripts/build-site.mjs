@@ -65,7 +65,7 @@ function md(l, src) {
     else out.push(`<p>${inline(l, s)}</p>`);
   }
   const g = site.legal;
-  return out.join('\n').replace('{{address}}', g.name && g.street && g.city ? [g.name, g.street, g.city].map(esc).join('<br>') : lost(l)).replace('{{email}}', `<a href="mailto:${g.email}">${g.email}</a>`).replace('{{host}}', g.host ? esc(g.host) : lost(l));
+  return out.join('\n').replace('{{address}}', g.name && g.street && g.city ? [g.name, g.street, g.city].map(esc).join('<br>') : lost(l)).replace('{{email}}', `<a href="mailto:${g.email}">${g.email}</a>`).replace('{{host}}', g.host ? esc(g.host[ix[l]]) : lost(l));
 }
 
 // ---- example trips for the map: invented requests, bundled and priced by the app's own code
@@ -80,6 +80,8 @@ const scene = (l) => ({
   vans: vans.map((v) => ({ saved: v.saved_km, stops: v.stops.map((s) => ({ load: EX.findIndex((b) => b.id === s.id), up: s.type === 'pickup' })) })),
 });
 const boardRow = (l, r, t) => `<tr data-load="${r.i}"><th scope="row">${esc(r.a.n)} <span>${t('to')}</span> ${esc(r.b.n)}</th><td data-l="${t('th_what')}">${esc(r.what)}</td><td data-l="${t('th_m3')}">${num(l, r.m3)} m³</td><td data-l="${t('th_days')}">${t('days').replace('{n}', r.days)}</td><td data-l="${t('th_price')}">${r.price}</td><td data-l="${t('th_state')}"><b class="st ${r.van === null ? 'open' : 'bundled'}">${t(r.van === null ? 'st_open' : 'st_bundled')}</b></td><td><i class="tag">${t('ex')}</i></td></tr>`;
+
+const MARK = '<svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>';
 
 // ---- the frame around every page
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -105,7 +107,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" cont
 </head>
 <body class="p-${id}">
 <a class="skip" href="#main">${t('skip')}</a>
-<header class="top"><div class="in"><a class="brand" href="${to('home', l)}"><img src="${BASE}logo.svg" alt="" width="44" height="33">Bundlemove</a><nav><a href="${to('home', l)}#how">${t('nav_how')}</a><a href="${to('guides', l)}">${t('nav_guides')}</a><a href="${to('calc', l)}">${t('nav_price')}</a></nav><a class="lang" href="${BASE}${url[id][o]}" lang="${o}" hreflang="${o}">${t('other')}</a></div></header>
+<header class="top"><div class="in"><a class="brand" href="${to('home', l)}"><img src="${BASE}logo.svg" alt="" width="44" height="33">Bundlemove</a><nav><a href="${to('home', l)}#how">${t('nav_how')}</a><a href="${to('guides', l)}">${t('nav_guides')}</a><a href="${to('calc', l)}">${t('nav_price')}</a></nav><a class="git" href="${GH}" aria-label="${t('cta2')}" title="${t('cta2')}">${MARK}</a><a class="lang" href="${BASE}${url[id][o]}" lang="${o}" hreflang="${o}">${t('other')}</a></div></header>
 <main id="main">${body}</main>
 <footer><div class="in foot"><div><a class="brand" href="${to('home', l)}"><img src="${BASE}logo.svg" alt="" width="44" height="33">Bundlemove</a><p>${t('f_about')}</p></div>
 <nav aria-label="${t('f_prod')}"><h2>${t('f_prod')}</h2><ul><li><a href="${to('home', l)}#how">${t('nav_how')}</a></li><li><a href="${to('calc', l)}">${t('nav_price')}</a></li><li><a href="${GH}">${t('source')}</a></li></ul></nav>
@@ -133,8 +135,8 @@ ${all ? rooms.map((r) => `<fieldset><legend>${esc(catalog.rooms[r][l === 'de' ? 
 
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, 'docs/images'), path.join(OUT, 'images'), { recursive: true });
-for (const d of ['maps', 'fonts']) fs.cpSync(path.join(ROOT, 'site', d), path.join(OUT, d), { recursive: true });
-for (const f of ['site.css', 'page.js', 'map.js', 'estimate.js']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
+for (const d of ['maps', 'fonts', 'ip']) fs.cpSync(path.join(ROOT, 'site', d), path.join(OUT, d), { recursive: true });
+for (const f of ['site.css', 'page.js', 'map.js', 'estimate.js', 'country.php', '.htaccess']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
 fs.copyFileSync(path.join(ROOT, 'web/logo.svg'), path.join(OUT, 'logo.svg'));
 const countries = JSON.parse(read('site/maps/index.json')).countries;
 const talk = estimate(cleanMove({ from: { area: '10' }, to: { area: '80' }, items: [{ id: 'sofa3', qty: 1 }], boxes: 6 }));
@@ -143,7 +145,7 @@ for (const l of L) {
   const t = (k) => T[k][ix[l]], sc = scene(l), keys = ['s_find', 's_bundle', 's_drive', 's_saved', 's_done', 'board_ex', 'board_mix', 'board_abroad', 'days', 'ex', 'real', 'hidden', 'st_open', 'st_bundled', 'st_confirmed', 'to', 'pause', 'play', 'th_what', 'th_m3', 'th_days', 'th_price', 'th_state'];
   const app = { '@type': 'SoftwareApplication', name: 'Bundlemove', description: t('desc'), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows, macOS, Linux', inLanguage: L, url: SITE + url.home[l], downloadUrl: GH, license: 'https://www.gnu.org/licenses/agpl-3.0.html', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, image: `${SITE}images/social-${l}.png`, publisher: { '@id': `${SITE}#org` } };
   page(l, 'home', { title: t('title'), desc: t('desc'), ld: [app, faqLd(l, faq[l])], body: `
-<section class="hero"><div class="in"><div class="say"><h1>${esc(t('h1'))}</h1><p class="lead">${t('lead')}</p><p class="acts"><a class="btn" href="#price">${t('cta')}</a><a class="btn line" href="${GH}">${t('cta2')}</a></p></div>
+<section class="hero"><div class="in"><div class="say"><h1>${esc(t('h1'))}</h1><p class="lead">${t('lead')}</p><p class="acts"><a class="btn" href="#price">${t('cta')}</a><a class="btn line" href="${GH}">${MARK}${t('cta2')}</a></p></div>
 <div class="map" id="map"><svg viewBox="-20 -20 ${de.w + 40} ${de.h + 40}" role="img" aria-label="${esc(t('map_alt'))}"><path class="land" d="${de.d}"/><g class="dots">${Object.values(de.regions).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g><g class="live"></g></svg>
 <div class="ticker"><p id="say">${t('s_find').replace('{n}', vans[0].members.length)}</p><button type="button" id="play" hidden></button><label><span>${t('map_label')}</span><select id="land">${countries.map((c) => `<option value="${c[0]}"${c[0] === 'DE' ? ' selected' : ''}>${esc(c[1 + ix[l]])}</option>`).join('')}</select></label></div></div></div></section>
 <section class="board in"><h2>${t('board_h')}</h2><p id="board-note">${t('board_ex')}</p><table><thead><tr>${['th_route', 'th_what', 'th_m3', 'th_days', 'th_price', 'th_state'].map((k) => `<th scope="col">${t(k)}</th>`).join('')}<td></td></tr></thead><tbody id="board">${sc.loads.map((r, i) => boardRow(l, { ...r, i }, t)).join('')}</tbody></table></section>
@@ -188,5 +190,4 @@ const list = (l) => guides.map((g) => `- [${g[l].title}](${SITE}${url[g.id][l]})
 out('llms.txt', `# Bundlemove\n\n> ${T.desc[1]}\n\nBundlemove is a free, open-source app for shared furniture transport (Beiladung) within Germany. It runs on the user's own computer. It introduces people and movers and is not a moving company. Prices it shows are estimates.${HUB ? '' : ' There is no public matching service yet: people can enter a move and see an estimate, but not send it.'}\n\n## Guides in English\n\n${list('en')}\n- [Moving calculator](${SITE}${url.calc.en}): volume in cubic metres and guide price for any route within Germany\n\n## Ratgeber auf Deutsch\n\n${list('de')}\n- [Umzugsrechner](${SITE}${url.calc.de}): Volumen und Richtwert für jede Strecke in Deutschland\n\n## The app\n\n- [README, English](${raw}/README.md)\n- [README, German](${raw}/README.de.md)\n- [Privacy](${raw}/docs/privacy.md): what stays local and what is shared\n- [Architecture](${raw}/docs/architecture.md)\n- [Running the service](${raw}/docs/hub.md)\n- [Agent guide](${raw}/AGENTS.md)\n\n## Optional\n\n- [Everything in one file](${SITE}llms-full.txt)\n`);
 const plain = (l, s) => fill(l, s).replace(/\]\((guide|page):(.+?)\)/g, (_, __, id) => `](${SITE}${url[id][l]})`);
 out('llms-full.txt', [...L.flatMap((l) => guides.map((g) => `# ${g[l].title}\n\n${plain(l, g[l].answer)}\n${plain(l, g[l].body)}\n${g[l].faq.map(([q, a]) => `**${q}** ${a}`).join('\n\n')}\n\n${T.sources[ix[l]]}: ${g.sources.map(([n, u]) => `${n} ${u}`).join('; ')}`)), ...['README.md', 'README.de.md', 'docs/privacy.md', 'docs/architecture.md', 'docs/hub.md'].map(read)].join('\n\n---\n\n').replace(/<!--[\s\S]*?-->\n?/g, ''));
-out('.nojekyll', '');
 console.log(`${ids.length * 2} pages for ${SITE} in ${path.relative(ROOT, OUT) || OUT}/${Object.values(site.legal).some((v) => !v) ? '\nNot ready to go online: the imprint in site/config.mjs is incomplete.' : ''}`);

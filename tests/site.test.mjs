@@ -50,3 +50,17 @@ test('the website does not go online without an imprint', async () => {
   const { site } = await import('../site/config.mjs'), full = Object.values(site.legal).every(Boolean);
   assert.equal(build('--publish').status, full ? 0 : 1);
 });
+const KNOWN = [['8.8.8.8', 'US'], ['141.84.44.56', 'DE'], ['139.141.103.49', 'KW'], ['2a01:468:1000:9::4', 'AT'], ['2001:4ca0:4f06:1:141:84:44:56', 'DE'], ['127.0.0.1', null], ['10.0.0.1', null], ['::1', null], ['0.0.0.0', null], ['255.255.255.255', null], ['nonsense', null], ['', null]];
+test('an IP address gives the right country, and private ones give none', async () => {
+  const { countryOf } = await import('../scripts/ip-country.mjs');
+  for (const [ip, c] of KNOWN) assert.equal(countryOf(ip), c, ip);
+});
+const php = spawnSync('php', ['-v']).status === 0;
+test('country.php gives the same answers', { skip: !php && 'PHP is not installed here' }, () => {
+  for (const [ip, c] of KNOWN) assert.deepEqual(JSON.parse(spawnSync('php', [path.join(OUT, 'country.php')], { env: { ...process.env, REMOTE_ADDR: ip }, encoding: 'utf8' }).stdout), { country: c }, ip);
+});
+test('the country lookup keeps no address and asks nobody else', () => {
+  const s = fs.readFileSync(path.join(OUT, 'country.php'), 'utf8');
+  assert.doesNotMatch(s, /https?:|curl|error_log|file_put|fwrite|setcookie|session/);
+  assert.ok(fs.existsSync(path.join(OUT, '.htaccess')) && fs.existsSync(path.join(OUT, 'ip/ipv4.bin')));
+});

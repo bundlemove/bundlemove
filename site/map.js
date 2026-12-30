@@ -1,5 +1,6 @@
 // The map on the landing page. Trips are examples unless a service is set in site/config.mjs.
-// The country comes from the computer's time zone; nothing is looked up.
+// The country comes from the visitor's IP address, looked up by country.php on our own server.
+// Where that gives no answer, the computer's time zone decides.
 const NS = 'http://www.w3.org/2000/svg', root = document.documentElement;
 const el = (n, a = {}, text) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (text) e.textContent = text; return e; };
 const $ = (s) => document.querySelector(s);
@@ -130,12 +131,16 @@ async function real() {
 }
 
 play.onclick = () => { playing = !playing; if (playing && clock >= shot.end) clock = 0; label(); };
-pick.onchange = () => choose(pick.value);
+let moved = false; // somebody chose a country before the answer came
+pick.onchange = () => { moved = true; choose(pick.value); };
 label(); show(german);
 new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(svg);
 requestAnimationFrame((n) => { last = n; tick(n); });
 (async () => {
-  const { zones } = await (await fetch(`${base}maps/index.json`)).json(), code = zones[Intl.DateTimeFormat().resolvedOptions().timeZone];
-  if (code && code !== 'DE' && pick.querySelector(`[value="${code}"]`)) { pick.value = code; choose(code); }
+  const json = (f) => fetch(`${base}${f}`).then((r) => r.json()), known = (c) => c && pick.querySelector(`[value="${c}"]`);
+  let code = (await json('country.php').catch(() => ({}))).country;
+  if (!known(code)) code = (await json('maps/index.json')).zones[Intl.DateTimeFormat().resolvedOptions().timeZone];
+  if (moved) return;
+  if (code !== 'DE' && known(code)) { pick.value = code; choose(code); }
 })().catch(() => {});
 if (hub) real().catch(() => {});
