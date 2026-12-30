@@ -12,7 +12,7 @@ const say = (k, v = {}) => t[k].replace(/\{(\w+)\}/g, (_, x) => v[x]);
 const num = (n) => n.toLocaleString(root.dataset.locale, { maximumFractionDigits: 1 });
 /** Volumes in the unit the visitor knows: cubic feet for the USA, cubic metres everywhere else. */
 const space = (m3) => (pick.value === 'US' ? `${Math.round(m3 * 35.3147)} ${unit.ft3}` : `${num(m3)} ${unit.m3}`);
-const svg = $('#map svg'), live = svg.querySelector('.live'), buttons = [$('#play'), $('#play2')], line = $('#say'), pick = $('#land'), body = $('#board'), note = $('#board-note');
+const svg = $('#map svg'), live = svg.querySelector('.live'), buttons = [$('#play')], line = $('#say'), pick = $('#land'), body = $('#board'), note = $('#board-note');
 const home = { land: svg.querySelector('.land').getAttribute('d'), dots: [...svg.querySelectorAll('.dots circle')].map((c) => [c.getAttribute('cx'), c.getAttribute('cy')]), box: svg.getAttribute('viewBox') };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('a-motion');
 const ROWS = 7;
