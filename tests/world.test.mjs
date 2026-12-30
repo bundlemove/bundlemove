@@ -96,3 +96,7 @@ test('the dashboard answers in the reader\'s language; the file with your moves 
     const towns = await get('/places?q=spring&country=US&lang=en', 'en'); assert.ok(towns.length > 3); for (const x of towns) assert.ok(cleanMove({ from: { area: x.area, country: 'US' } }).from.region, x.name); assert.equal((await fetch(`${me.base}/api/places?q=x`)).status, 401);
   } finally { await me.stop(); }
 });
+test('a mover reads the units people use at the pick-up', () => {
+  const ask = (a, b, cc) => { const m = toBrief('BM-AAAA-AAAA', cleanMove({ from: { area: findArea(a, { country: cc }), floor: 0, carry_m: 10 }, to: { area: findArea(b, { country: cc }) }, date_from: soon(20), date_to: soon(21), boxes: 20 })); return quoteRequest({ id: 1, members: [m], volume: 2, km: 300, stops: [{ area: m.from.area }, { area: m.to.area }], date_from: m.date_from, date_to: m.date_to }, 'en').body; };
+  assert.match(ask('Chicago', 'Austin', 'US'), /71 cu ft in total, about 186 miles\.[^]*33 ft to the vehicle/); assert.match(ask('London', 'Leeds', 'GB'), /2 m³ in total, about 186 miles\.[^]*10 m to the vehicle/); assert.match(ask('Lyon', 'Paris', 'FR'), /about 300 km\./);
+});
