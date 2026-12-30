@@ -74,6 +74,8 @@ export function handle(msg) {
     case 'tools/call': {
       const tool = TOOLS.find((t) => t.name === msg.params?.name);
       if (!tool) return { jsonrpc: '2.0', id: msg.id, error: { code: -32602, message: 'Unknown tool' } };
+      const gap = (tool.inputSchema.required || []).filter((k) => { const v = msg.params.arguments?.[k]; return tool.inputSchema.properties[k].type === 'object' ? !v || typeof v !== 'object' : typeof v !== 'string' || !v.trim(); });
+      if (gap.length) return ok({ isError: true, content: [{ type: 'text', text: `Nothing was saved. Missing: ${gap.join(', ')}.` }] }); // or a slip would leave an empty move behind
       try { return ok({ content: [{ type: 'text', text: JSON.stringify(tool.run(msg.params.arguments || {}), null, 1) }] }); }
       catch (e) { return ok({ isError: true, content: [{ type: 'text', text: e instanceof AppError ? ({ already_sent: 'This move was already sent and can no longer be changed.', not_found: 'No move with that id.' }[e.code] || e.code) : 'Something went wrong.' }] }); }
     }

@@ -100,3 +100,8 @@ test('a mover reads the units people use at the pick-up', () => {
   const ask = (a, b, cc) => { const m = toBrief('BM-AAAA-AAAA', cleanMove({ from: { area: findArea(a, { country: cc }), floor: 0, carry_m: 10 }, to: { area: findArea(b, { country: cc }) }, date_from: soon(20), date_to: soon(21), boxes: 20 })); return quoteRequest({ id: 1, members: [m], volume: 2, km: 300, stops: [{ area: m.from.area }, { area: m.to.area }], date_from: m.date_from, date_to: m.date_to }, 'en').body; };
   assert.match(ask('Chicago', 'Austin', 'US'), /71 cu ft in total, about 186 miles\.[^]*33 ft to the vehicle/); assert.match(ask('London', 'Leeds', 'GB'), /2 m³ in total, about 186 miles\.[^]*10 m to the vehicle/); assert.match(ask('Lyon', 'Paris', 'FR'), /about 300 km\./);
 });
+test('an agent that leaves something out is told so, and no empty move stays behind', () => {
+  const call = (name, args) => handle({ id: 1, method: 'tools/call', params: { name, arguments: args } }).result, moves = () => JSON.parse(call('show_moves', {}).content[0].text).moves.length, before = moves();
+  for (const a of [undefined, {}, { said: ' ' }, { text: 'A sofa from Leeds to London' }]) { const r = call('start_move', a); assert.ok(r.isError); assert.match(r.content[0].text, /Nothing was saved\. Missing: said/); }
+  assert.ok(call('update_move', { id: 'BM-AAAA-AAAA' }).isError); assert.equal(moves(), before);
+});

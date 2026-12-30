@@ -11,7 +11,7 @@ First version. There is no public service yet: you can fill in a move and see an
 - Private vault on your computer; everything stored is encrypted, with the key in the system's key store; anonymous requests under a random number
 - A notice 14 days before the move if no van was found, and a dashboard of all requests
 - A separate side for the owner of a service, closed to everyone else: OpenStreetMap search, requests with approval, quotes, fair split
-- Describe a move in your own words inside Claude Code, Claude desktop, Cursor and Codex
+- Describe a move in your own words inside Claude Code, Claude desktop, Cursor and Codex; an agent cannot send a request or accept an offer
 - A website in the same five languages: animated map and moving list, calculator for 245 countries and territories, eleven guides with sources, a moving checklist with your own dates and as a PDF, consent before anything is remembered, a full accessibility menu
 - For whoever writes the website: a check with Jina AI and DataForSEO that shows which questions other pages answer better
 - Your data: save all moves as a file, load them on another computer, or delete everything
