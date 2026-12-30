@@ -7,6 +7,9 @@ const ROUTES = [['Berlin', 'Berlin'], ['Berlin', 'Hamburg'], ['Berlin', 'Münche
 export const VOLUMES = [3, 5, 10];
 /** Boxes are 0.1 m³ each, so the volume is exact. */
 export const prices = ROUTES.map(([a, b]) => ({ a, b, cells: VOLUMES.map((v) => { const e = estimate(cleanMove({ from: { area: areaOfCity(a) }, to: { area: areaOfCity(b) }, boxes: v * 10 })); return { low: e.low, high: e.high, km: e.km }; }) }));
+/** Single pieces, for the guide on shared vans. */
+export const PIECES = ['sofa3', 'fridge', 'washer'];
+export const pieces = [['Berlin', 'Berlin'], ['Berlin', 'Hamburg'], ['Berlin', 'München']].map(([a, b]) => ({ a, b, cells: PIECES.map((id) => { const e = estimate(cleanMove({ from: { area: areaOfCity(a) }, to: { area: areaOfCity(b) }, items: [{ id, qty: 1 }] })); return { low: e.low, high: e.high }; }) }));
 const [town, , far] = prices.map((p) => p.cells);
 /** The figures the first question about prices uses, for translations. */
 export const FIGURES = { town_low: town[0].low, town_high: town[1].high, far_low: far[0].low, far_high: far[1].high };

@@ -2,7 +2,7 @@
 // `-- --publish` stops if the imprint in site/config.mjs is incomplete. SITE=https://… sets another address.
 import fs from 'node:fs';
 import path from 'node:path';
-import { prices, VOLUMES } from '../docs/content.mjs';
+import { prices, VOLUMES, pieces, PIECES } from '../docs/content.mjs';
 import { catalog, pricing, regions, addDays } from '../src/core.mjs';
 import { cleanMove, toBrief, estimate } from '../src/move.mjs';
 import { findBundles } from '../src/match.mjs';
@@ -25,6 +25,7 @@ const eur = (l, c) => LANG[l].money.replace('{}', c.low === c.high ? `${c.low}` 
 const trip = (l, p) => put(p.a === p.b ? LANG[l].within : LANG[l].trip, { a: city(l, p.a), b: city(l, p.b) });
 const num = (l, n) => n.toLocaleString(LANG[l].locale, { maximumFractionDigits: 2 });
 const priceTable = (l) => [`| ${LANG[l].route} | ${VOLUMES.map((v) => `${v} ${LANG[l].m3}`).join(' | ')} |`, `| --- | ${VOLUMES.map(() => '---').join(' | ')} |`, ...prices.map((p) => `| ${trip(l, p)} | ${p.cells.map((c) => eur(l, c)).join(' | ')} |`)].join('\n');
+const pieceTable = (l) => [`| ${LANG[l].route} | ${PIECES.map((id) => item(l, catalog.items.find((i) => i.id === id))).join(' | ')} |`, `| --- | ${PIECES.map(() => '---').join(' | ')} |`, ...pieces.map((p) => `| ${trip(l, p)} | ${p.cells.map((c) => eur(l, c)).join(' | ')} |`)].join('\n');
 const volumeTable = (l) => { const it = ['sofa3', 'bed', 'wardrobe_l', 'desk', 'bookcase', 'washer', 'fridge', 'bicycle'].map((id) => catalog.items.find((i) => i.id === id)); return [`| ${LANG[l].item} | ${LANG[l].vol} |`, '| --- | --- |', ...it.map((i) => `| ${item(l, i)} | ${num(l, i.m3)} ${LANG[l].m3} |`), `| ${LANG[l].box} | ${num(l, catalog.box_m3)} ${LANG[l].m3} |`].join('\n'); };
 const day = (l) => new Date(`${CHECKED}T12:00:00Z`).toLocaleDateString(LANG[l].locale, { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -47,7 +48,7 @@ const inline = (l, s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 const lost = (l) => `<mark>${esc(texts[l].missing)}</mark>`;
 function fill(l, s) {
   const far = prices.flatMap((p) => p.cells.slice(0, 2));
-  return s.replace(/\{\{prices\}\}/g, priceTable(l)).replace(/\{\{volumes\}\}/g, volumeTable(l)).replace(/\{\{checked\}\}/g, day(l)).replace(/\{\{gh\}\}/g, GH).replace(/\{\{firm\}\}/g, `${site.legal.name} ${site.legal.form}`)
+  return s.replace(/\{\{prices\}\}/g, priceTable(l)).replace(/\{\{pieces\}\}/g, pieceTable(l)).replace(/\{\{volumes\}\}/g, volumeTable(l)).replace(/\{\{checked\}\}/g, day(l)).replace(/\{\{gh\}\}/g, GH).replace(/\{\{firm\}\}/g, `${site.legal.name} ${site.legal.form}`)
     .replace(/\{\{range\}\}/g, l === 'de' ? `${Math.min(...far.map((c) => c.low))} bis ${Math.max(...far.map((c) => c.high))} Euro` : l === 'en' ? `€${Math.min(...far.map((c) => c.low))} to €${Math.max(...far.map((c) => c.high))}` : eur(l, { low: Math.min(...far.map((c) => c.low)), high: Math.max(...far.map((c) => c.high)) }));
 }
 const company = (l, whole) => { const g = site.legal; return [`<bdi>${esc(g.name)}${g.form ? ` ${esc(g.form)}` : whole ? ` ${lost(l)}` : ''}</bdi>`, `<bdi>${esc(g.street)}</bdi>`, `<bdi>${esc(g.city)}</bdi>`, country(l, g.country)].join('<br>'); };

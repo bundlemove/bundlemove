@@ -50,3 +50,7 @@ Set `hub` in `site/config.mjs` to the address of the running service. The page t
 1. Fill in `legal` in `site/config.mjs` and have the imprint and privacy notice checked. The workflow stops while something is missing. With a service (`hub`), it also asks for the representative in the EU (Art. 27 GDPR, Art. 13 DSA), because the company is outside the EU.
 2. On GitHub, Actions, Website, **Run workflow** builds the site into the branch `website`. Nothing is published by a push alone. In Hostinger's hPanel, open the website, then Advanced, GIT. Connect GitHub, choose the branch `website` and the folder `public_html`. Hostinger replaces what is in that folder. Point the domain at this website.
 3. Register the domain in Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`.
+
+## What people search for
+
+`npm run seo` compares our pages with the pages Google shows and the ones its AI Overview cites. See [search.md](search.md).

@@ -20,6 +20,15 @@ const S = {
   umz: ['umziehen.de, Umzug per Beiladung', 'https://umziehen.de/umzug-transport/umzug-per-beiladung-wann-lohnt-sich-der-sammeltransport-12019'],
   umzk: ['umziehen.de, Umzugskosten berechnen', 'https://umziehen.de/suche-planung/umzugskosten-ermitteln-12039'],
   umzw: ['umziehen.de, Waschmaschine transportieren', 'https://umziehen.de/umzug-transport/waschmaschine-transportieren-so-gehts-sicher-in-die-neue-wohnung-12213'],
+  lieb: ['Liebherr, Kühlschrank transportieren', 'https://www.liebherr.com/de-de/gefrier-kuehlschraenke/ratgeber-kuehlschrank-transportieren-2451743'],
+  aeg: ['AEG, Kühlschrank transportieren', 'https://support.aeg.de/support-articles/article/wie-kann-ich-meinen-kuhlschrank-transportieren'],
+  bmg21: ['§ 21 BMG (Mehrere Wohnungen)', 'https://www.gesetze-im-internet.de/bmg/__21.html'],
+  bmg23a: ['§ 23a BMG (Elektronische Anmeldung)', 'https://www.gesetze-im-internet.de/bmg/__23a.html'],
+  bmg54: ['§ 54 BMG (Bußgeld)', 'https://www.gesetze-im-internet.de/bmg/__54.html'],
+  fzv15: ['§ 15 FZV (Adresse beim Auto ändern)', 'https://www.gesetze-im-internet.de/fzv_2023/__15.html'],
+  pausw27: ['§ 27 PAuswG (Personalausweis)', 'https://www.gesetze-im-internet.de/pauswg/__27.html'],
+  rund: ['Beitragsservice, Rundfunkbeitrag', 'https://www.rundfunkbeitrag.de/'],
+  fabw: ['Finanzämter Baden-Württemberg, Adressänderung', 'https://finanzamt-bw.fv-bwl.de/,Lde/Startseite/Service/Ich+bin+umgezogen_+Muss+ich+dem+Finanzamt+meine+Adressaenderung+mitteilen_'],
   otto: ['OTTO, Waschmaschine transportieren', 'https://www.otto.de/updated/ratgeber/waschmaschine-sicher-transportieren-so-gehts-749/'],
   beko: ['Beko, Waschmaschine beim Umzug', 'https://www.beko.com/de-de/service/Waschmaschine--Verwendung--Artikel/Wie-transportiere-ich-die-Waschmaschine-beim-Umzug'],
   ftip: ['Finanztip, Umzugskostenpauschale', 'https://www.finanztip.de/umzugskosten/'],
@@ -36,7 +45,7 @@ const src = (...k) => k.map((x) => S[x]);
 
 export const guides = [
 { id: 'beiladung', sources: src('umz', 'mfz', 'hgb451e', 'hgb451f', 'hgb451g'),
-  de: { slug: 'beiladung', title: 'Beiladung: Kosten, Ablauf und worauf Sie achten sollten', short: 'Beiladung einfach erklärt', desc: 'Was ist eine Beiladung, was kostet sie und wann lohnt sie sich? Mit Preistabelle für sieben Strecken, Volumen typischer Möbel und den Regeln zur Haftung.',
+  de: { slug: 'beiladung', title: 'Beiladung: Was ist das und was kostet sie? Mit Preistabelle', short: 'Beiladung einfach erklärt', desc: 'Was ist eine Beiladung, was kostet sie und wann lohnt sie sich? Mit Preistabelle für sieben Strecken, Volumen typischer Möbel und den Regeln zur Haftung.',
     answer: 'Bei einer Beiladung fahren Ihre Möbel in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist. Sie zahlen nur für den Platz, den Sie brauchen. Innerhalb Deutschlands liegt der Richtwert für 3 bis 5 m³ je nach Strecke bei etwa {{range}}.',
     faq: [['Was bedeutet Beiladung?', 'Beiladung heißt, dass Möbel oder Kartons zusätzlich zu einer anderen Ladung mitfahren. Der Transporter ist sowieso unterwegs, deshalb kostet der freie Platz weniger als eine eigene Fahrt.'], ['Wie lange dauert eine Beiladung?', 'Das hängt davon ab, wann ein passender Transporter fährt. Wer nur einen einzigen Tag nennen kann, findet seltener etwas. Ein Zeitraum von einer Woche hilft sehr.'], ['Ist eine Beiladung versichert?', 'Der Transporteur haftet gesetzlich mit bis zu 620 Euro je Kubikmeter Laderaum. Für wertvolle Stücke können Sie eine höhere Haftung oder eine Versicherung vereinbaren.']],
     body: `
@@ -56,6 +65,12 @@ Der Hauptkunde bestimmt in der Regel Tag und Strecke. Sie richten sich danach. D
 Volumen und Strecke entscheiden. Diese Tabelle zeigt Richtwerte für den Anteil an einem geteilten Transporter. Berechnet sind sie mit der Formel der Bundlemove App.
 
 {{prices}}
+
+Fahren nur einzelne Stücke mit, sieht es so aus:
+
+{{pieces}}
+
+Unter 150 Euro geht unsere Formel nicht. Andere Anbieter werben auch mit niedrigeren Preisen.
 
 Zum Vergleich: Die Möbel-Mitfahr-Zentrale nennt für einzelne Möbelstücke Preise ab rund 200 Euro. Etagen ohne Aufzug, lange Wege zum Wagen und Montage kosten bei den meisten Firmen extra. Fragen Sie danach, bevor Sie zusagen.
 
@@ -115,6 +130,12 @@ The main customer usually decides the day and the route. You fit in around that,
 Volume and distance decide the price. These are guide figures for your share of a van, worked out with the formula in the Bundlemove app.
 
 {{prices}}
+
+For single pieces it looks like this:
+
+{{pieces}}
+
+Our formula never goes below €150. Others also advertise lower prices.
 
 For comparison, the German company Die Möbel-Mitfahr-Zentrale names prices from about €200 for single pieces. Floors without a lift, a long walk to the van and assembly often cost extra. Ask before you agree.
 
@@ -413,7 +434,7 @@ Kündigen Sie bis zum dritten Werktag im Januar, endet der Vertrag Ende März. S
 
 ## Am Tag davor
 
-[ ] Kühlschrank abtauen
+[ ] [Kühlschrank](guide:kuehlschrank) abtauen
 [ ] [Waschmaschine sichern](guide:waschmaschine) und Wasser ablassen
 [ ] Wichtige Papiere, Schmuck und Ladegeräte in eine eigene Tasche
 [ ] Essen und Getränke für die Helfer einkaufen
@@ -432,7 +453,7 @@ Kündigen Sie bis zum dritten Werktag im Januar, endet der Vertrag Ende März. S
 
 [ ] Innerhalb von zwei Wochen beim Bürgeramt anmelden
 [ ] Bestätigung des Vermieters mitnehmen
-[ ] Auto ummelden
+[ ] Auto und Verträge [ummelden](guide:ummelden)
 [ ] Rundfunkbeitrag auf die neue Adresse ändern
 [ ] Namen an Klingel und Briefkasten anbringen
 [ ] Rechnungen für die Steuer aufheben
@@ -481,7 +502,7 @@ If you give notice by the third working day of January, the contract ends at the
 
 ## The day before
 
-[ ] Defrost the fridge
+[ ] Defrost the [fridge](guide:kuehlschrank)
 [ ] [Secure the washing machine](guide:waschmaschine) and drain the water
 [ ] Put papers, jewellery and chargers in a bag of their own
 [ ] Buy food and drinks for the helpers
@@ -500,7 +521,7 @@ If you give notice by the third working day of January, the contract ends at the
 
 [ ] Register at the Bürgeramt within two weeks (Anmeldung)
 [ ] Take the landlord's confirmation with you
-[ ] Re-register your car
+[ ] Re-register your car and [tell everyone else](guide:ummelden)
 [ ] Change the address for your broadcasting fee (Rundfunkbeitrag)
 [ ] Put your name on the bell and letterbox
 [ ] Keep the invoices for your tax return
@@ -606,10 +627,14 @@ All the other dates are in the [moving checklist](guide:checkliste).
 ` } },
 
 { id: 'waschmaschine', howto: true, sources: src('umzw', 'otto', 'beko', 'stvo22'),
-  de: { slug: 'waschmaschine-transportieren', title: 'Waschmaschine transportieren: Anleitung in sieben Schritten', short: 'Waschmaschine transportieren', desc: 'Waschmaschine transportieren ohne Schaden: Restwasser ablassen, Transportsicherung einbauen, richtig tragen und im Transporter sichern. Mit Werkzeugliste.',
+  de: { slug: 'waschmaschine-transportieren', title: 'Waschmaschine transportieren: liegend oder stehend?', short: 'Waschmaschine transportieren', desc: 'Waschmaschine transportieren ohne Schaden: Restwasser ablassen, Transportsicherung einbauen, richtig tragen und im Transporter sichern. Mit Werkzeugliste.',
     answer: 'Lassen Sie das Restwasser ab, bauen Sie die Transportsicherung ein und transportieren Sie die Maschine stehend. Tragen Sie sie immer zu zweit, denn sie wiegt bis zu 100 kg. Vor dem ersten Waschen muss die Transportsicherung wieder heraus.',
     faq: [['Kann man eine Waschmaschine liegend transportieren?', 'Besser nicht. Stehend hat die Trommel weniger Spielraum und das Risiko für Schäden ist kleiner.'], ['Was tun, wenn die Transportsicherung fehlt?', 'Fragen Sie beim Hersteller nach Ersatz. Geht das nicht, transportieren Sie die Maschine auf jeden Fall aufrecht.'], ['Wie schwer ist eine Waschmaschine?', 'Bis zu 100 kg. Ältere Geräte sind oft schwerer als neue.']],
     body: `
+## Liegend oder stehend?
+
+Transportieren Sie die Waschmaschine stehend. Im Liegen hat die Trommel mehr Spielraum, und das Risiko für Schäden steigt. Passt sie nur liegend ins Auto, ist ein Möbeltaxi oder ein größerer Wagen die bessere Wahl.
+
 ## Das brauchen Sie
 
 | Werkzeug | Wofür |
@@ -691,5 +716,205 @@ Always say which floor it is on and whether there is a lift. For heavy things, t
 - Connect the hoses and open the tap slowly.
 - Level the machine with its feet.
 - Run one wash without laundry and check for leaks.
+` } },
+{ id: 'kuehlschrank', howto: true, sources: src('lieb', 'aeg', 'stvo22'),
+  de: { slug: "kuehlschrank-transportieren", title: "Kühlschrank transportieren: liegend oder stehend?", short: "Kühlschrank transportieren", desc: "Kühlschrank liegend transportieren: Wann es geht, welche Seite höher liegt und wie lange Sie danach warten müssen. Mit Anleitung und Tabelle.",
+    answer: "Transportieren Sie den Kühlschrank am besten stehend oder nur leicht gekippt. Danach reichen 2 Stunden Ruhezeit. Geht es nur liegend, warten Sie mindestens 12 Stunden, bei älteren Geräten 24 Stunden, bevor Sie ihn einschalten.",
+    faq: [["Kann man einen Kühlschrank liegend transportieren?","Ja, wenn es nicht anders geht. Laut Liebherr nimmt das Gerät dabei in den allermeisten Fällen keinen Schaden. Der obere Teil sollte höher liegen als der Kompressor."],["Was passiert, wenn man den Kühlschrank zu früh einschaltet?","Das Öl ist dann vielleicht noch nicht in den Kompressor zurückgeflossen. Warten Sie deshalb die Ruhezeit ab."],["Gilt das auch für Gefrierschränke?","Liebherr gibt die Tipps für Kühl- und Gefriergeräte. Was für Ihr Modell gilt, steht in der Bedienungsanleitung."]],
+    body: `
+## Wie lange muss der Kühlschrank nach dem Transport stehen?
+
+| Transport | Wartezeit | Quelle |
+| --- | --- | --- |
+| Stehend | 2 Stunden | Liebherr |
+| Liegend | mindestens 12 Stunden | Liebherr |
+| Liegend, älteres Gerät | 24 Stunden | Liebherr |
+| Liegend, Gerät von AEG | etwa 24 Stunden | AEG |
+
+Die Hersteller nennen verschiedene Zeiten. Wenn Sie unsicher sind, warten Sie 24 Stunden.
+
+## Warum ist stehend besser?
+
+Der Kompressor hängt in einer Halterung, die für die Schwingungen im Betrieb gebaut ist. Im Liegen wird sie seitlich belastet und kann in seltenen Fällen beschädigt werden. Außerdem kann Öl aus dem Kompressor laufen. Es braucht Zeit, um zurückzufließen.
+
+## So transportieren Sie den Kühlschrank
+
+1. **Ausräumen und abtauen.** Nehmen Sie alle Lebensmittel heraus, ziehen Sie den Stecker und lassen Sie das Gerät abtauen.
+2. **Reinigen und trocknen.** Wischen Sie das Wasser auf, damit im Transporter nichts ausläuft.
+3. **Fächer herausnehmen.** Glasböden und Schubladen verpacken Sie getrennt.
+4. **Tür sichern.** Kleben Sie die Tür mit Klebeband zu und befestigen Sie das Kabel an der Rückseite.
+5. **Zu zweit tragen.** Halten Sie das Gerät möglichst aufrecht. Auf ebenen Wegen hilft eine Sackkarre mit Gurt.
+6. **Im Transporter festzurren.** Stellen Sie den Kühlschrank an die Wand des Laderaums und sichern Sie ihn mit Gurten.
+7. **Ruhen lassen.** Stellen Sie ihn in der neuen Wohnung auf und halten Sie die Wartezeit aus der Tabelle ein.
+
+## Wenn es nur liegend geht
+
+- Der Kompressor sitzt meist unten an der Rückseite. Er muss am tiefsten Punkt liegen.
+- Legen Sie den oberen Teil erhöht, zum Beispiel auf eine gefaltete Decke.
+- Stellen Sie das Gerät gleich nach der Ankunft auf. Die Wartezeit beginnt erst dann.
+
+> **Vorher nachlesen:** Störungen, die entstehen, weil die Bedienungsanleitung nicht beachtet wurde, fallen bei AEG nicht unter die Garantie.
+
+## Transportieren lassen: Was kostet das?
+
+Ein Kühlschrank braucht etwa 0,9 m³. Für ein einzelnes Gerät in der Stadt passt oft ein Möbeltaxi. Auf langen Strecken oder zusammen mit anderen Möbeln lohnt sich der Blick auf eine [Beiladung](guide:beiladung). Sagen Sie der Firma, dass der Kühlschrank stehend fahren soll.
+
+Kommt auch die Waschmaschine mit? Dann lesen Sie, wie Sie eine [Waschmaschine transportieren](guide:waschmaschine).
+` },
+  en: { slug: "moving-a-fridge", title: "How to move a fridge: upright or lying down?", short: "Moving a fridge", desc: "Can you lay a fridge down to move it? When it works, which end goes higher and how long to wait before you switch it on. With steps and a table.",
+    answer: "Move the fridge upright, or tilted only slightly. After that, 2 hours of rest are enough. If it has to lie down, wait at least 12 hours before you switch it on, or 24 hours for an older one.",
+    faq: [["Can you transport a fridge lying down?","Yes, if there is no other way. Liebherr says it does no harm in the vast majority of cases. The top end should lie higher than the compressor."],["What happens if I switch the fridge on too early?","The oil may not have flowed back into the compressor yet. This is why you should wait."],["Does this also apply to freezers?","Liebherr gives its tips for fridges and freezers. The manual tells you what applies to your model."]],
+    body: `
+## How long does a fridge have to stand after the move?
+
+| Transport | Wait | Source |
+| --- | --- | --- |
+| Upright | 2 hours | Liebherr |
+| Lying down | at least 12 hours | Liebherr |
+| Lying down, older fridge | 24 hours | Liebherr |
+| Lying down, AEG fridge | about 24 hours | AEG |
+
+Manufacturers name different times. If you are not sure, wait 24 hours.
+
+## Why is upright better?
+
+The compressor hangs in a mount that is built for vibration while it runs. When the fridge lies down, the mount is loaded from the side and can be damaged in rare cases. Oil can also run out of the compressor, and it needs time to flow back.
+
+## How to move the fridge
+
+1. **Empty and defrost it.** Take out all food, pull the plug and let the fridge defrost.
+2. **Clean and dry it.** Wipe up the water so nothing leaks in the van.
+3. **Take out the shelves.** Pack glass shelves and drawers separately.
+4. **Secure the door.** Tape the door shut and fix the cable to the back.
+5. **Carry it with two people.** Keep it as upright as you can. A sack truck with a strap helps on level ground.
+6. **Strap it down in the van.** Stand the fridge against the wall of the van and use straps.
+7. **Let it rest.** Set it up in the new flat and wait as long as the table says.
+
+## If it has to lie down
+
+- The compressor is usually at the bottom of the back. It has to be at the lowest point.
+- Raise the top end, for example on a folded blanket.
+- Stand the fridge up as soon as you arrive. The waiting time only starts then.
+
+> **Read the manual first:** AEG's guarantee does not cover faults caused by ignoring the manual.
+
+## What does it cost to have it moved?
+
+A fridge takes about 0.9 m³. For a single one within a city, a furniture taxi often fits. For long routes, or together with other furniture, look at a [shared van](guide:beiladung). Tell the company that the fridge has to travel upright.
+
+Is the washing machine coming too? Read [how to move a washing machine](guide:waschmaschine).
+` } },
+{ id: 'ummelden', sources: src('bmg17', 'bmg19', 'bmg21', 'bmg23a', 'bmg54', 'fzv15', 'pausw27', 'rund', 'tkg60', 'fabw'),
+  de: { slug: "umzug-ummelden", title: "Umzug: Was muss ich alles ummelden? Liste mit Fristen", short: "Umzug: alles ummelden", desc: "Was muss ich beim Umzug alles ummelden? Tabelle mit Stelle, Frist und Unterlagen: Wohnsitz, Auto, Rundfunkbeitrag, Strom, Internet, Post und Finanzamt.",
+    answer: "Zuerst melden Sie Ihren Wohnsitz um. Dafür haben Sie nach dem Einzug zwei Wochen Zeit. Haben Sie ein Auto, melden Sie die neue Adresse unverzüglich der Zulassungsbehörde. Danach folgen Rundfunkbeitrag, Verträge und Post.",
+    faq: [["Kann ich mich schon vor dem Umzug ummelden?","Nein. Die Anmeldung ist erst nach dem Einzug vorgesehen. Dann haben Sie zwei Wochen Zeit."],["Was kostet es, wenn ich die Frist verpasse?","Das Gesetz erlaubt ein Bußgeld von bis zu 1.000 Euro. Holen Sie die Anmeldung so schnell wie möglich nach."],["Muss ich mich am alten Wohnort abmelden?","Nur wenn Sie keine neue Wohnung in Deutschland beziehen, zum Beispiel weil Sie ins Ausland ziehen. Das geht frühestens eine Woche vor dem Auszug und spätestens zwei Wochen danach."],["Muss ich nach dem Umzug ein neues Kennzeichen nehmen?","Nein. Sie dürfen das bisherige Kennzeichen behalten. Die neue Adresse müssen Sie trotzdem eintragen lassen."]],
+    body: `
+## Alles auf einen Blick
+
+| Was | Wo | Frist |
+| --- | --- | --- |
+| Wohnsitz | Bürgeramt am neuen Wohnort | zwei Wochen nach dem Einzug |
+| Personalausweis | Bürgeramt, am besten beim selben Termin | unverzüglich |
+| Auto | Zulassungsbehörde am neuen Wohnort | unverzüglich |
+| Rundfunkbeitrag | online bei rundfunkbeitrag.de | bald nach dem Umzug |
+| Internet | Ihr Anbieter | ein Monat, falls Sie kündigen dürfen |
+| Strom und Gas | Ihr Versorger | vier bis sechs Wochen vorher |
+| Post | Nachsendeauftrag der Deutschen Post | vor dem Umzug |
+
+Zu Strom, Gas und Post gibt es keine gesetzliche Meldefrist. Die Zeiten dort sind unsere Empfehlung.
+
+## Wohnsitz ummelden
+
+Gehen Sie nach dem Einzug zum Bürgeramt am neuen Wohnort. Termine sind in großen Städten knapp. Buchen Sie früh. In manchen Orten geht die Anmeldung auch online.
+
+Das brauchen Sie:
+
+- Personalausweis oder Reisepass aller Personen, die mit umziehen
+- die Bestätigung des Vermieters über Ihren Einzug, die Wohnungsgeberbestätigung
+- das Meldeformular Ihrer Stadt, falls verlangt
+
+Der Vermieter muss den Einzug bestätigen. Der Mietvertrag ersetzt diese Bestätigung nicht. Bekommen Sie sie nicht rechtzeitig, sagen Sie das der Meldebehörde sofort.
+
+Behalten Sie die alte Wohnung als Zweitwohnung? Dann geben Sie bei der Anmeldung an, welche Ihre Hauptwohnung ist. Das ist die, in der Sie überwiegend wohnen.
+
+## Auto ummelden
+
+Die neue Adresse muss in die Zulassungsbescheinigung Teil I, den Fahrzeugschein. Das gilt auch beim Umzug innerhalb der Stadt. Ziehen Sie in einen anderen Zulassungsbezirk, wählen Sie: altes Kennzeichen behalten oder ein neues beantragen. Für ein neues brauchen Sie auch Teil II, den Fahrzeugbrief, und die alten Schilder.
+
+Wer das nicht erledigt, dem kann die Behörde das Fahren mit dem Auto untersagen.
+
+## Rundfunkbeitrag ändern
+
+Der Beitrag gilt je Wohnung und beträgt 18,36 Euro im Monat. Auf der Startseite des Beitragsservice finden Sie den Punkt „Umzug mitteilen“. Ziehen Sie zu jemandem, der schon zahlt, ist für die Wohnung nur ein Beitrag fällig.
+
+## Muss ich das Finanzamt informieren?
+
+In der Regel nicht. Es erfährt die Adresse spätestens mit Ihrer nächsten Steuererklärung. Warten Sie noch auf einen Steuerbescheid, ist eine kurze Nachricht sinnvoll. Zuständig ist nach dem Umzug das Finanzamt am neuen Wohnort.
+
+## Wem Sie sonst noch Bescheid geben
+
+[ ] Arbeitgeber, Schule oder Hochschule
+[ ] Bank und Versicherungen
+[ ] Krankenkasse und Arztpraxen
+[ ] Mobilfunk, Abos und Onlineshops
+[ ] Familie und Freunde
+
+Alle übrigen Aufgaben stehen in der [Umzug Checkliste](guide:checkliste). Müssen nur wenige Möbel mit, kann eine [Beiladung](guide:beiladung) reichen.
+` },
+  en: { slug: "change-of-address-germany", title: "Moving within Germany: who needs your new address?", short: "Changing your address", desc: "What to re-register when you move in Germany: Anmeldung, car, broadcasting fee, electricity, internet, post and tax office. Table with offices and deadlines.",
+    answer: "First, register your new home (Anmeldung). You have two weeks after moving in. If you own a car, tell the vehicle registration office without delay. The broadcasting fee, contracts and post come after that.",
+    faq: [["Can I register before I move in?","No. You register after you have moved in, and then you have two weeks."],["What does it cost if I miss the deadline?","The law allows a fine of up to €1,000. Register as soon as you can."],["Do I have to deregister at my old address?","Only if you don't move into another home in Germany, for example because you are moving abroad. You can do this from one week before you leave until two weeks after."],["Do I need a new number plate?","No. You may keep the old one. The new address still has to be entered in the papers."]],
+    body: `
+## Everything at a glance
+
+| What | Where | Deadline |
+| --- | --- | --- |
+| Your home (Anmeldung) | Bürgeramt in your new town | two weeks after moving in |
+| German identity card | Bürgeramt, best at the same appointment | without delay |
+| Car | vehicle registration office (Zulassungsbehörde) | without delay |
+| Broadcasting fee (Rundfunkbeitrag) | online at rundfunkbeitrag.de | soon after the move |
+| Internet | your provider | one month, if you have the right to cancel |
+| Electricity and gas | your supplier | four to six weeks before |
+| Post | forwarding order with Deutsche Post | before the move |
+
+There is no legal deadline for electricity, gas and post. The times there are our advice.
+
+## Registering your home
+
+Go to the Bürgeramt in your new town after you have moved in. Appointments are scarce in big cities, so book early. Some towns also let you register online.
+
+You need:
+
+- identity card or passport for everyone who moves
+- the landlord's confirmation that you have moved in (Wohnungsgeberbestätigung)
+- your town's registration form, if it asks for one
+
+The landlord has to confirm the move. A rental contract does not replace this. If you don't get the confirmation in time, tell the registration office at once.
+
+Are you keeping your old flat as a second home? Then say which one is your main home when you register. It is the one you use most.
+
+## Re-registering your car
+
+The new address has to go into part I of the registration certificate (Fahrzeugschein), even if you move within the same town. If you move to another registration district, you can choose: keep the old number plate or apply for a new one. For a new one you also need part II (Fahrzeugbrief) and the old plates.
+
+If you don't do this, the office can forbid you to use the car on the road.
+
+## Changing the broadcasting fee
+
+The fee is €18.36 a month for each home. The start page of the Beitragsservice has an item called "Umzug mitteilen" (report a move). If you move in with someone who already pays, only one fee is due for the home.
+
+## Do I have to tell the tax office?
+
+Usually not. It learns your address with your next tax return at the latest. If you are still waiting for a tax assessment, a short message makes sense. After the move, the tax office for your new home is responsible.
+
+## Who else to tell
+
+[ ] Employer, school or university
+[ ] Bank and insurance companies
+[ ] Health insurance and doctors
+[ ] Mobile phone, subscriptions and online shops
+[ ] Family and friends
+
+All other jobs are in the [moving checklist](guide:checkliste). If only a few pieces of furniture have to go along, a [shared van](guide:beiladung) may be enough.
 ` } },
 ];

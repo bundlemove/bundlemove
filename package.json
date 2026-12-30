@@ -16,7 +16,9 @@
     "test": "node --test",
     "screenshots": "node scripts/screenshots.mjs",
     "site": "node scripts/build-site.mjs",
-    "site:view": "node scripts/serve-site.mjs"
+    "site:view": "node scripts/serve-site.mjs",
+    "seo:key": "node scripts/seo/key.mjs",
+    "seo": "node scripts/seo/run.mjs"
   },
   "engines": {
     "node": ">=22.13"

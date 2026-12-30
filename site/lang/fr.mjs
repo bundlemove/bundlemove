@@ -199,6 +199,12 @@ Le volume et la distance déterminent le prix. Voici des prix indicatifs pour vo
 
 {{prices}}
 
+Pour un seul meuble, voici les prix :
+
+{{pieces}}
+
+Notre formule ne descend pas sous 150 €. D’autres entreprises annoncent aussi des prix plus bas.
+
 À titre de comparaison, l’entreprise allemande Die Möbel-Mitfahr-Zentrale annonce des prix à partir d’environ 200 € pour un meuble isolé. Les étages sans ascenseur, une longue distance jusqu’au fourgon et le montage coûtent souvent en plus. Renseignez-vous avant d’accepter.
 
 Pour votre propre trajet, utilisez le [calculateur de déménagement](page:calc).
@@ -383,7 +389,7 @@ Si vous donnez votre préavis au plus tard le troisième jour ouvrable de janvie
 
 ## La veille
 
-[ ] Dégivrer le réfrigérateur
+[ ] Dégivrer le [réfrigérateur](guide:kuehlschrank)
 [ ] [Bloquer le lave-linge](guide:waschmaschine) et vider l’eau
 [ ] Mettre les papiers, les bijoux et les chargeurs dans un sac à part
 [ ] Acheter à manger et à boire pour les personnes qui vous aident
@@ -402,7 +408,7 @@ Si vous donnez votre préavis au plus tard le troisième jour ouvrable de janvie
 
 [ ] Faire l’Anmeldung au Bürgeramt (bureau des citoyens) dans les deux semaines
 [ ] Apporter l’attestation du bailleur
-[ ] Mettre à jour l’immatriculation de la voiture (Ummeldung)
+[ ] Mettre à jour l’immatriculation de la voiture et [donner la nouvelle adresse](guide:ummelden)
 [ ] Changer l’adresse pour la redevance audiovisuelle (Rundfunkbeitrag)
 [ ] Mettre votre nom sur la sonnette et la boîte aux lettres
 [ ] Garder les factures pour la déclaration d’impôts
@@ -505,5 +511,104 @@ Indiquez toujours l’étage et s’il y a un ascenseur. Pour les appareils lour
 - Branchez les tuyaux et ouvrez le robinet lentement.
 - Mettez la machine de niveau à l’aide de ses pieds.
 - Lancez un lavage à vide et vérifiez qu’il n’y a pas de fuite.
+` },
+  kuehlschrank: { slug: "transporter-refrigerateur", title: "Transporter un réfrigérateur : debout ou couché ?", short: "Transporter un réfrigérateur", desc: "Peut-on transporter un réfrigérateur couché ? Dans quels cas, quel côté placer plus haut et combien de temps attendre avant de le rebrancher. Avec étapes et tableau.",
+    answer: "Transportez le réfrigérateur debout ou à peine incliné. Ensuite, 2 heures de repos suffisent. S’il doit voyager couché, attendez au moins 12 heures avant de le rebrancher, ou 24 heures pour un appareil ancien.",
+    faq: [["Peut-on transporter un réfrigérateur couché ?","Oui, s’il n’y a pas d’autre solution. Selon Liebherr, il n’est pas endommagé dans la très grande majorité des cas. Le haut de l’appareil doit être placé plus haut que le compresseur."],["Que se passe-t-il si on le rebranche trop tôt ?","L’huile n’est peut-être pas encore revenue dans le compresseur. C’est pour cela qu’il faut attendre."],["Est-ce valable aussi pour les congélateurs ?","Liebherr donne ces conseils pour les réfrigérateurs et les congélateurs. La notice indique ce qui vaut pour votre modèle."]],
+    body: `
+## Combien de temps laisser reposer le réfrigérateur après le transport ?
+
+| Transport | Attente | Source |
+| --- | --- | --- |
+| Debout | 2 heures | Liebherr |
+| Couché | au moins 12 heures | Liebherr |
+| Couché, appareil ancien | 24 heures | Liebherr |
+| Couché, appareil AEG | environ 24 heures | AEG |
+
+Les fabricants donnent des durées différentes. En cas de doute, attendez 24 heures.
+
+## Pourquoi vaut-il mieux le laisser debout ?
+
+Le compresseur est suspendu à un support conçu pour les vibrations en marche. Quand l’appareil est couché, ce support est sollicité de côté et peut, dans de rares cas, être endommagé. De l’huile peut aussi sortir du compresseur, et il lui faut du temps pour revenir.
+
+## Comment transporter le réfrigérateur
+
+1. **Vider et dégivrer.** Sortez tous les aliments, débranchez la prise et laissez l’appareil dégivrer.
+2. **Nettoyer et sécher.** Essuyez l’eau pour que rien ne coule dans le fourgon.
+3. **Retirer les étagères.** Emballez à part les étagères en verre et les bacs.
+4. **Bloquer la porte.** Fermez-la avec du ruban adhésif et fixez le câble à l’arrière.
+5. **Porter à deux.** Gardez l’appareil aussi droit que possible. Un diable avec sangle aide sur terrain plat.
+6. **Sangler dans le fourgon.** Placez le réfrigérateur contre la paroi et fixez-le avec des sangles.
+7. **Laisser reposer.** Installez-le dans le nouveau logement et respectez la durée du tableau.
+
+## S’il doit voyager couché
+
+- Le compresseur se trouve en général en bas, à l’arrière. Il doit être au point le plus bas.
+- Surélevez le haut de l’appareil, par exemple avec une couverture pliée.
+- Redressez-le dès l’arrivée. Le temps d’attente ne commence qu’à ce moment-là.
+
+> **Lisez d’abord la notice :** la garantie d’AEG ne couvre pas les pannes dues au non-respect de la notice.
+
+## Combien coûte le transport par un professionnel ?
+
+Un réfrigérateur occupe environ 0,9 m³. Pour un seul appareil en ville, un Möbeltaxi (fourgon avec chauffeur) convient souvent. Sur un long trajet, ou avec d’autres meubles, pensez au [fourgon partagé](guide:beiladung). Précisez à l’entreprise que le réfrigérateur doit voyager debout.
+
+Le lave-linge vient aussi ? Lisez [comment transporter un lave-linge](guide:waschmaschine).
+` },
+  ummelden: { slug: "changement-adresse-allemagne", title: "Déménager en Allemagne : à qui donner sa nouvelle adresse ?", short: "Changer d’adresse", desc: "Les démarches après un déménagement en Allemagne : Anmeldung, voiture, redevance audiovisuelle, électricité, internet, courrier et impôts. Tableau avec délais.",
+    answer: "Commencez par déclarer votre nouveau logement (Anmeldung). Vous avez deux semaines après l’emménagement. Si vous avez une voiture, prévenez sans tarder le service des immatriculations. Viennent ensuite la redevance audiovisuelle, les contrats et le courrier.",
+    faq: [["Puis-je faire l’Anmeldung avant d’emménager ?","Non. Elle se fait après l’emménagement, et vous avez alors deux semaines."],["Que risque-t-on si on dépasse le délai ?","La loi permet une amende allant jusqu’à 1 000 €. Faites la démarche le plus vite possible."],["Dois-je me désinscrire à mon ancienne adresse ?","Seulement si vous n’emménagez pas dans un autre logement en Allemagne, par exemple si vous partez à l’étranger. C’est possible d’une semaine avant le départ à deux semaines après."],["Ai-je besoin d’une nouvelle plaque d’immatriculation ?","Non. Vous pouvez garder l’ancienne. La nouvelle adresse doit quand même être inscrite sur les papiers."]],
+    body: `
+## Tout en un coup d’œil
+
+| Quoi | Où | Délai |
+| --- | --- | --- |
+| Logement (Anmeldung) | Bürgeramt de votre nouvelle ville | deux semaines après l’emménagement |
+| Carte d’identité allemande | Bürgeramt, de préférence au même rendez-vous | sans tarder |
+| Voiture | service des immatriculations (Zulassungsbehörde) | sans tarder |
+| Redevance audiovisuelle (Rundfunkbeitrag) | en ligne sur rundfunkbeitrag.de | peu après le déménagement |
+| Internet | votre fournisseur | un mois, si vous avez le droit de résilier |
+| Électricité et gaz | votre fournisseur | quatre à six semaines avant |
+| Courrier | réexpédition par la Deutsche Post | avant le déménagement |
+
+Aucun délai légal ne s’applique à l’électricité, au gaz et au courrier. Les durées indiquées sont nos conseils.
+
+## Déclarer votre logement
+
+Allez au Bürgeramt de votre nouvelle ville après l’emménagement. Dans les grandes villes, les rendez-vous sont rares : réservez tôt. Dans certaines communes, la démarche se fait aussi en ligne.
+
+Il vous faut :
+
+- une carte d’identité ou un passeport pour chaque personne qui déménage
+- l’attestation du bailleur confirmant votre emménagement (Wohnungsgeberbestätigung)
+- le formulaire de votre ville, si elle le demande
+
+Le bailleur est tenu de confirmer l’emménagement. Le contrat de location ne remplace pas cette attestation. Si vous ne la recevez pas à temps, prévenez aussitôt le service.
+
+Vous gardez l’ancien logement comme résidence secondaire ? Indiquez alors lequel est votre résidence principale. C’est celui que vous utilisez le plus.
+
+## Mettre à jour la voiture
+
+La nouvelle adresse doit figurer sur la partie I du certificat d’immatriculation (Fahrzeugschein), même si vous restez dans la même ville. Si vous changez de district, vous avez le choix : garder l’ancienne plaque ou en demander une nouvelle. Pour une nouvelle plaque, il faut aussi la partie II (Fahrzeugbrief) et les anciennes plaques.
+
+Sans cette démarche, le service peut vous interdire de circuler avec la voiture.
+
+## Modifier la redevance audiovisuelle
+
+Elle s’élève à 18,36 € par mois et par logement. La page d’accueil du Beitragsservice propose « Umzug mitteilen » (signaler un déménagement). Si vous emménagez chez une personne qui paie déjà, une seule redevance est due pour le logement.
+
+## Faut-il prévenir les impôts ?
+
+En général, non. Le Finanzamt apprend votre adresse au plus tard avec votre prochaine déclaration. Si vous attendez encore un avis d’imposition, un court message est utile. Après le déménagement, c’est le Finanzamt de votre nouvelle adresse qui est compétent.
+
+## Qui d’autre prévenir
+
+[ ] Employeur, école ou université
+[ ] Banque et assurances
+[ ] Caisse d’assurance maladie (Krankenkasse) et médecins
+[ ] Téléphone mobile, abonnements et boutiques en ligne
+[ ] Famille et amis
+
+Les autres tâches se trouvent dans la [checklist de déménagement](guide:checkliste). Si vous n’emportez que quelques meubles, un [fourgon partagé](guide:beiladung) peut suffire.
 ` },
 };

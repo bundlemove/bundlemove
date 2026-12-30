@@ -236,6 +236,12 @@ El volumen y la distancia determinan el precio. Estos son precios orientativos p
 
 {{prices}}
 
+Para muebles sueltos, los precios son estos:
+
+{{pieces}}
+
+Nuestra fórmula no baja de 150 €. Otras empresas también anuncian precios más bajos.
+
 Para comparar: la empresa alemana Die Möbel-Mitfahr-Zentrale indica precios desde unos 200 € por muebles sueltos. Los pisos sin ascensor, un trayecto largo hasta la furgoneta y el montaje suelen pagarse aparte. Pregunte antes de aceptar.
 
 Puede calcular su propio precio con la [calculadora de mudanza](page:calc).
@@ -420,7 +426,7 @@ Si avisa como máximo el tercer día laborable de enero, el contrato termina a f
 
 ## El día anterior
 
-[ ] Descongelar el frigorífico
+[ ] Descongelar el [frigorífico](guide:kuehlschrank)
 [ ] [Asegurar la lavadora](guide:waschmaschine) y vaciar el agua
 [ ] Poner documentos, joyas y cargadores en una bolsa aparte
 [ ] Comprar comida y bebida para los ayudantes
@@ -439,7 +445,7 @@ Si avisa como máximo el tercer día laborable de enero, el contrato termina a f
 
 [ ] Empadronarse en el Bürgeramt en un plazo de dos semanas (Anmeldung)
 [ ] Llevar la confirmación del casero
-[ ] Actualizar el registro del coche
+[ ] Actualizar el registro del coche y [comunicar la nueva dirección](guide:ummelden)
 [ ] Cambiar la dirección de la cuota de radio y televisión (Rundfunkbeitrag)
 [ ] Poner su nombre en el timbre y en el buzón
 [ ] Guardar las facturas para la declaración de impuestos
@@ -542,5 +548,104 @@ Indique siempre en qué piso está y si hay ascensor. Con aparatos pesados, eso 
 - Conecte las mangueras y abra el grifo despacio.
 - Nivele la lavadora con las patas.
 - Haga un lavado sin ropa y compruebe que no haya fugas.
+` },
+  kuehlschrank: { slug: "transportar-frigorifico", title: "Transportar un frigorífico: ¿de pie o tumbado?", short: "Transportar un frigorífico", desc: "¿Se puede transportar un frigorífico tumbado? Cuándo se puede, qué lado va más alto y cuánto hay que esperar antes de enchufarlo. Con pasos y tabla.",
+    answer: "Lo mejor es transportar el frigorífico de pie o solo ligeramente inclinado. Después bastan 2 horas de reposo. Si tiene que ir tumbado, espere al menos 12 horas antes de enchufarlo, o 24 horas si es un aparato antiguo.",
+    faq: [["¿Se puede transportar un frigorífico tumbado?","Sí, si no hay otra opción. Según Liebherr, en la gran mayoría de los casos no sufre daños. La parte superior debe quedar más alta que el compresor."],["¿Qué pasa si se enchufa demasiado pronto?","Es posible que el aceite aún no haya vuelto al compresor. Por eso conviene respetar el tiempo de reposo."],["¿Vale también para los congeladores?","Liebherr da estos consejos para frigoríficos y congeladores. El manual indica qué vale para su modelo."]],
+    body: `
+## ¿Cuánto tiempo debe reposar el frigorífico después del transporte?
+
+| Transporte | Espera | Fuente |
+| --- | --- | --- |
+| De pie | 2 horas | Liebherr |
+| Tumbado | al menos 12 horas | Liebherr |
+| Tumbado, aparato antiguo | 24 horas | Liebherr |
+| Tumbado, aparato de AEG | unas 24 horas | AEG |
+
+Los fabricantes indican tiempos distintos. Si tiene dudas, espere 24 horas.
+
+## ¿Por qué es mejor de pie?
+
+El compresor cuelga de un soporte pensado para las vibraciones del funcionamiento. Con el aparato tumbado, el soporte recibe el peso de lado y en casos raros puede dañarse. Además, puede salir aceite del compresor, que necesita tiempo para volver.
+
+## Cómo transportar el frigorífico
+
+1. **Vacíelo y descongélelo.** Saque todos los alimentos, desenchúfelo y deje que se descongele.
+2. **Límpielo y séquelo.** Recoja el agua para que no gotee en la furgoneta.
+3. **Saque las baldas.** Embale por separado las baldas de cristal y los cajones.
+4. **Sujete la puerta.** Ciérrela con cinta adhesiva y pegue el cable a la parte trasera.
+5. **Llévelo entre dos personas.** Manténgalo lo más recto posible. En terreno llano ayuda una carretilla con correa.
+6. **Sujételo en la furgoneta.** Póngalo contra la pared y use correas.
+7. **Déjelo reposar.** Colóquelo en la nueva vivienda y respete el tiempo de la tabla.
+
+## Si solo cabe tumbado
+
+- El compresor suele estar abajo, en la parte trasera. Debe quedar en el punto más bajo.
+- Eleve la parte superior, por ejemplo con una manta doblada.
+- Póngalo de pie en cuanto llegue. El tiempo de espera empieza entonces.
+
+> **Lea antes el manual:** la garantía de AEG no cubre las averías causadas por no seguir el manual.
+
+## ¿Cuánto cuesta encargar el transporte?
+
+Un frigorífico ocupa unos 0,9 m³. Para un solo aparato dentro de la ciudad suele encajar un taxi de muebles. En rutas largas, o junto con otros muebles, conviene mirar una [furgoneta compartida](guide:beiladung). Diga a la empresa que el frigorífico debe viajar de pie.
+
+¿Viaja también la lavadora? Lea [cómo transportar una lavadora](guide:waschmaschine).
+` },
+  ummelden: { slug: "cambio-de-direccion-alemania", title: "Mudanza en Alemania: ¿a quién comunicar la nueva dirección?", short: "Cambiar la dirección", desc: "Qué trámites hacer al mudarse en Alemania: Anmeldung, coche, cuota de radio y televisión, luz, internet, correo y Hacienda. Tabla con oficinas y plazos.",
+    answer: "Lo primero es empadronarse en la nueva vivienda (Anmeldung). Tiene dos semanas desde que se muda. Si tiene coche, comunique la nueva dirección sin demora a la oficina de matriculación. Después vienen la cuota de radio y televisión, los contratos y el correo.",
+    faq: [["¿Puedo empadronarme antes de mudarme?","No. La Anmeldung se hace después de entrar en la vivienda, y entonces tiene dos semanas."],["¿Qué pasa si se me pasa el plazo?","La ley permite una multa de hasta 1.000 €. Empadrónese lo antes posible."],["¿Tengo que darme de baja en la dirección anterior?","Solo si no se muda a otra vivienda en Alemania, por ejemplo porque se va al extranjero. Puede hacerlo desde una semana antes de irse hasta dos semanas después."],["¿Necesito una matrícula nueva?","No. Puede conservar la anterior. Aun así, hay que registrar la nueva dirección en los papeles del coche."]],
+    body: `
+## Todo de un vistazo
+
+| Qué | Dónde | Plazo |
+| --- | --- | --- |
+| Vivienda (Anmeldung) | Bürgeramt de la nueva localidad | dos semanas después de mudarse |
+| Documento de identidad alemán | Bürgeramt, mejor en la misma cita | sin demora |
+| Coche | oficina de matriculación (Zulassungsbehörde) | sin demora |
+| Cuota de radio y televisión (Rundfunkbeitrag) | en línea, en rundfunkbeitrag.de | poco después de la mudanza |
+| Internet | su proveedor | un mes, si tiene derecho a rescindir |
+| Luz y gas | su compañía | de cuatro a seis semanas antes |
+| Correo | reenvío con Deutsche Post | antes de la mudanza |
+
+Para la luz, el gas y el correo no hay un plazo legal. Los tiempos indicados son nuestra recomendación.
+
+## Empadronarse
+
+Vaya al Bürgeramt de su nueva localidad después de mudarse. En las grandes ciudades hay pocas citas, así que resérvela pronto. En algunos lugares también se puede hacer en línea.
+
+Necesita:
+
+- documento de identidad o pasaporte de todas las personas que se mudan
+- la confirmación del casero de que ha entrado en la vivienda (Wohnungsgeberbestätigung)
+- el formulario de su ciudad, si lo piden
+
+El casero está obligado a confirmarlo. El contrato de alquiler no sustituye esta confirmación. Si no la recibe a tiempo, avise enseguida a la oficina.
+
+¿Conserva la vivienda anterior como segunda residencia? Indique al empadronarse cuál es la principal. Es la que más utiliza.
+
+## Actualizar el registro del coche
+
+La nueva dirección debe figurar en la parte I del permiso de circulación (Fahrzeugschein), también si se muda dentro de la misma ciudad. Si cambia de distrito de matriculación, puede elegir: conservar la matrícula o pedir una nueva. Para una nueva necesita también la parte II (Fahrzeugbrief) y las placas anteriores.
+
+Si no lo hace, la oficina puede prohibirle circular con el coche.
+
+## Cambiar la cuota de radio y televisión
+
+La cuota es de 18,36 € al mes por vivienda. En la página de inicio del Beitragsservice está la opción «Umzug mitteilen» (comunicar una mudanza). Si se muda con alguien que ya paga, solo se debe una cuota por la vivienda.
+
+## ¿Hay que avisar a Hacienda?
+
+Por lo general, no. El Finanzamt conocerá su dirección como muy tarde con la próxima declaración de impuestos. Si aún espera una liquidación, conviene avisar. Después de la mudanza le corresponde el Finanzamt de su nueva dirección.
+
+## A quién más avisar
+
+[ ] Empresa, colegio o universidad
+[ ] Banco y seguros
+[ ] Seguro médico (Krankenkasse) y consultas médicas
+[ ] Teléfono móvil, suscripciones y tiendas en línea
+[ ] Familia y amigos
+
+Las demás tareas están en la [lista de mudanza](guide:checkliste). Si solo tiene que llevar unos pocos muebles, puede bastar una [furgoneta compartida](guide:beiladung).
 ` },
 };
