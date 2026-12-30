@@ -11,6 +11,7 @@ import { findArea, areaName, regionOf, areaOf } from '../src/geo.mjs';
 import { invent, opening } from '../site/trips.js';
 import { estimate as quote, tripKm, start, writer, townOf, nameOf } from '../site/estimate.js';
 import { CHECKED } from '../site/guides.mjs';
+import { INDEXNOW } from './indexnow.mjs';
 import { L, LANG, texts, guides, faq, city, item, room, country } from '../site/langs.mjs';
 import { site } from '../site/config.mjs';
 
@@ -54,7 +55,7 @@ if (!process.env.OUT) for (const [l, f] of [['en', 'README.md'], ['de', 'README.
 }
 
 // ---- addresses
-const url = Object.fromEntries(['home', 'guides', 'calc', 'imprint', 'privacy', 'access'].map((k) => [k, Object.fromEntries(L.map((l) => [l, LANG[l][k]]))]));
+const url = Object.fromEntries(['home', 'guides', 'calc', 'imprint', 'privacy', 'access', 'about'].map((k) => [k, Object.fromEntries(L.map((l) => [l, LANG[l][k]]))]));
 for (const g of guides) url[g.id] = Object.fromEntries(L.map((l) => [l, `${LANG[l].guides}${g[l].slug}/`]));
 const to = (id, l) => BASE + url[id][l];
 
@@ -128,7 +129,7 @@ function tools(l, id) {
 
 // ---- the frame around every page
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
-const ORG = { '@type': 'Organization', '@id': `${SITE}#org`, name: 'Bundlemove', url: SITE, logo: `${SITE}logo.svg`, email: site.legal.email, sameAs: [GH, `https://github.com/${owner}`] };
+const ORG = { '@type': 'Organization', '@id': `${SITE}#org`, name: 'Bundlemove', legalName: `${site.legal.name} ${site.legal.form}`, url: SITE, logo: `${SITE}logo.svg`, email: site.legal.email, address: { '@type': 'PostalAddress', streetAddress: site.legal.street, postalCode: site.legal.city.split(' ')[0], addressLocality: site.legal.city.split(' ').slice(1).join(' '), addressCountry: site.legal.country }, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: site.legal.email, availableLanguage: L }, sameAs: [GH, `https://github.com/${owner}`] };
 const csp = `default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'${HUB ? ` ${new URL(HUB).origin}` : ''}; base-uri 'none'; form-action 'none'`;
 const size = (f) => { const b = fs.readFileSync(path.join(ROOT, 'docs/images', f)); return `width="${b.readUInt32BE(16)}" height="${b.readUInt32BE(20)}"`; };
 const pic = (lang, n, alt) => { const l = fs.existsSync(path.join(ROOT, 'docs/images', `${n}-${lang}-light.png`)) ? lang : 'en'; return `<picture><source media="(prefers-color-scheme:dark)" srcset="${BASE}images/${n}-${l}-dark.png"><img src="${BASE}images/${n}-${l}-light.png" alt="${esc(alt)}" ${size(`${n}-${l}-light.png`)} loading="lazy" decoding="async"></picture>`; };
@@ -157,7 +158,7 @@ ${L.filter((x) => x !== l).map((x) => `<div class="offer" data-offer="${x}" lang
 <footer><div class="in foot"><div><a class="brand" href="${to('home', l)}"><img src="${BASE}logo.svg" alt="" width="44" height="33">Bundlemove</a><p>${t('f_about')}</p></div>
 <nav aria-label="${t('f_prod')}"><h2>${t('f_prod')}</h2><ul><li><a href="${to('home', l)}#how">${t('nav_how')}</a></li><li><a href="${to('calc', l)}">${t('nav_price')}</a></li><li><a href="${to('home', l)}#try">${t('try_h')}</a></li><li><a href="${to('home', l)}#movers">${t('pro_h')}</a></li><li><a href="${GH}">${t('source')}</a></li></ul></nav>
 <nav aria-label="${t('f_guides')}"><h2>${t('f_guides')}</h2><ul>${guides.map((g) => `<li><a href="${to(g.id, l)}">${esc(g[l].short)}</a></li>`).join('')}</ul></nav>
-<nav aria-label="${t('f_legal')}"><h2>${t('f_legal')}</h2><ul><li><a href="${to('imprint', l)}">${t('imprint')}</a></li><li><a href="${to('privacy', l)}">${t('privacy')}</a></li><li><a href="${to('access', l)}">${t('access')}</a></li><li><button type="button" id="ck-open" hidden>${t('ck_open')}</button></li><li><a href="mailto:${site.legal.email}">${site.legal.email}</a></li></ul><p class="tiny">${t('map_src')}</p></nav></div></footer>
+<nav aria-label="${t('f_legal')}"><h2>${t('f_legal')}</h2><ul><li><a href="${to('about', l)}">${t('about')}</a></li><li><a href="${to('imprint', l)}">${t('imprint')}</a></li><li><a href="${to('privacy', l)}">${t('privacy')}</a></li><li><a href="${to('access', l)}">${t('access')}</a></li><li><button type="button" id="ck-open" hidden>${t('ck_open')}</button></li><li><a href="mailto:${site.legal.email}">${site.legal.email}</a></li></ul><p class="tiny">${t('map_src')}</p></nav></div></footer>
 ${tools(l, id)}
 </body></html>`;
   const f = file || `${url[id][l]}index.html`;
@@ -238,6 +239,7 @@ for (const l of L) {
 <h2 id="sources">${t('sources')}</h2><p>${fill(l, t('src_p'))}</p><ul class="sources">${g.sources.map(([n, u]) => `<li><a href="${u}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul></div></article>
 <section class="in more"><h2>${t('more_h')}</h2>${cards(l, next)}</section>` });
   }
+  page(l, 'about', { title: t('about').length <= 48 ? `${t('about')} | Bundlemove` : t('about'), desc: t('about_d'), crumbs: [[t('about'), SITE + url.about[l]]], ld: [{ '@type': 'AboutPage', name: t('about'), url: SITE + url.about[l], inLanguage: l, mainEntity: { '@id': `${SITE}#org` } }], body: `<div class="in head"><h1>${t('about')}</h1></div><div class="in prose">${md(l, t('about_b'))}</div>` });
   for (const k of ['imprint', 'privacy', 'access']) page(l, k, { title: `${t(k)} | Bundlemove`, desc: `${t(k)}: Bundlemove`, noindex: true, body: `<div class="in head"><h1>${t(k)}</h1></div><div class="in prose">${md(l, t(`${k}_b`))}</div>` });
 }
 // An error page in every language; the .htaccess of each folder names its own.
@@ -248,6 +250,8 @@ for (const l of L) {
 
 // ---- for search engines and assistants
 const out = (f, s) => fs.writeFileSync(path.join(OUT, f), s), ids = [...new Set(pages)];
+// Bing and other search engines read this file to see that a notice of new pages really comes from us (scripts/indexnow.mjs). It is public.
+out(`${INDEXNOW}.txt`, INDEXNOW);
 out('robots.txt', ['*', 'Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended'].map((a) => `User-agent: ${a}\nAllow: /\n`).join('\n') + `\nSitemap: ${SITE}sitemap.xml\n`);
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${ids.flatMap((id) => L.map((l) => `<url><loc>${SITE}${url[id][l]}</loc><lastmod>${CHECKED}</lastmod>${L.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITE}${url[id][x]}"/>`).join('')}</url>`)).join('\n')}\n</urlset>\n`);
 for (const l of L) out(`${LANG[l].home}feed.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Bundlemove ${texts[l].nav_guides}</title><link>${SITE}${url.guides[l]}</link><description>${esc(texts[l].guides_desc)}</description><language>${l}</language>${guides.map((g) => `<item><title>${esc(g[l].title)}</title><link>${SITE}${url[g.id][l]}</link><guid>${SITE}${url[g.id][l]}</guid><pubDate>${new Date(CHECKED).toUTCString()}</pubDate><description>${esc(g[l].desc)}</description></item>`).join('')}</channel></rss>\n`);
@@ -259,6 +263,10 @@ out('llms.txt', `# Bundlemove
 > ${texts.en.desc}
 
 Bundlemove is a free, open-source app for shared furniture transport: part loads, backloading, consolidated moves, groupage, mudanza compartida, Beiladung. It works in every country where a van can drive from one place to the other, in English, German, Spanish, French and Arabic. It runs on the user's own computer. It introduces people and movers and is not a moving company. Prices for Germany are guide prices. Prices for other countries are rough calculations with World Bank price levels for ${PRICE_YEAR}, not market prices.${HUB ? '' : ' There is no public matching service yet: people can enter a move and see an estimate, but not send it.'}
+
+## About
+
+- [${texts.en.about}](${SITE}${url.about.en}): who runs Bundlemove, where prices and facts come from, how to report a mistake
 
 ## Calculator
 

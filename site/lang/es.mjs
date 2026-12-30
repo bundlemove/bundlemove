@@ -44,7 +44,11 @@ export const text = {
   g_all: 'Ver todas las guías',
   c_all: 'Mostrar todos los muebles', less: 'Menos', more: 'Más',
   calc_title: 'Calculadora de mudanza: volumen y precio | Bundlemove', calc_desc: 'Calcule el volumen de su mudanza en metros cúbicos y el precio del transporte: elija país, localidades y muebles y vea un precio orientativo. Sin registro.', calc_h1: 'Calculadora de mudanza: volumen y precio',
-  calc_more: `## ¿Cómo funciona la calculadora?
+  calc_more: `## ¿Cómo se calcula el volumen y el precio de una mudanza?
+
+Para calcular el volumen de una mudanza, multiplique el largo, el ancho y el alto de cada mueble en metros y súmelo todo. Un sofá de tres plazas ocupa unos 1,8 m³ y una caja 0,1 m³. Un sofá y seis cajas suman, por tanto, 2,4 m³. El precio depende de este volumen, de la distancia y de si comparte el vehículo. La calculadora hace las cuentas por usted.
+
+## ¿Cómo funciona la calculadora?
 
 Cada mueble tiene un volumen fijo en metros cúbicos. Los valores se basan en las listas de inventario que usan las empresas de mudanzas alemanas. A eso se suma la distancia entre las dos localidades. De ambos datos sale el precio orientativo de su parte.
 
@@ -189,6 +193,9 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   a_h: "Menú de accesibilidad",
   a_size: 'Tamaño del texto',
   a_reset: 'Restablecer',
+  about: "Sobre Bundlemove y contacto",
+  about_d: "Quién gestiona Bundlemove, cómo comprobamos los precios y datos de las guías, cómo avisar de un error y cómo escribirnos por correo electrónico.",
+  about_b: "## ¿Quién gestiona Bundlemove?\n\nBundlemove es un proyecto de {{firm}}, de Monastir, Túnez. Los datos completos de la empresa están en el [aviso legal](page:imprint). El código de la aplicación es abierto y cualquiera puede leerlo en [GitHub]({{gh}}).\n\n## ¿Para quién es Bundlemove?\n\nBundlemove es para quien traslada pocos muebles y no necesita una furgoneta entera. La aplicación calcula el volumen y el precio, y agrupa mudanzas con una ruta parecida. No es una empresa de mudanzas. El servicio que pone en contacto a clientes y empresas todavía no ha empezado.\n\n## ¿De dónde salen nuestros precios y datos?\n\n- **Guías:** al final de cada guía están las fuentes y al principio, el día de la última comprobación.\n- **Precios en Alemania:** comparamos nuestros precios orientativos con los que han publicado empresas y portales.\n- **Precios en otros países:** son cálculos aproximados con los niveles de precios del Banco Mundial. Los marcamos como aproximados.\n- **Presupuestos:** solo una empresa de mudanzas puede darle un precio vinculante.\n\n## ¿Ha encontrado un error?\n\nEscriba a {{email}} e indique la página y una fuente. Lo comprobamos y corregimos la página. También puede avisarnos en [GitHub]({{gh}}/issues).\n\n## ¿Cómo puede contactar con nosotros?\n\nEnvíe un correo a {{email}}. Por favor, no nos mande su dirección ni su lista de muebles. No podemos organizar mudanzas por correo.",
   access: 'Declaración de accesibilidad',
   i_rep: 'Representada por',
   i_reg: 'Registro mercantil de Túnez (RNE)',

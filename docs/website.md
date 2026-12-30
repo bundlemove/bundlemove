@@ -66,6 +66,7 @@ Set `hub` in `site/config.mjs` to the address of the running service. The page t
 - Pages that no longer exist in `_site/` stay online until someone deletes them by hand. Never delete `hub` or `blog` while doing so.
 - Leave the email records of the domain (MX, SPF, DKIM, DMARC) as they are.
 - Afterwards, open the start page, one page in each language and hub.bundlemove.com.
+- Then run `npm run indexnow -- --yes`. It tells Bing and the other search engines of [IndexNow](https://www.indexnow.org) which public pages exist. Google does not take part; it reads the sitemap.
 
 The workflow Website on GitHub (Actions, **Run workflow**) builds the same files into the branch `website`. Use that branch with Hostinger's GIT only for a website whose folder holds nothing else.
 

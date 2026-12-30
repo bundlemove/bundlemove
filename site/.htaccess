@@ -7,17 +7,27 @@ RewriteEngine On
 RewriteRule ^en/?$ https://bundlemove.com/ [R=301,L]
 RewriteRule ^en/(.*)$ https://bundlemove.com/$1 [R=301,L]
 RewriteRule ^((?:ratgeber|umzugsrechner|impressum|datenschutz|barrierefreiheit)(?:/.*)?)$ https://bundlemove.com/de/$1 [R=301,L]
+# An address of the website that was here before.
+RewriteRule ^how-it-works/?$ https://bundlemove.com/ [R=301,L]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://bundlemove.com%{REQUEST_URI} [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://bundlemove.com%{REQUEST_URI} [R=301,L]
 RewriteRule ^(\.git|ip/) - [F,L]
+# AI assistants that ask for Markdown at the main address get the overview of the website.
+RewriteCond %{HTTP_HOST} ^bundlemove\.com$ [NC]
+RewriteCond %{HTTP_ACCEPT} text/markdown
+RewriteRule ^$ llms.txt [T=text/markdown,L]
 </IfModule>
 <IfModule mod_headers.c>
 Header set X-Content-Type-Options nosniff
 Header set X-Frame-Options SAMEORIGIN
 Header set Referrer-Policy strict-origin-when-cross-origin
+<FilesMatch "\.html$">
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain"'
+Header append Vary Accept
+</FilesMatch>
 <FilesMatch "\.(woff2|png|svg|json)$">
 Header set Cache-Control "public, max-age=604800"
 </FilesMatch>

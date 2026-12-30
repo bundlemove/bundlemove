@@ -21,7 +21,7 @@ const one = (s, re) => re.exec(s)?.[1];
 
 test('every page has its own title, description, language links and valid data for search engines', () => {
   const open = pages.filter((p) => !p.s.includes('content="noindex"')), titles = open.map((p) => one(p.s, /<title>(.+?)<\/title>/)), descs = open.map((p) => one(p.s, /name="description" content="(.+?)"/));
-  const n = (3 + guides.length) * L.length; assert.equal(open.length, n); assert.equal(new Set(titles).size, n); assert.equal(new Set(descs).size, n);
+  const n = (4 + guides.length) * L.length; assert.equal(open.length, n); assert.equal(new Set(titles).size, n); assert.equal(new Set(descs).size, n);
   for (const x of titles) assert.ok(x.length <= 65, x); for (const x of descs) assert.ok(x.length >= 90 && x.length <= 165, `${x.length} ${x}`);
   for (const { f, s } of open) {
     assert.equal(one(s, /rel="canonical" href="(.+?)"/), `https://bundlemove.com/${f.replace(/index\.html$/, '')}`, f);
@@ -98,7 +98,7 @@ test('old addresses lead to the new ones in one step', () => {
   const rules = [...fs.readFileSync(path.join(OUT, '.htaccess'), 'utf8').matchAll(/^RewriteRule (\^\S+) https:\/\/bundlemove\.com(\/\S*) \[R=301,L\]$/gm)].map((m) => [new RegExp(m[1]), m[2]]).filter(([re]) => re.source !== '^');
   const go = (u) => { const r = rules.find(([re]) => re.test(u)); return r && u.replace(...r); };
   for (const g of guides.slice(3)) { assert.equal(go(`ratgeber/${g.de.slug}/`), `/de/ratgeber/${g.de.slug}/`); assert.equal(go(`en/guides/${g.en.slug}/`), `/guides/${g.en.slug}/`); }
-  for (const u of ['ratgeber/', 'umzugsrechner/', 'impressum/', 'datenschutz/', 'barrierefreiheit/', 'en/', 'en', 'en/moving-calculator/', 'en/imprint/']) { const t = go(u); assert.ok(fs.existsSync(path.join(OUT, t, 'index.html')), `${u} > ${t}`); assert.equal(go(t.slice(1)), undefined, 'no second step'); }
+  for (const u of ['ratgeber/', 'umzugsrechner/', 'impressum/', 'datenschutz/', 'barrierefreiheit/', 'how-it-works', 'en/', 'en', 'en/moving-calculator/', 'en/imprint/']) { const t = go(u); assert.ok(fs.existsSync(path.join(OUT, t, 'index.html')), `${u} > ${t}`); assert.equal(go(t.slice(1)), undefined, 'no second step'); }
   for (const p of pages) assert.equal(go(p.f.replace(/index\.html$/, '')), undefined, p.f); assert.equal(go('hub/wp-admin/'), undefined);
 });
 test('the website does not go online without an imprint', async () => {

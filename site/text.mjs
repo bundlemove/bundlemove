@@ -32,7 +32,11 @@ export const T = {
   g_all: ['Alle Ratgeber ansehen', 'See all guides'],
   c_all: ['Alle Möbel anzeigen', 'Show all furniture'], less: ['Weniger', 'Fewer'], more: ['Mehr', 'More'],
   calc_title: ['Umzugsrechner: Volumen und Kosten berechnen | Bundlemove', 'Moving cost calculator: volume and price | Bundlemove'], calc_desc: ['Umzugsvolumen in Kubikmetern und Transportkosten berechnen: Land und Orte wählen, Möbel anklicken, Richtwert sehen. Für Deutschland und weltweit, ohne Anmeldung.', 'Work out your moving volume and cost: choose a country, two towns and your furniture and see a guide price in local money. In cubic metres or feet, no sign-up.'], calc_h1: ['Umzugsrechner für Volumen und Kosten', 'Moving cost calculator: volume and price'],
-  calc_more: [`## Wie rechnet der Umzugsrechner?
+  calc_more: [`## Wie berechnet man Umzugsvolumen und Kosten?
+
+Für das Umzugsvolumen nehmen Sie Länge mal Breite mal Höhe jedes Möbelstücks in Metern und zählen alles zusammen. Ein Dreisitzer braucht etwa 1,8 m³ und ein Umzugskarton 0,1 m³. Ein Sofa und sechs Kartons ergeben also 2,4 m³. Die Kosten hängen von diesem Volumen, der Strecke und davon ab, ob Sie den Wagen teilen. Der Rechner nimmt Ihnen das ab.
+
+## Wie rechnet der Umzugsrechner?
 
 Jedes Möbelstück hat ein festes Volumen in Kubikmetern. Die Werte orientieren sich an den Umzugsgutlisten deutscher Speditionen. Dazu kommt die Strecke zwischen den beiden Orten. Aus beidem ergibt sich der Richtwert für Ihren Anteil.
 
@@ -50,7 +54,11 @@ Als Faustregel nennt umziehen.de etwa 20 m³ für 60 m² Wohnfläche und 30 m³ 
 
 ## Wie genau ist der Preis?
 
-Er ist eine Orientierung. Den endgültigen Preis nennt der Transporteur. Er hängt auch von Stockwerk, Aufzug, Laufweg und Termin ab. Was ein kompletter Umzug mit einer Firma in Deutschland kostet, steht unter [Was kostet ein Umzug?](guide:umzugskosten)`, `## How does the calculator work?
+Er ist eine Orientierung. Den endgültigen Preis nennt der Transporteur. Er hängt auch von Stockwerk, Aufzug, Laufweg und Termin ab. Was ein kompletter Umzug mit einer Firma in Deutschland kostet, steht unter [Was kostet ein Umzug?](guide:umzugskosten)`, `## How do you work out the volume and cost of a move?
+
+To work out the volume of a move, multiply the length, width and height of each piece of furniture in metres and add everything up. A three-seater sofa takes up about 1.8 m³ and a moving box 0.1 m³. A sofa and six boxes therefore come to 2.4 m³. The removal cost depends on this volume, the distance and whether you share the van. The calculator does the sums for you.
+
+## How does the calculator work?
 
 Every piece of furniture has a fixed volume. The figures follow the inventory lists German movers use. The distance between the two towns is added. Together they give the guide price for your share.
 
@@ -148,6 +156,9 @@ It gives you an idea. The mover sets the final price. It also depends on the flo
   a_h: ["Menü zur Barrierefreiheit","Accessibility menu"],
   a_size: ["Textgröße","Text size"],
   a_reset: ["Zurücksetzen","Reset"],
+  about: ["Über Bundlemove und Kontakt","About Bundlemove and contact"],
+  about_d: ["Wer Bundlemove betreibt, wie wir Preise und Angaben in den Ratgebern prüfen, wie Sie einen Fehler melden und wie Sie uns per E-Mail erreichen.","Who runs Bundlemove, how we check the prices and facts in our guides, how to report a mistake and how to reach us. With company details and contact."],
+  about_b: ["## Wer betreibt Bundlemove?\n\nBundlemove wird von {{firm}} in Monastir, Tunesien, betrieben. Die vollständigen Angaben stehen im [Impressum](page:imprint). Der Quellcode der App ist offen, jeder kann ihn auf [GitHub]({{gh}}) lesen.\n\n## Für wen ist Bundlemove gedacht?\n\nBundlemove ist für Menschen, die wenige Möbel transportieren und keinen ganzen Wagen brauchen. Die App berechnet Volumen und Preis und fasst Umzüge mit ähnlicher Strecke zusammen. Bundlemove ist keine Umzugsfirma. Der Dienst, der Kunden und Umzugsfirmen zusammenbringt, ist noch nicht gestartet.\n\n## Woher kommen unsere Preise und Angaben?\n\n- **Ratgeber:** Am Ende jedes Ratgebers stehen die Quellen. Oben steht der Tag, an dem wir sie zuletzt geprüft haben.\n- **Preise in Deutschland:** Wir vergleichen unsere Richtwerte mit Preisen, die Firmen und Portale veröffentlicht haben.\n- **Preise in anderen Ländern:** Das sind grobe Berechnungen mit dem Preisniveau der Weltbank. Wir kennzeichnen sie als grob.\n- **Angebote:** Einen verbindlichen Preis nennt Ihnen nur eine Umzugsfirma.\n\n## Haben Sie einen Fehler gefunden?\n\nSchreiben Sie an {{email}} und nennen Sie die Seite und eine Quelle. Wir prüfen das und berichtigen die Seite. Sie können den Fehler auch auf [GitHub]({{gh}}/issues) melden.\n\n## Wie erreichen Sie uns?\n\nSchreiben Sie eine E-Mail an {{email}}. Bitte schicken Sie uns nicht Ihre Anschrift oder Ihre Möbelliste. Per E-Mail können wir keine Umzüge vermitteln.","## Who runs Bundlemove?\n\nBundlemove is run by {{firm}} in Monastir, Tunisia. The full company details are in the [imprint](page:imprint). The app is open source, so anyone can read the code on [GitHub]({{gh}}).\n\n## What is Bundlemove for?\n\nBundlemove is for people who move a few pieces of furniture and don't need a whole van. The app works out a volume and a price, and groups moves on a similar route. It is not a moving company. The service that connects people and movers has not started yet.\n\n## Where do our prices and facts come from?\n\n- **Guides:** every guide lists its sources at the end and shows the day we last checked them.\n- **Prices in Germany:** we compare our guide prices with prices that companies and portals have published.\n- **Prices in other countries:** these are rough calculations with price levels from the World Bank. We mark them as rough.\n- **Quotes:** only a moving company can give you a binding price.\n\n## Have you found a mistake?\n\nWrite to {{email}} and name the page and a source. We check it and correct the page. You can also open an issue on [GitHub]({{gh}}/issues).\n\n## How can you contact us?\n\nSend an email to {{email}}. Please don't send us your address or furniture list. We can't arrange moves by email."],
   access: ["Erklärung zur Barrierefreiheit","Accessibility statement"],
   i_rep: ["Vertreten durch","Represented by"],
   i_reg: ["Handelsregister Tunesien (RNE)","Trade register of Tunisia (RNE)"],

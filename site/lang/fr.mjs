@@ -75,7 +75,11 @@ export const text = {
   calc_title: 'Calculateur de volume et prix de déménagement | Bundlemove',
   calc_desc: 'Calculez votre volume de déménagement en m³ et le coût du transport : choisissez pays, villes et meubles, voyez un prix indicatif. Sans inscription.',
   calc_h1: "Calculateur de déménagement : volume et prix",
-  calc_more: `## Comment fonctionne le calculateur ?
+  calc_more: `## Comment calculer le volume d’un déménagement ?
+
+Pour calculer le volume d’un déménagement, multipliez la longueur, la largeur et la hauteur de chaque meuble en mètres, puis additionnez le tout. Un canapé trois places occupe environ 1,8 m³ et un carton 0,1 m³. Un canapé et six cartons font donc 2,4 m³. Le prix dépend de ce volume, de la distance et du partage du véhicule. Le calculateur fait ces calculs pour vous.
+
+## Comment fonctionne le calculateur ?
 
 Chaque meuble a un volume fixe en mètres cubes. Les valeurs s’inspirent des listes d’inventaire des déménageurs allemands. S’y ajoute la distance entre les deux villes. Le prix indicatif de votre part résulte des deux.
 
@@ -189,6 +193,9 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   a_h: "Menu d’accessibilité",
   a_size: "Taille du texte",
   a_reset: "Réinitialiser",
+  about: "À propos de Bundlemove et contact",
+  about_d: "Qui exploite Bundlemove, comment nous vérifions les prix et les faits de nos guides, comment signaler une erreur et comment nous écrire par e-mail.",
+  about_b: "## Qui exploite Bundlemove ?\n\nBundlemove est exploité par {{firm}} à Monastir, en Tunisie. Les informations complètes figurent dans les [mentions légales](page:imprint). Le code de l’application est ouvert et chacun peut le lire sur [GitHub]({{gh}}).\n\n## À qui s’adresse Bundlemove ?\n\nBundlemove s’adresse à ceux qui transportent quelques meubles et n’ont pas besoin d’un véhicule entier. L’application calcule le volume et le prix, et regroupe les déménagements au trajet similaire. Ce n’est pas une entreprise de déménagement. Le service qui met en relation les clients et les déménageurs n’a pas encore commencé.\n\n## D’où viennent nos prix et nos informations ?\n\n- **Guides :** les sources figurent à la fin de chaque guide et le jour de la dernière vérification au début.\n- **Prix en Allemagne :** nous comparons nos prix indicatifs à ceux publiés par des entreprises et des portails.\n- **Prix dans les autres pays :** ce sont des calculs approximatifs avec les niveaux de prix de la Banque mondiale. Nous les indiquons comme approximatifs.\n- **Devis :** seule une entreprise de déménagement peut vous donner un prix ferme.\n\n## Avez-vous trouvé une erreur ?\n\nÉcrivez à {{email}} en indiquant la page et une source. Nous vérifions et corrigeons la page. Vous pouvez aussi la signaler sur [GitHub]({{gh}}/issues).\n\n## Comment nous contacter ?\n\nEnvoyez un e-mail à {{email}}. Merci de ne pas nous envoyer votre adresse ni votre liste de meubles. Nous ne pouvons pas organiser de déménagement par e-mail.",
   access: "Déclaration d’accessibilité",
   i_rep: "Représentée par",
   i_reg: "Registre national des entreprises, Tunisie (RNE)",
