@@ -1,0 +1,525 @@
+// Spanish texts of the website. Same keys and shapes as site/text.mjs, docs/content.mjs (faq) and site/guides.mjs.
+export const CITIES = {
+  'Berlin': 'Berlín', 'Potsdam': 'Potsdam', 'Frankfurt (Oder)': 'Fráncfort del Óder', 'Oranienburg': 'Oranienburg', 'Neubrandenburg': 'Neubrandenburg', 'Rostock': 'Rostock', 'Schwerin': 'Schwerin', 'Hamburg': 'Hamburgo', 'Lüneburg': 'Luneburgo', 'Lübeck': 'Lübeck', 'Kiel': 'Kiel', 'Husum': 'Husum',
+  'Oldenburg': 'Oldenburg', 'Bremerhaven': 'Bremerhaven', 'Bremen': 'Bremen', 'Celle': 'Celle', 'Hannover': 'Hannover', 'Hildesheim': 'Hildesheim', 'Herford': 'Herford', 'Bielefeld': 'Bielefeld', 'Kassel': 'Kassel', 'Gießen': 'Gießen', 'Fulda': 'Fulda', 'Göttingen': 'Gotinga', 'Braunschweig': 'Brunswick', 'Magdeburg': 'Magdeburgo',
+  'Düsseldorf': 'Düsseldorf', 'Mönchengladbach': 'Mönchengladbach', 'Wuppertal': 'Wuppertal', 'Dortmund': 'Dortmund', 'Essen': 'Essen', 'Oberhausen': 'Oberhausen', 'Duisburg': 'Duisburgo', 'Münster': 'Münster', 'Osnabrück': 'Osnabrück', 'Köln': 'Colonia', 'Aachen': 'Aquisgrán', 'Bonn': 'Bonn', 'Trier': 'Tréveris', 'Mainz': 'Maguncia', 'Koblenz': 'Coblenza', 'Siegen': 'Siegen', 'Hagen': 'Hagen', 'Hamm': 'Hamm',
+  'Frankfurt': 'Fráncfort', 'Bad Homburg': 'Bad Homburg', 'Offenbach': 'Offenbach', 'Darmstadt': 'Darmstadt', 'Wiesbaden': 'Wiesbaden', 'Saarbrücken': 'Sarrebruck', 'Ludwigshafen': 'Ludwigshafen', 'Mannheim': 'Mannheim', 'Heidelberg': 'Heidelberg', 'Stuttgart': 'Stuttgart', 'Ludwigsburg': 'Ludwigsburg', 'Tübingen': 'Tubinga', 'Esslingen': 'Esslingen', 'Heilbronn': 'Heilbronn', 'Pforzheim': 'Pforzheim', 'Karlsruhe': 'Karlsruhe', 'Offenburg': 'Offenburg', 'Konstanz': 'Constanza', 'Freiburg': 'Friburgo',
+  'München': 'Múnich', 'Starnberg': 'Starnberg', 'Rosenheim': 'Rosenheim', 'Landshut': 'Landshut', 'Ingolstadt': 'Ingolstadt', 'Augsburg': 'Augsburgo', 'Kempten': 'Kempten', 'Ravensburg': 'Ravensburg', 'Ulm': 'Ulm', 'Nürnberg': 'Núremberg', 'Erlangen': 'Erlangen', 'Amberg': 'Amberg', 'Regensburg': 'Ratisbona', 'Passau': 'Passau', 'Bayreuth': 'Bayreuth', 'Bamberg': 'Bamberg', 'Würzburg': 'Wurzburgo',
+  'Suhl': 'Suhl', 'Erfurt': 'Erfurt', 'Dresden': 'Dresde', 'Görlitz': 'Görlitz', 'Cottbus': 'Cottbus', 'Leipzig': 'Leipzig', 'Halle': 'Halle', 'Jena': 'Jena', 'Zwickau': 'Zwickau', 'Chemnitz': 'Chemnitz',
+};
+
+export const text = {
+  title: 'Compartir furgoneta de mudanza en Alemania | Bundlemove',
+  desc: '¿Solo unos pocos muebles? Comparta la furgoneta con otras personas en Alemania. Calcule el precio y use la app gratis. Su dirección se queda con usted.',
+  skip: 'Ir al contenido', nav_how: 'Cómo funciona', nav_price: 'Calcular precio', nav_guides: 'Guías',
+  h1: '¿Mudanza pequeña en Alemania? Comparta la furgoneta.',
+  lead: 'Bundlemove reúne en un solo vehículo varias mudanzas pequeñas con una ruta parecida. Usted paga solo su parte del viaje.',
+  cta: 'Calcular precio', cta2: 'App en GitHub',
+  map_label: 'Mapa', map_alt: 'Mapa animado: varias mudanzas pequeñas comparten una furgoneta', pause: 'Detener la animación', play: 'Iniciar la animación',
+  s_find: '{n} mudanzas pequeñas, una ruta parecida', s_bundle: 'Una furgoneta para las {n}', s_drive: 'En la furgoneta: {m} de {cap}', s_saved: '{km} menos de recorrido', s_done: 'Todos los muebles han llegado',
+  board_h: 'Mudanzas que encajan entre sí',
+  board_ex: 'El mapa y la lista muestran cómo Bundlemove reúne mudanzas pequeñas en una furgoneta. Los viajes son simulados. Las solicitudes reales llegarán cuando el servicio se ponga en marcha.',
+  board_mix: 'Las solicitudes marcadas como «Real» son de personas que han aceptado que se muestren. Todos los demás viajes son simulados.',
+  board_abroad: 'Viajes simulados para este país: {c}. Por ahora, Bundlemove solo gestiona transportes dentro de Alemania.',
+  th_route: 'Ruta', th_what: 'Qué', th_m3: 'Volumen', th_days: 'Días posibles', th_state: 'Estado',
+  days: '{n} días', real: 'Real', st_open: 'busca con quién compartir', st_bundled: 'comparte furgoneta', st_confirmed: 'furgoneta encontrada', st_moving: 'en camino', st_done: 'ha llegado', to: 'a',
+  how_h: 'Cómo funciona Bundlemove',
+  how: [
+    ['Describa su transporte', 'Indique qué hay que llevar, adónde y qué días le convienen. Verá enseguida cuánto espacio ocupa y cuánto cuesta aproximadamente.', 'check'],
+    ['Revise qué se comparte', 'A la izquierda está lo que se queda en su ordenador: nombre, teléfono y dirección. A la derecha, lo que ven los transportistas: región, piso, fechas y lista de muebles.', 'privacy'],
+    ['Acepte su parte o rechácela', 'Un transportista da un precio por toda la furgoneta. Bundlemove lo reparte según el volumen y la distancia. Usted envía su dirección solo cuando todos han aceptado.', 'offer'],
+  ],
+  how_note: 'Si 14 días antes de la fecha no se ha encontrado furgoneta, la app le avisa. Así le queda tiempo para buscar otra solución.',
+  how_soon: 'El servicio que reúne las solicitudes todavía no está en marcha. Ya puede introducir su transporte y ver el precio orientativo, pero aún no puede enviarlo.',
+  calc_h: '¿Cuánto costará su transporte?', calc_p: 'Elija origen, destino y muebles. La calculadora muestra el volumen y un precio orientativo. Ningún dato sale de su navegador.',
+  c_from: 'Desde', c_to: 'Hasta', c_boxes: 'Cajas de mudanza', c_vol: 'Volumen', c_km: 'Distancia', c_share: 'Su parte en una furgoneta compartida', c_own: 'Furgoneta solo para usted, desde unos', c_none: 'Elija al menos un mueble o una caja.', c_large: 'A partir de unos 15 m³ suele convenir más una furgoneta solo para usted.', c_note: 'Estimación según volumen y distancia, no es una oferta. Las escaleras, el montaje y la zona de prohibido estacionar (Halteverbot) se pagan aparte.', c_all: 'Mostrar todos los muebles', less: 'Menos', more: 'Más',
+  calc_title: 'Calculadora de mudanza en Alemania: volumen y precio | Bundlemove', calc_desc: 'Calcule el volumen de su mudanza en metros cúbicos y el precio del transporte: elija muebles y ruta y vea un precio orientativo. Gratis y sin registro.', calc_h1: 'Calculadora de mudanza: volumen y precio',
+  calc_more: `## ¿Cómo funciona la calculadora?
+
+Cada mueble tiene un volumen fijo en metros cúbicos. Los valores se basan en las listas de inventario que usan las empresas de mudanzas alemanas. A eso se suma la distancia entre las dos regiones. De ambos datos sale el precio orientativo de su parte.
+
+{{volumes}}
+
+## ¿Cuántos metros cúbicos ocupa una vivienda?
+
+Como regla general, el portal alemán umziehen.de indica unos 20 m³ para una vivienda de 60 m² y 30 m³ para una de 75 m². Una habitación en un piso compartido queda muy por debajo. El resultado es más exacto si introduce los muebles uno por uno.
+
+## ¿Qué precisión tiene el precio?
+
+Sirve como orientación. El precio definitivo lo fija el transportista. También depende del piso, del ascensor, de la distancia hasta la furgoneta y de la fecha. Lo que cuesta una mudanza completa con una empresa se explica en [¿Cuánto cuesta una mudanza en Alemania?](guide:umzugskosten)`,
+  cmp_h: '¿Furgoneta compartida, taxi de muebles o empresa de mudanzas?',
+  cmp: `| | Furgoneta compartida | Taxi de muebles | Empresa de mudanzas |
+| --- | --- | --- | --- |
+| Adecuado para | pocos muebles, ruta larga | pocos muebles dentro de la ciudad | una vivienda completa |
+| Fecha | varios días posibles | la que usted elija | día fijo |
+| Usted paga | su parte | todo el viaje | todo el viaje y el equipo |
+| Ejemplo de precio | desde unos 150 € | anunciado desde 29 € en Berlín | de 820 a 1.560 € para unos 30 m² |`,
+  cmp_src: 'Fuentes: fórmula de precios de Bundlemove, moebeltaxi-berlin.de, ImmoScout24. Comprobado el {{checked}}. La comparación completa está en la guía sobre [precios del transporte de muebles](guide:moebeltransport).',
+  ai_h: 'Describa su transporte con sus palabras en Claude Code, Cursor o Codex', ai_p: '¿Ya trabaja con un asistente de IA? Escríbale qué hay que llevar y adónde. El asistente rellena el formulario y pregunta lo que falta. Solo usted puede enviar la solicitud y aceptar una oferta.',
+  ai_said: 'Un sofá y seis cajas de Berlín a Múnich, tercer piso sin ascensor, a mediados de enero.', ai_got: 'Anotado: {v} m³, {km} km. En una furgoneta compartida cuesta aproximadamente de {lo} a {hi} €. ¿En qué piso está la nueva vivienda?', ai_cap: 'Conversación de ejemplo. Las cifras proceden de la app.',
+  ai_steps: [
+    ['Claude Code', 'Descargue el proyecto, abra la carpeta y empiece. La conexión ya está configurada.', 'git clone {gh}.git\ncd {name}\nclaude'],
+    ['Cursor', 'Abra la misma carpeta en Cursor y active el servidor de Bundlemove en los ajustes de MCP.', 'git clone {gh}.git\ncursor {name}'],
+    ['Codex', 'Este comando muestra las líneas que debe añadir a la configuración de Codex.', 'cd {name}\nnpm run connect'],
+    ['Sin IA', 'La app también funciona por sí sola en el navegador. Solo necesita Node.js 22.13 o posterior.', 'cd {name}\nnpm start'],
+  ],
+  ai_warn: 'Lo que escribe en el chat llega al proveedor del asistente. No ponga ahí su nombre ni su dirección. Bundlemove no los necesita.',
+  guides_h: 'Guías de mudanza y transporte de muebles en Alemania', guides_title: 'Guías para su mudanza en Alemania | Bundlemove', guides_desc: 'Precios de mudanza, lista de tareas, Halteverbot, furgoneta compartida y lavadora: guías comprobadas con precios, plazos y fuentes para mudarse en Alemania.', guides_p: 'Precios, plazos y normas, siempre con su fuente. Todo comprobado el {{checked}}.',
+  faq_h: 'Preguntas frecuentes',
+  end_h: 'Calcule cuánto costaría su parte', end_p: 'Para usar la calculadora no hace falta registrarse ni dar un correo electrónico.',
+  toc: 'Contenido', short: 'En pocas palabras', sources: 'Fuentes', src_p: 'Todas las fuentes se comprobaron el {{checked}}. La mayoría están en alemán. Los precios y las tasas pueden cambiar.', updated: 'Comprobado el', by: 'Bundlemove', mins: '{n} minutos de lectura', more_h: 'Siga leyendo', home: 'Inicio', print: 'Imprimir la lista', reset: 'Borrar todas las marcas', tick_p: 'Si usted lo permite, este navegador recordará lo que ha marcado.', got: '{a} de {b} hechas',
+  f_about: 'Bundlemove es un intermediario para pequeños transportes de muebles dentro de Alemania. No es una empresa de transporte.', f_prod: 'Bundlemove', f_guides: 'Guías', f_legal: 'Información legal y contacto', imprint: 'Aviso legal', privacy: 'Privacidad', source: 'Código fuente', map_src: 'Datos del mapa: Natural Earth. Tipografía: Barlow (OFL).',
+  e404_h: 'Esta página no existe', e404_p: 'Quizá le ayude una de estas guías.',
+  imprint_b: `## Información según el § 5 de la DDG (ley alemana de servicios digitales)
+
+{{company}}
+
+{{register}}
+
+## Contacto
+
+Correo electrónico: {{email}}
+
+Es también el punto de contacto para autoridades y usuarios según los artículos 11 y 12 del Reglamento de Servicios Digitales (DSA). Puede escribirnos en alemán y en inglés.
+
+## Resolución de litigios de consumo
+
+No estamos obligados ni dispuestos a participar en procedimientos de resolución de litigios ante un organismo de conciliación de consumo (§ 36 de la VSBG).
+
+## Responsabilidad por los transportes
+
+Bundlemove solo actúa como intermediario. Usted celebra el contrato de transporte con la empresa de transporte.`,
+  privacy_b: `## Responsable
+
+{{company}}
+
+Correo electrónico: {{email}}
+
+Nuestra empresa tiene su sede en Túnez. La Comisión Europea no ha adoptado ninguna decisión que reconozca a Túnez un nivel de protección de datos equivalente. En este sitio web cumplimos el Reglamento General de Protección de Datos (RGPD).
+
+## Qué ocurre cuando visita este sitio web
+
+Este sitio web no usa cookies publicitarias ni estadísticas y no mide las visitas. Las tipografías, los mapas y las imágenes proceden del mismo servidor. No se carga ningún servicio de Google ni de redes sociales.
+
+Nuestro proveedor de alojamiento ({{host}}) trata su dirección IP para mostrarle la página. Al hacerlo pueden generarse archivos de registro. La base jurídica es el art. 6, apdo. 1, letra f) del RGPD.
+
+## Almacenamiento en su navegador
+
+Su respuesta a «¿Podemos recordar sus ajustes?» se guarda en su dispositivo a través del navegador. Es necesario para no volver a preguntarle en cada página (§ 25, apdo. 2 de la ley alemana TDDDG).
+
+Solo si usted lo acepta, el navegador recuerda también el país del mapa, las marcas de la lista de tareas, los ajustes de visualización y si ha cerrado el aviso sobre otro idioma. La base jurídica es su consentimiento (§ 25, apdo. 1 de la TDDDG). Estos datos se quedan en su dispositivo y no se nos envían. Puede retirar su consentimiento en «Ajustes de cookies», al final de cada página. Entonces se borran los datos.
+
+## Mapa
+
+El mapa muestra el país desde el que visita la página. Para ello, nuestro servidor compara su dirección IP con las listas públicas de los cinco registros de direcciones (RIPE NCC, ARIN, APNIC, LACNIC, AFRINIC). El resultado es solo el país, no su localidad. No guardamos la dirección IP para este fin ni la transmitimos a ningún servicio de localización. La base jurídica es el art. 6, apdo. 1, letra f) del RGPD. Nuestro interés es mostrarle el mapa adecuado.
+
+Si no se encuentra ningún país, el mapa se guía por la zona horaria de su ordenador. También puede elegir el país usted mismo.
+
+## Calculadora de mudanza
+
+La calculadora funciona en su navegador y no transmite nada de lo que introduce.
+
+## Si nos escribe
+
+Usamos su correo electrónico solo para responder a su consulta. La base jurídica es el art. 6, apdo. 1, letra b) o f) del RGPD. Lo borramos cuando todo está resuelto y ninguna ley nos obliga a conservarlo.
+
+## La aplicación
+
+Qué guarda y qué envía la aplicación se explica en la [descripción de privacidad de la app]({{gh}}/blob/main/docs/privacy.md).
+
+## Sus derechos
+
+Usted tiene derecho de acceso, rectificación, supresión, limitación del tratamiento, portabilidad de los datos y oposición. Puede retirar un consentimiento en cualquier momento con efecto para el futuro. También puede presentar una reclamación ante una autoridad de protección de datos, por ejemplo en su lugar de residencia.`,
+  lang_label: 'Idioma',
+  lang_offer: 'Esta página también está disponible en español.',
+  lang_go: 'Leer en español',
+  close: 'Cerrar',
+  ck_h: '¿Podemos recordar sus ajustes?',
+  ck_p: 'Este sitio web no usa cookies publicitarias ni estadísticas. Si usted lo permite, su navegador recordará lo que ajuste aquí: el país del mapa, las marcas de la lista de tareas y la visualización. Puede cambiarlo en cualquier momento.',
+  ck_yes: 'Permitir',
+  ck_no: 'Rechazar',
+  ck_open: 'Ajustes de cookies',
+  a_open: 'Accesibilidad',
+  a_h: 'Ajustar la visualización',
+  a_size: 'Tamaño del texto',
+  a_contrast: 'Alto contraste',
+  a_links: 'Subrayar los enlaces',
+  a_space: 'Más espacio en el texto',
+  a_motion: 'Detener el movimiento',
+  a_reset: 'Restablecer',
+  access: 'Declaración de accesibilidad',
+  i_rep: 'Representada por',
+  i_reg: 'Registro mercantil de Túnez (RNE)',
+  i_tax: 'Número fiscal',
+  i_cap: 'Capital social',
+  i_eu: 'Representante en la Unión Europea',
+  tn: 'Túnez',
+  access_b: `## Qué ofrece este sitio web
+
+Bundlemove informa sobre transportes de muebles compartidos en Alemania. El sitio incluye un mapa, una calculadora de mudanza y guías.
+
+## Cómo evitamos las barreras
+
+Seguimos las pautas WCAG 2.2, nivel AA. Todas las funciones se pueden usar con el teclado. El mapa tiene una descripción, y la misma información está en la lista de debajo. Puede detener todo el movimiento. Si su dispositivo está configurado para reducir el movimiento, la animación no se inicia sola.
+
+Con el símbolo del borde inferior puede cambiar el tamaño del texto, el contraste y los espacios.
+
+## Qué no es accesible todavía
+
+Las imágenes de la app contienen texto pequeño. Lo importante que aparece en ellas está también en el texto de al lado. Hemos revisado el sitio web nosotros mismos. Todavía no lo ha revisado un organismo independiente.
+
+## Comunicar una barrera
+
+Escríbanos si no puede usar o leer algo: {{email}}
+
+Si eso no resuelve el problema, puede dirigirse a la autoridad alemana de vigilancia del mercado para la accesibilidad de productos y servicios (MLBF), en Magdeburgo.
+
+Fecha: {{checked}}`,
+  missing: 'Este dato todavía falta y debe añadirse antes de publicar.',
+};
+
+export const faq = [
+  ['¿Qué es una Beiladung?', 'Beiladung es la palabra alemana para enviar muebles como carga parcial: una furgoneta que ya va en su dirección se lleva también sus cosas, y cada persona paga solo su parte del viaje. Es adecuada para muebles sueltos, habitaciones de estudiantes y viviendas pequeñas. A cambio, conviene tener cierta flexibilidad con la fecha.'],
+  ['¿Qué hace Bundlemove?', 'Bundlemove es una aplicación gratuita y de código abierto para pequeños transportes de muebles dentro de Alemania. Usted indica qué hay que llevar y adónde. La app busca otras cargas con la misma ruta y los mismos días, y reparte de forma justa el presupuesto del transportista.'],
+  ['¿Cuánto cuesta un transporte de muebles compartido en Alemania?', 'Como orientación, de 3 a 5 m³ de muebles cuestan aproximadamente de {town_low} a {town_high} € dentro de una ciudad y de {far_low} a {far_high} € entre Berlín y Múnich. El precio depende del volumen y la distancia. Son estimaciones basadas en los precios orientativos de Bundlemove, no ofertas. El precio definitivo lo fija el transportista.'],
+  ['¿Cuál es la forma más barata de transportar unos pocos muebles en Alemania?', 'Depende de la distancia. Para un trayecto corto, lo más barato suele ser alquilar una furgoneta y conducirla usted mismo, si tiene permiso de conducir y personas que ayuden a cargar. En rutas más largas, compartir furgoneta (Beiladung) suele salir más barato, porque paga solo el espacio que ocupa. Compare siempre dos o tres presupuestos.'],
+  ['¿Qué me conviene más, una Beiladung o un taxi de muebles (Möbeltaxi)?', 'Un Möbeltaxi viaja solo para usted, normalmente dentro de una ciudad y a la hora que elija. En una Beiladung comparte la furgoneta con otras personas. Esto compensa sobre todo en rutas más largas y cuando la fecha es flexible. Bundlemove está pensado para el segundo caso.'],
+  ['¿Ve Bundlemove mi nombre y mi dirección?', 'No. Su nombre, teléfono, correo electrónico y direcciones se guardan cifrados y solo en su ordenador. Bundlemove recibe un número aleatorio, las dos o tres primeras cifras de cada código postal, los pisos, las fechas y la lista de objetos. Usted mismo envía su dirección al transportista después de aceptar una oferta.'],
+  ['¿Qué pasa si no se encuentra furgoneta?', 'Si 14 días antes de la fecha no hay ninguna oferta, la app le avisa. Entonces puede cambiar las fechas, seguir buscando o reservar una furgoneta solo para usted. Si envía la solicitud con menos de 14 días de antelación, lo sabrá al día siguiente. Para ello la app tiene que estar abierta. Por eso también ofrece un recordatorio para el calendario.'],
+  ['¿Necesito una suscripción a Claude o ChatGPT?', 'No. La app funciona sin IA. Si tiene un plan de Claude o ChatGPT, también puede describir su transporte en Claude Code, Claude Desktop o Codex, y Bundlemove rellena el formulario a partir de ahí. No hace falta ninguna clave de API.'],
+  ['¿Puedo usarlo en la web de ChatGPT o de claude.ai?', 'Todavía no. Esas páginas no pueden acceder a una app instalada en su propio ordenador. Use Claude Code, Claude Desktop o Codex, o simplemente el panel de la app.'],
+  ['¿Quién responde si algo se rompe?', 'La empresa de transporte con la que firma el contrato. Bundlemove solo actúa como intermediario. En las mudanzas, la ley alemana limita la responsabilidad del transportista a 620 € por metro cúbico (§ 451e del Código de Comercio alemán, HGB). Pregunte por una cobertura adicional para objetos de valor y comunique los daños visibles a más tardar el día siguiente a la entrega.'],
+  ['¿Cuánto puedo enviar?', 'Bundlemove está pensado para cargas de hasta unos 15 m³, más o menos el contenido de una vivienda pequeña. Por encima de ese volumen suele convenir más una furgoneta solo para usted, y la app se lo indica.'],
+  ['¿Funciona fuera de Alemania?', 'No. La recogida y la entrega deben estar en Alemania. Los precios, los códigos postales y la información legal se refieren a Alemania.'],
+];
+
+export const guides = {
+beiladung: { slug: 'beiladung-compartir-furgoneta-alemania', title: 'Beiladung: cómo compartir furgoneta de mudanza en Alemania', short: 'Qué es la Beiladung', desc: 'Con una Beiladung, sus muebles viajan en una furgoneta que ya va en su dirección. Cuánto cuesta, cuánto espacio necesita y qué dice la ley alemana sobre daños.',
+  answer: 'Beiladung es la palabra alemana para una carga parcial. Sus muebles viajan en una furgoneta que ya va en su dirección, y usted paga solo el espacio que ocupa. Dentro de Alemania, transportar de 3 a 5 m³ cuesta aproximadamente {{range}}, según la ruta.',
+  faq: [['¿Qué significa Beiladung?', 'Significa que sus cosas viajan junto con la carga de otra persona. La furgoneta hace el viaje de todos modos, por eso el espacio libre cuesta menos que un viaje propio.'], ['¿Cuánto se tarda en encontrar furgoneta?', 'Depende de cuándo haga alguien su ruta. Si solo le sirve un día concreto, es más difícil encontrar algo. Un margen de una semana ayuda mucho.'], ['¿Están asegurados mis muebles?', 'Por ley, el transportista responde con hasta 620 € por metro cúbico de espacio de carga. Para objetos de valor puede acordar una responsabilidad mayor o un seguro.']],
+  body: `
+## ¿Cómo funciona una Beiladung?
+
+Las empresas de mudanzas a menudo no necesitan toda la furgoneta. El espacio libre lo venden más barato. Sus muebles viajan junto con las cosas de otros clientes.
+
+1. Usted explica qué hay que llevar y adónde, e indica varios días posibles.
+2. La empresa busca un viaje que encaje.
+3. Usted recibe un precio por su parte.
+4. Poco antes de la fecha le dicen cuándo llega la furgoneta.
+
+Por lo general, el cliente principal decide el día y la ruta. Usted se adapta, y por eso el precio es más bajo.
+
+## ¿Cuánto cuesta?
+
+El volumen y la distancia determinan el precio. Estos son precios orientativos por su parte de una furgoneta compartida, calculados con la fórmula de la app de Bundlemove.
+
+{{prices}}
+
+Para comparar: la empresa alemana Die Möbel-Mitfahr-Zentrale indica precios desde unos 200 € por muebles sueltos. Los pisos sin ascensor, un trayecto largo hasta la furgoneta y el montaje suelen pagarse aparte. Pregunte antes de aceptar.
+
+Puede calcular su propio precio con la [calculadora de mudanza](page:calc).
+
+## ¿Cuánto espacio necesita?
+
+Las empresas alemanas calculan en metros cúbicos. No hace falta que lo mida todo. Estos valores bastan para una solicitud:
+
+{{volumes}}
+
+## ¿Cuándo compensa?
+
+| Su situación | ¿Encaja la Beiladung? |
+| --- | --- |
+| Un sofá o unos pocos muebles a otra ciudad | Sí, está pensada para eso |
+| Una habitación o una vivienda pequeña, con fechas flexibles | Sí |
+| Tiene que entregar la vivienda un día fijo | Solo con unos días de margen |
+| Más de 15 m³ | Suele ser mejor una furgoneta solo para usted |
+| Dentro de la ciudad, hoy mismo | Suele ser mejor un taxi de muebles |
+
+Las demás opciones están en nuestra guía sobre [precios del transporte de muebles en Alemania](guide:moebeltransport).
+
+## ¿Quién paga si algo se rompe?
+
+La empresa de transporte con la que tiene el contrato. En las mudanzas, el Código de Comercio alemán limita la responsabilidad a 620 € por metro cúbico de espacio de carga. Para 4 m³ son 2.480 € como máximo.
+
+> **Plazos para comunicar daños:** Comunique los daños visibles a más tardar el día siguiente a la entrega. Para los daños ocultos tiene 14 días. Después pierde el derecho a reclamar. Envíe un correo electrónico y haga fotos.
+
+La empresa debe informar a los consumidores de estas reglas al celebrar el contrato. Si no lo hace, no puede acogerse al límite.
+
+## Cómo recibir una respuesta rápida
+
+- Indique el código postal y el piso en los dos lugares.
+- Diga si hay ascensor y qué tamaño tiene.
+- Proponga varios días, no una sola fecha.
+- Cuente las cajas y enumere los muebles grandes uno por uno.
+- Mencione todo lo que sea frágil o pese más de 80 kg.
+` },
+
+moebeltransport: { slug: 'transporte-de-muebles-alemania', title: 'Transporte de muebles en Alemania: precio de cada opción', short: 'Transporte de muebles: precios', desc: '¿Quiere transportar un sofá o unos pocos muebles en Alemania? Furgoneta compartida, taxi de muebles, alquiler y empresa de mudanzas, con precios y consejos.',
+  answer: 'Para un trayecto corto dentro de la ciudad, lo más sencillo suele ser un taxi de muebles (Möbeltaxi) o una furgoneta de alquiler. En rutas más largas, compartir furgoneta (Beiladung) suele salir más barato, porque no paga todo el viaje. Una empresa de mudanzas conviene cuando todo tiene que llegar un día fijo.',
+  faq: [['¿Cuánto cuesta transportar un sofá en Alemania?', 'Un sofá de tres plazas ocupa unos 1,8 m³. En un viaje compartido, el precio orientativo de Bundlemove empieza en 150 €. Los taxis de muebles anuncian precios desde 29 o 39 € para encargos pequeños en la ciudad. El precio final depende de la distancia, el tiempo y los ayudantes.'], ['¿Qué permiso de conducir necesito para una furgoneta de mudanza en Alemania?', 'Con el permiso de clase B puede conducir vehículos de hasta 3,5 toneladas de masa máxima autorizada. Para vehículos de hasta 7,5 toneladas necesita la clase C1.'], ['¿Qué es un Möbeltaxi?', 'Una furgoneta con conductor que se reserva para un viaje, normalmente dentro de una ciudad y a la hora que usted elija.']],
+  body: `
+## Comparación de cuatro opciones
+
+| | Furgoneta compartida (Beiladung) | Taxi de muebles (Möbeltaxi) | Furgoneta de alquiler | Empresa de mudanzas |
+| --- | --- | --- | --- | --- |
+| Adecuado para | pocos muebles, ruta larga | pocos muebles, ruta corta | quien conduce y carga por su cuenta | una vivienda completa en un día fijo |
+| Fecha | usted es flexible | la que usted elija | la que usted elija | fecha fija |
+| ¿Quién carga? | según lo acordado | según lo acordado | usted y sus ayudantes | la empresa |
+| Precio | su parte del viaje | según tiempo y distancia | alquiler, kilómetros, combustible, fianza | precio fijo tras una visita o una lista |
+| Ejemplo | desde unos 150 € | anunciado desde 29 € en Berlín y 39 € en Hamburgo | según la empresa de alquiler | de 820 a 1.560 € para unos 30 m² |
+
+Las cifras proceden de la fórmula de precios de Bundlemove, de las páginas web de los dos taxis de muebles y de ImmoScout24. Un precio «desde» se refiere al encargo más pequeño. Cuente con pagar más si hay escaleras o un trayecto largo hasta la furgoneta.
+
+## ¿Cuánto cuesta una furgoneta compartida en su ruta?
+
+{{prices}}
+
+¿No aparece su ruta? La [calculadora de mudanza](page:calc) estima el precio para cualquier ruta dentro de Alemania.
+
+## Taxi de muebles: rápido y cerca
+
+Un Möbeltaxi es una furgoneta con conductor. Se reserva para un viaje, a menudo con poca antelación. Aclare antes tres cosas. ¿Ayuda el conductor a cargar? ¿Desde cuándo se cuenta el tiempo? ¿Se cobra aparte el desplazamiento hasta su casa?
+
+## Furgoneta de alquiler: barata si usted hace el trabajo
+
+Con el permiso de clase B puede conducir hasta 3,5 toneladas. Es la masa máxima autorizada, es decir, vehículo y carga juntos. Para vehículos de hasta 7,5 toneladas necesita la clase C1.
+
+El código de circulación alemán exige que la carga no se mueva ni siquiera en un frenazo. Alquile también correas y mantas con la furgoneta. En una ruta larga, sume el viaje de vuelta o el suplemento por devolverla en otro lugar.
+
+## Empresa de mudanzas: cuando el día es fijo
+
+Una empresa trae su propio equipo y lo lleva todo en un solo día. ImmoScout24 indica entre unos 60 y 100 € por hora para dos ayudantes con camión. Pida al menos tres presupuestos y exija el precio por escrito. Lo que cuesta una mudanza completa está en [¿Cuánto cuesta una mudanza en Alemania?](guide:umzugskosten)
+
+## ¿Qué opción le conviene?
+
+- **Un sofá dentro de la ciudad:** taxi de muebles o furgoneta de alquiler.
+- **Una habitación de Berlín a Múnich:** furgoneta compartida, si tiene unos días de margen.
+- **Una lavadora hasta el cuarto piso:** taxi de muebles con dos personas para cargar. Antes, [ponga los tornillos de transporte](guide:waschmaschine).
+- **Una vivienda de tres habitaciones a final de mes:** empresa de mudanzas, reservada con tiempo.
+` },
+
+umzugskosten: { slug: 'cuanto-cuesta-mudanza-alemania', title: '¿Cuánto cuesta una mudanza en Alemania? Precios por tamaño', short: 'Cuánto cuesta una mudanza', desc: 'Precios de mudanza en Alemania según el tamaño de la vivienda: tablas de Sparkasse e ImmoScout24, una fórmula sencilla, gastos olvidados y qué puede deducir.',
+  answer: 'Con una empresa de mudanzas, una vivienda de unos 60 m² cuesta aproximadamente de 700 a 1.200 € dentro de una ciudad y de 1.000 a 2.400 € para más de 600 km. Son valores medios publicados por las cajas de ahorros alemanas (Sparkasse). A menudo se suman el embalaje, el montaje y la zona de prohibido estacionar (Halteverbot).',
+  faq: [['¿Cómo se calcula el precio de una mudanza en Alemania?', 'El portal umziehen.de usa una fórmula aproximada: unos 25 € por metro cúbico más unos 80 céntimos por kilómetro. En una vivienda de 60 m² hay unos 20 m³.'], ['¿Puedo deducir los gastos de mudanza en Alemania?', 'Si se muda por trabajo, hay un importe fijo de 964 € para una persona y 643 € por cada persona más del hogar. En una mudanza privada, el 20 por ciento de la mano de obra se resta directamente del impuesto, hasta 4.000 € al año.'], ['¿Tengo que pagar por transferencia?', 'Para la reducción fiscal de una mudanza privada, sí. La oficina de impuestos (Finanzamt) exige una factura y un pago a la cuenta de la empresa.']],
+  body: `
+## Precio según el tamaño de la vivienda
+
+La Sparkasse da estos valores medios para el transporte con una empresa:
+
+| Vivienda | Dentro de la ciudad | Más de 600 km |
+| --- | --- | --- |
+| unos 35 m² | de 350 a 1.050 € | de 750 a 1.800 € |
+| unos 60 m² | de 700 a 1.200 € | de 1.000 a 2.400 € |
+| unos 85 m² | de 850 a 1.450 € | de 1.250 a 3.000 € |
+| 120 m² | de 1.200 a 2.000 € | de 2.600 a 3.600 € |
+
+Si la empresa también embala y desembala, cuesta más. ImmoScout24 indica estas cifras para el servicio completo:
+
+| Vivienda | Mudanza con servicio completo |
+| --- | --- |
+| unos 30 m² | de 820 a 1.560 € |
+| unos 65 m² | de 1.287 a 2.160 € |
+| unos 90 m² | de 1.730 a 2.820 € |
+| unos 120 m² | de 2.250 a 3.580 € |
+
+## Calcúlelo usted mismo
+
+El portal umziehen.de usa una fórmula sencilla: 25 € por metro cúbico y 80 céntimos por kilómetro. Un ejemplo:
+
+| Concepto | Cálculo | Importe |
+| --- | --- | --- |
+| Contenido de una vivienda de 60 m² | 20 m³ por 25 € | 500 € |
+| De Berlín a Hamburgo | 300 km por 0,80 € | 240 € |
+| Total | | 740 € |
+
+Es un precio base. Cargar, las escaleras y el montaje no siempre están incluidos. Si tiene menos de 15 m³, mire también la opción de una [furgoneta compartida](guide:beiladung).
+
+## Gastos que se suelen olvidar
+
+- **Zona de prohibido estacionar (Halteverbotszone):** la tasa de la ciudad más las señales. Consulte [cómo solicitar una zona de Halteverbot](guide:halteverbot).
+- **Doble alquiler** mientras coinciden los dos contratos.
+- **Fianza (Kaution)** de la nueva vivienda antes de recuperar la anterior.
+- **Pintura** y pequeñas reparaciones.
+- **Reenvío del correo**, desde 31,90 € por seis meses en Deutsche Post.
+- **Muebles y trastos viejos (Sperrmüll)** y su retirada.
+
+## Impuestos: qué puede deducir
+
+Depende del motivo de la mudanza.
+
+| Motivo | Qué puede declarar | Importe |
+| --- | --- | --- |
+| Por trabajo | importe fijo para otros gastos | 964 €, más 643 € por cada persona adicional |
+| Por trabajo, sin vivienda propia antes | importe fijo | 193 € |
+| Privado | 20 por ciento de la mano de obra | hasta 4.000 € al año |
+
+Si se muda por trabajo, puede declarar los gastos de la empresa de mudanzas además del importe fijo. En una mudanza privada solo cuenta la mano de obra, no el material. No pague nunca en efectivo, porque la oficina de impuestos exige una factura y una transferencia.
+
+> **Nota:** Esta es información general y no asesoramiento fiscal.
+
+## Cinco formas de ahorrar
+
+1. Deshágase de lo que no necesita antes de pedir presupuestos. Cada metro cúbico cuenta.
+2. Si puede, múdese a mitad de mes y entre semana.
+3. Compare al menos tres presupuestos con la misma lista de muebles.
+4. Embale las cajas y desmonte los muebles usted mismo.
+5. Comparta furgoneta si tiene pocas cosas.
+` },
+
+checkliste: { slug: 'lista-mudanza-alemania', title: 'Lista de tareas para su mudanza en Alemania, para imprimir', short: 'Lista de tareas para la mudanza', desc: 'Lista para su mudanza en Alemania con todos los plazos: aviso al casero, Halteverbot, internet, correo y Anmeldung. Márquela en línea o imprímala, sin registro.',
+  answer: 'Empiece tres meses antes con la rescisión del contrato de alquiler y los presupuestos. Cuatro semanas antes, solicite la zona de Halteverbot y el reenvío del correo. Después de entrar en la nueva vivienda tiene dos semanas para empadronarse (Anmeldung).',
+  faq: [['¿Qué plazo tengo para la Anmeldung?', 'Dos semanas después de entrar en la vivienda. Necesita una confirmación de su casero, llamada Wohnungsgeberbestätigung.'], ['¿Cuándo tengo que rescindir el contrato de alquiler?', 'Como máximo el tercer día laborable de un mes, con efecto al final del segundo mes siguiente. En la práctica son unos tres meses.'], ['¿Qué pasa con mi contrato de internet?', 'Su proveedor debe seguir prestando el servicio en la nueva dirección si lo ofrece allí. Si no puede, usted puede rescindir el contrato con un mes de preaviso.']],
+  body: `
+## Tres meses antes
+
+[ ] Rescindir el contrato de alquiler, a más tardar el tercer día laborable del mes
+[ ] Calcular cuánto tiene: muebles, cajas, metros cúbicos
+[ ] Pedir al menos tres presupuestos o mirar una [furgoneta compartida](guide:beiladung)
+[ ] Pedir libre el día de la mudanza
+[ ] Hacer limpieza: vender, regalar, solicitar la recogida de trastos (Sperrmüll)
+
+Si avisa como máximo el tercer día laborable de enero, el contrato termina a finales de marzo. Así lo establece el Código Civil alemán.
+
+## De cuatro a seis semanas antes
+
+[ ] Solicitar la [zona de Halteverbot](guide:halteverbot), que en Berlín tarda unas cuatro semanas
+[ ] Informar de la mudanza a su proveedor de internet
+[ ] Encargar el reenvío del correo (Nachsendeauftrag)
+[ ] Trasladar o contratar de nuevo la electricidad y el gas
+[ ] Conseguir cajas, mantas y cinta adhesiva
+[ ] Pedir ayuda a amigos y repartir las tareas
+
+## Dos semanas antes
+
+[ ] Embalar todo lo que no usa a diario
+[ ] Escribir en cada caja la habitación y el contenido
+[ ] Medir los muebles: ¿pasa el armario por la escalera?
+[ ] Acordar la fecha de entrega de la vivienda anterior
+[ ] Informar al banco, al seguro, a la empresa donde trabaja y al seguro médico (Krankenkasse)
+
+## El día anterior
+
+[ ] Descongelar el frigorífico
+[ ] [Asegurar la lavadora](guide:waschmaschine) y vaciar el agua
+[ ] Poner documentos, joyas y cargadores en una bolsa aparte
+[ ] Comprar comida y bebida para los ayudantes
+[ ] Comprobar que las señales de Halteverbot están colocadas
+
+## El día de la mudanza
+
+[ ] Fotografiar los contadores de las dos viviendas
+[ ] Rellenar el acta de entrega (Übergabeprotokoll) y pedir que la firmen
+[ ] Revisar si los muebles tienen daños al descargarlos
+[ ] Anotar y fotografiar enseguida cualquier daño
+
+> **Comunicar daños:** los visibles, a más tardar el día siguiente a la entrega. Los ocultos, en un plazo de 14 días.
+
+## Después de la mudanza
+
+[ ] Empadronarse en el Bürgeramt en un plazo de dos semanas (Anmeldung)
+[ ] Llevar la confirmación del casero
+[ ] Actualizar el registro del coche
+[ ] Cambiar la dirección de la cuota de radio y televisión (Rundfunkbeitrag)
+[ ] Poner su nombre en el timbre y en el buzón
+[ ] Guardar las facturas para la declaración de impuestos
+
+## Los plazos de un vistazo
+
+| Qué | Plazo | Fuente |
+| --- | --- | --- |
+| Rescindir el alquiler | hasta el tercer día laborable, con efecto al final del segundo mes siguiente | § 573c BGB |
+| Halteverbot en Berlín | unas cuatro semanas antes | Portal de servicios de Berlín |
+| Comunicar daños visibles | hasta el día siguiente a la entrega | § 451f HGB |
+| Comunicar daños ocultos | 14 días | § 451f HGB |
+| Empadronarse (Anmeldung) | dos semanas después de entrar en la vivienda | § 17 BMG |
+| Contrato de internet, si el proveedor no puede prestar el servicio | un mes de preaviso | § 60 TKG |
+` },
+
+halteverbot: { slug: 'halteverbot-mudanza-alemania', title: 'Halteverbot: reservar aparcamiento para la mudanza en Alemania', short: 'Reservar aparcamiento (Halteverbot)', desc: 'Cómo solicitar una Halteverbotszone para su mudanza: tasas y plazos en Berlín, Hamburgo, Colonia, Leipzig, Stuttgart y Kiel, según las propias ciudades.',
+  answer: 'La zona de prohibido estacionar (Halteverbotszone) se solicita en la autoridad de tráfico de su ciudad. Cuente con entre dos y cuatro semanas, según la ciudad. La tasa empieza en 15 € en Kiel y en 21 € en Berlín. Las señales se pagan aparte.',
+  faq: [['¿Con cuánta antelación tengo que solicitarla?', 'Hamburgo pide al menos 14 días, Stuttgart dos semanas y Colonia 21 días. En Berlín, la tramitación tarda unas cuatro semanas.'], ['¿Cuándo tienen que estar colocadas las señales?', 'En Hamburgo, Colonia y Leipzig, cuatro días antes. En Stuttgart, al menos tres días completos antes.'], ['¿Qué significa Halteverbot?', 'Significa prohibido parar. Para una mudanza, la ciudad le permite reservar un tramo de calle durante unas horas para que la furgoneta pueda parar allí.']],
+  body: `
+## Tasas y plazos por ciudad
+
+Todos los datos proceden de las páginas web de las ciudades. Comprobado el {{checked}}.
+
+| Ciudad | Tasa municipal | Solicitud | Colocar las señales |
+| --- | --- | --- | --- |
+| Berlín | desde 21 € | tarda unas 4 semanas | no se indica |
+| Hamburgo | de 30 a 200 € | al menos 14 días antes | al menos 4 días antes |
+| Colonia | normalmente 70 € | al menos 21 días antes | 4 días antes |
+| Leipzig | desde 32 € | no se indica | como muy tarde 4 días antes |
+| Stuttgart | se calcula en cada caso | al menos 2 semanas antes | al menos 3 días completos antes |
+| Kiel | 15 € | no se indica | después de la autorización |
+
+¿No aparece su ciudad? Busque el nombre de la ciudad junto con «Haltverbot Umzug». El organismo competente es la Straßenverkehrsbehörde (autoridad de tráfico).
+
+## Paso a paso
+
+1. **Presente la solicitud.** Indique la dirección, la fecha, la hora y la longitud de la zona. En muchas ciudades se puede hacer en línea.
+2. **Consiga las señales.** La autoridad solo concede el permiso. Las señales se alquilan en una empresa de señalización vial. Muchas empresas de mudanzas se encargan de ello.
+3. **Coloque las señales.** Respete el plazo de su ciudad.
+4. **Anote las matrículas.** Apunte qué coches están aparcados allí cuando se colocan las señales. Stuttgart y Leipzig lo exigen.
+5. **Devuelva las señales** cuando termine la mudanza.
+
+## ¿Y si alguien aparca allí de todos modos?
+
+Llame a la policía o a la oficina de orden público (Ordnungsamt). Muestre el permiso y su lista de matrículas. La ciudad de Stuttgart advierte de que, si las señales no estuvieron colocadas el tiempo suficiente, la grúa la paga quien hizo la solicitud.
+
+> **Las señales caseras no valen.** Un papel o dos sillas en la calle no reservan ningún aparcamiento. Sin permiso, la grúa no se lleva ningún coche.
+
+## ¿Solicitarla usted mismo o encargarla a una empresa?
+
+Si tiene tiempo, presente usted mismo la solicitud y alquile solo las señales. Si tiene prisa, una empresa de señalización se ocupa de las dos cosas. Pida precio también a su empresa de mudanzas y compare.
+
+## ¿La necesito para unos pocos muebles?
+
+A menudo no. Para un sofá suele bastar una parada corta. La zona hace falta si la furgoneta va a estar más tiempo o si en su calle nunca hay sitio. En una [furgoneta compartida](guide:beiladung), consúltelo con el transportista. Sabe qué tamaño tiene la furgoneta y cuánto tiempo va a parar.
+
+Todas las demás fechas están en la [lista de tareas para la mudanza](guide:checkliste).
+` },
+
+waschmaschine: { slug: 'transportar-lavadora', title: 'Cómo transportar una lavadora en una mudanza: siete pasos', short: 'Transportar una lavadora', desc: 'Transporte su lavadora sin daños: vacíe el agua, ponga los tornillos de transporte, cárguela entre dos personas y sujétela de pie. Con lista de herramientas.',
+  answer: 'Vacíe el agua, ponga los tornillos de transporte y mantenga la lavadora de pie. Cárguela siempre entre dos personas, porque puede pesar hasta 100 kg. Antes del primer lavado hay que volver a quitar los tornillos.',
+  faq: [['¿Se puede transportar una lavadora tumbada?', 'Es mejor no hacerlo. De pie, el tambor tiene menos margen de movimiento y el riesgo de daños es menor.'], ['¿Qué hago si he perdido los tornillos de transporte?', 'Pida un repuesto al fabricante. Si no lo consigue, transporte la lavadora siempre de pie durante todo el trayecto.'], ['¿Cuánto pesa una lavadora?', 'Hasta 100 kg. Las antiguas suelen pesar más que las nuevas.']],
+  body: `
+## Qué necesita
+
+| Herramienta | Para qué |
+| --- | --- |
+| Recipiente plano, cubo, toallas | recoger el agua |
+| Llave adecuada para los tornillos | poner los tornillos de transporte |
+| Cinta adhesiva | sujetar mangueras, cable y puerta |
+| Carretilla con correa | llevarla hasta la furgoneta |
+| Mantas y correas | protegerla y sujetarla en la furgoneta |
+
+## Cómo transportar la lavadora
+
+1. **Desconecte la luz y el agua.** Desenchufe la lavadora y cierre el grifo.
+2. **Vacíe el agua restante.** En la parte delantera, abajo, hay una tapa. Ponga debajo un recipiente plano y abra el cierre despacio. Después vuelva a cerrarlo.
+3. **Vacíe las mangueras.** Ponga un cubo debajo de la manguera de entrada y la de desagüe. Pegue las mangueras y el cable a la parte trasera.
+4. **Ponga los tornillos de transporte.** Miden unos 5 cm y van en los agujeros de la parte trasera. Sujetan el tambor para que no golpee la carcasa.
+5. **Cierre la puerta y envuelva la lavadora.** Pegue la puerta con cinta y cubra el aparato con una manta.
+6. **Llévela entre dos personas.** En terreno llano ayuda una carretilla. En la escalera, la persona más fuerte va abajo.
+7. **Cárguela de pie y sujétela.** Coloque la lavadora contra la pared de la furgoneta y use dos correas.
+
+> **No lo olvide:** hay que quitar los tornillos antes del primer lavado. Si no, el tambor puede romperse. Póngase un recordatorio en el teléfono.
+
+## Qué dice la ley alemana sobre la carga
+
+La carga no debe moverse ni caerse, ni siquiera en un frenazo. Así lo establece el § 22 del código de circulación alemán (StVO). También se aplica a los trayectos cortos y a las mudanzas privadas.
+
+## ¿Cuánto cuesta encargar el transporte?
+
+Una lavadora ocupa unos 0,5 m³. Por sí sola rara vez justifica una furgoneta grande. Si viajan también otros muebles, una [furgoneta compartida](guide:beiladung) resulta interesante. Dentro de una ciudad encaja mejor un taxi de muebles. Las diferencias están en nuestra [comparación de precios del transporte de muebles](guide:moebeltransport).
+
+Indique siempre en qué piso está y si hay ascensor. Con aparatos pesados, eso determina el precio.
+
+## En la nueva vivienda
+
+- Quite los tornillos de transporte y guárdelos.
+- Conecte las mangueras y abra el grifo despacio.
+- Nivele la lavadora con las patas.
+- Haga un lavado sin ropa y compruebe que no haya fugas.
+` },
+};

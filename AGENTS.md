@@ -19,7 +19,7 @@ Without the MCP tools, start the dashboard with `npm start`. `npm run demo` is f
 - Everything stored is encrypted. Write contents with `seal(?)` in the SQL (`src/db.mjs`); a new column with contents belongs in `tests/seal.test.mjs`.
 - `toBrief` in `src/move.mjs` decides what leaves the computer. A new field there needs a reason, a line in `docs/privacy.md` and `docs/datenschutz.md`, and a place in the preview in `web/app.js`.
 - Other people's requests belong to the owner's side only. New API paths for them go into `OWNER_ONLY` in `src/server.mjs`, and nothing in the app may switch that side on.
-- Every text the person sees exists in English and German, in `web/i18n.js` or `src/messages.mjs`. German uses "Sie".
+- Every text the person sees exists in English and German, in `web/i18n.js` or `src/messages.mjs`, and in Arabic, Spanish and French, in `web/lang/` and `site/lang/`. German uses "Sie". `node scripts/check-lang.mjs` names what is missing.
 - The page has a strict content security policy: no inline styles or scripts in `web/`.
 - The questions, answers and prices in both READMEs come from `docs/content.mjs`. Change them there and run `npm run site`.
 - The website is in `site/` and built by `scripts/build-site.mjs`; `npm run site:view` shows it. Rules for its texts are in `docs/website.md`.

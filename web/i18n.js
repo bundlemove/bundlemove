@@ -1,3 +1,6 @@
+import * as ar from './lang/ar.js';
+import * as es from './lang/es.js';
+import * as fr from './lang/fr.js';
 // Every text in the dashboard: [English, German]. tests/i18n.test.mjs checks both are there.
 export const TEXT = {
   skip: ['Skip to content', 'Zum Inhalt'],
@@ -58,11 +61,16 @@ export const TEXT = {
   ev_move_created: ['Move created', 'Transport angelegt'], ev_move_updated: ['Move completed by your agent', 'Transport vom Agenten ergänzt'], ev_move_reopened: ['Request taken back', 'Anfrage zurückgeholt'], ev_notice_given: ['Person told: no van yet', 'Person informiert: noch kein Transporter'], ev_move_deleted: ['Move deleted', 'Transport gelöscht'], ev_sent_hub: ['Request sent to Bundlemove', 'Anfrage an Bundlemove geschickt'], ev_sent_self: ['Search started', 'Suche gestartet'], ev_brief_received: ['Load received', 'Ladung eingegangen'], ev_bundle_created: ['Bundle created', 'Bündel angelegt'], ev_bundle_dissolved: ['Bundle dissolved', 'Bündel aufgelöst'], ev_movers_found: ['Movers searched', 'Transporteure gesucht'], ev_requests_written: ['Requests written', 'Anfragen geschrieben'], ev_message_approved: ['Message approved', 'Nachricht freigegeben'], ev_message_sent: ['Message sent', 'Nachricht gesendet'], ev_message_rejected: ['Message discarded', 'Nachricht verworfen'], ev_message_draft: ['Approval withdrawn', 'Freigabe zurückgenommen'], ev_quote_added: ['Quote entered', 'Angebot eingetragen'], ev_offers_made: ['Shares offered', 'Anteile angeboten'], ev_offer_accepted: ['Offer accepted', 'Angebot angenommen'], ev_offer_declined: ['Offer declined', 'Angebot abgelehnt'], ev_bundle_confirmed: ['Van confirmed', 'Transporter bestätigt'], ev_bundle_done: ['Transport finished', 'Transport erledigt'],
   e_generic: ['That didn\'t work. Please try again.', 'Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.'], e_consent: ['Please tick both boxes first.', 'Bitte setzen Sie zuerst beide Häkchen.'], e_incomplete: ['Some answers are still missing.', 'Es fehlen noch Angaben.'], e_hub_unreachable: ['The Bundlemove service can\'t be reached. Nothing was changed.', 'Der Bundlemove-Dienst ist nicht erreichbar. Es wurde nichts geändert.'], e_hub_not_found: ['The Bundlemove service doesn\'t know this request.', 'Der Bundlemove-Dienst kennt diese Anfrage nicht.'], e_bad_hub: ['The address must start with https://', 'Die Adresse muss mit https:// beginnen.'], e_brief_taken: ['One of these loads is already in another bundle.', 'Eine dieser Ladungen ist schon in einem anderen Bündel.'], e_cannot_share: ['These loads don\'t fit into one van on the same days.', 'Diese Ladungen passen nicht am selben Tag in einen Transporter.'], e_already_confirmed: ['This is already confirmed. Please settle it with the mover directly.', 'Das ist schon bestätigt. Bitte klären Sie es direkt mit dem Transporteur.'], e_bad_mover: ['Please enter a company and a German postal code.', 'Bitte Firma und deutsche Postleitzahl eingeben.'], e_bad_email: ['Please check the email address.', 'Bitte prüfen Sie die E-Mail-Adresse.'], e_bad_area: ['Please enter a German postal code.', 'Bitte eine deutsche Postleitzahl eingeben.'], e_bad_quote: ['Please choose a mover and enter a price.', 'Bitte Transporteur wählen und Preis eingeben.'], e_quote_day: ['The day must be one that suits every load.', 'Der Tag muss für alle Ladungen passen.'], e_osm_unreachable: ['OpenStreetMap isn\'t answering. Please try again in a minute.', 'OpenStreetMap antwortet nicht. Bitte versuchen Sie es in einer Minute noch einmal.'], e_wrong_step: ['That is no longer possible at this point.', 'Das geht an dieser Stelle nicht mehr.'], e_no_offer: ['This offer is no longer open.', 'Dieses Angebot ist nicht mehr offen.'], e_slow_down: ['Too many requests. Please wait a minute.', 'Zu viele Anfragen. Bitte warten Sie eine Minute.'], e_not_found: ['This no longer exists.', 'Das gibt es nicht mehr.'],
 };
+/** The languages of the dashboard, with the locale for dates and numbers. Arabic keeps the digits German forms use. */
+export const LANGS = { de: ['Deutsch', 'de-DE'], en: ['English', 'en-GB'], ar: ['العربية', 'ar-u-nu-latn'], es: ['Español', 'es-ES'], fr: ['Français', 'fr-FR'] };
+const MORE = { ar, es, fr };
 let lang = 'de';
 export const getLang = () => lang;
-export const setLang = (l) => { lang = l === 'en' ? 'en' : 'de'; };
+export const setLang = (l) => { lang = LANGS[l] ? l : 'en'; };
+export const locale = () => LANGS[lang][1];
+/** Names from the catalogue: German and English are in the catalogue itself. */
+export const itemIn = (i) => MORE[lang]?.ITEMS[i.id] || i[lang] || i.en;
 export function t(key, vars = {}) {
-  const s = TEXT[key]?.[lang === 'en' ? 0 : 1];
-  if (s === undefined) return key;
-  return s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+  if (!TEXT[key]) return key;
+  return (MORE[lang]?.TEXT[key] ?? TEXT[key][lang === 'de' ? 1 : 0]).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 }

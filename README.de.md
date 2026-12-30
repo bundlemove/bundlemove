@@ -19,7 +19,7 @@ Tragen Sie ein, was wohin soll. Bundlemove findet andere mit derselben Strecke u
   <img src="docs/images/today-de-light.png" alt="Die Startseite: die eigenen Transporte mit Platzbedarf, Preisschätzung und Knöpfen zum Bearbeiten und Löschen">
 </picture>
 
-Bundlemove ist eine kostenlose Open-Source-App für **Beiladungen** in Deutschland, also für geteilte Möbeltransporte: Ihre Möbel fahren in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist. Die App läuft auf Ihrem eigenen Computer, auf Deutsch und Englisch. Sie funktioniert ohne KI, aber auch in Claude oder Codex mit dem Claude- oder ChatGPT-Tarif, den Sie schon haben.
+Bundlemove ist eine kostenlose Open-Source-App für **Beiladungen** in Deutschland, also für geteilte Möbeltransporte: Ihre Möbel fahren in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist. Die App läuft auf Ihrem eigenen Computer, auf Deutsch, Englisch, Arabisch, Spanisch und Französisch. Sie funktioniert ohne KI, aber auch in Claude oder Codex mit dem Claude- oder ChatGPT-Tarif, den Sie schon haben.
 
 ## So funktioniert es
 

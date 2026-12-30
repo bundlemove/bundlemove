@@ -19,7 +19,7 @@ Fill in what goes where. Bundlemove finds others going the same way and splits t
   <img src="docs/images/today-en-light.png" alt="The start page: your moves with the space they take, a price estimate, and buttons to edit and delete">
 </picture>
 
-Bundlemove is a free, open-source moving app for **Beiladung**, the German name for sending furniture as a part load in a van that is already going your way. It runs on your own computer, in English and German. It works without AI, and also inside Claude or Codex on the Claude or ChatGPT plan you already have.
+Bundlemove is a free, open-source moving app for **Beiladung**, the German name for sending furniture as a part load in a van that is already going your way. It runs on your own computer, in English, German, Arabic, Spanish and French. It works without AI, and also inside Claude or Codex on the Claude or ChatGPT plan you already have.
 
 ## How it works
 

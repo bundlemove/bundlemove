@@ -7,6 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { launch } from '../scripts/chrome.mjs';
 
+const tongue = (l) => `(()=>{const s=document.querySelector('#lang');s.value='${l}';s.dispatchEvent(new Event('change'))})()`;
 const chrome = await launch().catch(() => null);
 test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no Chrome', timeout: 90_000 }, async () => {
   const [me, hub] = await Promise.all([instance(5471), instance(5472)]);
@@ -17,7 +18,7 @@ test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
     const type = (s, v) => p.run(`(()=>{const e=document.querySelector(${JSON.stringify(s)});e.value=${JSON.stringify(v)};e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
     const h1 = (s) => p.until(`document.querySelector('h1')?.textContent.includes(${JSON.stringify(s)})`);
 
-    await p.goto(`${me.base}/#token=${me.token}`); await p.until("document.querySelector('.lang')"); await h1(''); await click('.lang [lang=en]'); await new Promise((r) => setTimeout(r, 300));
+    await p.goto(`${me.base}/#token=${me.token}`); await p.until("document.querySelector('#lang')"); await h1(''); await p.run(tongue('en')); await new Promise((r) => setTimeout(r, 300));
     await h1('Share the van'); assert.ok(!(await p.run('location.href')).includes('token'));
     // First start: nothing invented, no owner's side, and one way in.
     assert.equal(await p.run("document.querySelectorAll('main li').length"), 0); assert.ok(!(await p.run("!!document.querySelector('[data-view]')")));
@@ -53,7 +54,7 @@ test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
 
     const o = await chrome.page(); await o.size(1240, 900, 1); await o.goto(`${hub.base}/#token=${hub.token}`); await o.until("document.querySelector('nav a')");
     const oclick = async (s) => { await o.until(`document.querySelector(${JSON.stringify(s)})`); await o.run(`document.querySelector(${JSON.stringify(s)}).click()`); };
-    await o.run("document.querySelector('.lang [lang=de]').click()"); await new Promise((r) => setTimeout(r, 300)); await o.run("location.hash='#bundles'");
+    await o.run(tongue('de')); await new Promise((r) => setTimeout(r, 300)); await o.run("location.hash='#bundles'");
     await oclick('[data-make]'); await oclick('[name=ask]'); await oclick('#ask');
     await oclick('[data-to=approved]'); await oclick('[data-to=sent]'); await o.until("!document.querySelector('[data-to]')");
     await o.run("location.hash='#bundle/1'"); await o.until("document.querySelector('#quote')");
@@ -75,12 +76,12 @@ test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
     await new Promise((r) => setTimeout(r, 80)); await o.run("location.hash='#movers'"); await new Promise((r) => setTimeout(r, 900));
     assert.ok(await o.run("!!document.querySelector('#near')"), 'the slow page came back'); await o.run('window.fetch=window.__f');
 
-    // No page may scroll sideways on a phone, in either language.
-    for (const [pg, l] of [[p, 'de'], [o, 'de'], [o, 'en']]) {
-      await pg.size(375, 800, 1); await pg.run(`document.querySelector('.lang [lang=${l}]').click()`);
+    // No page may scroll sideways on a phone, in any language.
+    for (const [pg, l] of [[p, 'de'], [o, 'de'], [o, 'en'], [p, 'ar'], [o, 'ar'], [p, 'es'], [o, 'fr']]) {
+      await pg.size(375, 800, 1); await pg.run(tongue(l));
       for (const h of ['today', 'new', `move/${two.id}`, 'requests', 'bundles', 'bundle/1', 'movers', 'outbox']) {
         await pg.run(`location.hash='#${h}'`); await new Promise((r) => setTimeout(r, 180));
-        const wide = await pg.run("[...document.querySelectorAll('main *')].filter(e=>!e.closest('.table')&&!e.closest('svg')&&e.getBoundingClientRect().right>innerWidth+1).map(e=>e.className||e.tagName).slice(0,4).join()");
+        const wide = await pg.run("[...document.querySelectorAll('main *')].filter(e=>!e.closest('.table')&&!e.closest('svg,.skip')&&(e.getBoundingClientRect().right>innerWidth+1||e.getBoundingClientRect().left<-1)).map(e=>e.className||e.tagName).slice(0,4).join()");
         assert.equal(wide, '', `${h} ${l}`); assert.ok((await pg.run('document.documentElement.scrollWidth')) <= 375, `${h} ${l} scrolls`);
       }
     }
@@ -98,7 +99,7 @@ test('demo: the customer starts empty, edits and deletes; only the owner sees th
     const click = async (pg, s) => { await pg.until(`document.querySelector(${JSON.stringify(s)})`); await pg.run(`document.querySelector(${JSON.stringify(s)}).click()`); };
     const set = (s, v) => p.run(`(()=>{const e=document.querySelector(${JSON.stringify(s)});e.value=${JSON.stringify(v)};e.dispatchEvent(new Event('input',{bubbles:true}))})()`);
     const text = (pg) => pg.run("document.querySelector('main').innerText"), nav = (pg) => pg.run("[...document.querySelectorAll('nav a')].map(a=>a.getAttribute('href')).join(' ')");
-    for (const x of [p, o]) { await click(x, '.lang [lang=en]'); await x.until("document.documentElement.lang==='en'&&document.querySelector('nav a')"); }
+    for (const x of [p, o]) { await x.until("document.querySelector('#lang')"); await x.run(tongue('en')); await x.until("document.documentElement.lang==='en'&&document.querySelector('nav a')"); }
     assert.equal(await nav(p), '#today #new'); await p.until("document.querySelector('main').innerText.includes('No moves yet')");
     assert.ok(!(await p.run("!!document.querySelector('[data-view]')")), 'the switch is the owner\'s');
     await p.run("location.hash='#requests'"); await new Promise((r) => setTimeout(r, 400)); assert.ok(!(await text(p)).includes('Düsseldorf'), 'typing the address does not help');

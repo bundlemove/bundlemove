@@ -60,7 +60,7 @@ export function cleanMove(m = {}) {
     special: SPECIAL.filter((s) => m.special?.includes?.(s)),
     services: SERVICES.filter((s) => m.services?.includes?.(s)),
     note: text(m.note, 500),
-    language: pick(m.language, ['de', 'en'], 'de'),
+    language: pick(m.language, ['de', 'en', 'ar', 'es', 'fr'], 'de'),
   };
 }
 

@@ -20,8 +20,12 @@ const SAY = {
   de: 'Ich bin Jana Beispiel, 0151 23456789. Ein Sofa, ein Schreibtisch und zehn Kartons aus der Musterstraße 12, 10437 Berlin, dritter Stock ohne Aufzug, nach München, erster Stock mit kleinem Aufzug. Irgendwann zwischen dem 15. und 19. Januar.',
   en: 'I am Jana Beispiel, 0151 23456789. A sofa, a desk and ten boxes from Musterstraße 12, 10437 Berlin, third floor without a lift, to Munich, first floor with a small lift. Any day between 15 and 19 January.',
 };
+// The website shows these pictures in five languages; the READMEs use German and English.
+const ALL = ['de', 'en', 'ar', 'es', 'fr'], WEB = new Set(['check', 'privacy', 'offer', 'today']);
 const draft = {};
 for (const l of ['de', 'en']) { const u = understand(SAY[l]); const m = await api('POST', '/moves', { move: { ...u.move, language: l }, private: u.private }); if (m.missing.length) throw new Error(`demo text ${l} leaves gaps: ${m.missing}`); draft[l] = m.id; }
+
+for (const l of ALL) draft[l] ??= draft.de;
 
 // The customer's side starts empty, so its pictures need moves of their own: one that found no van, and one that gets an offer.
 const consent = { share: true, broker: true }, day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
@@ -36,8 +40,9 @@ const jobs = [];
 async function session(l, scheme, owner) {
   const p = await chrome.page(); await p.size(1240, 900, 1.5); await p.scheme(scheme);
   await p.goto(owner ? `${base}/#token=${token}` : `http://localhost:${PORT}/`); await p.until("document.querySelector('h1')");
-  await p.run(`document.querySelector('.lang [lang=${l}]').click()`); await p.until(`document.documentElement.lang==='${l}'`);
+  await p.run(`(()=>{const s=document.querySelector('#lang');s.value='${l}';s.dispatchEvent(new Event('change'))})()`); await p.until(`document.documentElement.lang==='${l}'`);
   return async (name, hash, { ready, before, max = 1100 } = {}) => {
+    if (!SAY[l] && !WEB.has(name)) return;
     await p.run(`location.hash='${hash}'`); await p.until(`document.querySelector('${ready}')`); await new Promise((r) => setTimeout(r, 150));
     if (before) await p.run(before);
     await p.run("document.activeElement?.blur()");
@@ -46,7 +51,7 @@ async function session(l, scheme, owner) {
     jobs.push([`${name}-${l}-${scheme}`, buf, height]);
   };
 }
-const each = (fn, owner) => Promise.all(['de', 'en'].flatMap((l) => ['light', 'dark'].map(async (s) => fn(await session(l, s, owner), l))));
+const each = (fn, owner) => Promise.all((owner ? ['de', 'en'] : ALL).flatMap((l) => ['light', 'dark'].map(async (s) => fn(await session(l, s, owner), l))));
 const { suggestions } = await api('GET', '/bundles'), fit = suggestions.find((x) => x.members.includes(mine.id));
 if (!fit) throw new Error('nothing to share a van with');
 await each(async (snap, l) => {
@@ -88,6 +93,7 @@ const drawOne = async (file, w, h, markup, bg) => {
   give(f);
 };
 for (const [name, buf, h] of jobs) {
+  if (/^today-(ar|es|fr)/.test(name)) continue; // only needed for the social picture
   const dark = name.endsWith('dark'), bar = dark ? '#2a1e40' : '#e9e3f1', ink = dark ? '#b3a9c7' : '#5d5873';
   draw(`${name}.png`, 1320, h + 124, `<div style="margin:30px 40px 50px;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px #1b123040,0 0 0 1px ${dark ? '#4a3a66' : '#cfc6de'}"><div style="height:44px;background:${bar};display:flex;align-items:center;gap:8px;padding:0 16px;${font};font-size:13px;color:${ink}">${'<i style="width:12px;height:12px;border-radius:50%;background:#a99bc2"></i>'.repeat(3)}<span style="margin:auto;padding:4px 60px;border-radius:7px;background:${dark ? '#150f22' : '#fff'}">127.0.0.1:5252</span><span style="width:52px"></span></div><img src="${b64(buf)}" style="display:block;width:1240px;height:${h}px"></div>`);
 }
@@ -101,8 +107,9 @@ for (const l of ['de', 'en']) for (const dark of [false, true]) {
 }
 const logo = `data:image/svg+xml;base64,${fs.readFileSync(path.join(ROOT, 'web/logo.svg')).toString('base64')}`;
 const hero = (l) => b64(jobs.find(([n]) => n === `today-${l}-light`)[1]);
-for (const [l, h, p] of [['en', 'Share the van.<br>Split the cost.', 'Open-source Beiladung for Germany. Your name and address stay on your computer.'], ['de', 'Transporter teilen.<br>Kosten teilen.', 'Beiladung für Deutschland, Open Source. Name und Adresse bleiben auf Ihrem Computer.']])
-  draw(`social-${l}.png`, 1280, 640, `<div style="width:1280px;height:640px;background:#401966;color:#fff;${font};position:relative;overflow:hidden"><div style="position:absolute;left:70px;top:70px;width:490px"><div style="display:flex;align-items:center;gap:16px;font-size:34px;font-weight:700"><img src="${logo}" style="width:76px">Bundlemove</div><div style="font-size:58px;line-height:1.1;font-weight:750;letter-spacing:-1.5px;margin-top:76px">${h}</div><div style="font-size:25px;line-height:1.4;margin-top:28px;color:#e4d8f3">${p}</div></div><img src="${hero(l)}" style="position:absolute;left:620px;top:80px;width:1000px;border-radius:14px;box-shadow:0 20px 60px #0008"></div>`, '#401966');
+for (const [l, h, p] of [['en', 'Share the van.<br>Split the cost.', 'Open-source Beiladung for Germany. Your name and address stay on your computer.'], ['de', 'Transporter teilen.<br>Kosten teilen.', 'Beiladung für Deutschland, Open Source. Name und Adresse bleiben auf Ihrem Computer.'],
+  ['ar', 'شاحنة واحدة.<br>والتكلفة مشتركة.', 'نقل الأثاث داخل ألمانيا، مفتوح المصدر. الاسم والعنوان يبقيان على حاسوبك.'], ['es', 'Una furgoneta.<br>Gastos compartidos.', 'Mudanzas pequeñas en Alemania, código abierto. Su nombre y su dirección se quedan en su ordenador.'], ['fr', 'Un seul fourgon.<br>Des frais partagés.', 'Petits déménagements en Allemagne, open source. Votre nom et votre adresse restent sur votre ordinateur.']])
+  draw(`social-${l}.png`, 1280, 640, `<div style="width:1280px;height:640px;background:#401966;color:#fff;${font};position:relative;overflow:hidden"><div style="position:absolute;left:70px;top:70px;width:490px"><div style="display:flex;align-items:center;gap:16px;font-size:34px;font-weight:700"><img src="${logo}" style="width:76px">Bundlemove</div><div style="font-size:58px;line-height:1.1;font-weight:750;letter-spacing:${l === 'ar' ? 0 : '-1.5px'};margin-top:76px"${l === 'ar' ? ' dir="rtl"' : ''}>${h}</div><div${l === 'ar' ? ' dir="rtl"' : ''} style="font-size:25px;line-height:1.4;margin-top:28px;color:#e4d8f3">${p}</div></div><img src="${hero(l)}" style="position:absolute;left:620px;top:80px;width:1000px;border-radius:14px;box-shadow:0 20px 60px #0008"></div>`, '#401966');
 await Promise.all(drawing);
 await chrome.close(); child.kill(); await new Promise((r) => (child.exitCode !== null || child.signalCode ? r() : child.once('exit', r)));
 (await import('../src/db.mjs')).closeDb(); (await import('../src/vault.mjs')).closeVault();

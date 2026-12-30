@@ -34,14 +34,14 @@ for (const c of coarse) {
   const d = rings.map((ring) => { const p = ring.map(([x, y]) => [(x - l) * scale, (y - t) * scale]), half = p.length >> 1; return [...thin(p.slice(0, half + 1), 1.1).slice(0, -1), ...thin(p.slice(half), 1.1)].map(([x, y]) => [Math.round(x), Math.round(y)]); }).filter((p) => p.length > 4)
     .map((p) => `M${p.map((q) => q.join(' ')).join('L')}Z`).join('');
   const name = { de: c.properties.NAME_DE, en: c.properties.NAME_EN };
-  const map = { code, name, w, h, d };
+  const map = { code, w, h, d };
   if (code === 'DE') map.regions = Object.fromEntries(Object.entries(regions).map(([k, v]) => [k, [...at([v.lon, v.lat]), v.name]]));
   else {
     const near = Math.max(w, h) * 0.09, cities = [];
     for (const p of places.filter((q) => q.properties.ISO_A2 === code || (code === 'FR' && q.properties.ADM0_A3 === 'FRA') || (code === 'NO' && q.properties.ADM0_A3 === 'NOR')).sort((a, z) => z.properties.POP_MAX - a.properties.POP_MAX)) {
       const [x, y] = at(p.geometry.coordinates);
       if (x < 0 || y < 0 || x > w || y > h || cities.some((q) => Math.hypot(q.x - x, q.y - y) < near)) continue;
-      cities.push({ de: p.properties.NAME_DE || p.properties.NAME, en: p.properties.NAME_EN || p.properties.NAME, x, y });
+      cities.push({ ...Object.fromEntries(['de', 'en', 'es', 'fr', 'ar'].map((l) => [l, p.properties[`NAME_${l.toUpperCase()}`] || p.properties.NAME])), x, y });
       if (cities.length === 9) break;
     }
     if (cities.length < 3) continue;
@@ -56,6 +56,6 @@ for (const { code } of index) for (const z of new Intl.Locale(`und-${code}`).get
 
 // Newer names for the same clocks, which some browsers report.
 Object.assign(zones, { 'Asia/Kolkata': 'IN', 'Europe/Kyiv': 'UA', 'America/Argentina/Buenos_Aires': 'AR', 'Asia/Ho_Chi_Minh': 'VN', 'Asia/Kathmandu': 'NP', 'Asia/Yangon': 'MM', 'America/Indiana/Indianapolis': 'US' });
-fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ countries: index.map((x) => [x.code, x.name.de, x.name.en]), zones }));
+fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ countries: index.map((x) => x.code), zones }));
 const sizes = fs.readdirSync(OUT).map((f) => fs.statSync(path.join(OUT, f)).size);
 console.log(have.size, 'countries, largest', Math.max(...sizes), 'bytes; zones', Object.keys(zones).length);

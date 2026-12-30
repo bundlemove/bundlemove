@@ -2,12 +2,12 @@
 // `-- --publish` stops if the imprint in site/config.mjs is incomplete. SITE=https://… sets another address.
 import fs from 'node:fs';
 import path from 'node:path';
-import { faq, prices, VOLUMES } from '../docs/content.mjs';
+import { prices, VOLUMES } from '../docs/content.mjs';
 import { catalog, pricing, regions, addDays } from '../src/core.mjs';
 import { cleanMove, toBrief, estimate } from '../src/move.mjs';
 import { findBundles } from '../src/match.mjs';
-import { guides, CHECKED } from '../site/guides.mjs';
-import { T } from '../site/text.mjs';
+import { CHECKED } from '../site/guides.mjs';
+import { L, LANG, texts, guides, faq, CITIES, city, item, room, country } from '../site/langs.mjs';
 import { site } from '../site/config.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..'), OUT = path.resolve(process.env.OUT || path.join(ROOT, '_site'));
@@ -16,17 +16,17 @@ const REPO = process.env.REPO || /github\.com\/([\w-]+\/[\w.-]+?)\.git/.exec(rea
 const [owner, name] = REPO.split('/'), GH = `https://github.com/${REPO}`;
 const SITE = (process.env.SITE || (process.env.REPO ? `https://${owner.toLowerCase()}.github.io/${name}/` : site.url)).replace(/\/?$/, '/');
 const BASE = new URL(SITE).pathname, HUB = process.env.HUB ?? site.hub;
-if (process.argv.includes('--publish') && Object.values(site.legal).some((v) => !v)) { console.error('The website needs an imprint before it goes online. Fill in "legal" in site/config.mjs.'); process.exit(1); }
+/** What the law wants to see before the website goes online. */
+const open = Object.entries(site.legal).filter(([k, v]) => !v && (k !== 'eu_representative' || HUB)).map(([k]) => k);
+if (process.argv.includes('--publish') && open.length) { console.error(`The website needs a complete imprint before it goes online. Missing in "legal" in site/config.mjs: ${open.join(', ')}`); process.exit(1); }
 
-const L = ['de', 'en'], ix = { de: 0, en: 1 };
-const eur = (l, c) => { const r = c.low === c.high ? `${c.low}` : `${c.low} ${l === 'de' ? 'bis' : 'to'} ${c.high}`; return l === 'de' ? `${r} €` : `€${r}`; };
-const EN = { München: 'Munich', Köln: 'Cologne', Nürnberg: 'Nuremberg', Hannover: 'Hanover', Braunschweig: 'Brunswick' };
-const city = (l, n) => (l === 'en' && EN[n]) || n;
-const trip = (l, p) => (p.a === p.b ? (l === 'de' ? `Innerhalb von ${p.a}` : `Within ${p.a}`) : `${city(l, p.a)} ${l === 'de' ? 'nach' : 'to'} ${city(l, p.b)}`);
-const num = (l, n) => String(n).replace('.', l === 'de' ? ',' : '.');
-const priceTable = (l) => [`| ${l === 'de' ? 'Strecke' : 'Route'} | ${VOLUMES.map((v) => `${v} m³`).join(' | ')} |`, `| --- | ${VOLUMES.map(() => '---').join(' | ')} |`, ...prices.map((p) => `| ${trip(l, p)} | ${p.cells.map((c) => eur(l, c)).join(' | ')} |`)].join('\n');
-const volumeTable = (l) => { const it = ['sofa3', 'bed', 'wardrobe_l', 'desk', 'bookcase', 'washer', 'fridge', 'bicycle'].map((id) => catalog.items.find((i) => i.id === id)); return [l === 'de' ? '| Möbel | Volumen |' : '| Item | Volume |', '| --- | --- |', ...it.map((i) => `| ${i[l]} | ${num(l, i.m3)} m³ |`), `| ${l === 'de' ? 'Umzugskarton' : 'Moving box'} | ${num(l, catalog.box_m3)} m³ |`].join('\n'); };
-const day = (l) => new Date(`${CHECKED}T12:00:00Z`).toLocaleDateString(l === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const put = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
+const eur = (l, c) => LANG[l].money.replace('{}', c.low === c.high ? `${c.low}` : `${c.low} ${LANG[l].upto} ${c.high}`);
+const trip = (l, p) => put(p.a === p.b ? LANG[l].within : LANG[l].trip, { a: city(l, p.a), b: city(l, p.b) });
+const num = (l, n) => n.toLocaleString(LANG[l].locale, { maximumFractionDigits: 2 });
+const priceTable = (l) => [`| ${LANG[l].route} | ${VOLUMES.map((v) => `${v} ${LANG[l].m3}`).join(' | ')} |`, `| --- | ${VOLUMES.map(() => '---').join(' | ')} |`, ...prices.map((p) => `| ${trip(l, p)} | ${p.cells.map((c) => eur(l, c)).join(' | ')} |`)].join('\n');
+const volumeTable = (l) => { const it = ['sofa3', 'bed', 'wardrobe_l', 'desk', 'bookcase', 'washer', 'fridge', 'bicycle'].map((id) => catalog.items.find((i) => i.id === id)); return [`| ${LANG[l].item} | ${LANG[l].vol} |`, '| --- | --- |', ...it.map((i) => `| ${item(l, i)} | ${num(l, i.m3)} ${LANG[l].m3} |`), `| ${LANG[l].box} | ${num(l, catalog.box_m3)} ${LANG[l].m3} |`].join('\n'); };
+const day = (l) => new Date(`${CHECKED}T12:00:00Z`).toLocaleDateString(LANG[l].locale, { day: 'numeric', month: 'long', year: 'numeric' });
 
 // ---- READMEs
 const block = (s, key, body) => { const re = new RegExp(`(<!-- ${key} -->\\n)[\\s\\S]*?\\n?(<!-- /${key} -->)`); if (!re.test(s)) throw new Error(`No ${key} block`); return s.replace(re, (_, a, b) => `${a}${body}\n${b}`); };
@@ -35,28 +35,30 @@ if (!process.env.OUT) for (const [l, f] of [['en', 'README.md'], ['de', 'README.
 }
 
 // ---- addresses
-const url = { home: { de: '', en: 'en/' }, guides: { de: 'ratgeber/', en: 'en/guides/' }, calc: { de: 'umzugsrechner/', en: 'en/moving-calculator/' }, imprint: { de: 'impressum/', en: 'en/imprint/' }, privacy: { de: 'datenschutz/', en: 'en/privacy/' } };
-for (const g of guides) url[g.id] = { de: `ratgeber/${g.de.slug}/`, en: `en/guides/${g.en.slug}/` };
+const url = Object.fromEntries(['home', 'guides', 'calc', 'imprint', 'privacy', 'access'].map((k) => [k, Object.fromEntries(L.map((l) => [l, LANG[l][k]]))]));
+for (const g of guides) url[g.id] = Object.fromEntries(L.map((l) => [l, `${LANG[l].guides}${g[l].slug}/`]));
 const to = (id, l) => BASE + url[id][l];
 
 // ---- a small Markdown: headings, lists, check boxes, tables, notes, links
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const slug = (s) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slug = (s) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const link = (l, u) => (/^(guide|page):/.test(u) ? to(u.split(':')[1], l) : u);
 const inline = (l, s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[(.+?)\]\((.+?)\)/g, (_, t, u) => `<a href="${link(l, u)}">${t}</a>`);
-const lost = (l) => `<mark>${esc(T.missing[ix[l]])}</mark>`;
+const lost = (l) => `<mark>${esc(texts[l].missing)}</mark>`;
 function fill(l, s) {
-  const g = site.legal, far = prices.flatMap((p) => p.cells.slice(0, 2));
+  const far = prices.flatMap((p) => p.cells.slice(0, 2));
   return s.replace(/\{\{prices\}\}/g, priceTable(l)).replace(/\{\{volumes\}\}/g, volumeTable(l)).replace(/\{\{checked\}\}/g, day(l)).replace(/\{\{gh\}\}/g, GH)
-    .replace(/\{\{range\}\}/g, l === 'de' ? `${Math.min(...far.map((c) => c.low))} bis ${Math.max(...far.map((c) => c.high))} Euro` : `€${Math.min(...far.map((c) => c.low))} to €${Math.max(...far.map((c) => c.high))}`);
+    .replace(/\{\{range\}\}/g, l === 'de' ? `${Math.min(...far.map((c) => c.low))} bis ${Math.max(...far.map((c) => c.high))} Euro` : l === 'en' ? `€${Math.min(...far.map((c) => c.low))} to €${Math.max(...far.map((c) => c.high))}` : eur(l, { low: Math.min(...far.map((c) => c.low)), high: Math.max(...far.map((c) => c.high)) }));
 }
+const company = (l, whole) => { const g = site.legal; return [`<bdi>${esc(g.name)}${g.form ? ` ${esc(g.form)}` : whole ? ` ${lost(l)}` : ''}</bdi>`, `<bdi>${esc(g.street)}</bdi>`, `<bdi>${esc(g.city)}</bdi>`, country(l, g.country)].join('<br>'); };
+const register = (l) => { const g = site.legal, t = texts[l]; return [[t.i_rep, g.represented_by], [t.i_reg, g.register], [t.i_tax, g.tax], [t.i_cap, g.capital], [t.i_eu, g.eu_representative]].filter((x) => x[1]).map(([k, v]) => `${k}: <bdi>${esc(v)}</bdi>`).join('<br>'); };
 function md(l, src) {
   const out = [], lines = fill(l, src).trim().split('\n'), row = (s) => s.replace(/^\||\|$/g, '').split('|').map((c) => inline(l, c.trim()));
-  let n = 0;
+  let n = 0, part = 0;
   for (let i = 0; i < lines.length; i++) {
     const s = lines[i], take = (re) => { const r = []; while (i < lines.length && re.test(lines[i])) r.push(lines[i++].replace(re, '')); i--; return r; };
     if (!s.trim()) continue;
-    if (s.startsWith('## ')) out.push(`<h2 id="${slug(s.slice(3))}">${inline(l, s.slice(3))}</h2>`);
+    if (s.startsWith('## ')) out.push(`<h2 id="${slug(s.slice(3)).replace(/^[\d-]*$/, '') || `part-${++part}`}">${inline(l, s.slice(3))}</h2>`);
     else if (s.startsWith('| ')) { const r = take(/^(?=\|)/), [h, , ...b] = r.map(row); out.push(`<div class="scroll" tabindex="0"><table><thead><tr>${h.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${b.map((c) => `<tr>${c.map((x, j) => (j ? `<td>${x}</td>` : `<th scope="row">${x}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`); }
     else if (/^\[ \] /.test(s)) out.push(`<ul class="ticks">${take(/^\[ \] /).map((x) => `<li><label><input type="checkbox" data-tick="${n++}"><span>${inline(l, x)}</span></label></li>`).join('')}</ul>`);
     else if (/^- /.test(s)) out.push(`<ul>${take(/^- /).map((x) => `<li>${inline(l, x)}</li>`).join('')}</ul>`);
@@ -64,55 +66,65 @@ function md(l, src) {
     else if (s.startsWith('> ')) out.push(`<p class="note">${inline(l, s.slice(2))}</p>`);
     else out.push(`<p>${inline(l, s)}</p>`);
   }
-  const g = site.legal;
-  return out.join('\n').replace('{{address}}', g.name && g.street && g.city ? [g.name, g.street, g.city].map(esc).join('<br>') : lost(l)).replace('{{email}}', `<a href="mailto:${g.email}">${g.email}</a>`).replace('{{host}}', g.host ? esc(g.host[ix[l]]) : lost(l));
+  return out.join('\n').replace('{{company}}', company(l, src.includes('{{register}}'))).replace('{{register}}', register(l)).replaceAll('{{email}}', `<a href="mailto:${site.legal.email}">${site.legal.email}</a>`).replace('{{host}}', `${esc(site.legal.host)}, ${country(l, site.legal.host_country)}`);
 }
 
-// ---- example trips for the map: invented requests, bundled and priced by the app's own code
+// ---- simulated trips for the map and the list: invented requests, bundled by the app's own code
 const de = JSON.parse(read('site/maps/de.json'));
-const EX = [['101', '803', 4, 9, [['sofa3', 1], ['desk', 1]], 10], ['043', '904', 6, 12, [['washer', 1], ['wardrobe_s', 1]], 6], ['990', '850', 5, 10, [['bed', 1], ['mattress', 1], ['drawers', 1]], 8], ['440', '551', 2, 7, [['dining_table', 1], ['dining_chair', 4]], 0], ['506', '603', 1, 6, [['sofa2', 1], ['tv_stand', 1]], 7], ['531', '681', 2, 9, [['washer', 1], ['desk', 1]], 5], ['281', '301', 9, 15, [['armchair', 2], ['coffee_table', 1]], 4], ['240', '180', 2, 8, [['bicycle', 1], ['desk', 1]], 5], ['010', '700', 10, 13, [['bookcase', 2], ['desk', 1]], 4]]
-  .map(([f, t, a, z, items, boxes], i) => toBrief(`BM-AAAA-AA0${i}`, cleanMove({ from: { area: f }, to: { area: t }, date_from: addDays('2027-03-01', a), date_to: addDays('2027-03-01', z), items: items.map(([id, qty]) => ({ id, qty })), boxes })));
+const EX = [['101', '803', 4, 9, [['sofa3', 1], ['desk', 1]], 10], ['043', '904', 6, 12, [['washer', 1], ['wardrobe_s', 1]], 6], ['990', '850', 5, 10, [['bed', 1], ['mattress', 1], ['drawers', 1]], 8], ['440', '551', 2, 7, [['dining_table', 1], ['dining_chair', 4]], 0], ['506', '603', 1, 6, [['sofa2', 1], ['tv_stand', 1]], 7], ['531', '681', 2, 9, [['washer', 1], ['desk', 1]], 5], ['200', '500', 30, 36, [['bookcase', 2], ['desk', 1]], 12], ['281', '441', 31, 37, [['sofa3', 1]], 4],
+  ['803', '010', 70, 76, [['wardrobe_l', 1], ['mirror', 1]], 8], ['904', '043', 71, 77, [['armchair', 2], ['coffee_table', 1]], 4], ['700', '281', 50, 54, [['bed', 1], ['mattress', 1]], 6], ['240', '180', 12, 18, [['bicycle', 1], ['desk', 1]], 5],
+  ['793', '761', 9, 15, [['armchair', 1], ['rug', 1]], 4], ['180', '101', 20, 26, [['stroller', 1], ['cot', 1]], 9], ['660', '540', 22, 28, [['garden_table', 1], ['garden_chair', 4]], 2]]
+  .map(([f, t, a, z, items, boxes], i) => toBrief(`BM-AAAA-AA${String(i).padStart(2, '0')}`, cleanMove({ from: { area: f }, to: { area: t }, date_from: addDays('2027-03-01', a), date_to: addDays('2027-03-01', z), items: items.map(([id, qty]) => ({ id, qty })), boxes })));
 const vans = findBundles(EX);
-const what = (l, b) => [...b.items.map((i) => { const c = catalog.items.find((x) => x.id === i.id)[l].replace(/ \(.*\)/, ''); return i.qty > 1 ? `${i.qty} × ${c}` : c; }), ...(b.boxes ? [`${b.boxes} ${l === 'de' ? 'Kartons' : 'boxes'}`] : [])].join(', ');
+const what = (l, b) => [...b.items.map((i) => { const c = item(l, catalog.items.find((x) => x.id === i.id)).replace(/ \(.*\)/, ''); return i.qty > 1 ? `${i.qty} × ${c}` : c; }), ...(b.boxes ? [put(LANG[l].boxes, { n: b.boxes })] : [])].join(l === 'ar' ? '، ' : ', ');
 const spot = (l, a) => { const [x, y, n] = de.regions[a.slice(0, 2)]; return { x, y, n: city(l, n) }; };
 const scene = (l) => ({
-  loads: EX.map((b) => { const e = estimate(b), v = vans.findIndex((x) => x.members.includes(b.id)); return { a: spot(l, b.from.area), b: spot(l, b.to.area), m3: b.volume_m3, days: b.date_to.slice(8) - b.date_from.slice(8) + 1, what: what(l, b), price: eur(l, e), van: v < 0 ? null : v }; }),
+  loads: EX.map((b) => { const v = vans.findIndex((x) => x.members.includes(b.id)); return { a: spot(l, b.from.area), b: spot(l, b.to.area), m3: b.volume_m3, days: (Date.parse(b.date_to) - Date.parse(b.date_from)) / 864e5 + 1, what: what(l, b), van: v < 0 ? null : v }; }),
   vans: vans.map((v) => ({ saved: v.saved_km, stops: v.stops.map((s) => ({ load: EX.findIndex((b) => b.id === s.id), up: s.type === 'pickup' })) })),
 });
-const boardRow = (l, r, t) => `<tr data-load="${r.i}"><th scope="row">${esc(r.a.n)} <span>${t('to')}</span> ${esc(r.b.n)}</th><td data-l="${t('th_what')}">${esc(r.what)}</td><td data-l="${t('th_m3')}">${num(l, r.m3)} m³</td><td data-l="${t('th_days')}">${t('days').replace('{n}', r.days)}</td><td data-l="${t('th_price')}">${r.price}</td><td data-l="${t('th_state')}"><b class="st ${r.van === null ? 'open' : 'bundled'}">${t(r.van === null ? 'st_open' : 'st_bundled')}</b></td><td><i class="tag">${t('ex')}</i></td></tr>`;
+const boardRow = (l, r, t) => `<tr data-load="${r.i}"><th scope="row"><bdi>${esc(r.a.n)}</bdi> <span>${t('to')}</span> <bdi>${esc(r.b.n)}</bdi></th><td class="w" data-l="${t('th_what')}">${esc(r.what)}</td><td class="m" data-l="${t('th_m3')}">${num(l, r.m3)} ${LANG[l].m3}</td><td class="d" data-l="${t('th_days')}">${put(t('days'), { n: r.days })}</td><td class="s" data-l="${t('th_state')}"><b class="st ${r.van === null ? 'open' : 'bundled'}">${t(r.van === null ? 'st_open' : 'st_bundled')}</b></td></tr>`;
 
 const MARK = '<svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>';
+
+const GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3Z"/></svg>';
+const PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.4" r="2.1"/><path d="M4.5 8.2c5 1.5 10 1.5 15 0M12 9.4v4.8M9.7 9.2v4.6L7.8 21M14.3 9.2v4.6l1.9 7.2"/></svg>';
+/** The question about storage and the panel for the display. Both stay hidden without JavaScript. */
+const tools = (t) => `<section class="ask" id="ck" aria-labelledby="ck-h" tabindex="-1" hidden><h2 id="ck-h">${t('ck_h')}</h2><p>${t('ck_p')}</p><div class="acts"><button type="button" class="btn small" data-ck="yes">${t('ck_yes')}</button><button type="button" class="btn small" data-ck="no">${t('ck_no')}</button></div></section>
+<div class="ease" id="ease" hidden><button type="button" class="ease-go" aria-expanded="false" aria-controls="ease-box" aria-label="${t('a_open')}" title="${t('a_open')}">${PERSON}</button><section class="ease-box" id="ease-box" aria-labelledby="ease-h" hidden><h2 id="ease-h">${t('a_h')}</h2><fieldset><legend>${t('a_size')}</legend>${['100', '115', '130', '150'].map((x, i) => `<label><input type="radio" name="size" value="${i}"${i ? '' : ' checked'}><span>${x} %</span></label>`).join('')}</fieldset>${['contrast', 'links', 'space', 'motion'].map((k) => `<label class="switch"><input type="checkbox" name="${k}"><span>${t(`a_${k}`)}</span></label>`).join('')}<p><button type="button" class="btn small" data-ease="reset">${t('a_reset')}</button> <button type="button" class="btn small" data-ease="close">${t('close')}</button></p></section></div>`;
 
 // ---- the frame around every page
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 const ORG = { '@type': 'Organization', '@id': `${SITE}#org`, name: 'Bundlemove', url: SITE, logo: `${SITE}logo.svg`, email: site.legal.email, sameAs: [GH, `https://github.com/${owner}`] };
 const csp = `default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'${HUB ? ` ${new URL(HUB).origin}` : ''}; base-uri 'none'; form-action 'none'`;
 const size = (f) => { const b = fs.readFileSync(path.join(ROOT, 'docs/images', f)); return `width="${b.readUInt32BE(16)}" height="${b.readUInt32BE(20)}"`; };
-const pic = (l, n, alt) => `<picture><source media="(prefers-color-scheme:dark)" srcset="${BASE}images/${n}-${l}-dark.png"><img src="${BASE}images/${n}-${l}-light.png" alt="${esc(alt)}" ${size(`${n}-${l}-light.png`)} loading="lazy" decoding="async"></picture>`;
+const pic = (lang, n, alt) => { const l = fs.existsSync(path.join(ROOT, 'docs/images', `${n}-${lang}-light.png`)) ? lang : 'en'; return `<picture><source media="(prefers-color-scheme:dark)" srcset="${BASE}images/${n}-${l}-dark.png"><img src="${BASE}images/${n}-${l}-light.png" alt="${esc(alt)}" ${size(`${n}-${l}-light.png`)} loading="lazy" decoding="async"></picture>`; };
+const social = (l) => (fs.existsSync(path.join(ROOT, 'docs/images', `social-${l}.png`)) ? `social-${l}.png` : 'social-en.png');
 const pages = [];
 function page(l, id, { title, desc, body, ld = [], crumbs = [], type = 'website', noindex = false, file }) {
-  const t = (k) => T[k][ix[l]], self = file ? null : SITE + url[id][l], o = l === 'de' ? 'en' : 'de';
+  const t = (k) => texts[l][k], self = file ? null : SITE + url[id][l];
   const trail = [[t('home'), SITE + url.home[l]], ...crumbs];
   const graph = [ORG, { '@type': 'WebSite', '@id': `${SITE}#site`, url: SITE, name: 'Bundlemove', inLanguage: L, publisher: { '@id': `${SITE}#org` } }, ...(crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: trail.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) }] : []), ...ld];
   const html = `<!doctype html>
-<html lang="${l}" data-base="${BASE}" data-hub="${esc(HUB)}">
+<html lang="${l}" dir="${LANG[l].dir || 'ltr'}" data-base="${BASE}" data-hub="${esc(HUB)}" data-locale="${LANG[l].locale}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="content-security-policy" content="${csp}">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><link rel="canonical" href="${self}"><link rel="alternate" hreflang="de" href="${SITE}${url[id].de}"><link rel="alternate" hreflang="en" href="${SITE}${url[id].en}"><link rel="alternate" hreflang="x-default" href="${SITE}${url[id].en}">`}
-<link rel="icon" href="${BASE}logo.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Bundlemove ${t('nav_guides')}" href="${BASE}${l === 'de' ? '' : 'en/'}feed.xml">
-<link rel="preload" href="${BASE}fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${BASE}site.css"><script type="module" src="${BASE}page.js"></script>
-<meta property="og:type" content="${type}"><meta property="og:site_name" content="Bundlemove"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${self ? `<meta property="og:url" content="${self}">` : ''}<meta property="og:locale" content="${l === 'de' ? 'de_DE' : 'en_GB'}"><meta property="og:image" content="${SITE}images/social-${l}.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#401966">
+${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><link rel="canonical" href="${self}">${L.map((x) => `<link rel="alternate" hreflang="${x}" href="${SITE}${url[id][x]}">`).join('')}<link rel="alternate" hreflang="x-default" href="${SITE}${url[id].en}">`}
+<link rel="icon" href="${BASE}logo.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Bundlemove ${t('nav_guides')}" href="${BASE}${LANG[l].home}feed.xml">
+<link rel="preload" href="${BASE}fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${BASE}site.css"><script src="${BASE}early.js"></script><script type="module" src="${BASE}page.js"></script>
+<meta property="og:type" content="${type}"><meta property="og:site_name" content="Bundlemove"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${self ? `<meta property="og:url" content="${self}">` : ''}<meta property="og:locale" content="${LANG[l].og}"><meta property="og:image" content="${SITE}images/${social(l)}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#401966">
 <script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>
 </head>
 <body class="p-${id}">
 <a class="skip" href="#main">${t('skip')}</a>
-<header class="top"><div class="in"><a class="brand" href="${to('home', l)}"><img src="${BASE}logo.svg" alt="" width="44" height="33">Bundlemove</a><nav><a href="${to('home', l)}#how">${t('nav_how')}</a><a href="${to('guides', l)}">${t('nav_guides')}</a><a href="${to('calc', l)}">${t('nav_price')}</a></nav><a class="git" href="${GH}" aria-label="${t('cta2')}" title="${t('cta2')}">${MARK}</a><a class="lang" href="${BASE}${url[id][o]}" lang="${o}" hreflang="${o}">${t('other')}</a></div></header>
+${L.filter((x) => x !== l).map((x) => `<div class="offer" data-offer="${x}" lang="${x}" dir="${LANG[x].dir || 'ltr'}" hidden><p>${texts[x].lang_offer} <a href="${BASE}${url[id][x]}" hreflang="${x}">${texts[x].lang_go}</a></p><button type="button">${texts[x].close}</button></div>`).join('')}
+<header class="top"><div class="in"><a class="brand" href="${to('home', l)}"><img src="${BASE}logo.svg" alt="" width="44" height="33">Bundlemove</a><nav><a href="${to('home', l)}#how">${t('nav_how')}</a><a href="${to('guides', l)}">${t('nav_guides')}</a><a href="${to('calc', l)}">${t('nav_price')}</a></nav><a class="git" href="${GH}" aria-label="${t('cta2')}" title="${t('cta2')}">${MARK}</a><details class="lang"><summary aria-label="${t('lang_label')}: ${LANG[l].name}">${GLOBE}<span>${LANG[l].name}</span></summary><ul>${L.map((x) => `<li><a href="${BASE}${url[id][x]}" lang="${x}" hreflang="${x}"${x === l ? ' aria-current="true"' : ''}>${LANG[x].name}</a></li>`).join('')}</ul></details></div></header>
 <main id="main">${body}</main>
 <footer><div class="in foot"><div><a class="brand" href="${to('home', l)}"><img src="${BASE}logo.svg" alt="" width="44" height="33">Bundlemove</a><p>${t('f_about')}</p></div>
 <nav aria-label="${t('f_prod')}"><h2>${t('f_prod')}</h2><ul><li><a href="${to('home', l)}#how">${t('nav_how')}</a></li><li><a href="${to('calc', l)}">${t('nav_price')}</a></li><li><a href="${GH}">${t('source')}</a></li></ul></nav>
 <nav aria-label="${t('f_guides')}"><h2>${t('f_guides')}</h2><ul>${guides.map((g) => `<li><a href="${to(g.id, l)}">${esc(g[l].short)}</a></li>`).join('')}</ul></nav>
-<nav aria-label="${t('f_legal')}"><h2>${t('f_legal')}</h2><ul><li><a href="${to('imprint', l)}">${t('imprint')}</a></li><li><a href="${to('privacy', l)}">${t('privacy')}</a></li><li><a href="mailto:${site.legal.email}">${site.legal.email}</a></li></ul><p class="tiny">${t('map_src')}</p></nav></div></footer>
+<nav aria-label="${t('f_legal')}"><h2>${t('f_legal')}</h2><ul><li><a href="${to('imprint', l)}">${t('imprint')}</a></li><li><a href="${to('privacy', l)}">${t('privacy')}</a></li><li><a href="${to('access', l)}">${t('access')}</a></li><li><button type="button" id="ck-open" hidden>${t('ck_open')}</button></li><li><a href="mailto:${site.legal.email}">${site.legal.email}</a></li></ul><p class="tiny">${t('map_src')}</p></nav></div></footer>
+${tools(t)}
 </body></html>`;
   const f = file || `${url[id][l]}index.html`;
   fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), html);
@@ -122,34 +134,34 @@ const faqLd = (l, q) => ({ '@type': 'FAQPage', inLanguage: l, mainEntity: q.map(
 const faqHtml = (q) => `<div class="faq">${q.map(([n, a], i) => `<details${i ? '' : ' open'}><summary><h3>${esc(n)}</h3></summary><p>${esc(a)}</p></details>`).join('')}</div>`;
 const cards = (l, list) => `<ul class="cards">${list.map((g) => `<li><a href="${to(g.id, l)}"><h3>${esc(g[l].short)}</h3><p>${esc(g[l].desc)}</p></a></li>`).join('')}</ul>`;
 const COMMON = ['sofa3', 'bed', 'mattress', 'wardrobe_l', 'desk', 'drawers', 'washer', 'bicycle'];
-const step = (l, i) => `<li><span>${esc(i[l])}</span><span class="qty"><button type="button" data-d="-1" aria-label="${T.less[ix[l]]}: ${esc(i[l])}">−</button><output data-m3="${i.m3}" aria-live="off">0</output><button type="button" data-d="1" aria-label="${T.more[ix[l]]}: ${esc(i[l])}">+</button></span></li>`;
+const step = (l, i) => `<li><span>${esc(i.name || item(l, i))}</span><span class="qty"><button type="button" data-d="-1" aria-label="${texts[l].less}: ${esc(i.name || item(l, i))}">−</button><output data-m3="${i.m3}" aria-live="off">0</output><button type="button" data-d="1" aria-label="${texts[l].more}: ${esc(i.name || item(l, i))}">+</button></span></li>`;
 function calc(l, all) {
-  const t = (k) => T[k][ix[l]], opts = Object.entries(Object.entries(regions).reduce((m, [k, r]) => { m[city(l, r.name)] ??= `${r.lat},${r.lon}`; return m; }, {})).sort((a, b) => a[0].localeCompare(b[0], l));
+  const t = (k) => texts[l][k], opts = Object.entries(Object.entries(regions).reduce((m, [k, r]) => { m[city(l, r.name)] ??= `${r.lat},${r.lon}`; return m; }, {})).sort((a, b) => a[0].localeCompare(b[0], l));
   const sel = (id, d) => `<select id="${id}">${opts.map(([n, v]) => `<option value="${v}"${n === city(l, d) ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
   const rooms = Object.keys(catalog.rooms).filter((r) => catalog.items.some((i) => i.room === r));
-  return `<div class="calc" data-p="${esc(JSON.stringify(pricing))}" data-none="${esc(t('c_none'))}" data-large="${esc(t('c_large'))}"><div class="calc-in"><div class="ends"><label for="c-from">${t('c_from')}</label>${sel('c-from', 'Berlin')}<label for="c-to">${t('c_to')}</label>${sel('c-to', 'München')}</div>
-${all ? rooms.map((r) => `<fieldset><legend>${esc(catalog.rooms[r][l === 'de' ? 1 : 0])}</legend><ul class="items">${catalog.items.filter((i) => i.room === r).map((i) => step(l, i)).join('')}</ul></fieldset>`).join('') : `<ul class="items">${COMMON.map((id) => step(l, catalog.items.find((i) => i.id === id))).join('')}</ul>`}
-<ul class="items boxes">${step(l, { [l]: t('c_boxes'), m3: catalog.box_m3 })}</ul></div>
+  return `<div class="calc" data-p="${esc(JSON.stringify(pricing))}" data-money="${LANG[l].money}" data-upto="${LANG[l].upto}" data-m3="${LANG[l].m3}" data-km="${LANG[l].km}" data-none="${esc(t('c_none'))}" data-large="${esc(t('c_large'))}"><div class="calc-in"><div class="ends"><label for="c-from">${t('c_from')}</label>${sel('c-from', 'Berlin')}<label for="c-to">${t('c_to')}</label>${sel('c-to', 'München')}</div>
+${all ? rooms.map((r) => `<fieldset><legend>${esc(room(l, r))}</legend><ul class="items">${catalog.items.filter((i) => i.room === r).map((i) => step(l, i)).join('')}</ul></fieldset>`).join('') : `<ul class="items">${COMMON.map((id) => step(l, catalog.items.find((i) => i.id === id))).join('')}</ul>`}
+<ul class="items boxes">${step(l, { name: t('c_boxes'), m3: catalog.box_m3 })}</ul></div>
 <div class="calc-out"><div class="stick" aria-live="polite"><p class="big"><span>${t('c_share')}</span><strong data-o="share"></strong></p><dl><div><dt>${t('c_vol')}</dt><dd data-o="vol"></dd></div><div><dt>${t('c_km')}</dt><dd data-o="km"></dd></div><div><dt>${t('c_own')}</dt><dd data-o="own"></dd></div></dl><p class="hint" data-o="hint"></p><p class="tiny">${t('c_note')}</p>${all ? '' : `<a href="${to('calc', l)}">${t('c_all')}</a>`}</div></div></div>`;
 }
 
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, 'docs/images'), path.join(OUT, 'images'), { recursive: true });
 for (const d of ['maps', 'fonts', 'ip']) fs.cpSync(path.join(ROOT, 'site', d), path.join(OUT, d), { recursive: true });
-for (const f of ['site.css', 'page.js', 'map.js', 'estimate.js', 'country.php', '.htaccess']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
+for (const f of ['site.css', 'page.js', 'map.js', 'early.js', 'estimate.js', 'country.php', '.htaccess']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
 fs.copyFileSync(path.join(ROOT, 'web/logo.svg'), path.join(OUT, 'logo.svg'));
 const countries = JSON.parse(read('site/maps/index.json')).countries;
 const talk = estimate(cleanMove({ from: { area: '10' }, to: { area: '80' }, items: [{ id: 'sofa3', qty: 1 }], boxes: 6 }));
 
 for (const l of L) {
-  const t = (k) => T[k][ix[l]], sc = scene(l), keys = ['s_find', 's_bundle', 's_drive', 's_saved', 's_done', 'board_ex', 'board_mix', 'board_abroad', 'days', 'ex', 'real', 'hidden', 'st_open', 'st_bundled', 'st_confirmed', 'to', 'pause', 'play', 'th_what', 'th_m3', 'th_days', 'th_price', 'th_state'];
-  const app = { '@type': 'SoftwareApplication', name: 'Bundlemove', description: t('desc'), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows, macOS, Linux', inLanguage: L, url: SITE + url.home[l], downloadUrl: GH, license: 'https://www.gnu.org/licenses/agpl-3.0.html', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, image: `${SITE}images/social-${l}.png`, publisher: { '@id': `${SITE}#org` } };
+  const t = (k) => texts[l][k], sc = scene(l), keys = ['s_find', 's_bundle', 's_drive', 's_saved', 's_done', 'board_ex', 'board_mix', 'board_abroad', 'days', 'real', 'st_open', 'st_bundled', 'st_confirmed', 'st_moving', 'st_done', 'to', 'pause', 'play', 'th_what', 'th_m3', 'th_days', 'th_state'];
+  const app = { '@type': 'SoftwareApplication', name: 'Bundlemove', description: t('desc'), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows, macOS, Linux', inLanguage: L, url: SITE + url.home[l], downloadUrl: GH, license: 'https://www.gnu.org/licenses/agpl-3.0.html', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, image: `${SITE}images/${social(l)}`, publisher: { '@id': `${SITE}#org` } };
   page(l, 'home', { title: t('title'), desc: t('desc'), ld: [app, faqLd(l, faq[l])], body: `
 <section class="hero"><div class="in"><div class="say"><h1>${esc(t('h1'))}</h1><p class="lead">${t('lead')}</p><p class="acts"><a class="btn" href="#price">${t('cta')}</a><a class="btn line" href="${GH}">${MARK}${t('cta2')}</a></p></div>
 <div class="map" id="map"><svg viewBox="-20 -20 ${de.w + 40} ${de.h + 40}" role="img" aria-label="${esc(t('map_alt'))}"><path class="land" d="${de.d}"/><g class="dots">${Object.values(de.regions).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g><g class="live"></g></svg>
-<div class="ticker"><p id="say">${t('s_find').replace('{n}', vans[0].members.length)}</p><button type="button" id="play" hidden></button><label><span>${t('map_label')}</span><select id="land">${countries.map((c) => `<option value="${c[0]}"${c[0] === 'DE' ? ' selected' : ''}>${esc(c[1 + ix[l]])}</option>`).join('')}</select></label></div></div></div></section>
-<section class="board in"><h2>${t('board_h')}</h2><p id="board-note">${t('board_ex')}</p><table><thead><tr>${['th_route', 'th_what', 'th_m3', 'th_days', 'th_price', 'th_state'].map((k) => `<th scope="col">${t(k)}</th>`).join('')}<td></td></tr></thead><tbody id="board">${sc.loads.map((r, i) => boardRow(l, { ...r, i }, t)).join('')}</tbody></table></section>
-<script type="application/json" id="scene">${json({ ...sc, names: l === 'en' ? EN : {}, t: Object.fromEntries(keys.map((k) => [k, t(k)])) })}</script>
+<div class="ticker"><p id="say">${t('s_find').replace('{n}', vans[0].members.length)}</p><button type="button" id="play" hidden></button><label><span>${t('map_label')}</span><select id="land">${countries.map((c) => [c, country(l, c)]).sort((a, b) => a[1].localeCompare(b[1], l)).map(([c, n]) => `<option value="${c}"${c === 'DE' ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label></div></div></div></section>
+<section class="board in"><div class="board-top"><h2>${t('board_h')}</h2><button type="button" id="play2" hidden></button></div><p id="board-note">${t('board_ex')}</p><table><thead><tr>${['th_route', 'th_what', 'th_m3', 'th_days', 'th_state'].map((k) => `<th scope="col">${t(k)}</th>`).join('')}</tr></thead><tbody id="board">${sc.loads.slice(0, 7).map((r, i) => boardRow(l, { ...r, i }, t)).join('')}</tbody></table></section>
+<script type="application/json" id="scene">${json({ ...sc, names: CITIES[l], unit: { m3: LANG[l].m3, ft3: LANG[l].ft3, km: LANG[l].km }, t: Object.fromEntries(keys.map((k) => [k, t(k)])) })}</script>
 <section class="in" id="price"><h2>${t('calc_h')}</h2><p class="sub">${t('calc_p')}</p>${calc(l, false)}</section>
 <section class="in" id="how"><h2>${t('how_h')}</h2><ol class="steps">${t('how').map(([h, p, i]) => `<li><div><h3>${h}</h3><p>${p}</p></div>${pic(l, i, h)}</li>`).join('')}</ol><p class="note">${t('how_note')}</p>${HUB ? '' : `<p class="note">${t('how_soon')}</p>`}</section>
 <section class="in prose wide"><h2>${t('cmp_h')}</h2>${md(l, `${t('cmp')}\n\n${t('cmp_src')}`)}</section>
@@ -165,7 +177,7 @@ for (const l of L) {
   for (const g of guides) {
     const a = g[l], body = md(l, a.body), heads = [...body.matchAll(/<h2 id="(.+?)">(.+?)<\/h2>/g)], answer = fill(l, a.answer), words = `${a.body} ${answer}`.split(/\s+/).length;
     const at = guides.indexOf(g), next = [1, 2, 3].map((k) => guides[(at + k) % guides.length]);
-    const ld = [{ '@type': 'Article', headline: a.title, description: a.desc, inLanguage: l, datePublished: CHECKED, dateModified: CHECKED, image: `${SITE}images/social-${l}.png`, author: { '@id': `${SITE}#org` }, publisher: { '@id': `${SITE}#org` }, mainEntityOfPage: SITE + url[g.id][l], wordCount: words, citation: g.sources.map(([n, u]) => ({ '@type': 'WebPage', name: n, url: u })), speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.answer'] } }, faqLd(l, a.faq)];
+    const ld = [{ '@type': 'Article', headline: a.title, description: a.desc, inLanguage: l, datePublished: CHECKED, dateModified: CHECKED, image: `${SITE}images/${social(l)}`, author: { '@id': `${SITE}#org` }, publisher: { '@id': `${SITE}#org` }, mainEntityOfPage: SITE + url[g.id][l], wordCount: words, citation: g.sources.map(([n, u]) => ({ '@type': 'WebPage', name: n, url: u })), speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.answer'] } }, faqLd(l, a.faq)];
     if (g.howto) { const ol = /<ol>([\s\S]*?)<\/ol>/.exec(body)[1]; ld.push({ '@type': 'HowTo', name: a.title, inLanguage: l, step: [...ol.matchAll(/<li><strong>(.+?)<\/strong> ?([\s\S]*?)<\/li>/g)].map((m, i) => ({ '@type': 'HowToStep', position: i + 1, name: m[1].replace(/\.$/, ''), text: m[2].replace(/<[^>]+>/g, '') })) }); }
     page(l, g.id, { title: a.title.length <= 48 ? `${a.title} | Bundlemove` : a.title, desc: a.desc, type: 'article', crumbs: [[t('nav_guides'), SITE + url.guides[l]], [a.short, SITE + url[g.id][l]]], ld, body: `
 <article class="in guide${g.check ? ' check' : ''}"><header class="head"><p class="crumbs"><a href="${to('home', l)}">${t('home')}</a> / <a href="${to('guides', l)}">${t('nav_guides')}</a></p><h1>${esc(a.title)}</h1><p class="meta">${t('by')}, ${t('updated').toLowerCase()} <time datetime="${CHECKED}">${day(l)}</time>, ${t('mins').replace('{n}', Math.max(2, Math.round(words / 200)))}</p></header>
@@ -176,18 +188,18 @@ for (const l of L) {
 <h2 id="sources">${t('sources')}</h2><p>${fill(l, t('src_p'))}</p><ul class="sources">${g.sources.map(([n, u]) => `<li><a href="${u}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul></div></article>
 <section class="in more"><h2>${t('more_h')}</h2>${cards(l, next)}</section>` });
   }
-  for (const k of ['imprint', 'privacy']) page(l, k, { title: `${t(k)} | Bundlemove`, desc: `${t(k)}: Bundlemove`, noindex: true, body: `<div class="in head"><h1>${t(k)}</h1></div><div class="in prose">${md(l, t(`${k}_b`))}</div>` });
+  for (const k of ['imprint', 'privacy', 'access']) page(l, k, { title: `${t(k)} | Bundlemove`, desc: `${t(k)}: Bundlemove`, noindex: true, body: `<div class="in head"><h1>${t(k)}</h1></div><div class="in prose">${md(l, t(`${k}_b`))}</div>` });
 }
-{ const l = 'de', t = (k) => T[k][0]; page(l, 'home', { file: '404.html', noindex: true, title: `${t('e404_h')} | Bundlemove`, desc: t('e404_p'), body: `<div class="in head"><h1>${t('e404_h')}</h1><p class="lead">${t('e404_p')}</p><p lang="en">${T.e404_h[1]}. <a href="${to('home', 'en')}">${T.home[1]}</a></p></div><div class="in">${cards(l, guides)}</div>` }); }
+{ const l = 'de', t = (k) => texts.de[k]; page(l, 'home', { file: '404.html', noindex: true, title: `${t('e404_h')} | Bundlemove`, desc: t('e404_p'), body: `<div class="in head"><h1>${t('e404_h')}</h1><p class="lead">${t('e404_p')}</p>${L.filter((x) => x !== l).map((x) => `<p lang="${x}" dir="${LANG[x].dir || 'ltr'}">${texts[x].e404_h}. <a href="${to('home', x)}">${texts[x].home}</a></p>`).join('')}</div><div class="in">${cards(l, guides)}</div>` }); }
 
 // ---- for search engines and assistants
 const out = (f, s) => fs.writeFileSync(path.join(OUT, f), s), ids = [...new Set(pages)];
 out('robots.txt', ['*', 'Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended'].map((a) => `User-agent: ${a}\nAllow: /\n`).join('\n') + `\nSitemap: ${SITE}sitemap.xml\n`);
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${ids.flatMap((id) => L.map((l) => `<url><loc>${SITE}${url[id][l]}</loc><lastmod>${CHECKED}</lastmod>${L.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITE}${url[id][x]}"/>`).join('')}</url>`)).join('\n')}\n</urlset>\n`);
-for (const l of L) out(l === 'de' ? 'feed.xml' : 'en/feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Bundlemove ${T.nav_guides[ix[l]]}</title><link>${SITE}${url.guides[l]}</link><description>${esc(T.guides_desc[ix[l]])}</description><language>${l}</language>${guides.map((g) => `<item><title>${esc(g[l].title)}</title><link>${SITE}${url[g.id][l]}</link><guid>${SITE}${url[g.id][l]}</guid><pubDate>${new Date(CHECKED).toUTCString()}</pubDate><description>${esc(g[l].desc)}</description></item>`).join('')}</channel></rss>\n`);
+for (const l of L) out(`${LANG[l].home}feed.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Bundlemove ${texts[l].nav_guides}</title><link>${SITE}${url.guides[l]}</link><description>${esc(texts[l].guides_desc)}</description><language>${l}</language>${guides.map((g) => `<item><title>${esc(g[l].title)}</title><link>${SITE}${url[g.id][l]}</link><guid>${SITE}${url[g.id][l]}</guid><pubDate>${new Date(CHECKED).toUTCString()}</pubDate><description>${esc(g[l].desc)}</description></item>`).join('')}</channel></rss>\n`);
 const raw = `https://raw.githubusercontent.com/${REPO}/main`;
 const list = (l) => guides.map((g) => `- [${g[l].title}](${SITE}${url[g.id][l]}): ${fill(l, g[l].answer)}`).join('\n');
-out('llms.txt', `# Bundlemove\n\n> ${T.desc[1]}\n\nBundlemove is a free, open-source app for shared furniture transport (Beiladung) within Germany. It runs on the user's own computer. It introduces people and movers and is not a moving company. Prices it shows are estimates.${HUB ? '' : ' There is no public matching service yet: people can enter a move and see an estimate, but not send it.'}\n\n## Guides in English\n\n${list('en')}\n- [Moving calculator](${SITE}${url.calc.en}): volume in cubic metres and guide price for any route within Germany\n\n## Ratgeber auf Deutsch\n\n${list('de')}\n- [Umzugsrechner](${SITE}${url.calc.de}): Volumen und Richtwert für jede Strecke in Deutschland\n\n## The app\n\n- [README, English](${raw}/README.md)\n- [README, German](${raw}/README.de.md)\n- [Privacy](${raw}/docs/privacy.md): what stays local and what is shared\n- [Architecture](${raw}/docs/architecture.md)\n- [Running the service](${raw}/docs/hub.md)\n- [Agent guide](${raw}/AGENTS.md)\n\n## Optional\n\n- [Everything in one file](${SITE}llms-full.txt)\n`);
+out('llms.txt', `# Bundlemove\n\n> ${texts.en.desc}\n\nBundlemove is a free, open-source app for shared furniture transport (Beiladung) within Germany. It runs on the user's own computer. It introduces people and movers and is not a moving company. Prices it shows are estimates.${HUB ? '' : ' There is no public matching service yet: people can enter a move and see an estimate, but not send it.'}\n\n## Guides in English\n\n${list('en')}\n- [Moving calculator](${SITE}${url.calc.en}): volume in cubic metres and guide price for any route within Germany\n\n## Ratgeber auf Deutsch\n\n${list('de')}\n- [Umzugsrechner](${SITE}${url.calc.de}): Volumen und Richtwert für jede Strecke in Deutschland\n\n${['ar', 'es', 'fr'].map((l) => `## ${LANG[l].name}\n\n${list(l)}\n- [${texts[l].calc_h1}](${SITE}${url.calc[l]})`).join('\n\n')}\n\n## The app\n\n- [README, English](${raw}/README.md)\n- [README, German](${raw}/README.de.md)\n- [Privacy](${raw}/docs/privacy.md): what stays local and what is shared\n- [Architecture](${raw}/docs/architecture.md)\n- [Running the service](${raw}/docs/hub.md)\n- [Agent guide](${raw}/AGENTS.md)\n\n## Optional\n\n- [Everything in one file](${SITE}llms-full.txt)\n`);
 const plain = (l, s) => fill(l, s).replace(/\]\((guide|page):(.+?)\)/g, (_, __, id) => `](${SITE}${url[id][l]})`);
-out('llms-full.txt', [...L.flatMap((l) => guides.map((g) => `# ${g[l].title}\n\n${plain(l, g[l].answer)}\n${plain(l, g[l].body)}\n${g[l].faq.map(([q, a]) => `**${q}** ${a}`).join('\n\n')}\n\n${T.sources[ix[l]]}: ${g.sources.map(([n, u]) => `${n} ${u}`).join('; ')}`)), ...['README.md', 'README.de.md', 'docs/privacy.md', 'docs/architecture.md', 'docs/hub.md'].map(read)].join('\n\n---\n\n').replace(/<!--[\s\S]*?-->\n?/g, ''));
-console.log(`${ids.length * 2} pages for ${SITE} in ${path.relative(ROOT, OUT) || OUT}/${Object.values(site.legal).some((v) => !v) ? '\nNot ready to go online: the imprint in site/config.mjs is incomplete.' : ''}`);
+out('llms-full.txt', [...L.flatMap((l) => guides.map((g) => `# ${g[l].title}\n\n${plain(l, g[l].answer)}\n${plain(l, g[l].body)}\n${g[l].faq.map(([q, a]) => `**${q}** ${a}`).join('\n\n')}\n\n${texts[l].sources}: ${g.sources.map(([n, u]) => `${n} ${u}`).join('; ')}`)), ...['README.md', 'README.de.md', 'docs/privacy.md', 'docs/architecture.md', 'docs/hub.md'].map(read)].join('\n\n---\n\n').replace(/<!--[\s\S]*?-->\n?/g, ''));
+console.log(`${ids.length * L.length} pages for ${SITE} in ${path.relative(ROOT, OUT) || OUT}/${open.length ? `\nNot ready to go online. Missing in site/config.mjs: ${open.join(', ')}` : ''}`);

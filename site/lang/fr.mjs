@@ -1,0 +1,497 @@
+// French texts of the website. Same keys and shapes as site/text.mjs, docs/content.mjs and site/guides.mjs; check with: node scripts/check-lang.mjs fr
+export const CITIES = {
+  'Berlin': 'Berlin', 'Potsdam': 'Potsdam', 'Frankfurt (Oder)': 'Francfort-sur-l’Oder', 'Oranienburg': 'Oranienburg', 'Neubrandenburg': 'Neubrandenburg', 'Rostock': 'Rostock', 'Schwerin': 'Schwerin', 'Hamburg': 'Hambourg', 'Lüneburg': 'Lunebourg', 'Lübeck': 'Lübeck', 'Kiel': 'Kiel', 'Husum': 'Husum', 'Oldenburg': 'Oldenbourg', 'Bremerhaven': 'Bremerhaven', 'Bremen': 'Brême', 'Celle': 'Celle', 'Hannover': 'Hanovre', 'Hildesheim': 'Hildesheim', 'Herford': 'Herford', 'Bielefeld': 'Bielefeld', 'Kassel': 'Cassel', 'Gießen': 'Giessen', 'Fulda': 'Fulda', 'Göttingen': 'Göttingen', 'Braunschweig': 'Brunswick', 'Magdeburg': 'Magdebourg',
+  'Düsseldorf': 'Düsseldorf', 'Mönchengladbach': 'Mönchengladbach', 'Wuppertal': 'Wuppertal', 'Dortmund': 'Dortmund', 'Essen': 'Essen', 'Oberhausen': 'Oberhausen', 'Duisburg': 'Duisbourg', 'Münster': 'Münster', 'Osnabrück': 'Osnabrück', 'Köln': 'Cologne', 'Aachen': 'Aix-la-Chapelle', 'Bonn': 'Bonn', 'Trier': 'Trèves', 'Mainz': 'Mayence', 'Koblenz': 'Coblence', 'Siegen': 'Siegen', 'Hagen': 'Hagen', 'Hamm': 'Hamm', 'Frankfurt': 'Francfort', 'Bad Homburg': 'Bad Homburg', 'Offenbach': 'Offenbach', 'Darmstadt': 'Darmstadt', 'Wiesbaden': 'Wiesbaden', 'Saarbrücken': 'Sarrebruck', 'Ludwigshafen': 'Ludwigshafen', 'Mannheim': 'Mannheim', 'Heidelberg': 'Heidelberg',
+  'Stuttgart': 'Stuttgart', 'Ludwigsburg': 'Ludwigsbourg', 'Tübingen': 'Tübingen', 'Esslingen': 'Esslingen', 'Heilbronn': 'Heilbronn', 'Pforzheim': 'Pforzheim', 'Karlsruhe': 'Karlsruhe', 'Offenburg': 'Offenbourg', 'Konstanz': 'Constance', 'Freiburg': 'Fribourg-en-Brisgau', 'München': 'Munich', 'Starnberg': 'Starnberg', 'Rosenheim': 'Rosenheim', 'Landshut': 'Landshut', 'Ingolstadt': 'Ingolstadt', 'Augsburg': 'Augsbourg', 'Kempten': 'Kempten', 'Ravensburg': 'Ravensbourg', 'Ulm': 'Ulm', 'Nürnberg': 'Nuremberg', 'Erlangen': 'Erlangen', 'Amberg': 'Amberg', 'Regensburg': 'Ratisbonne', 'Passau': 'Passau', 'Bayreuth': 'Bayreuth', 'Bamberg': 'Bamberg', 'Würzburg': 'Wurtzbourg',
+  'Suhl': 'Suhl', 'Erfurt': 'Erfurt', 'Dresden': 'Dresde', 'Görlitz': 'Görlitz', 'Cottbus': 'Cottbus', 'Leipzig': 'Leipzig', 'Halle': 'Halle', 'Jena': 'Iéna', 'Zwickau': 'Zwickau', 'Chemnitz': 'Chemnitz',
+};
+
+export const text = {
+  title: 'Partager un camion de déménagement en Allemagne | Bundlemove',
+  desc: 'Quelques meubles à transporter en Allemagne ? Partagez le fourgon avec d’autres sur le même trajet. Calculez le prix, l’appli est gratuite.',
+  skip: 'Aller au contenu', nav_how: 'Comment ça marche', nav_price: 'Calculer le prix', nav_guides: 'Guides',
+  h1: 'Quelques meubles à déménager en Allemagne ? Partagez le fourgon.',
+  lead: 'Bundlemove réunit dans un seul fourgon les petits déménagements qui suivent un trajet proche. Vous ne payez que votre part du trajet.',
+  cta: 'Calculer le prix', cta2: 'L’appli sur GitHub',
+  map_label: 'Carte', map_alt: 'Carte animée : plusieurs petits déménagements partagent un fourgon', pause: 'Arrêter l’animation', play: 'Lancer l’animation',
+  s_find: '{n} petits déménagements, un trajet proche', s_bundle: 'Un seul fourgon pour les {n}', s_drive: 'Dans le fourgon : {m} sur {cap}', s_saved: '{km} de route économisés', s_done: 'Tous les meubles sont arrivés',
+  board_h: 'Des déménagements qui vont ensemble',
+  board_ex: 'La carte et la liste montrent comment Bundlemove réunit de petits déménagements dans un fourgon. Les trajets sont simulés. De vraies demandes suivront dès le lancement du service.',
+  board_mix: 'Les demandes marquées « Réel » viennent de personnes qui ont accepté leur publication. Tous les autres trajets sont simulés.',
+  board_abroad: 'Trajets simulés pour ce pays : {c}. Pour le moment, Bundlemove n’organise que des transports à l’intérieur de l’Allemagne.',
+  th_route: 'Trajet', th_what: 'Quoi', th_m3: 'Volume', th_days: 'Possible sur', th_state: 'État',
+  days: '{n} jours', real: 'Réel', st_open: 'cherche à partager', st_bundled: 'partage un fourgon', st_confirmed: 'fourgon trouvé', st_moving: 'en route', st_done: 'arrivé', to: 'vers',
+  how_h: 'Comment fonctionne Bundlemove',
+  how: [['Décrivez votre transport', 'Indiquez ce qui doit aller où et quels jours vous conviennent. Vous voyez aussitôt la place nécessaire et le prix approximatif.', 'check'], ['Vérifiez ce qui est partagé', 'À gauche, ce qui reste sur votre ordinateur : nom, téléphone et adresse. À droite, ce que voient les transporteurs : région, étage, dates et liste des meubles.', 'privacy'], ['Acceptez votre part ou refusez', 'Un transporteur donne un prix pour tout le fourgon. Bundlemove le répartit selon le volume et la distance. Vous n’envoyez votre adresse que lorsque tout le monde a accepté.', 'offer']],
+  how_note: 'Si aucun fourgon n’est trouvé 14 jours avant la date prévue, l’appli vous prévient. Il vous reste alors du temps pour une autre solution.',
+  how_soon: 'Le service qui réunit les demandes n’est pas encore lancé. Vous pouvez déjà saisir votre transport et voir le prix indicatif, mais pas encore envoyer la demande.',
+  calc_h: 'Combien coûtera votre transport ?', calc_p: 'Choisissez le départ, l’arrivée et les meubles. Le calculateur affiche le volume et un prix indicatif. Rien ne quitte votre navigateur.',
+  c_from: 'De', c_to: 'À', c_boxes: 'Cartons de déménagement', c_vol: 'Volume', c_km: 'Distance', c_share: 'Votre part dans un fourgon partagé', c_own: 'Un fourgon pour vous seul, à partir d’environ', c_none: 'Choisissez au moins un meuble ou un carton.', c_large: 'Au-delà d’environ 15 m³, un fourgon pour vous seul est souvent préférable.', c_note: 'Estimation selon le volume et la distance, pas une offre. Les escaliers, le montage et la réservation du stationnement (Halteverbot) coûtent en plus.', c_all: 'Afficher tous les meubles', less: 'Moins', more: 'Plus',
+  calc_title: 'Calcul du volume et du prix d’un déménagement | Bundlemove', calc_desc: 'Calculez votre volume de déménagement en m³ et le coût du transport en Allemagne : choisissez meubles et trajet, voyez un prix indicatif. Sans inscription.', calc_h1: 'Calculateur de déménagement en Allemagne : volume et prix',
+  calc_more: `## Comment fonctionne le calculateur ?
+
+Chaque meuble a un volume fixe en mètres cubes. Les valeurs s’inspirent des listes d’inventaire des déménageurs allemands. S’y ajoute la distance entre les deux régions. Le prix indicatif de votre part résulte des deux.
+
+{{volumes}}
+
+## Combien de mètres cubes contient un appartement ?
+
+En règle générale, le portail allemand umziehen.de compte environ 20 m³ pour un logement de 60 m² et 30 m³ pour 75 m². Une chambre en colocation reste nettement en dessous. Le résultat est plus précis si vous saisissez vos meubles un par un.
+
+## Le prix est-il précis ?
+
+C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci dépend aussi de l’étage, de l’ascenseur, de la distance jusqu’au véhicule et de la date. Pour le coût d’un déménagement complet avec une entreprise, lisez [Combien coûte un déménagement en Allemagne ?](guide:umzugskosten)`,
+  cmp_h: 'Fourgon partagé, Möbeltaxi ou déménageurs ?',
+  cmp: `| | Fourgon partagé | Möbeltaxi (fourgon avec chauffeur) | Entreprise de déménagement |
+| --- | --- | --- | --- |
+| Convient pour | quelques meubles, long trajet | quelques meubles en ville | un logement entier |
+| Date | quelques jours de marge | à votre choix | jour fixe |
+| Vous payez | votre part | tout le trajet | tout le trajet et l’équipe |
+| Exemple de prix | à partir d’environ 150 € | publicité à partir de 29 € à Berlin | 820 à 1 560 € pour environ 30 m² |`,
+  cmp_src: 'Sources : formule de prix de Bundlemove, moebeltaxi-berlin.de, ImmoScout24. Vérifié le {{checked}}. La comparaison complète se trouve dans notre guide [Transport de meubles : les prix comparés](guide:moebeltransport).',
+  ai_h: 'Décrivez simplement votre transport : avec Claude Code, Cursor ou Codex', ai_p: 'Vous utilisez déjà un assistant IA ? Dites-lui ce qui doit aller où. Il remplit le formulaire et demande ce qui manque. Vous seul pouvez envoyer la demande et accepter une offre.',
+  ai_said: 'Un canapé et six cartons de Berlin à Munich, troisième étage sans ascenseur, mi-janvier.', ai_got: 'C’est noté : {v} m³, {km} km. En partageant le fourgon, cela coûte environ {lo} à {hi} €. À quel étage se trouve le nouvel appartement ?', ai_cap: 'Exemple de conversation. Les chiffres viennent de l’appli.',
+  ai_steps: [['Claude Code', 'Téléchargez le projet, ouvrez le dossier et commencez. La connexion est déjà configurée.', 'git clone {gh}.git\ncd {name}\nclaude'], ['Cursor', 'Ouvrez le même dossier dans Cursor et activez le serveur Bundlemove dans les réglages MCP.', 'git clone {gh}.git\ncursor {name}'], ['Codex', 'Cette commande affiche les lignes à ajouter aux réglages de Codex.', 'cd {name}\nnpm run connect'], ['Sans IA', 'L’appli fonctionne aussi seule dans votre navigateur. Il vous faut seulement Node.js 22.13 ou plus récent.', 'cd {name}\nnpm start']],
+  ai_warn: 'Ce que vous écrivez dans la conversation est transmis au fournisseur de l’assistant. N’y mettez ni votre nom ni votre adresse. Bundlemove n’en a pas besoin.',
+  guides_h: 'Guides pour déménager et transporter des meubles en Allemagne', guides_title: 'Guides du déménagement en Allemagne | Bundlemove', guides_desc: 'Prix d’un déménagement, checklist, stationnement, transport groupé, lave-linge : des guides vérifiés avec prix, délais et sources pour l’Allemagne.', guides_p: 'Prix, délais et règles, avec leurs sources. Tout a été vérifié le {{checked}}.',
+  faq_h: 'Questions fréquentes',
+  end_h: 'Calculez le prix de votre part', end_p: 'Le calculateur ne demande ni inscription ni adresse e-mail.',
+  toc: 'Sommaire', short: 'En bref', sources: 'Sources', src_p: 'Toutes les sources ont été vérifiées le {{checked}}. La plupart sont en allemand. Les prix et les frais peuvent changer.', updated: 'Vérifié le', by: 'Bundlemove', mins: '{n} min de lecture', more_h: 'À lire ensuite', home: 'Accueil', print: 'Imprimer la checklist', reset: 'Tout décocher', tick_p: 'Avec votre accord, ce navigateur garde vos cases cochées en mémoire.', got: '{a} sur {b} faits',
+  f_about: 'Bundlemove est un intermédiaire pour les petits transports de meubles en Allemagne. Ce n’est pas une entreprise de transport.', f_prod: 'Bundlemove', f_guides: 'Guides', f_legal: 'Mentions légales et contact', imprint: 'Mentions légales', privacy: 'Confidentialité', source: 'Code source', map_src: 'Données cartographiques : Natural Earth. Police : Barlow (OFL).',
+  e404_h: 'Cette page n’existe pas', e404_p: 'L’un de ces guides vous aidera peut-être.',
+  imprint_b: `## Informations selon l’article 5 de la loi allemande DDG
+
+{{company}}
+
+{{register}}
+
+## Contact
+
+E-mail : {{email}}
+
+C’est aussi le point de contact pour les autorités et les utilisateurs au sens des articles 11 et 12 du règlement européen sur les services numériques (DSA). Vous pouvez nous écrire en allemand et en anglais.
+
+## Litiges de consommation
+
+Nous ne sommes ni tenus ni disposés à participer à une procédure de règlement des litiges devant un organisme de médiation de la consommation (article 36 de la loi allemande VSBG).
+
+## Responsabilité pour les transports
+
+Bundlemove sert uniquement d’intermédiaire. Vous concluez le contrat de transport avec l’entreprise de transport.`,
+  privacy_b: `## Responsable du traitement
+
+{{company}}
+
+E-mail : {{email}}
+
+Notre entreprise a son siège en Tunisie. La Commission européenne n’a pas adopté de décision constatant que la Tunisie offre un niveau de protection des données équivalent. Pour ce site, nous respectons le Règlement général sur la protection des données (RGPD).
+
+## Ce qui se passe quand vous visitez ce site
+
+Ce site ne dépose aucun cookie publicitaire ou statistique et ne mesure pas les visites. Les polices, les cartes et les images viennent du même serveur. Aucun service de Google ou de réseaux sociaux n’est chargé.
+
+Notre hébergeur ({{host}}) traite votre adresse IP pour afficher la page. Des fichiers journaux peuvent être créés à cette occasion. La base juridique est l’article 6, paragraphe 1, point f), du RGPD.
+
+## Stockage dans votre navigateur
+
+Votre navigateur enregistre sur votre appareil votre réponse à la question « Pouvons-nous mémoriser vos réglages ? ». C’est nécessaire pour ne pas vous reposer la question à chaque page (article 25, paragraphe 2, de la loi allemande TDDDG).
+
+Si vous acceptez, et seulement dans ce cas, votre navigateur retient aussi le pays de la carte, les cases cochées de la checklist, les réglages d’affichage et le fait que vous avez fermé le message proposant une autre langue. La base juridique est votre consentement (article 25, paragraphe 1, de la TDDDG). Ces informations restent sur votre appareil et ne nous sont pas envoyées. Vous pouvez retirer votre consentement en bas de chaque page, sous « Paramètres des cookies ». Les informations sont alors supprimées.
+
+## Carte
+
+La carte montre le pays depuis lequel vous consultez la page. Pour le trouver, notre serveur compare votre adresse IP aux listes publiques des cinq registres d’adresses (RIPE NCC, ARIN, APNIC, LACNIC, AFRINIC). Le résultat indique seulement le pays, pas votre ville. Nous n’enregistrons pas l’adresse IP à cette fin et ne la transmettons à aucun service de localisation. La base juridique est l’article 6, paragraphe 1, point f), du RGPD. Notre intérêt est de vous montrer la bonne carte.
+
+Si aucun pays n’est trouvé, la carte se règle sur le fuseau horaire de votre ordinateur. Vous pouvez aussi choisir le pays vous-même.
+
+## Calculateur de déménagement
+
+Le calculateur fonctionne dans votre navigateur et ne transmet rien de ce que vous saisissez.
+
+## Quand vous nous écrivez
+
+Nous utilisons votre e-mail uniquement pour répondre à votre question. La base juridique est l’article 6, paragraphe 1, point b) ou f), du RGPD. Nous le supprimons une fois la question réglée, si aucune loi ne nous oblige à le conserver.
+
+## L’appli
+
+Ce que l’appli enregistre et envoie est décrit dans la [page sur la protection des données de l’appli]({{gh}}/blob/main/docs/privacy.md) (en anglais).
+
+## Vos droits
+
+Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition. Vous pouvez retirer un consentement à tout moment pour l’avenir. Vous pouvez aussi déposer une réclamation auprès d’une autorité de protection des données, par exemple celle de votre lieu de résidence.`,
+  lang_label: 'Langue', lang_offer: 'Cette page existe aussi en français.', lang_go: 'Lire en français', close: 'Fermer',
+  ck_h: 'Pouvons-nous mémoriser vos réglages ?',
+  ck_p: 'Ce site n’utilise aucun cookie publicitaire ou statistique. Avec votre accord, votre navigateur retient ce que vous réglez ici : le pays de la carte, les cases cochées de la checklist et l’affichage. Vous pouvez changer d’avis à tout moment.',
+  ck_yes: 'Autoriser', ck_no: 'Refuser', ck_open: 'Paramètres des cookies',
+  a_open: 'Accessibilité', a_h: 'Adapter l’affichage', a_size: 'Taille du texte', a_contrast: 'Contraste élevé', a_links: 'Souligner les liens', a_space: 'Plus d’espace dans le texte', a_motion: 'Arrêter les mouvements', a_reset: 'Réinitialiser',
+  access: 'Déclaration d’accessibilité',
+  i_rep: 'Représentée par', i_reg: 'Registre national des entreprises, Tunisie (RNE)', i_tax: 'Numéro fiscal', i_cap: 'Capital social', i_eu: 'Représentant dans l’Union européenne', tn: 'Tunisie',
+  access_b: `## Ce que propose ce site
+
+Bundlemove informe sur le transport partagé de meubles en Allemagne. Le site comprend une carte, un calculateur de déménagement et des guides.
+
+## Comment nous évitons les obstacles
+
+Nous suivons les règles WCAG 2.2, niveau AA. Toutes les fonctions sont utilisables au clavier. La carte a une description, et les mêmes informations figurent dans la liste en dessous. Vous pouvez arrêter les mouvements. Si votre appareil est réglé pour réduire les animations, celle de la carte ne démarre pas toute seule.
+
+Le symbole en bas de l’écran permet de changer la taille du texte, le contraste et les espacements.
+
+## Ce qui n’est pas encore accessible
+
+Les images de l’appli contiennent de petits textes. Ce qu’ils disent d’important figure aussi dans le texte à côté. Nous avons vérifié le site nous-mêmes. Il n’a pas encore été contrôlé par un organisme indépendant.
+
+## Signaler un obstacle
+
+Écrivez-nous si vous ne pouvez pas utiliser ou lire quelque chose : {{email}}
+
+Si votre signalement reste sans effet, vous pouvez vous adresser à l’autorité allemande de surveillance de l’accessibilité des produits et services (Marktüberwachungsstelle der Länder, MLBF) à Magdebourg.
+
+Mise à jour : {{checked}}`,
+  missing: 'Cette information manque encore et doit être ajoutée avant la publication.',
+};
+
+export const faq = [
+  ['Qu’est-ce que la Beiladung ?', 'La Beiladung est le mot allemand pour le transport groupé : un fourgon qui va déjà dans votre direction emporte vos meubles, et chacun ne paie que sa part du trajet. Cela convient aux meubles isolés, aux chambres d’étudiant et aux petits logements. En échange, il faut un peu de souplesse sur la date.'],
+  ['Que fait Bundlemove ?', 'Bundlemove est une appli gratuite et open source pour les petits transports de meubles en Allemagne. Vous indiquez ce qui doit aller où. L’appli trouve d’autres chargements sur le même trajet et aux mêmes jours, puis répartit équitablement le devis du transporteur.'],
+  ['Combien coûte un transport de meubles partagé en Allemagne ?', 'À titre indicatif, 3 à 5 m³ de meubles coûtent environ {town_low} à {town_high} € dans une même ville et environ {far_low} à {far_high} € entre Berlin et Munich. Le volume et la distance déterminent le prix. Ce sont des estimations d’après les prix indicatifs de Bundlemove, pas des offres. Le transporteur fixe le prix définitif.'],
+  ['Comment transporter quelques meubles au meilleur prix en Allemagne ?', 'Cela dépend de la distance. Pour un trajet court, louer un fourgon et conduire vous-même est souvent le moins cher, si vous avez le permis et de l’aide pour porter. Sur les longs trajets, partager un fourgon (Beiladung) revient souvent moins cher, car vous ne payez que la place utilisée. Comparez toujours deux ou trois devis.'],
+  ['Faut-il choisir la Beiladung ou un Möbeltaxi ?', 'Un Möbeltaxi est un fourgon avec chauffeur qui roule pour vous seul, le plus souvent dans une même ville et à l’heure de votre choix. Avec la Beiladung, vous partagez le fourgon avec d’autres. C’est surtout intéressant sur les longs trajets et si votre date est souple. Bundlemove est fait pour ce second cas.'],
+  ['Bundlemove voit-il mon nom et mon adresse ?', 'Non. Votre nom, votre numéro de téléphone, votre e-mail et vos adresses sont chiffrés et enregistrés uniquement sur votre ordinateur. Bundlemove reçoit un numéro aléatoire, les deux ou trois premiers chiffres de chaque code postal, les étages, les dates et la liste des objets. Vous envoyez vous-même votre adresse au transporteur après avoir accepté une offre.'],
+  ['Que se passe-t-il si aucun fourgon n’est trouvé ?', 'S’il n’y a pas d’offre 14 jours avant votre transport, votre appli vous prévient. Vous pouvez alors changer les dates, continuer à chercher ou réserver un fourgon pour vous seul. Si vous envoyez la demande moins de 14 jours avant, vous le saurez dès le lendemain. L’appli doit être ouverte pour cela. C’est pourquoi elle propose aussi un rappel dans votre agenda.'],
+  ['Faut-il un abonnement à Claude ou ChatGPT ?', 'Non. L’appli fonctionne sans IA. Si vous avez un abonnement Claude ou ChatGPT, vous pouvez aussi décrire votre transport dans Claude Code, Claude Desktop ou Codex, et Bundlemove remplit le formulaire à partir de là. Aucune clé API n’est nécessaire.'],
+  ['Puis-je l’utiliser sur le site de ChatGPT ou claude.ai ?', 'Pas encore. Ces sites ne peuvent pas accéder à une appli sur votre propre ordinateur. Utilisez Claude Code, Claude Desktop ou Codex, ou simplement le tableau de bord.'],
+  ['Qui est responsable en cas de casse ?', 'L’entreprise de transport avec laquelle vous concluez le contrat. Bundlemove sert uniquement d’intermédiaire. Pour un déménagement, la loi allemande limite la responsabilité du transporteur à 620 € par mètre cube (article 451e du Code de commerce, HGB). Pour les objets de valeur, demandez une protection supplémentaire. Signalez les dommages visibles au plus tard le lendemain de la livraison.'],
+  ['Quelle quantité puis-je faire transporter ?', 'Bundlemove est prévu pour des chargements allant jusqu’à environ 15 m³, soit à peu près le contenu d’un petit appartement. Au-delà, un fourgon pour vous seul est souvent préférable, et l’appli vous le signale.'],
+  ['Est-ce que cela fonctionne hors d’Allemagne ?', 'Non. L’enlèvement et la livraison doivent tous deux se trouver en Allemagne. Les prix, les codes postaux et les informations juridiques sont valables pour l’Allemagne.'],
+];
+
+export const guides = {
+beiladung: { slug: 'beiladung-transport-groupe-allemagne', title: 'Beiladung : le déménagement groupé en Allemagne expliqué', short: 'La Beiladung expliquée', desc: 'Avec la Beiladung, vos meubles partagent un fourgon qui va déjà dans votre direction. Prix, place nécessaire et règles allemandes en cas de dommage.',
+  answer: 'La Beiladung est le nom allemand du transport groupé. Vos meubles voyagent dans un fourgon qui va déjà dans votre direction, et vous ne payez que la place utilisée. En Allemagne, le prix indicatif pour 3 à 5 m³ est d’environ {{range}} selon le trajet.',
+  faq: [['Que veut dire Beiladung ?', 'Vos meubles ou vos cartons voyagent en plus d’un autre chargement. Le fourgon roule de toute façon, la place libre coûte donc moins cher qu’un trajet rien que pour vous.'], ['Combien de temps faut-il pour trouver un fourgon ?', 'Cela dépend des fourgons qui passent sur votre trajet. Si un seul jour vous convient, il est plus difficile de trouver. Une période d’une semaine aide beaucoup.'], ['Mes meubles sont-ils assurés ?', 'La loi rend le transporteur responsable jusqu’à 620 € par mètre cube de volume de chargement. Pour les objets de valeur, vous pouvez convenir d’une responsabilité plus élevée ou d’une assurance.']],
+  body: `
+## Comment fonctionne la Beiladung ?
+
+Les entreprises de déménagement n’ont souvent pas besoin de tout le fourgon. Elles vendent la place libre moins cher. Vos meubles voyagent avec ceux d’autres clients.
+
+1. Vous dites ce qui doit aller où et proposez une période.
+2. L’entreprise cherche un trajet qui convient.
+3. Vous recevez un prix pour votre part.
+4. Peu avant la date, vous apprenez quand le fourgon arrive.
+
+En général, le client principal décide du jour et du trajet. Vous vous adaptez, et c’est pour cela que le prix est plus bas.
+
+## Combien coûte une Beiladung ?
+
+Le volume et la distance déterminent le prix. Voici des prix indicatifs pour votre part d’un fourgon partagé, calculés avec la formule de l’appli Bundlemove.
+
+{{prices}}
+
+À titre de comparaison, l’entreprise allemande Die Möbel-Mitfahr-Zentrale annonce des prix à partir d’environ 200 € pour un meuble isolé. Les étages sans ascenseur, une longue distance jusqu’au fourgon et le montage coûtent souvent en plus. Renseignez-vous avant d’accepter.
+
+Pour votre propre trajet, utilisez le [calculateur de déménagement](page:calc).
+
+## Quelle place faut-il pour vos meubles ?
+
+Les déménageurs allemands comptent en mètres cubes. Vous n’avez pas besoin de tout mesurer. Ces valeurs suffisent pour une demande :
+
+{{volumes}}
+
+## Quand la Beiladung vaut-elle la peine ?
+
+| Votre situation | La Beiladung convient-elle ? |
+| --- | --- |
+| Un canapé ou quelques meubles vers une autre ville | Oui, c’est fait pour cela |
+| Chambre en colocation ou petit logement, dates souples | Oui |
+| Remise du logement à un jour fixe | Seulement avec quelques jours de marge avant et après |
+| Plus de 15 m³ | Plutôt un fourgon pour vous seul |
+| Dans la même ville, aujourd’hui même | Plutôt un Möbeltaxi (fourgon avec chauffeur) |
+
+Les autres solutions sont présentées dans notre guide [Transport de meubles en Allemagne : les prix comparés](guide:moebeltransport).
+
+## Qui paie en cas de casse ?
+
+L’entreprise de transport avec laquelle vous avez conclu le contrat. Pour un déménagement, le Code de commerce allemand (HGB) limite la responsabilité à 620 € par mètre cube de volume de chargement. Pour 4 m³, cela fait 2 480 € au maximum.
+
+> **Délais en cas de dommage :** signalez les dommages visibles au plus tard le lendemain de la livraison. Pour les dommages cachés, vous avez 14 jours. Passé ce délai, vous perdez votre droit. Envoyez un e-mail et prenez des photos.
+
+L’entreprise doit informer les particuliers de ces règles à la conclusion du contrat. Si elle ne le fait pas, elle ne peut pas invoquer la limite.
+
+## Comment obtenir une réponse rapide
+
+- Indiquez le code postal et l’étage aux deux adresses.
+- Précisez s’il y a un ascenseur et quelle est sa taille.
+- Proposez une période plutôt qu’un seul jour.
+- Comptez les cartons et listez les grands meubles un par un.
+- Signalez tout ce qui est fragile ou pèse plus de 80 kg.
+` },
+
+moebeltransport: { slug: 'transport-meubles-allemagne-prix', title: 'Transport de meubles en Allemagne : les prix comparés', short: 'Transport de meubles : les prix comparés', desc: 'Transporter un canapé ou quelques meubles en Allemagne : fourgon partagé, Möbeltaxi, location ou déménageurs, avec les prix et les points à surveiller.',
+  answer: 'Pour un court trajet en ville, un Möbeltaxi (fourgon avec chauffeur) ou un fourgon de location est en général le plus simple. Sur les longs trajets, partager un fourgon (Beiladung) coûte souvent moins cher, car vous ne payez pas tout le trajet. Une entreprise de déménagement est utile quand tout doit arriver à un jour fixe.',
+  faq: [['Combien coûte le transport d’un canapé en Allemagne ?', 'Un canapé trois places occupe environ 1,8 m³. Pour un trajet partagé, le prix indicatif de Bundlemove commence à 150 €. Pour de petites courses en ville, des Möbeltaxis annoncent des prix à partir de 29 ou 39 €. Le prix final dépend de la distance, du temps et de l’aide au portage.'], ['Quel permis faut-il pour un camion de déménagement en Allemagne ?', 'Le permis B permet de conduire des véhicules jusqu’à 3,5 tonnes de masse maximale autorisée. Jusqu’à 7,5 tonnes, il faut le permis C1.'], ['Qu’est-ce qu’un Möbeltaxi ?', 'Un fourgon avec chauffeur que vous réservez pour un trajet, le plus souvent dans une même ville et à l’heure de votre choix.']],
+  body: `
+## Quatre solutions comparées
+
+| | Fourgon partagé (Beiladung) | Fourgon avec chauffeur (Möbeltaxi) | Fourgon de location | Entreprise de déménagement |
+| --- | --- | --- | --- | --- |
+| Convient pour | quelques meubles, long trajet | quelques meubles, court trajet | ceux qui conduisent et portent eux-mêmes | un logement entier à un jour fixe |
+| Date | vous êtes flexible | à votre choix | à votre choix | date fixe |
+| Qui porte ? | selon accord | selon accord | vous et vos amis | l’entreprise |
+| Prix | votre part du trajet | selon le temps et la distance | location, kilomètres, carburant, caution | prix fixe après une visite ou une liste |
+| Exemple | à partir d’environ 150 € | publicité à partir de 29 € à Berlin, 39 € à Hambourg | selon le loueur | 820 à 1 560 € pour environ 30 m² |
+
+Les chiffres viennent de la formule de prix de Bundlemove, des sites des deux Möbeltaxis et d’ImmoScout24. Un prix « à partir de » correspond à la plus petite prestation. Comptez davantage s’il y a des escaliers ou une longue distance jusqu’au fourgon.
+
+## Combien coûte un fourgon partagé sur votre trajet ?
+
+{{prices}}
+
+Votre trajet n’y est pas ? Le [calculateur de déménagement](page:calc) estime le prix pour tout trajet en Allemagne.
+
+## Möbeltaxi : rapide et près de chez vous
+
+Un Möbeltaxi est un fourgon avec chauffeur. Vous le réservez pour un trajet, souvent au dernier moment. Posez d’abord trois questions. Le chauffeur aide-t-il à porter ? À partir de quand le temps est-il compté ? Le déplacement jusqu’à vous coûte-t-il en plus ?
+
+## Fourgon de location : économique si vous faites le travail
+
+Avec le permis B, vous pouvez conduire jusqu’à 3,5 tonnes. Il s’agit de la masse maximale autorisée, donc du véhicule et du chargement ensemble. Jusqu’à 7,5 tonnes, il faut le permis C1.
+
+Selon le code de la route allemand, le chargement doit rester en place même en cas de freinage d’urgence. Louez donc aussi des sangles et des couvertures. Sur un long trajet, ajoutez le retour ou le supplément pour un aller simple.
+
+## Entreprise de déménagement : quand le jour est fixé
+
+L’entreprise vient avec sa propre équipe et livre tout en une journée. ImmoScout24 indique environ 60 à 100 € par heure pour deux déménageurs avec un camion. Demandez au moins trois devis et un prix par écrit. Pour le coût d’un déménagement complet, lisez [Combien coûte un déménagement en Allemagne ?](guide:umzugskosten)
+
+## Quelle solution vous convient ?
+
+- **Un canapé à travers la ville :** Möbeltaxi ou fourgon de location.
+- **Une chambre de Berlin à Munich :** fourgon partagé, si vous avez quelques jours de marge.
+- **Un lave-linge au quatrième étage :** Möbeltaxi avec deux porteurs. [Posez d’abord les brides de transport](guide:waschmaschine).
+- **Un trois-pièces à la fin du mois :** une entreprise de déménagement, réservée tôt.
+` },
+
+umzugskosten: { slug: 'prix-demenagement-allemagne', title: 'Combien coûte un déménagement en Allemagne ? Prix par surface', short: 'Prix d’un déménagement en Allemagne', desc: 'Prix d’un déménagement en Allemagne selon la surface : tableaux de la Sparkasse et d’ImmoScout24, formule simple, frais oubliés et déductions fiscales.',
+  answer: 'Avec une entreprise de déménagement, un logement d’environ 60 m² coûte à peu près 700 à 1 200 € dans une même ville et 1 000 à 2 400 € pour plus de 600 km. Ce sont des moyennes publiées par les caisses d’épargne allemandes (Sparkasse). L’emballage, le montage et la réservation du stationnement s’y ajoutent souvent.',
+  faq: [['Comment calcule-t-on le prix d’un déménagement en Allemagne ?', 'Le portail umziehen.de donne une formule approximative : environ 25 € par mètre cube, plus environ 80 centimes par kilomètre. Un logement de 60 m² contient environ 20 m³.'], ['Peut-on déduire un déménagement des impôts en Allemagne ?', 'Pour un déménagement professionnel, il existe un forfait de 964 € pour une personne et de 643 € pour chaque autre personne du foyer. Pour un déménagement privé, 20 % des frais de main-d’œuvre sont déduits directement de l’impôt, jusqu’à 4 000 € par an.'], ['Faut-il payer par virement ?', 'Pour la réduction d’impôt liée à un déménagement privé, oui. Le fisc demande une facture et un paiement sur le compte de l’entreprise.']],
+  body: `
+## Les prix selon la surface du logement
+
+La Sparkasse donne ces moyennes pour un transport par une entreprise :
+
+| Logement | Dans la même ville | Plus de 600 km |
+| --- | --- | --- |
+| environ 35 m² | 350 à 1 050 € | 750 à 1 800 € |
+| environ 60 m² | 700 à 1 200 € | 1 000 à 2 400 € |
+| environ 85 m² | 850 à 1 450 € | 1 250 à 3 000 € |
+| 120 m² | 1 200 à 2 000 € | 2 600 à 3 600 € |
+
+Si l’entreprise emballe et déballe aussi, c’est plus cher. ImmoScout24 donne ces prix pour un service complet :
+
+| Logement | Déménagement avec service complet |
+| --- | --- |
+| environ 30 m² | 820 à 1 560 € |
+| environ 65 m² | 1 287 à 2 160 € |
+| environ 90 m² | 1 730 à 2 820 € |
+| environ 120 m² | 2 250 à 3 580 € |
+
+## Faites le calcul vous-même
+
+Le portail umziehen.de utilise une formule simple : 25 € par mètre cube et 80 centimes par kilomètre. Un exemple :
+
+| Poste | Calcul | Montant |
+| --- | --- | --- |
+| Contenu d’un logement de 60 m² | 20 m³ × 25 € | 500 € |
+| De Berlin à Hambourg | 300 km × 0,80 € | 240 € |
+| Total | | 740 € |
+
+C’est un prix de base. Le portage, les escaliers et le montage ne sont pas toujours compris. Si vous avez moins de 15 m³, pensez aussi au [fourgon partagé](guide:beiladung).
+
+## Les frais que l’on oublie
+
+- **Stationnement réservé :** une taxe de la ville, plus les panneaux. Voyez [comment réserver le stationnement](guide:halteverbot).
+- **Double loyer** quand les deux contrats se chevauchent.
+- **Caution** du nouveau logement avant le remboursement de l’ancienne.
+- **Peinture** et petites réparations.
+- **Réexpédition du courrier**, à partir de 31,90 € pour six mois à la Deutsche Post.
+- **Encombrants** (Sperrmüll).
+
+## Impôts : ce que vous pouvez déduire
+
+Tout dépend de la raison du déménagement.
+
+| Raison | Ce que vous déclarez | Montant |
+| --- | --- | --- |
+| Professionnelle | forfait pour les autres frais | 964 €, plus 643 € par personne supplémentaire |
+| Professionnelle, sans logement à vous auparavant | forfait | 193 € |
+| Privée | 20 % des frais de main-d’œuvre | jusqu’à 4 000 € par an |
+
+Pour un déménagement professionnel, vous pouvez déclarer les frais de l’entreprise en plus du forfait. Pour un déménagement privé, seule la main-d’œuvre compte, pas le matériel. Ne payez jamais en espèces, car le fisc demande une facture et un virement.
+
+> **À noter :** il s’agit d’une information générale et non d’un conseil fiscal.
+
+## Cinq façons de payer moins
+
+1. Triez vos affaires avant de demander des devis. Chaque mètre cube compte.
+2. Déménagez si possible en milieu de mois et en semaine.
+3. Comparez au moins trois devis établis avec la même liste.
+4. Faites les cartons et démontez les meubles vous-même.
+5. Partagez un fourgon si vous avez peu de choses.
+` },
+
+checkliste: { slug: 'checklist-demenagement-allemagne', title: 'Checklist de déménagement en Allemagne, à cocher ou imprimer', short: 'Checklist de déménagement', desc: 'La checklist pour déménager en Allemagne avec tous les délais : préavis, stationnement, internet, courrier et Anmeldung. À cocher en ligne ou à imprimer.',
+  answer: 'Commencez trois mois avant avec le préavis et les devis. Quatre semaines avant, demandez la réservation du stationnement (Halteverbot) et la réexpédition du courrier. Après l’emménagement, vous avez deux semaines pour déclarer votre adresse (Anmeldung).',
+  faq: [['Quel est le délai pour l’Anmeldung ?', 'Deux semaines après l’emménagement. Il vous faut une attestation de votre bailleur, la Wohnungsgeberbestätigung.'], ['Quand dois-je donner mon préavis ?', 'Au plus tard le troisième jour ouvrable d’un mois, pour la fin du deuxième mois suivant. En pratique, cela fait environ trois mois.'], ['Que devient mon contrat internet ?', 'Votre fournisseur doit maintenir le service à la nouvelle adresse s’il le propose à cet endroit. S’il ne le peut pas, vous pouvez résilier avec un préavis d’un mois.']],
+  body: `
+## Trois mois avant
+
+[ ] Résilier le bail, au plus tard le troisième jour ouvrable du mois
+[ ] Estimer la quantité : meubles, cartons, mètres cubes
+[ ] Demander au moins trois devis ou envisager un [fourgon partagé](guide:beiladung)
+[ ] Poser un jour de congé pour le déménagement
+[ ] Trier : vendre, donner, demander l’enlèvement des encombrants (Sperrmüll)
+
+Si vous donnez votre préavis au plus tard le troisième jour ouvrable de janvier, le bail se termine fin mars. C’est ce que prévoit le Code civil allemand (BGB).
+
+## Quatre à six semaines avant
+
+[ ] Demander une [zone de stationnement réservé](guide:halteverbot), ce qui prend environ quatre semaines à Berlin
+[ ] Prévenir votre fournisseur internet
+[ ] Demander la réexpédition du courrier (Nachsendeauftrag)
+[ ] Transférer ou renouveler les contrats d’électricité et de gaz
+[ ] Se procurer des cartons, des couvertures et du ruban adhésif
+[ ] Demander de l’aide et répartir les tâches
+
+## Deux semaines avant
+
+[ ] Emballer tout ce qui ne sert pas tous les jours
+[ ] Noter la pièce et le contenu sur chaque carton
+[ ] Mesurer les meubles : l’armoire passe-t-elle dans la cage d’escalier ?
+[ ] Fixer un rendez-vous pour rendre l’ancien logement
+[ ] Prévenir la banque, l’assurance, l’employeur et la caisse d’assurance maladie (Krankenkasse)
+
+## La veille
+
+[ ] Dégivrer le réfrigérateur
+[ ] [Bloquer le lave-linge](guide:waschmaschine) et vider l’eau
+[ ] Mettre les papiers, les bijoux et les chargeurs dans un sac à part
+[ ] Acheter à manger et à boire pour les personnes qui vous aident
+[ ] Vérifier que les panneaux de stationnement sont en place
+
+## Le jour même
+
+[ ] Photographier les compteurs dans les deux logements
+[ ] Remplir l’état des lieux (Übergabeprotokoll) et le faire signer
+[ ] Vérifier l’état des meubles au déchargement
+[ ] Noter et photographier aussitôt les dommages
+
+> **Signaler les dommages :** au plus tard le lendemain de la livraison s’ils sont visibles, dans les 14 jours s’ils sont cachés.
+
+## Après l’emménagement
+
+[ ] Faire l’Anmeldung au Bürgeramt (bureau des citoyens) dans les deux semaines
+[ ] Apporter l’attestation du bailleur
+[ ] Mettre à jour l’immatriculation de la voiture (Ummeldung)
+[ ] Changer l’adresse pour la redevance audiovisuelle (Rundfunkbeitrag)
+[ ] Mettre votre nom sur la sonnette et la boîte aux lettres
+[ ] Garder les factures pour la déclaration d’impôts
+
+## Les délais en un coup d’œil
+
+| Quoi | Délai | Source |
+| --- | --- | --- |
+| Résilier le bail | au plus tard le troisième jour ouvrable, pour la fin du deuxième mois suivant | § 573c BGB |
+| Stationnement réservé à Berlin | environ quatre semaines avant | portail de services de Berlin |
+| Signaler les dommages visibles | au plus tard le lendemain de la livraison | § 451f HGB |
+| Signaler les dommages cachés | 14 jours | § 451f HGB |
+| Déclarer votre adresse (Anmeldung) | deux semaines après l’emménagement | § 17 BMG |
+| Contrat internet, si le fournisseur ne peut pas assurer le service | préavis d’un mois | § 60 TKG |
+` },
+
+halteverbot: { slug: 'stationnement-demenagement-allemagne', title: 'Halteverbot : réserver le stationnement pour un déménagement', short: 'Réserver le stationnement (Halteverbot)', desc: 'Comment obtenir une Halteverbotszone pour déménager en Allemagne : tarifs et délais à Berlin, Hambourg, Cologne, Leipzig, Stuttgart et Kiel, selon les villes.',
+  answer: 'Pour réserver le stationnement devant chez vous (Halteverbotszone), adressez-vous au service de la circulation de votre ville. Prévoyez deux à quatre semaines selon la ville. La taxe commence à 15 € à Kiel et à 21 € à Berlin. Les panneaux et leur pose coûtent en plus.',
+  faq: [['Combien de temps à l’avance faut-il faire la demande ?', 'Hambourg demande au moins 14 jours, Stuttgart deux semaines et Cologne 21 jours. À Berlin, le traitement prend environ quatre semaines.'], ['Quand les panneaux doivent-ils être en place ?', 'Quatre jours avant à Hambourg, Cologne et Leipzig. Au moins trois jours pleins avant à Stuttgart.'], ['Que veut dire Halteverbot ?', 'Le mot signifie « arrêt interdit ». Pour un déménagement, la ville vous permet de réserver un bout de trottoir pendant quelques heures afin que le fourgon puisse s’y arrêter.']],
+  body: `
+## Tarifs et délais par ville
+
+Toutes les informations viennent des sites des villes. Vérifié le {{checked}}.
+
+| Ville | Taxe de la ville | Demande | Pose des panneaux |
+| --- | --- | --- | --- |
+| Berlin | à partir de 21 € | environ 4 semaines de traitement | non indiqué |
+| Hambourg | 30 à 200 € | au moins 14 jours avant | au moins 4 jours avant |
+| Cologne | en général 70 € | au moins 21 jours avant | 4 jours avant |
+| Leipzig | à partir de 32 € | non indiqué | au plus tard 4 jours avant |
+| Stuttgart | calculée au cas par cas | au moins 2 semaines avant | au moins 3 jours pleins avant |
+| Kiel | 15 € | non indiqué | après l’autorisation |
+
+Votre ville n’est pas dans la liste ? Cherchez son nom avec « Haltverbot Umzug ». Le service compétent s’appelle Straßenverkehrsbehörde.
+
+## Étape par étape
+
+1. **Faire la demande.** Vous indiquez l’adresse, la date, l’heure et la longueur de la zone. Dans beaucoup de villes, cela se fait en ligne.
+2. **Se procurer les panneaux.** La ville donne seulement l’autorisation. Vous louez les panneaux à une entreprise de signalisation routière. Beaucoup de déménageurs s’en chargent.
+3. **Poser les panneaux.** Respectez le délai de votre ville.
+4. **Noter les plaques d’immatriculation.** Relevez les voitures garées là au moment de la pose. Stuttgart et Leipzig l’exigent.
+5. **Rendre les panneaux** dès que le déménagement est terminé.
+
+## Que faire si quelqu’un s’y gare quand même ?
+
+Appelez la police ou l’Ordnungsamt (service municipal de l’ordre public). Montrez l’autorisation et votre liste de plaques. La ville de Stuttgart le précise : si les panneaux n’ont pas été posés assez tôt, c’est vous qui payez l’enlèvement du véhicule.
+
+> **Les panneaux faits maison ne comptent pas.** Un mot ou deux chaises sur la chaussée ne réservent aucune place. Sans autorisation, aucun véhicule n’est enlevé.
+
+## Faire la demande soi-même ou payer une entreprise ?
+
+Si vous avez le temps, faites la demande vous-même et louez seulement les panneaux. Si c’est urgent, un prestataire de panneaux s’occupe des deux. Demandez aussi un prix à votre déménageur et comparez.
+
+## Est-ce utile pour quelques meubles ?
+
+Souvent non. Pour un canapé, un court arrêt suffit en général. La zone devient nécessaire si le fourgon reste plus longtemps ou si votre rue est toujours pleine. Avec un [fourgon partagé](guide:beiladung), voyez cela avec le transporteur. Il connaît la taille du véhicule et la durée de l’arrêt.
+
+Toutes les autres dates sont dans la [checklist de déménagement](guide:checkliste).
+` },
+
+waschmaschine: { slug: 'transporter-lave-linge', title: 'Transporter un lave-linge : le guide en sept étapes', short: 'Transporter un lave-linge', desc: 'Transporter une machine à laver sans l’abîmer : la vider, poser les brides de transport, la porter à deux et la sangler debout. Avec la liste des outils.',
+  answer: 'Videz l’eau, posez les brides de transport et gardez la machine debout. Portez-la toujours à deux, car elle peut peser jusqu’à 100 kg. Retirez les brides avant le premier lavage.',
+  faq: [['Peut-on transporter un lave-linge couché ?', 'Mieux vaut éviter. Debout, le tambour a moins de jeu et le risque de dommage est plus faible.'], ['Que faire si je n’ai plus les brides de transport ?', 'Demandez-en de nouvelles au fabricant. Si vous n’en trouvez pas, veillez à ce que la machine reste debout pendant tout le trajet.'], ['Combien pèse un lave-linge ?', 'Jusqu’à 100 kg. Les anciens modèles sont souvent plus lourds que les récents.']],
+  body: `
+## Ce qu’il vous faut
+
+| Outil | Pour quoi faire |
+| --- | --- |
+| Récipient plat, seau, serviettes | recueillir l’eau |
+| Clé adaptée aux vis | poser les brides de transport |
+| Ruban adhésif | fixer les tuyaux, le câble et la porte |
+| Diable avec sangle | aller jusqu’au fourgon |
+| Couvertures et sangles | protéger et maintenir la machine dans le fourgon |
+
+## Comment transporter le lave-linge
+
+1. **Couper l’électricité et l’eau.** Débranchez la prise et fermez le robinet.
+2. **Vider la machine.** Une trappe se trouve en bas à l’avant. Placez un récipient plat dessous et ouvrez lentement le bouchon. Refermez-le ensuite.
+3. **Vider les tuyaux.** Tenez un seau sous le tuyau d’arrivée et le tuyau d’évacuation. Fixez les tuyaux et le câble à l’arrière avec du ruban adhésif.
+4. **Poser les brides de transport.** Ces vis d’environ 5 cm entrent dans les trous à l’arrière. Elles bloquent le tambour pour qu’il ne cogne pas contre la carrosserie.
+5. **Fermer et emballer.** Fixez la porte avec du ruban adhésif et enveloppez la machine dans une couverture.
+6. **Porter à deux.** Un diable aide sur terrain plat. Dans l’escalier, la personne la plus forte se place en bas.
+7. **Charger debout et sangler.** Placez la machine contre la paroi du fourgon et fixez-la avec deux sangles.
+
+> **À ne pas oublier :** les brides doivent être retirées avant le premier lavage. Sinon, le tambour peut casser. Programmez un rappel sur votre téléphone.
+
+## Ce que dit la loi allemande sur le chargement
+
+Le chargement ne doit ni glisser ni se renverser, même en cas de freinage d’urgence. C’est ce que prévoit l’article 22 du code de la route allemand (StVO). Cela vaut aussi pour les courts trajets et les déménagements privés.
+
+## Combien coûte le transport par un professionnel ?
+
+Un lave-linge occupe environ 0,5 m³. À lui seul, il justifie rarement un grand fourgon. Si d’autres meubles voyagent avec lui, le [fourgon partagé](guide:beiladung) devient intéressant. En ville, un Möbeltaxi (fourgon avec chauffeur) convient mieux. Les différences sont expliquées dans notre [comparaison des prix du transport de meubles](guide:moebeltransport).
+
+Indiquez toujours l’étage et s’il y a un ascenseur. Pour les appareils lourds, c’est ce qui détermine le prix.
+
+## Dans le nouveau logement
+
+- Retirez les brides de transport et gardez-les.
+- Branchez les tuyaux et ouvrez le robinet lentement.
+- Mettez la machine de niveau à l’aide de ses pieds.
+- Lancez un lavage à vide et vérifiez qu’il n’y a pas de fuite.
+` },
+};

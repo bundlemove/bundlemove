@@ -33,7 +33,7 @@ async function readJson(req, max = 200_000) {
 }
 
 const full = (m) => {
-  const priv = readPrivate(m.id), lang = m.move.language;
+  const priv = readPrivate(m.id), lang = m.move.language === 'en' ? 'en' : 'de'; // movers in Germany read German
   const text = m.offer?.contact ? handover(m.id, m.move, priv, m.offer, lang) : null;
   return { ...m, private: priv, handover: text, handover_missing: text ? ['name', 'phone', 'from_street', 'from_plz', 'from_city', 'to_street', 'to_plz', 'to_city'].filter((k) => !priv[k]) : [] };
 };
@@ -165,7 +165,7 @@ export function createServer({ token = dashboardToken(), open = false } = {}) {
       }
       if (req.method !== 'GET') throw new AppError('not_found', 404);
       const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
-      if (!/^[a-z0-9.-]+$/i.test(file) || !TYPES[path.extname(file)]) throw new AppError('not_found', 404);
+      if (!/^(?:lang\/)?[a-z0-9.-]+$/i.test(file) || !TYPES[path.extname(file)]) throw new AppError('not_found', 404);
       const data = await fs.promises.readFile(path.join(ROOT, 'web', file)).catch(() => { throw new AppError('not_found', 404); });
       res.writeHead(200, { 'content-type': TYPES[path.extname(file)], 'content-security-policy': CSP, 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'cache-control': 'no-cache' });
       res.end(data);
