@@ -96,13 +96,13 @@ The app is free. For the transport, these are guide figures for your share of a 
 <!-- prices -->
 | Route | 3 m³ | 5 m³ | 10 m³ |
 | --- | --- | --- | --- |
-| Within Berlin | €150–170 | €150–175 | €225–285 |
-| Berlin – Hamburg | €170–215 | €225–285 | €360–455 |
-| Berlin – Munich | €195–250 | €270–340 | €450–570 |
-| Cologne – Berlin | €195–245 | €265–335 | €440–560 |
-| Berlin – Leipzig | €150–175 | €185–235 | €300–385 |
-| Hamburg – Frankfurt | €185–235 | €250–315 | €410–520 |
-| Stuttgart – Munich | €150–195 | €200–255 | €325–410 |
+| Within Berlin | €150 to 170 | €150 to 175 | €225 to 285 |
+| Berlin to Hamburg | €170 to 215 | €225 to 285 | €360 to 455 |
+| Berlin to Munich | €195 to 250 | €270 to 340 | €450 to 570 |
+| Cologne to Berlin | €195 to 245 | €265 to 335 | €440 to 560 |
+| Berlin to Leipzig | €150 to 175 | €185 to 235 | €300 to 385 |
+| Hamburg to Frankfurt | €185 to 235 | €250 to 315 | €410 to 520 |
+| Stuttgart to Munich | €150 to 195 | €200 to 255 | €325 to 410 |
 <!-- /prices -->
 
 They are estimated from volume and distance and are not offers.

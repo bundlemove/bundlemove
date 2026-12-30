@@ -22,5 +22,6 @@ Without the MCP tools, start the dashboard with `npm start`. `npm run demo` is f
 - Every text the person sees exists in English and German, in `web/i18n.js` or `src/messages.mjs`. German uses "Sie".
 - The page has a strict content security policy: no inline styles or scripts in `web/`.
 - The questions, answers and prices in both READMEs come from `docs/content.mjs`. Change them there and run `npm run site`.
+- The website is in `site/` and built by `scripts/build-site.mjs`; `npm run site:view` shows it. Rules for its texts are in `docs/website.md`.
 - Use only invented people and `example.com` addresses in tests, demo data and pictures.
 - Never commit `data/`.

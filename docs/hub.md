@@ -61,6 +61,7 @@ All bodies are JSON. The sender's app makes a secret and sends only its SHA-256 
 | `GET /hub/v1/briefs/:id` | Status, offer, and `notice: true` once no van was found in time |
 | `POST /hub/v1/briefs/:id/answer` with `{accept}` | Accept or decline |
 | `DELETE /hub/v1/briefs/:id` | Withdraw |
+| `GET /hub/v1/map` | For the map on the website: requests whose sender agreed to it, with two digits of the postal code, whole cubic metres, number of days and stage |
 
 Fields outside the allowlist in `readBrief` (`src/move.mjs`) never get stored. Each address may make 60 calls a minute.
 

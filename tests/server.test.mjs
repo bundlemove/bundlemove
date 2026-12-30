@@ -97,6 +97,21 @@ test('deleting a waiting move withdraws it at the hub', async () => {
   await me.api('DELETE', `/moves/${m.id}`);
   assert.ok(!(await hub.api('GET', '/bundles')).briefs.some((x) => x.id === m.id));
 });
+test('the public map shows only who agreed, and only a rough picture', async () => {
+  const map = () => fetch(`${hub.base}/hub/v1/map`), ids = [];
+  for (const yes of [true, false]) {
+    const m = await me.api('POST', '/moves', { move: aMove({ from: { area: yes ? '01067' : '28195', floor: 2, lift: 'none' } }) }); ids.push(m.id);
+    await me.api('POST', `/moves/${m.id}/send`, { via: 'hub', consent: { share: true, broker: true, map: yes } });
+  }
+  const r = await map(), text = await r.text(), { requests } = JSON.parse(text);
+  assert.equal(r.headers.get('access-control-allow-origin'), '*');
+  assert.deepEqual(requests, [{ from: '01', to: '80', m3: 2, days: 5, stage: 'open', van: null }]);
+  for (const c of ['010', 'sofa', soon(10), ...ids]) assert.ok(!text.includes(c), c);
+  assert.equal((await fetch(`${hub.base}/hub/v1/briefs/${ids[0]}`)).headers.get('access-control-allow-origin'), null);
+  assert.equal((await fetch(`${me.base}/hub/v1/map`)).status, 404, 'closed on a computer that is not a hub');
+  for (const id of ids) await me.api('DELETE', `/moves/${id}`);
+  assert.deepEqual((await (await map()).json()).requests, []);
+});
 test('a withdrawn load takes the requests about it along', async () => {
   const m = await me.api('POST', '/moves', { move: aMove({ from: { area: '24103', floor: 0, lift: 'none' } }) });
   await me.api('POST', `/moves/${m.id}/send`, { via: 'hub', consent: { share: true, broker: true } });

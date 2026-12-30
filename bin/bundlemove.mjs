@@ -73,6 +73,10 @@ Claude desktop
   Settings, Developer, Edit Config. Add this under "mcpServers", then restart Claude:
   "bundlemove": { "command": "node", "args": [${j(self)}, "mcp"] }
 
+Cursor
+  Opened in this folder it connects by itself (.cursor/mcp.json). For every folder, add the
+  line above under "mcpServers" in ~/.cursor/mcp.json.
+
 Codex (ChatGPT plan)
   Add this to ~/.codex/config.toml:
   [mcp_servers.bundlemove]
@@ -86,7 +90,7 @@ bundlemove demo      try it out; nothing leaves this computer
 bundlemove owner     your side, if you run the service (--off hides it again,
                      --host=hub.example.com takes requests from others)
 bundlemove service   choose where requests go: service https://hub.example.com
-bundlemove connect   how to connect Claude or Codex
+bundlemove connect   how to connect Claude, Cursor or Codex
 bundlemove mcp       the MCP server your agent starts
 
 Options: --no-open, PORT=5252, BUNDLEMOVE_HOME=/path/to/data`);

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "bundlemove": { "command": "node", "args": ["${workspaceFolder}/bin/bundlemove.mjs", "mcp"] }
+  }
+}

@@ -208,10 +208,10 @@ async function sendPage(id) {
   show(html`<a class="back" href="#move/${id}">← ${t('back')}</a>${head(t('send_h'))}
     <div class="half"><section class="card keep"><h2>${t('keep_h')}</h2><p class="soft small gap">${t('keep_p')}</p><dl class="kv gap"><dt>${t('p_name')}</dt><dd>${p.name || empty}</dd><dt>${t('p_phone')}</dt><dd>${p.phone || empty}</dd><dt>${t('p_email')}</dt><dd>${p.email || empty}</dd><dt>${t('p_from')}</dt><dd>${addr('from')}</dd><dt>${t('p_to')}</dt><dd>${addr('to')}</dd></dl></section>
     <section class="card goes"><h2>${t('goes_h')}</h2><p class="soft small gap">${t('goes_p')}</p><div class="gap">${briefList(m.brief)}</div></section></div>
-    <section class="card"><label class="check"><input type="checkbox" id="c1"><span>${t('c_share')}</span></label><label class="check"><input type="checkbox" id="c2"><span>${t('c_broker')}</span></label>
+    <section class="card"><label class="check"><input type="checkbox" id="c1"><span>${t('c_share')}</span></label><label class="check"><input type="checkbox" id="c2"><span>${t('c_broker')}</span></label>${conf.hub_url ? html`<label class="check"><input type="checkbox" id="c3"><span>${t('c_map')}</span></label>` : ''}
     ${daysTo(m.move.date_from) < 14 ? html`<p class="note warn gap">${t('wt_short')}</p>` : ''}${conf.hub_url || conf.demo || conf.operator ? '' : html`<p class="note gap">${t('send_nohub')}</p>`}<div class="row gap">${conf.hub_url ? html`<button class="btn main" data-via="hub">${t('send_hub')}</button>` : ''}${conf.operator || conf.demo ? html`<button class="btn ${conf.hub_url ? '' : 'main'}" data-via="self">${t(conf.demo && !conf.hub_url ? 'send_hub' : 'send_self')}</button>` : ''}</div></section>`);
   on('[data-via]', 'click', (_, b) => busy(b, async () => {
-    await api('POST', `/moves/${id}/send`, { via: b.dataset.via, consent: { share: $('#c1').checked, broker: $('#c2').checked } });
+    await api('POST', `/moves/${id}/send`, { via: b.dataset.via, consent: { share: $('#c1').checked, broker: $('#c2').checked, map: !!$('#c3')?.checked } });
     toast(t('sent')); location.hash = `#move/${id}`;
   }));
 }

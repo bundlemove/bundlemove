@@ -33,7 +33,7 @@ export async function send(id, { via, consent } = {}) {
   if (r.status !== 'draft') throw new AppError('already_sent', 409);
   if (consent?.share !== true || consent?.broker !== true) throw new AppError('consent');
   if (m.missing.length) throw new AppError('incomplete');
-  const body = { brief: m.brief, key: sha256(r.secret) };
+  const body = { brief: m.brief, key: sha256(r.secret), map: consent.map === true };
   let base = '';
   if (via === 'hub') {
     base = settings().hub_url;

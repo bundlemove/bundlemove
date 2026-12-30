@@ -28,6 +28,8 @@ Die App zeigt Ihnen diese Liste vor dem Abschicken und bittet um Ihre Einwilligu
 
 Außerdem vermerkt der Dienst, wann Ihre App die Nachricht abgeholt hat, dass kein Transporter gefunden wurde.
 
+Wenn Sie das zusätzliche Häkchen setzen, zeigt die Karte auf der Website Ihre Anfrage allen Besuchern: zwei Regionen (zwei Ziffern der Postleitzahl), ganze Kubikmeter, wie viele Tage passen und ob ein Transporter gefunden ist. Ohne Häkchen erscheint sie dort nicht. Löschen Sie den Transport, verschwindet sie wieder.
+
 Der Dienst speichert keine IP-Adressen. Gegen Massenanfragen zählt er eine Minute lang im Arbeitsspeicher mit, wie oft eine Adresse anfragt.
 
 ## Wann ein Transporteur erfährt, wer Sie sind

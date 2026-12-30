@@ -9,4 +9,5 @@ First version.
 - Private vault on your computer; everything stored is encrypted, with the key in the system's key store; anonymous requests under a random number
 - A notice 14 days before the move if no van was found, and a dashboard of all requests
 - A separate side for the owner of a service, closed to everyone else: OpenStreetMap search, requests with approval, quotes, fair split
-- Describe a move in your own words inside Claude Code, Claude desktop and Codex
+- Describe a move in your own words inside Claude Code, Claude desktop, Cursor and Codex
+- A website in German and English: animated map, calculator, six guides with sources, checklist to print

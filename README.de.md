@@ -96,13 +96,13 @@ Die App ist kostenlos. Für den Transport gelten diese Richtwerte für Ihren Ant
 <!-- prices -->
 | Strecke | 3 m³ | 5 m³ | 10 m³ |
 | --- | --- | --- | --- |
-| Innerhalb von Berlin | 150–170 € | 150–175 € | 225–285 € |
-| Berlin – Hamburg | 170–215 € | 225–285 € | 360–455 € |
-| Berlin – München | 195–250 € | 270–340 € | 450–570 € |
-| Köln – Berlin | 195–245 € | 265–335 € | 440–560 € |
-| Berlin – Leipzig | 150–175 € | 185–235 € | 300–385 € |
-| Hamburg – Frankfurt | 185–235 € | 250–315 € | 410–520 € |
-| Stuttgart – München | 150–195 € | 200–255 € | 325–410 € |
+| Innerhalb von Berlin | 150 bis 170 € | 150 bis 175 € | 225 bis 285 € |
+| Berlin nach Hamburg | 170 bis 215 € | 225 bis 285 € | 360 bis 455 € |
+| Berlin nach München | 195 bis 250 € | 270 bis 340 € | 450 bis 570 € |
+| Köln nach Berlin | 195 bis 245 € | 265 bis 335 € | 440 bis 560 € |
+| Berlin nach Leipzig | 150 bis 175 € | 185 bis 235 € | 300 bis 385 € |
+| Hamburg nach Frankfurt | 185 bis 235 € | 250 bis 315 € | 410 bis 520 € |
+| Stuttgart nach München | 150 bis 195 € | 200 bis 255 € | 325 bis 410 € |
 <!-- /prices -->
 
 Geschätzt nach Volumen und Strecke, kein Angebot.

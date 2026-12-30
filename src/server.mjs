@@ -101,6 +101,7 @@ const routes = [
   ['PUT', '/messages/:id', ([id], b) => { ops.moveMessage(id, b); return { ok: true }; }],
 ];
 const hubRoutes = [
+  ['GET', '/map', () => hub.publicMap()],
   ['POST', '/briefs', (_, b) => hub.receive(b)],
   ['GET', '/briefs/:id', ([id], _, __, s) => hub.progress(id, s)],
   ['POST', '/briefs/:id/answer', ([id], b, _, s) => hub.answer(id, s, b.accept === true)],
@@ -145,6 +146,8 @@ export function createServer({ token = dashboardToken(), open = false } = {}) {
         const hit = find(hubRoutes, req.method, url.pathname.slice(7));
         if (!hit) throw new AppError('not_found', 404);
         const body = req.method === 'POST' ? await readJson(req, 50_000) : {};
+        // The map is public on purpose; the website shows it from another address.
+        if (url.pathname === '/hub/v1/map') res.setHeader('access-control-allow-origin', '*');
         return reply(200, hit[0](hit[1], body, null, bearer));
       }
       // Everything else is for the person at this computer. A foreign host name means DNS rebinding.

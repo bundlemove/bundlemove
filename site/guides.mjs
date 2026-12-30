@@ -1,0 +1,695 @@
+// The guides on the website, German and English. Rules: see docs/website.md.
+// Every figure has a source at the end of its guide, or comes from the app itself ({{prices}}, {{volumes}}).
+export const CHECKED = '2026-12-30';
+const S = {
+  hgb451e: ['§ 451e HGB (Haftungshöchstbetrag)', 'https://www.gesetze-im-internet.de/hgb/__451e.html'],
+  hgb451f: ['§ 451f HGB (Schadensanzeige)', 'https://www.gesetze-im-internet.de/hgb/__451f.html'],
+  hgb451g: ['§ 451g HGB (Unterrichtung von Verbrauchern)', 'https://www.gesetze-im-internet.de/hgb/__451g.html'],
+  hgb451d: ['§ 451d HGB (Haftungsausschluss)', 'https://www.gesetze-im-internet.de/hgb/__451d.html'],
+  hgb438: ['§ 438 HGB (Form der Schadensanzeige)', 'https://www.gesetze-im-internet.de/hgb/__438.html'],
+  bmg17: ['§ 17 BMG (Anmeldung)', 'https://www.gesetze-im-internet.de/bmg/__17.html'],
+  bmg19: ['§ 19 BMG (Bestätigung des Wohnungsgebers)', 'https://www.gesetze-im-internet.de/bmg/__19.html'],
+  bgb573c: ['§ 573c BGB (Kündigungsfristen)', 'https://www.gesetze-im-internet.de/bgb/__573c.html'],
+  tkg60: ['§ 60 TKG (Internetvertrag beim Umzug)', 'https://www.gesetze-im-internet.de/tkg_2021/__60.html'],
+  estg35a: ['§ 35a EStG (haushaltsnahe Dienstleistungen)', 'https://www.gesetze-im-internet.de/estg/__35a.html'],
+  stvo22: ['§ 22 StVO (Ladung sichern)', 'https://www.gesetze-im-internet.de/stvo_2013/__22.html'],
+  fev6: ['§ 6 FeV (Führerscheinklassen)', 'https://www.gesetze-im-internet.de/fev_2010/__6.html'],
+  post: ['Deutsche Post, Nachsendeservice', 'https://www.deutschepost.de/de/n/nachsendeservice.html'],
+  spark: ['Sparkasse, Umzugskosten', 'https://www.sparkasse.de/pk/ratgeber/wohnen/zu-hause/umzugskosten.html'],
+  is24: ['ImmoScout24, Kosten Umzugsunternehmen', 'https://www.immobilienscout24.de/umzug/umzugskosten.html'],
+  umz: ['umziehen.de, Umzug per Beiladung', 'https://umziehen.de/umzug-transport/umzug-per-beiladung-wann-lohnt-sich-der-sammeltransport-12019'],
+  umzk: ['umziehen.de, Umzugskosten berechnen', 'https://umziehen.de/suche-planung/umzugskosten-ermitteln-12039'],
+  umzw: ['umziehen.de, Waschmaschine transportieren', 'https://umziehen.de/umzug-transport/waschmaschine-transportieren-so-gehts-sicher-in-die-neue-wohnung-12213'],
+  otto: ['OTTO, Waschmaschine transportieren', 'https://www.otto.de/updated/ratgeber/waschmaschine-sicher-transportieren-so-gehts-749/'],
+  beko: ['Beko, Waschmaschine beim Umzug', 'https://www.beko.com/de-de/service/Waschmaschine--Verwendung--Artikel/Wie-transportiere-ich-die-Waschmaschine-beim-Umzug'],
+  ftip: ['Finanztip, Umzugskostenpauschale', 'https://www.finanztip.de/umzugskosten/'],
+  mfz: ['Die Möbel-Mitfahr-Zentrale, Preise', 'https://www.die-moebel-mitfahr-zentrale.de/'],
+  mtb: ['Möbeltaxi Berlin', 'https://www.moebeltaxi-berlin.de/'], mth: ['Möbeltaxi Hamburg', 'https://www.moebeltaxi-hamburg.de/'],
+  be: ['Service-Portal Berlin, Haltverbot für Umzüge', 'https://service.berlin.de/dienstleistung/325649/'],
+  hh: ['Stadt Hamburg, Halteverbotszone beantragen', 'https://www.hamburg.de/service/info/11263054/n0/'],
+  k: ['Stadt Köln, Haltverbotszone', 'https://www.stadt-koeln.de/service/produkte/00147/index.html'],
+  le: ['Stadt Leipzig, Haltverbot bei Umzug', 'https://www.leipzig.de/service-portal/dienstleistung/antrag-fuer-eine-haltverbotszone-bei-umzug-598ad33d5cc1a'],
+  st: ['Stadt Stuttgart, Halteverbotszone für Umzug', 'https://www.stuttgart.de/organigramm/leistungen/parkplatzabsperrung-oder-halteverbotszone-fuer-umzug-beantragen'],
+  ki: ['Stadt Kiel, Halteverbotszone', 'https://www.kiel.de/de/politik_verwaltung/service/_leistung.php?id=296543894'],
+};
+const src = (...k) => k.map((x) => S[x]);
+
+export const guides = [
+{ id: 'beiladung', sources: src('umz', 'mfz', 'hgb451e', 'hgb451f', 'hgb451g'),
+  de: { slug: 'beiladung', title: 'Beiladung: Kosten, Ablauf und worauf Sie achten sollten', short: 'Beiladung einfach erklärt', desc: 'Was ist eine Beiladung, was kostet sie und wann lohnt sie sich? Mit Preistabelle für sieben Strecken, Volumen typischer Möbel und den Regeln zur Haftung.',
+    answer: 'Bei einer Beiladung fahren Ihre Möbel in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist. Sie zahlen nur für den Platz, den Sie brauchen. Innerhalb Deutschlands liegt der Richtwert für 3 bis 5 m³ je nach Strecke bei etwa {{range}}.',
+    faq: [['Was bedeutet Beiladung?', 'Beiladung heißt, dass Möbel oder Kartons zusätzlich zu einer anderen Ladung mitfahren. Der Transporter ist sowieso unterwegs, deshalb kostet der freie Platz weniger als eine eigene Fahrt.'], ['Wie lange dauert eine Beiladung?', 'Das hängt davon ab, wann ein passender Transporter fährt. Wer nur einen einzigen Tag nennen kann, findet seltener etwas. Ein Zeitraum von einer Woche hilft sehr.'], ['Ist eine Beiladung versichert?', 'Der Transporteur haftet gesetzlich mit bis zu 620 Euro je Kubikmeter Laderaum. Für wertvolle Stücke können Sie eine höhere Haftung oder eine Versicherung vereinbaren.']],
+    body: `
+## Wie funktioniert eine Beiladung?
+
+Umzugsfirmen brauchen oft nicht die ganze Ladefläche. Den freien Platz geben sie günstiger ab. Ihre Möbel werden also mit der Ladung anderer Kunden zusammen transportiert. Deshalb nennt man das auch Sammeltransport oder Teilladung.
+
+1. Sie beschreiben, was wohin soll, und nennen einen Zeitraum.
+2. Die Firma sucht eine Fahrt, die dazu passt.
+3. Sie bekommen einen Preis für Ihren Anteil.
+4. Kurz vor dem Termin erfahren Sie, wann der Wagen kommt.
+
+Der Hauptkunde bestimmt in der Regel Tag und Strecke. Sie richten sich danach. Dieser Punkt ist der Grund für den niedrigen Preis.
+
+## Was kostet eine Beiladung?
+
+Volumen und Strecke entscheiden. Diese Tabelle zeigt Richtwerte für den Anteil an einem geteilten Transporter. Berechnet sind sie mit der Formel der Bundlemove App.
+
+{{prices}}
+
+Zum Vergleich: Die Möbel-Mitfahr-Zentrale nennt für einzelne Möbelstücke Preise ab rund 200 Euro. Etagen ohne Aufzug, lange Wege zum Wagen und Montage kosten bei den meisten Firmen extra. Fragen Sie danach, bevor Sie zusagen.
+
+Ihren eigenen Wert berechnen Sie mit dem [Umzugsrechner](page:calc).
+
+## Wie viel Platz brauchen Ihre Möbel?
+
+Firmen rechnen in Kubikmetern. Messen müssen Sie dafür nicht alles. Diese Werte reichen für eine Anfrage:
+
+{{volumes}}
+
+## Wann lohnt sich eine Beiladung?
+
+| Ihre Situation | Passt Beiladung? |
+| --- | --- |
+| Ein Sofa oder einzelne Möbel in eine andere Stadt | Ja, dafür ist sie gedacht |
+| WG-Zimmer oder kleine Wohnung, Termin flexibel | Ja |
+| Übergabe der Wohnung an einem festen Tag | Nur mit Puffer davor und danach |
+| Haushalt mit mehr als 15 m³ | Eher ein eigener Transporter |
+| Transport innerhalb der Stadt, heute noch | Eher ein Möbeltaxi |
+
+Mehr zu den Alternativen steht im Ratgeber [Möbeltransport: Kosten im Vergleich](guide:moebeltransport).
+
+## Wer haftet, wenn etwas kaputtgeht?
+
+Es haftet das Transportunternehmen, mit dem Sie den Vertrag schließen. Das Handelsgesetzbuch begrenzt die Haftung bei Umzugsgut auf 620 Euro je Kubikmeter Laderaum. Bei 4 m³ sind das höchstens 2.480 Euro.
+
+> **Fristen für Schäden:** Sichtbare Schäden melden Sie spätestens am Tag nach der Lieferung. Für versteckte Schäden haben Sie 14 Tage. Danach erlischt der Anspruch. Schreiben Sie eine E-Mail und machen Sie Fotos.
+
+Die Firma muss Verbraucher beim Vertragsabschluss über diese Regeln informieren. Tut sie das nicht, kann sie sich auf die Begrenzung nicht berufen.
+
+## So wird Ihre Anfrage schneller beantwortet
+
+- Nennen Sie Postleitzahl und Stockwerk an beiden Orten.
+- Schreiben Sie dazu, ob ein Aufzug da ist und wie groß er ist.
+- Geben Sie einen Zeitraum an und keinen einzelnen Tag.
+- Zählen Sie Kartons und listen Sie große Möbel einzeln auf.
+- Erwähnen Sie alles, was schwerer als 80 kg oder zerbrechlich ist.
+` },
+  en: { slug: 'beiladung-germany', title: 'Beiladung explained: how to share a moving van in Germany', short: 'Beiladung explained', desc: 'Beiladung means your furniture shares a van that is already going your way. What it costs, how much space you need and what German law says about damage.',
+    answer: 'Beiladung is the German word for a part load. Your furniture travels in a van that is already going your way, and you pay only for the space you use. Within Germany, 3 to 5 m³ cost roughly {{range}}, depending on the route.',
+    faq: [['What does Beiladung mean?', 'It means your things ride along with someone else\'s load. The van is on the road anyway, so the free space costs less than a trip of your own.'], ['How long does it take to find a van?', 'It depends on who is driving your route. If only one day works for you, finding a match is harder. A window of a week helps a lot.'], ['Is my furniture insured?', 'By law the mover is liable for up to €620 per cubic metre of loading space. For valuable things you can agree on higher liability or insurance.']],
+    body: `
+## How does Beiladung work?
+
+Moving companies often don't need the whole van. They sell the free space for less. Your furniture travels with the things of other customers.
+
+1. You say what goes where and give a range of days.
+2. The company looks for a trip that fits.
+3. You get a price for your share.
+4. Shortly before the day, you hear when the van arrives.
+
+The main customer usually decides the day and the route. You fit in around that, and this is why it costs less.
+
+## What does it cost?
+
+Volume and distance decide the price. These are guide figures for your share of a van, worked out with the formula in the Bundlemove app.
+
+{{prices}}
+
+For comparison, the German company Die Möbel-Mitfahr-Zentrale names prices from about €200 for single pieces. Floors without a lift, a long walk to the van and assembly often cost extra. Ask before you agree.
+
+You can work out your own figure with the [moving calculator](page:calc).
+
+## How much space do you need?
+
+German movers think in cubic metres. You don't have to measure everything. These figures are good enough for a request:
+
+{{volumes}}
+
+## When is it worth it?
+
+| Your situation | Does Beiladung fit? |
+| --- | --- |
+| A sofa or a few pieces to another city | Yes, that is what it is for |
+| A shared flat room or small flat, flexible dates | Yes |
+| You hand over the flat on a fixed day | Only with some days to spare |
+| More than 15 m³ | A van of your own is usually better |
+| Across town, today | A furniture taxi is usually better |
+
+The other options are in our guide to [furniture transport costs in Germany](guide:moebeltransport).
+
+## Who pays if something breaks?
+
+The moving company you have the contract with. For removal goods, the German Commercial Code limits liability to €620 per cubic metre of loading space. For 4 m³ that is €2,480 at most.
+
+> **Deadlines for damage:** Report visible damage no later than the day after delivery. For hidden damage you have 14 days. After that the claim is gone. Send an email and take photos.
+
+The company has to tell private customers about these rules when the contract is made. If it doesn't, it cannot rely on the limit.
+
+## How to get a quick answer
+
+- Give the postal code and the floor at both ends.
+- Say whether there is a lift and how big it is.
+- Offer a range of days, not a single date.
+- Count the boxes and list large pieces one by one.
+- Mention anything fragile or heavier than 80 kg.
+` } },
+
+{ id: 'moebeltransport', sources: src('is24', 'mtb', 'mth', 'mfz', 'fev6', 'stvo22'),
+  de: { slug: 'moebeltransport-kosten', title: 'Möbeltransport: Kosten von Beiladung, Möbeltaxi und Mietwagen', short: 'Möbeltransport: Kosten im Vergleich', desc: 'Sofa, Schrank oder WG-Zimmer transportieren lassen: Vier Wege im Vergleich, mit Preisen, Vor- und Nachteilen und einer Empfehlung für jede Strecke.',
+    answer: 'Für kurze Wege in der Stadt ist ein Möbeltaxi oder ein gemieteter Transporter meist am einfachsten. Für längere Strecken ist eine Beiladung oft günstiger, weil Sie nicht für die ganze Fahrt zahlen. Eine Umzugsfirma lohnt sich, wenn alles an einem festen Tag fertig sein muss.',
+    faq: [['Was kostet es, ein Sofa transportieren zu lassen?', 'Ein Dreisitzer braucht etwa 1,8 m³. Bei einer geteilten Fahrt liegt der Richtwert von Bundlemove bei mindestens 150 Euro. Für einzelne Fahrten in der Stadt werben Möbeltaxis mit Preisen ab 29 oder 39 Euro, der Endpreis hängt von Strecke, Zeit und Helfern ab.'], ['Welchen Führerschein brauche ich für einen Umzugswagen?', 'Mit Klasse B dürfen Sie Fahrzeuge bis 3,5 Tonnen zulässige Gesamtmasse fahren. Für Wagen bis 7,5 Tonnen brauchen Sie Klasse C1.'], ['Was ist günstiger, Möbeltaxi oder Beiladung?', 'In der Stadt meist das Möbeltaxi, zwischen zwei Städten meist die Beiladung. Entscheidend ist, ob Sie beim Termin flexibel sind.']],
+    body: `
+## Vier Wege im Vergleich
+
+| | Beiladung | Möbeltaxi | Transporter mieten | Umzugsfirma |
+| --- | --- | --- | --- | --- |
+| Gut für | wenige Möbel, lange Strecke | wenige Möbel, kurze Strecke | alle, die selbst fahren und tragen | ganze Wohnung, fester Tag |
+| Termin | Sie sind flexibel | Wunschtermin | Wunschtermin | fester Termin |
+| Wer trägt? | nach Absprache | nach Absprache | Sie und Ihre Helfer | die Firma |
+| Preis | Anteil an der Fahrt | nach Zeit und Strecke | Miete, Kilometer, Kraftstoff, Kaution | Festpreis nach Besichtigung oder Liste |
+| Preisbeispiel | ab etwa 150 Euro | Werbung ab 29 Euro in Berlin, ab 39 Euro in Hamburg | je nach Vermieter | 820 bis 1.560 Euro für etwa 30 m² |
+
+Die Zahlen stammen aus der Preisformel von Bundlemove, von den Websites der beiden Möbeltaxis und von ImmoScout24. Preise mit „ab“ gelten für den kleinsten Auftrag. Rechnen Sie bei Treppen und langen Wegen mit mehr.
+
+## Was kostet ein geteilter Transport auf Ihrer Strecke?
+
+{{prices}}
+
+Nicht dabei? Der [Umzugsrechner](page:calc) schätzt den Preis für jede Strecke in Deutschland.
+
+## Möbeltaxi: schnell und in der Nähe
+
+Ein Möbeltaxi ist ein Transporter mit Fahrer. Sie buchen es für eine Fahrt, oft auch kurzfristig. Klären Sie vorher drei Dinge: Hilft der Fahrer beim Tragen? Ab wann läuft die Uhr? Kostet die Anfahrt extra?
+
+## Transporter mieten: günstig, wenn Sie mit anpacken
+
+Mit dem Führerschein der Klasse B dürfen Sie bis 3,5 Tonnen fahren. Das gilt für die zulässige Gesamtmasse, also Fahrzeug und Ladung zusammen. Für Wagen bis 7,5 Tonnen brauchen Sie Klasse C1.
+
+Die Ladung muss auch bei einer Vollbremsung stehen bleiben. So verlangt es die Straßenverkehrsordnung. Leihen Sie deshalb gleich Spanngurte und Decken mit. Bei einer langen Strecke kommen die Rückfahrt oder eine Einwegmiete dazu.
+
+## Umzugsfirma: wenn der Tag feststeht
+
+Eine Firma kommt mit eigenem Team und bringt alles an einem Tag ans Ziel. ImmoScout24 nennt für zwei Umzugshelfer mit Lkw etwa 60 bis 100 Euro pro Stunde. Holen Sie mindestens drei Angebote ein und lassen Sie sich den Preis schriftlich geben. Was ein kompletter Umzug kostet, lesen Sie unter [Was kostet ein Umzug?](guide:umzugskosten)
+
+## Welche Lösung passt zu Ihnen?
+
+- **Ein Sofa quer durch die Stadt:** Möbeltaxi oder Mietwagen.
+- **Ein WG-Zimmer von Berlin nach München:** Beiladung, wenn Sie einige Tage Spielraum haben.
+- **Eine Waschmaschine in den vierten Stock:** Möbeltaxi mit zwei Trägern. Vorher die [Transportsicherung einbauen](guide:waschmaschine).
+- **Drei Zimmer zum Monatsende:** Umzugsfirma, früh gebucht.
+` },
+  en: { slug: 'furniture-transport-germany', title: 'Furniture transport in Germany: what each option costs', short: 'Furniture transport costs', desc: 'Moving a sofa or a few pieces of furniture within Germany? Shared van, furniture taxi, rental van and movers compared, with prices and what to watch for.',
+    answer: 'For a short trip across town, a furniture taxi (Möbeltaxi) or a rental van is usually easiest. For longer routes, sharing a van (Beiladung) is often cheaper, because you don\'t pay for the whole trip. A moving company makes sense when everything has to arrive on a fixed day.',
+    faq: [['How much does it cost to move a sofa in Germany?', 'A three-seater takes about 1.8 m³. For a shared trip, Bundlemove\'s guide price starts at €150. Furniture taxis advertise prices from €29 or €39 for small jobs in town. The final price depends on distance, time and helpers.'], ['Which licence do I need for a moving van in Germany?', 'A class B licence covers vehicles up to 3.5 tonnes maximum authorised mass. For vans up to 7.5 tonnes you need class C1.'], ['What is a Möbeltaxi?', 'A van with a driver that you book for one trip, usually within a city and at a time you choose.']],
+    body: `
+## Four options compared
+
+| | Shared van (Beiladung) | Furniture taxi (Möbeltaxi) | Rental van | Moving company |
+| --- | --- | --- | --- | --- |
+| Good for | a few things, long route | a few things, short route | people who drive and carry themselves | a whole flat on a fixed day |
+| Date | you are flexible | you choose | you choose | fixed date |
+| Who carries? | as agreed | as agreed | you and your friends | the company |
+| Price | your share of the trip | by time and distance | rent, kilometres, fuel, deposit | fixed price after a visit or a list |
+| Example | from about €150 | advertised from €29 in Berlin, €39 in Hamburg | depends on the rental company | €820 to €1,560 for about 30 m² |
+
+The figures come from Bundlemove's price formula, the websites of the two furniture taxis and ImmoScout24. A "from" price is for the smallest job. Expect more for stairs and long walks to the van.
+
+## What does a shared van cost on your route?
+
+{{prices}}
+
+Your route isn't here? The [moving calculator](page:calc) estimates the price for any route within Germany.
+
+## Furniture taxi: quick and close by
+
+A Möbeltaxi is a van with a driver. You book it for one trip, often at short notice. Ask three things first. Does the driver help carry? When does the clock start? Does the way to you cost extra?
+
+## Rental van: cheap if you do the work
+
+With a class B licence you can drive up to 3.5 tonnes. That is the maximum authorised mass, so van and load together. For anything up to 7.5 tonnes you need class C1.
+
+German traffic law says the load must stay in place even if you brake hard. Rent straps and blankets along with the van. On a long route, add the drive back or a one-way fee.
+
+## Moving company: when the day is fixed
+
+A company brings its own team and gets everything there in one day. ImmoScout24 gives about €60 to €100 per hour for two helpers with a truck. Get at least three quotes and ask for the price in writing. The cost of a full move is in [What does moving cost in Germany?](guide:umzugskosten)
+
+## Which one is right for you?
+
+- **A sofa across town:** furniture taxi or rental van.
+- **A room from Berlin to Munich:** shared van, if you have a few days to play with.
+- **A washing machine up to the fourth floor:** furniture taxi with two people to carry. [Fit the transit bolts](guide:waschmaschine) first.
+- **Three rooms at the end of the month:** a moving company, booked early.
+` } },
+
+{ id: 'umzugskosten', sources: src('spark', 'is24', 'umzk', 'ftip', 'estg35a', 'post'),
+  de: { slug: 'was-kostet-ein-umzug', title: 'Was kostet ein Umzug? Preise nach Wohnungsgröße', short: 'Was kostet ein Umzug?', desc: 'Umzugskosten 2026 nach Wohnungsgröße: Preistabellen von Sparkasse und ImmoScout24, Faustformel, versteckte Kosten und was Sie von der Steuer absetzen können.',
+    answer: 'Ein Umzug mit einer Firma kostet innerhalb der Stadt für etwa 60 m² rund 700 bis 1.200 Euro. Auf langen Strecken über 600 km sind es etwa 1.000 bis 2.400 Euro. Das sind Durchschnittswerte der Sparkasse. Packen, Montage und Halteverbot kommen oft dazu.',
+    faq: [['Wie berechnet man Umzugskosten?', 'Eine grobe Formel nennt umziehen.de: etwa 25 Euro je Kubikmeter plus rund 80 Cent je gefahrenem Kilometer. Eine Wohnung mit 60 m² ergibt etwa 20 m³ Umzugsgut.'], ['Wie hoch ist die Umzugskostenpauschale?', 'Bei einem beruflichen Umzug sind es 964 Euro für eine Person und 643 Euro für jede weitere Person im Haushalt. Die Werte gelten seit dem 1. März 2024. Laut Finanztip gab es bis Mitte 2026 keine Erhöhung.'], ['Kann ich einen privaten Umzug absetzen?', 'Ja, teilweise. 20 Prozent der Arbeitskosten gehen direkt von der Steuer ab, höchstens 4.000 Euro im Jahr. Sie brauchen eine Rechnung und müssen überweisen.']],
+    body: `
+## Umzugskosten nach Wohnungsgröße
+
+Die Sparkasse nennt diese Durchschnittswerte für den Transport mit einer Firma:
+
+| Wohnung | Innerhalb der Stadt | Über 600 km |
+| --- | --- | --- |
+| ca. 35 m² | 350 bis 1.050 Euro | 750 bis 1.800 Euro |
+| ca. 60 m² | 700 bis 1.200 Euro | 1.000 bis 2.400 Euro |
+| ca. 85 m² | 850 bis 1.450 Euro | 1.250 bis 3.000 Euro |
+| 120 m² | 1.200 bis 2.000 Euro | 2.600 bis 3.600 Euro |
+
+Wer auch ein- und auspacken lässt, zahlt mehr. ImmoScout24 gibt für den Umzug mit vollem Service an:
+
+| Wohnung | Umzug mit vollem Service |
+| --- | --- |
+| ca. 30 m² | 820 bis 1.560 Euro |
+| ca. 65 m² | 1.287 bis 2.160 Euro |
+| ca. 90 m² | 1.730 bis 2.820 Euro |
+| ca. 120 m² | 2.250 bis 3.580 Euro |
+
+## So rechnen Sie selbst
+
+Das Portal umziehen.de arbeitet mit einer einfachen Formel: 25 Euro je Kubikmeter und 80 Cent je Kilometer. Ein Beispiel:
+
+| Posten | Rechnung | Betrag |
+| --- | --- | --- |
+| Umzugsgut aus 60 m² | 20 m³ mal 25 Euro | 500 Euro |
+| Strecke Berlin nach Hamburg | 300 km mal 0,80 Euro | 240 Euro |
+| Summe | | 740 Euro |
+
+Das ist ein Grundpreis. Tragen, Treppen und Montage sind darin nicht immer enthalten. Haben Sie weniger als 15 m³, prüfen Sie auch eine [Beiladung](guide:beiladung).
+
+## Welche Kosten werden gern vergessen?
+
+- **Halteverbotszone:** Gebühr der Stadt plus Schilder. Die Preise stehen im Ratgeber [Halteverbotszone für den Umzug](guide:halteverbot).
+- **Doppelte Miete**, wenn sich die Verträge überschneiden.
+- **Kaution** für die neue Wohnung, bevor die alte zurückkommt.
+- **Renovieren** und kleine Reparaturen.
+- **Nachsendung der Post**, bei der Deutschen Post ab 31,90 Euro für sechs Monate.
+- **Sperrmüll** und Entsorgung.
+
+## Umzug von der Steuer absetzen
+
+Es kommt darauf an, warum Sie umziehen.
+
+| Grund | Was Sie ansetzen | Höhe |
+| --- | --- | --- |
+| Beruflich | Pauschale für sonstige Kosten | 964 Euro, plus 643 Euro je weitere Person |
+| Beruflich, vorher keine eigene Wohnung | Pauschale | 193 Euro |
+| Privat | 20 Prozent der Arbeitskosten | höchstens 4.000 Euro im Jahr |
+
+Bei einem beruflichen Umzug setzen Sie die Kosten für die Firma zusätzlich zur Pauschale an. Bei einem privaten Umzug zählt nur die Arbeitszeit, kein Material. Zahlen Sie nie bar, denn das Finanzamt verlangt eine Rechnung und eine Überweisung.
+
+> **Hinweis:** Das ist eine allgemeine Information und keine Steuerberatung.
+
+## Fünf Wege, Geld zu sparen
+
+1. Sortieren Sie aus, bevor Sie Angebote einholen. Jeder Kubikmeter zählt.
+2. Ziehen Sie in der Monatsmitte und unter der Woche um, wenn es geht.
+3. Vergleichen Sie mindestens drei Angebote mit derselben Möbelliste.
+4. Packen Sie Kartons selbst und bauen Sie Möbel selbst ab.
+5. Teilen Sie sich bei kleinen Mengen den Transporter.
+` },
+  en: { slug: 'moving-costs-germany', title: 'What does moving cost in Germany? Prices by flat size', short: 'Moving costs in Germany', desc: 'Moving costs in Germany by flat size, with price tables from Sparkasse and ImmoScout24, a simple formula, costs people forget and what you can deduct.',
+    answer: 'With a moving company, a flat of about 60 m² costs roughly €700 to €1,200 within a city and €1,000 to €2,400 for more than 600 km. These are averages published by the German savings banks (Sparkasse). Packing, assembly and a no-parking zone often come on top.',
+    faq: [['How are moving costs worked out in Germany?', 'The portal umziehen.de uses a rough formula: about €25 per cubic metre plus about 80 cents per kilometre. A flat of 60 m² holds about 20 m³.'], ['Can I deduct moving costs from German tax?', 'If you move for work, there is a flat rate of €964 for one person and €643 for each further person in the household. For a private move, 20 percent of the labour costs come off your tax, up to €4,000 a year.'], ['Do I have to pay by bank transfer?', 'For the tax reduction on a private move, yes. The tax office wants an invoice and a payment to the company\'s account.']],
+    body: `
+## Costs by size of flat
+
+The Sparkasse gives these averages for transport with a company:
+
+| Flat | Within the city | More than 600 km |
+| --- | --- | --- |
+| about 35 m² | €350 to €1,050 | €750 to €1,800 |
+| about 60 m² | €700 to €1,200 | €1,000 to €2,400 |
+| about 85 m² | €850 to €1,450 | €1,250 to €3,000 |
+| 120 m² | €1,200 to €2,000 | €2,600 to €3,600 |
+
+If the company also packs and unpacks, it costs more. ImmoScout24 gives these figures for full service:
+
+| Flat | Full-service move |
+| --- | --- |
+| about 30 m² | €820 to €1,560 |
+| about 65 m² | €1,287 to €2,160 |
+| about 90 m² | €1,730 to €2,820 |
+| about 120 m² | €2,250 to €3,580 |
+
+## Work it out yourself
+
+The portal umziehen.de uses a simple formula: €25 per cubic metre and 80 cents per kilometre. An example:
+
+| Item | Sum | Amount |
+| --- | --- | --- |
+| Contents of a 60 m² flat | 20 m³ times €25 | €500 |
+| Berlin to Hamburg | 300 km times €0.80 | €240 |
+| Total | | €740 |
+
+This is a base price. Carrying, stairs and assembly are not always included. If you have less than 15 m³, look at a [shared van](guide:beiladung) as well.
+
+## Costs people forget
+
+- **No-parking zone:** a fee to the city plus the signs. See [how to get a no-parking zone](guide:halteverbot).
+- **Double rent** while both contracts run.
+- **Deposit** for the new flat before the old one comes back.
+- **Painting** and small repairs.
+- **Mail forwarding**, from €31.90 for six months at Deutsche Post.
+- **Bulky waste** (Sperrmüll).
+
+## Tax: what you can claim
+
+It depends on why you move.
+
+| Reason | What you claim | Amount |
+| --- | --- | --- |
+| For work | flat rate for other costs | €964, plus €643 for each further person |
+| For work, no flat of your own before | flat rate | €193 |
+| Private | 20 percent of labour costs | up to €4,000 a year |
+
+If you move for work, you can claim the moving company on top of the flat rate. For a private move only labour counts, not materials. Never pay in cash, because the tax office wants an invoice and a bank transfer.
+
+> **Please note:** This is general information and not tax advice.
+
+## Five ways to save
+
+1. Sort things out before you ask for quotes. Every cubic metre counts.
+2. Move in the middle of the month and on a weekday if you can.
+3. Compare at least three quotes based on the same list.
+4. Pack the boxes and take the furniture apart yourself.
+5. Share a van if you don't have much.
+` } },
+
+{ id: 'checkliste', check: true, sources: src('bgb573c', 'be', 'tkg60', 'post', 'bmg17', 'bmg19', 'hgb451f'),
+  de: { slug: 'umzug-checkliste', title: 'Umzug Checkliste zum Abhaken und Ausdrucken', short: 'Umzug Checkliste', desc: 'Die Umzug Checkliste mit allen Fristen: Kündigung, Halteverbot, Internet, Post und Anmeldung. Online abhaken oder als eine Seite ausdrucken, ohne Anmeldung.',
+    answer: 'Beginnen Sie drei Monate vorher mit der Kündigung und den Angeboten. Vier Wochen vorher beantragen Sie das Halteverbot und die Nachsendung der Post. Nach dem Einzug haben Sie zwei Wochen Zeit, sich anzumelden.',
+    faq: [['Wann sollte ich mit der Umzugsplanung anfangen?', 'Drei Monate vorher. So lange dauert in der Regel auch die Kündigungsfrist für Ihre Mietwohnung.'], ['Wie schnell muss ich mich ummelden?', 'Innerhalb von zwei Wochen nach dem Einzug. Sie brauchen dafür eine Bestätigung Ihres Vermieters, die Wohnungsgeberbestätigung.'], ['Was passiert mit meinem Internetvertrag?', 'Der Anbieter muss die Leistung in der neuen Wohnung weiter liefern, wenn er sie dort anbietet. Kann er das nicht, dürfen Sie mit einem Monat Frist kündigen.']],
+    body: `
+## Drei Monate vorher
+
+[ ] Mietvertrag kündigen, spätestens am dritten Werktag des Monats
+[ ] Umfang schätzen: Möbel, Kartons, Kubikmeter
+[ ] Mindestens drei Angebote einholen oder [Beiladung](guide:beiladung) prüfen
+[ ] Urlaub für den Umzugstag beantragen
+[ ] Aussortieren: verkaufen, verschenken, Sperrmüll anmelden
+
+Kündigen Sie bis zum dritten Werktag im Januar, endet der Vertrag Ende März. So steht es im Bürgerlichen Gesetzbuch.
+
+## Vier bis sechs Wochen vorher
+
+[ ] [Halteverbotszone](guide:halteverbot) beantragen, in Berlin dauert das etwa vier Wochen
+[ ] Internetanbieter über den Umzug informieren
+[ ] Nachsendeauftrag bei der Post stellen
+[ ] Strom und Gas ummelden oder neu abschließen
+[ ] Kartons, Decken und Klebeband besorgen
+[ ] Helfer fragen und Aufgaben verteilen
+
+## Zwei Wochen vorher
+
+[ ] Alles packen, was Sie nicht täglich brauchen
+[ ] Kartons mit Zimmer und Inhalt beschriften
+[ ] Möbel ausmessen: Passt der Schrank durch das Treppenhaus?
+[ ] Termin für die Übergabe der alten Wohnung machen
+[ ] Bank, Versicherung, Arbeitgeber und Krankenkasse informieren
+
+## Am Tag davor
+
+[ ] Kühlschrank abtauen
+[ ] [Waschmaschine sichern](guide:waschmaschine) und Wasser ablassen
+[ ] Wichtige Papiere, Schmuck und Ladegeräte in eine eigene Tasche
+[ ] Essen und Getränke für die Helfer einkaufen
+[ ] Prüfen, ob die Halteverbotsschilder stehen
+
+## Am Umzugstag
+
+[ ] Zählerstände in beiden Wohnungen fotografieren
+[ ] Übergabeprotokoll ausfüllen und unterschreiben lassen
+[ ] Möbel beim Ausladen auf Schäden prüfen
+[ ] Schäden sofort notieren und fotografieren
+
+> **Schäden melden:** Sichtbare Schäden spätestens am Tag nach der Lieferung, versteckte Schäden innerhalb von 14 Tagen.
+
+## Nach dem Einzug
+
+[ ] Innerhalb von zwei Wochen beim Bürgeramt anmelden
+[ ] Bestätigung des Vermieters mitnehmen
+[ ] Auto ummelden
+[ ] Rundfunkbeitrag auf die neue Adresse ändern
+[ ] Namen an Klingel und Briefkasten anbringen
+[ ] Rechnungen für die Steuer aufheben
+
+## Die wichtigsten Fristen auf einen Blick
+
+| Was | Frist | Grundlage |
+| --- | --- | --- |
+| Wohnung kündigen | bis zum dritten Werktag, zum Ende des übernächsten Monats | § 573c BGB |
+| Halteverbot in Berlin | etwa vier Wochen vorher | Service-Portal Berlin |
+| Sichtbare Schäden melden | bis zum Tag nach der Lieferung | § 451f HGB |
+| Versteckte Schäden melden | 14 Tage | § 451f HGB |
+| Anmelden | zwei Wochen nach dem Einzug | § 17 BMG |
+| Internetvertrag, wenn der Anbieter nicht liefern kann | ein Monat Kündigungsfrist | § 60 TKG |
+` },
+  en: { slug: 'moving-checklist-germany', title: 'Moving checklist for Germany, to tick off and print', short: 'Moving checklist', desc: 'A moving checklist for Germany with every deadline: notice, no-parking zone, internet, mail and Anmeldung. Tick it off online or print it, no sign-up.',
+    answer: 'Start three months ahead with your notice and quotes. Four weeks ahead, apply for a no-parking zone and mail forwarding. After you move in, you have two weeks to register your address (Anmeldung).',
+    faq: [['How long do I have for the Anmeldung?', 'Two weeks after you move in. You need a confirmation from your landlord, called Wohnungsgeberbestätigung.'], ['When do I have to give notice on my flat?', 'By the third working day of a month, for the end of the month after next. In practice that is about three months.'], ['What happens to my internet contract?', 'Your provider has to keep supplying you at the new address if it offers the service there. If it can\'t, you can cancel with one month\'s notice.']],
+    body: `
+## Three months before
+
+[ ] Give notice on your flat, no later than the third working day of the month
+[ ] Estimate how much you have: furniture, boxes, cubic metres
+[ ] Get at least three quotes, or look at a [shared van](guide:beiladung)
+[ ] Ask for the day off
+[ ] Sort things out: sell, give away, book bulky waste collection
+
+If you give notice by the third working day of January, the contract ends at the end of March. This is set out in the German Civil Code.
+
+## Four to six weeks before
+
+[ ] Apply for a [no-parking zone](guide:halteverbot), which takes about four weeks in Berlin
+[ ] Tell your internet provider about the move
+[ ] Order mail forwarding (Nachsendeauftrag)
+[ ] Move or renew your electricity and gas contracts
+[ ] Get boxes, blankets and tape
+[ ] Ask friends to help and share out the jobs
+
+## Two weeks before
+
+[ ] Pack everything you don't use every day
+[ ] Write the room and contents on each box
+[ ] Measure the furniture: does the wardrobe fit through the stairwell?
+[ ] Arrange a date to hand over the old flat
+[ ] Tell your bank, insurance, employer and health insurer
+
+## The day before
+
+[ ] Defrost the fridge
+[ ] [Secure the washing machine](guide:waschmaschine) and drain the water
+[ ] Put papers, jewellery and chargers in a bag of their own
+[ ] Buy food and drinks for the helpers
+[ ] Check that the no-parking signs are up
+
+## On the day
+
+[ ] Photograph the meters in both flats
+[ ] Fill in the handover record (Übergabeprotokoll) and have it signed
+[ ] Check the furniture for damage as it is unloaded
+[ ] Write down and photograph any damage at once
+
+> **Reporting damage:** visible damage by the day after delivery, hidden damage within 14 days.
+
+## After you move in
+
+[ ] Register at the Bürgeramt within two weeks (Anmeldung)
+[ ] Take the landlord's confirmation with you
+[ ] Re-register your car
+[ ] Change the address for your broadcasting fee (Rundfunkbeitrag)
+[ ] Put your name on the bell and letterbox
+[ ] Keep the invoices for your tax return
+
+## The deadlines at a glance
+
+| What | Deadline | Source |
+| --- | --- | --- |
+| Give notice on the flat | by the third working day, for the end of the month after next | § 573c BGB |
+| No-parking zone in Berlin | about four weeks before | Berlin service portal |
+| Report visible damage | by the day after delivery | § 451f HGB |
+| Report hidden damage | 14 days | § 451f HGB |
+| Register your address | two weeks after moving in | § 17 BMG |
+| Internet contract, if the provider can't deliver | one month's notice | § 60 TKG |
+` } },
+
+{ id: 'halteverbot', sources: src('be', 'hh', 'k', 'le', 'st', 'ki'),
+  de: { slug: 'halteverbotszone-umzug', title: 'Halteverbotszone für den Umzug beantragen: Kosten und Fristen', short: 'Halteverbotszone für den Umzug', desc: 'Halteverbotszone für den Umzug beantragen: Gebühren und Fristen für Berlin, Hamburg, Köln, Leipzig, Stuttgart und Kiel aus den Angaben der Städte.',
+    answer: 'Eine Halteverbotszone beantragen Sie bei der Straßenverkehrsbehörde Ihrer Stadt. Planen Sie je nach Stadt zwei bis vier Wochen ein. Die Gebühr beginnt in Kiel bei 15 Euro und in Berlin bei 21 Euro. Schilder und Aufbau kosten extra.',
+    faq: [['Wie lange vorher muss ich eine Halteverbotszone beantragen?', 'Hamburg verlangt mindestens 14 Tage, Stuttgart zwei Wochen und Köln 21 Tage. In Berlin dauert die Bearbeitung etwa vier Wochen.'], ['Wann müssen die Schilder stehen?', 'In Hamburg, Köln und Leipzig vier Tage vorher, in Stuttgart mindestens drei volle Tage vorher.'], ['Darf ich ein falsch geparktes Auto abschleppen lassen?', 'Ja, wenn die Zone genehmigt ist und die Schilder rechtzeitig standen. In Stuttgart zahlen Sie das Abschleppen sonst selbst.']],
+    body: `
+## Kosten und Fristen nach Stadt
+
+Alle Angaben stammen von den Seiten der Städte. Geprüft am {{checked}}.
+
+| Stadt | Gebühr der Stadt | Antrag | Schilder aufstellen |
+| --- | --- | --- | --- |
+| Berlin | ab 21 Euro | etwa 4 Wochen Bearbeitung | nicht angegeben |
+| Hamburg | 30 bis 200 Euro | mindestens 14 Tage vorher | mindestens 4 Tage vorher |
+| Köln | in der Regel 70 Euro | mindestens 21 Tage vorher | 4 Tage vorher |
+| Leipzig | ab 32 Euro | nicht angegeben | spätestens 4 Tage vorher |
+| Stuttgart | wird im Einzelfall berechnet | mindestens 2 Wochen vorher | mindestens 3 volle Tage vorher |
+| Kiel | 15 Euro | nicht angegeben | nach der Genehmigung |
+
+Ihre Stadt fehlt? Suchen Sie nach dem Namen der Stadt und „Haltverbot Umzug“. Zuständig ist die Straßenverkehrsbehörde.
+
+## So gehen Sie vor
+
+1. **Antrag stellen.** Sie geben Adresse, Datum, Uhrzeit und Länge der Zone an. In vielen Städten geht das online.
+2. **Schilder besorgen.** Die Behörde erteilt nur die Genehmigung. Schilder leihen Sie bei einer Firma für Verkehrssicherung. Viele Umzugsfirmen übernehmen das.
+3. **Schilder aufstellen.** Halten Sie die Frist Ihrer Stadt ein.
+4. **Kennzeichen notieren.** Schreiben Sie auf, welche Autos beim Aufstellen dort stehen. Stuttgart und Leipzig verlangen das ausdrücklich.
+5. **Schilder zurückgeben**, sobald der Umzug vorbei ist.
+
+## Was tun, wenn trotzdem jemand parkt?
+
+Rufen Sie die Polizei oder das Ordnungsamt. Zeigen Sie die Genehmigung und Ihre Liste mit den Kennzeichen. Die Stadt Stuttgart weist darauf hin: Standen die Schilder zu kurz, trägt der Antragsteller die Kosten für das Abschleppen.
+
+> **Selbst gemachte Schilder gelten nicht.** Ein Zettel oder zwei Stühle auf der Straße sperren keinen Parkplatz. Ohne Genehmigung wird niemand abgeschleppt.
+
+## Selbst beantragen oder eine Firma beauftragen?
+
+Wenn Sie Zeit haben, stellen Sie den Antrag selbst und leihen nur die Schilder. Muss es schnell gehen, übernimmt ein Schilderdienst beides. Fragen Sie auch Ihre Umzugsfirma nach dem Preis und vergleichen Sie.
+
+## Brauche ich das für ein paar Möbel?
+
+Oft nicht. Für ein Sofa reicht häufig ein kurzer Halt. Nötig wird die Zone, wenn der Wagen länger steht oder in Ihrer Straße nie etwas frei ist. Klären Sie das bei einer [Beiladung](guide:beiladung) mit der Transportfirma. Sie weiß, wie groß der Wagen ist und wie lange er hält.
+
+Alle Termine rund um den Umzug finden Sie in der [Umzug Checkliste](guide:checkliste).
+` },
+  en: { slug: 'no-parking-zone-moving-germany', title: 'Halteverbot: get a no-parking zone for your move in Germany', short: 'No-parking zone (Halteverbot)', desc: 'How to get a Halteverbotszone for your move: fees and deadlines for Berlin, Hamburg, Cologne, Leipzig, Stuttgart and Kiel, taken from the cities themselves.',
+    answer: 'You apply for a no-parking zone (Halteverbotszone) at your city\'s road traffic office. Allow two to four weeks, depending on the city. The fee starts at €15 in Kiel and €21 in Berlin. The signs cost extra.',
+    faq: [['How far ahead do I have to apply?', 'Hamburg asks for at least 14 days, Stuttgart for two weeks and Cologne for 21 days. In Berlin it takes about four weeks.'], ['When do the signs have to be up?', 'Four days before in Hamburg, Cologne and Leipzig. At least three full days before in Stuttgart.'], ['What does Halteverbot mean?', 'It means no stopping. For a move, the city lets you close a stretch of kerb for a few hours so the van can stop there.']],
+    body: `
+## Fees and deadlines by city
+
+All figures come from the cities' own websites. Checked on {{checked}}.
+
+| City | City fee | Apply | Put up signs |
+| --- | --- | --- | --- |
+| Berlin | from €21 | takes about 4 weeks | not stated |
+| Hamburg | €30 to €200 | at least 14 days before | at least 4 days before |
+| Cologne | usually €70 | at least 21 days before | 4 days before |
+| Leipzig | from €32 | not stated | 4 days before at the latest |
+| Stuttgart | set case by case | at least 2 weeks before | at least 3 full days before |
+| Kiel | €15 | not stated | after approval |
+
+Your city isn't listed? Search for its name and "Haltverbot Umzug". The office in charge is the Straßenverkehrsbehörde.
+
+## Step by step
+
+1. **Apply.** You give the address, date, time and length of the zone. Many cities let you do this online.
+2. **Get the signs.** The office only gives permission. You rent the signs from a traffic safety company. Many movers do this for you.
+3. **Put up the signs.** Keep to your city's deadline.
+4. **Write down number plates.** Note which cars are parked there when the signs go up. Stuttgart and Leipzig ask for this.
+5. **Return the signs** once you have moved.
+
+## What if someone still parks there?
+
+Call the police or the public order office (Ordnungsamt). Show the permit and your list of number plates. The city of Stuttgart points out that if the signs were not up long enough, you pay for the towing yourself.
+
+> **Home-made signs don't count.** A note or two chairs in the road do not reserve a space. Without a permit, nobody gets towed.
+
+## Apply yourself or pay a company?
+
+If you have time, apply yourself and rent only the signs. If you are in a hurry, a sign service does both. Ask your moving company for a price as well and compare.
+
+## Do I need one for a few pieces of furniture?
+
+Often not. For a sofa, a short stop is usually enough. You need the zone if the van will stand there for longer or your street is always full. With a [shared van](guide:beiladung), ask the mover. They know how big the van is and how long it will stop.
+
+All the other dates are in the [moving checklist](guide:checkliste).
+` } },
+
+{ id: 'waschmaschine', howto: true, sources: src('umzw', 'otto', 'beko', 'stvo22'),
+  de: { slug: 'waschmaschine-transportieren', title: 'Waschmaschine transportieren: Anleitung in sieben Schritten', short: 'Waschmaschine transportieren', desc: 'Waschmaschine transportieren ohne Schaden: Restwasser ablassen, Transportsicherung einbauen, richtig tragen und im Transporter sichern. Mit Werkzeugliste.',
+    answer: 'Lassen Sie das Restwasser ab, bauen Sie die Transportsicherung ein und transportieren Sie die Maschine stehend. Tragen Sie sie immer zu zweit, denn sie wiegt bis zu 100 kg. Vor dem ersten Waschen muss die Transportsicherung wieder heraus.',
+    faq: [['Kann man eine Waschmaschine liegend transportieren?', 'Besser nicht. Stehend hat die Trommel weniger Spielraum und das Risiko für Schäden ist kleiner.'], ['Was tun, wenn die Transportsicherung fehlt?', 'Fragen Sie beim Hersteller nach Ersatz. Geht das nicht, transportieren Sie die Maschine auf jeden Fall aufrecht.'], ['Wie schwer ist eine Waschmaschine?', 'Bis zu 100 kg. Ältere Geräte sind oft schwerer als neue.']],
+    body: `
+## Das brauchen Sie
+
+| Werkzeug | Wofür |
+| --- | --- |
+| Flache Schale, Eimer, Handtücher | Restwasser auffangen |
+| Schraubenschlüssel, passend zu den Bolzen | Transportsicherung einbauen |
+| Klebeband | Schläuche, Kabel und Tür befestigen |
+| Sackkarre mit Gurt | Transport zum Wagen |
+| Decken und Spanngurte | Schutz und Halt im Transporter |
+
+## So transportieren Sie die Waschmaschine
+
+1. **Strom und Wasser trennen.** Ziehen Sie den Stecker und drehen Sie den Wasserhahn zu.
+2. **Restwasser ablassen.** Unten vorne sitzt eine Klappe. Stellen Sie eine flache Schale darunter und öffnen Sie den Verschluss langsam. Danach wieder zudrehen.
+3. **Schläuche leeren.** Halten Sie einen Eimer unter Zulauf und Ablauf. Kleben Sie Schläuche und Kabel an der Rückseite fest.
+4. **Transportsicherung einbauen.** Die etwa 5 cm langen Bolzen kommen in die Löcher auf der Rückseite. Sie halten die Trommel fest, damit sie nicht gegen das Gehäuse schlägt.
+5. **Tür sichern und einpacken.** Kleben Sie die Tür zu und legen Sie eine Decke um das Gerät.
+6. **Zu zweit tragen.** Auf ebenen Wegen hilft eine Sackkarre. Auf der Treppe geht die kräftigere Person unten.
+7. **Aufrecht verladen und festzurren.** Stellen Sie die Maschine an die Wand des Laderaums und sichern Sie sie mit zwei Gurten.
+
+> **Nicht vergessen:** Die Bolzen müssen vor dem ersten Waschgang wieder raus. Sonst kann die Trommel kaputtgehen. Stellen Sie sich eine Erinnerung ins Handy.
+
+## Was sagt das Gesetz zum Sichern?
+
+Ladung darf auch bei einer Vollbremsung nicht verrutschen oder umfallen. So steht es in § 22 der Straßenverkehrsordnung. Das gilt auch für kurze Fahrten und für private Umzüge.
+
+## Transportieren lassen: Was kostet das?
+
+Eine Waschmaschine braucht etwa 0,5 m³. Allein lohnt sich dafür selten ein großer Wagen. Fahren noch andere Möbel mit, wird die [Beiladung](guide:beiladung) interessant. In der Stadt passt eher ein Möbeltaxi. Die Unterschiede stehen im [Kostenvergleich für Möbeltransporte](guide:moebeltransport).
+
+Nennen Sie in der Anfrage immer das Stockwerk und ob es einen Aufzug gibt. Bei schweren Geräten entscheidet das über den Preis.
+
+## In der neuen Wohnung
+
+- Transportsicherung ausbauen und die Bolzen aufheben.
+- Schläuche anschließen und den Wasserhahn langsam öffnen.
+- Die Maschine mit den Füßen gerade ausrichten.
+- Einmal ohne Wäsche waschen und prüfen, ob alles dicht ist.
+` },
+  en: { slug: 'moving-a-washing-machine', title: 'How to move a washing machine: seven steps', short: 'Moving a washing machine', desc: 'Move a washing machine without damage: drain it, fit the transit bolts, carry it with two people and strap it upright in the van. With a list of tools.',
+    answer: 'Drain the water, fit the transit bolts and keep the machine upright. Always carry it with two people, because it can weigh up to 100 kg. Take the bolts out again before the first wash.',
+    faq: [['Can I lay a washing machine on its side?', 'Better not. Upright, the drum has less room to move and damage is less likely.'], ['What if I have lost the transit bolts?', 'Ask the manufacturer for new ones. If you can\'t get any, make sure the machine stays upright the whole way.'], ['How heavy is a washing machine?', 'Up to 100 kg. Older ones are often heavier than new ones.']],
+    body: `
+## What you need
+
+| Tool | What for |
+| --- | --- |
+| Flat dish, bucket, towels | to catch the water |
+| Spanner that fits the bolts | to fit the transit bolts |
+| Tape | for hoses, cable and door |
+| Sack truck with a strap | to get to the van |
+| Blankets and straps | to protect and hold it in the van |
+
+## How to move the washing machine
+
+1. **Disconnect power and water.** Pull the plug and close the tap.
+2. **Drain the machine.** There is a flap at the bottom front. Put a flat dish under it and open the cap slowly. Then close it again.
+3. **Empty the hoses.** Hold a bucket under both hoses. Tape the hoses and cable to the back.
+4. **Fit the transit bolts.** The bolts are about 5 cm long and go into the holes at the back. They hold the drum so it can't hit the casing.
+5. **Close and wrap it.** Tape the door shut and put a blanket around the machine.
+6. **Carry it with two people.** A sack truck helps on level ground. On stairs, the stronger person goes below.
+7. **Load it upright and strap it down.** Stand the machine against the wall of the van and use two straps.
+
+> **Don't forget:** the bolts have to come out before the first wash. Otherwise the drum can break. Set a reminder on your phone.
+
+## What German law says about loads
+
+A load must not slip or fall over, even if you brake hard. This is in section 22 of the German road traffic regulations (StVO). It applies to short trips and private moves too.
+
+## What does it cost to have it moved?
+
+A washing machine takes about 0.5 m³. On its own it is rarely worth a big van. If other furniture goes along, a [shared van](guide:beiladung) becomes interesting. Within a city, a furniture taxi fits better. The differences are in our [comparison of furniture transport costs](guide:moebeltransport).
+
+Always say which floor it is on and whether there is a lift. For heavy things, this decides the price.
+
+## In the new flat
+
+- Take out the transit bolts and keep them.
+- Connect the hoses and open the tap slowly.
+- Level the machine with its feet.
+- Run one wash without laundry and check for leaks.
+` } },
+];

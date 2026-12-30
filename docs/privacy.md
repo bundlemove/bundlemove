@@ -26,6 +26,8 @@ Encryption does not help against someone who uses your unlocked computer under y
 
 The app shows this list before you send it, and asks for your consent. Names, streets, emails, phone numbers and links it recognises are removed from your note. It cannot recognise every one, so read the note once more.
 
+If you tick the extra box, the map on the website shows your request to everyone: two regions (two digits of the postal code), whole cubic metres, how many days would suit, and whether a van was found. Without the tick it stays off the map. Deleting the move takes it off again.
+
 The service also notes when your app picked up the message that no van was found.
 
 The service stores no IP addresses. To limit floods, it counts requests per address in memory for one minute.
