@@ -95,6 +95,10 @@ Pour l’Allemagne, nous utilisons nos propres prix indicatifs. Pour les autres 
 
 En règle générale, le portail allemand umziehen.de compte environ 20 m³ pour un logement de 60 m² et 30 m³ pour 75 m². Une chambre en colocation reste nettement en dessous. Le résultat est plus précis si vous saisissez vos meubles un par un.
 
+## Que ne comprend pas le prix ?
+
+Le chiffre tient compte du volume et de la distance seulement. Les étages sans ascenseur, une longue distance jusqu’au véhicule, l’emballage, le démontage des meubles, l’autorisation de stationnement et les formalités de douane peuvent coûter en plus. Indiquez-les quand vous demandez un devis.
+
 ## Le prix est-il précis ?
 
 C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci dépend aussi de l’étage, de l’ascenseur, de la distance jusqu’au véhicule et de la date. Pour le coût d’un déménagement complet en Allemagne, lisez [Combien coûte un déménagement en Allemagne ?](guide:umzugskosten)`,
@@ -209,6 +213,7 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
 
 export const faq = [
   ['Qu’est-ce qu’un déménagement groupé ?', 'Un véhicule transporte en même temps les affaires de plusieurs clients, et chacun ne paie que sa part du trajet. On parle aussi de groupage. Au Royaume-Uni, cela s’appelle part load, en Espagne mudanza compartida et en Allemagne Beiladung. Cela convient pour des meubles isolés, des chambres d’étudiant et de petits logements. En échange, il faut un peu de souplesse sur la date.'],
+  ["Qu’est-ce qu’un petit déménagement ?", "Un petit déménagement concerne quelques meubles et cartons, pas un logement entier. Il s’agit par exemple d’un seul canapé, d’une chambre d’étudiant, d’un studio ou de meubles achetés d’occasion. Un canapé, un lit et six cartons occupent environ 3,9 m³. Pour un tel chargement, un véhicule entier est rarement nécessaire."],
   ['Que fait Bundlemove ?', 'Bundlemove est une appli gratuite et open source pour les petits transports de meubles. Vous indiquez ce qui doit aller où. L’appli trouve d’autres chargements sur le même trajet et aux mêmes jours, puis répartit équitablement le devis du transporteur.'],
   ['Combien coûte un transport de meubles partagé ?', 'Cela dépend du pays, du volume et de la distance. En Allemagne, 3 à 5 m³ de meubles coûtent environ {town_low} à {town_high} € dans une même ville et environ {far_low} à {far_high} € entre Berlin et Munich. Pour les autres pays, l’appli et le calculateur donnent un chiffre approximatif en monnaie locale. Ce sont des estimations, pas des offres. Le transporteur fixe le prix définitif.'],
   ['Comment transporter quelques meubles au meilleur prix ?', 'Cela dépend de la distance. Pour un trajet court, louer un fourgon et conduire vous-même est souvent le moins cher, si vous avez le permis et de l’aide pour porter. Sur les longs trajets, partager un fourgon revient souvent moins cher, car vous ne payez que la place utilisée. Comparez toujours deux ou trois devis.'],
@@ -229,9 +234,9 @@ guenstig: { slug: 'demenagement-pas-cher', title: 'Déménagement pas cher : tra
     faq: [['Comment transporter un canapé pour le moins cher ?', 'Dans la même ville, demandez un chauffeur avec camionnette et payez à l’heure. Vers une autre ville, demandez un transport groupé. Selon le portail Mon Meilleur Déménageur, il coûte en général 25 à 40 % de moins qu’un camion pour vous seul.'],
       ['Louer une camionnette revient-il moins cher ?', 'Sur un trajet court et avec de l’aide, souvent oui. Sur un long trajet, ajoutez le carburant, l’assurance, votre temps et le retour. Comparez ce total avec un devis de transport groupé.'],
       ['Pourquoi mon devis a-t-il augmenté ?', 'Souvent parce que la liste était incomplète. Dans une enquête de moveBuddha aux États-Unis, 13 personnes sur 21 ont payé plus que le premier devis. La moitié de ces 13 personnes a payé au moins 900 dollars de plus. Envoyez la même liste complète à toutes les entreprises et demandez un prix écrit.']],
-    body: `## Quel est le déménagement le moins cher ?
+    body: `## Comment faire un déménagement pas cher ?
 
-Le déménagement le moins cher pour quelques meubles est souvent le déménagement groupé : en France, il coûte en général 25 à 40 % de moins qu’un camion pour vous seul. Aux États-Unis, les palettes coûtent 900 à 2 100 dollars pour un petit chargement et une entreprise de déménagement 1 500 à 4 500 dollars. Si votre voiture peut tracter, une remorque y coûte encore moins : 100 à 700 dollars sans le carburant. Pour un seul meuble dans la même ville, prenez un chauffeur avec camionnette à l’heure.
+Pour un déménagement pas cher, partagez un camion, restez souple sur la date et emportez moins. Le déménagement le moins cher pour quelques meubles est souvent le déménagement groupé : en France, il coûte en général 25 à 40 % de moins qu’un camion pour vous seul. Aux États-Unis, les palettes coûtent 900 à 2 100 dollars pour un petit chargement et une entreprise de déménagement 1 500 à 4 500 dollars. Si votre voiture peut tracter, une remorque y coûte encore moins : 100 à 700 dollars sans le carburant. Pour un seul meuble dans la même ville, prenez un chauffeur avec camionnette à l’heure.
 
 ## Quelle solution est la moins chère pour vous ?
 
@@ -513,6 +518,8 @@ umzugskosten: { slug: 'prix-demenagement-allemagne', title: 'Combien coûte un d
   body: `
 ## Combien coûte un déménagement en Allemagne selon la surface ?
 
+Un déménagement en Allemagne avec une entreprise coûte entre 350 et 3 600 € pour un logement de 35 à 120 m². La surface du logement et la distance déterminent le prix.
+
 La Sparkasse donne ces moyennes pour un transport par une entreprise :
 
 | Logement | Dans la même ville | Plus de 600 km |
@@ -579,6 +586,10 @@ checkliste: { slug: 'checklist-demenagement-allemagne', title: 'Checklist de dé
   answer: 'Commencez trois mois avant avec le préavis et les devis. Quatre semaines avant, demandez la réservation du stationnement (Halteverbot) et la réexpédition du courrier. Après l’emménagement, vous avez deux semaines pour déclarer votre adresse (Anmeldung).',
   faq: [['Quel est le délai pour l’Anmeldung ?', 'Deux semaines après l’emménagement. Il vous faut une attestation de votre bailleur, la Wohnungsgeberbestätigung.'], ['Quand dois-je donner mon préavis ?', 'Au plus tard le troisième jour ouvrable d’un mois, pour la fin du deuxième mois suivant. En pratique, cela fait environ trois mois.'], ['Que devient mon contrat internet ?', 'Votre fournisseur doit maintenir le service à la nouvelle adresse s’il le propose à cet endroit. S’il ne le peut pas, vous pouvez résilier avec un préavis d’un mois.']],
   body: `
+## Que contient une checklist de déménagement ?
+
+Une checklist de déménagement comporte six étapes : trois mois avant, la résiliation du bail et les devis ; quatre à six semaines avant, la réservation du stationnement et la réexpédition du courrier ; deux semaines avant, les cartons ; la veille, les dernières vérifications ; le jour même, l’état des lieux ; puis la déclaration de domicile dans les deux semaines.
+
 ## Trois mois avant
 
 [ ] Résilier le bail, au plus tard le troisième jour ouvrable du mois
@@ -652,6 +663,10 @@ halteverbot: { slug: 'stationnement-demenagement-allemagne', title: 'Halteverbot
   answer: 'Pour réserver le stationnement devant chez vous (Halteverbotszone), adressez-vous au service de la circulation de votre ville. Prévoyez deux à quatre semaines selon la ville. La taxe commence à 15 € à Kiel et à 21 € à Berlin. Les panneaux et leur pose coûtent en plus.',
   faq: [['Combien de temps à l’avance faut-il faire la demande ?', 'Hambourg demande au moins 14 jours, Stuttgart deux semaines et Cologne 21 jours. À Berlin, le traitement prend environ quatre semaines.'], ['Quand les panneaux doivent-ils être en place ?', 'Quatre jours avant à Hambourg, Cologne et Leipzig. Au moins trois jours pleins avant à Stuttgart.'], ['Que veut dire Halteverbot ?', 'Le mot signifie « arrêt interdit ». Pour un déménagement, la ville vous permet de réserver un bout de trottoir pendant quelques heures afin que le fourgon puisse s’y arrêter.']],
   body: `
+## Comment réserver un stationnement à Berlin ?
+
+À Berlin, la zone d’arrêt interdit (Halteverbot) se demande au service de la circulation (Straßenverkehrsbehörde). L’autorisation coûte à partir de 21 € et prend environ quatre semaines. Les panneaux se louent auprès d’une entreprise de signalisation, ou le déménageur s’en charge.
+
 ## Tarifs et délais par ville
 
 Toutes les informations viennent des sites des villes. Vérifié le {{checked}}.

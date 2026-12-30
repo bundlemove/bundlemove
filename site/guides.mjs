@@ -272,9 +272,9 @@ Für Ihre Strecke rechnet der [Umzugsrechner](page:calc).
     faq: [['What is the cheapest way to move one sofa?', 'In the same town, ask for one person with a van and pay by the hour. For another city, ask for a shared load. In the UK, one moving company names about £250 for a small part load over a long distance.'],
       ['Is it cheaper to rent a van yourself?', 'For a short trip with helpers, often yes. For a long trip, add fuel, insurance, your time and the way back. Compare that total with a quote for a shared van.'],
       ['Why did my quote go up?', 'Often because the list was not complete. In a US survey by moveBuddha, 13 of 21 people paid more than their first quote. Half of those 13 paid at least 900 US dollars more. Send every company the same full list and ask for a written price.']],
-    body: `## What is the cheapest way to move furniture across the country?
+    body: `## What are the cheapest ways to move across the country?
 
-The cheapest way to move a few pieces of furniture across the country is often a shared van, or pallets in the USA. There, pallets cost $900 to $2,100 for a small load and a moving company $1,500 to $4,500. If your own car can tow, a cargo trailer costs even less: $100 to $700 before fuel. To move one piece of furniture within a town, hire one person with a van by the hour.
+The cheapest ways to move across the country with a few pieces of furniture are a cargo trailer behind your own car, pallets and a shared van. In the USA, a cargo trailer costs $100 to $700 before fuel, pallets $900 to $2,100 for a small load and a moving company $1,500 to $4,500. To move one piece of furniture within a town, hire one person with a van by the hour.
 
 ## Which way is cheapest for you?
 
@@ -649,6 +649,8 @@ A company brings its own team and gets everything there in one day. ImmoScout24 
     body: `
 ## Was kostet ein Umzug nach Wohnungsgröße?
 
+Ein Umzug kostet mit einer Firma etwa 350 bis 3.600 Euro, für Wohnungen von 35 bis 120 m². Entscheidend sind die Wohnungsgröße und die Strecke.
+
 Die Sparkasse nennt diese Durchschnittswerte für den Transport mit einer Firma:
 
 | Wohnung | Innerhalb der Stadt | Über 600 km |
@@ -715,6 +717,8 @@ Bei einem beruflichen Umzug setzen Sie die Kosten für die Firma zusätzlich zur
     faq: [['How are moving costs worked out in Germany?', 'The portal umziehen.de uses a rough formula: about €25 per cubic metre plus about 80 cents per kilometre. A flat of 60 m² holds about 20 m³.'], ['Can I deduct moving costs from German tax?', 'If you move for work, there is a flat rate of €964 for one person and €643 for each further person in the household. For a private move, 20 percent of the labour costs come off your tax, up to €4,000 a year.'], ['Do I have to pay by bank transfer?', 'For the tax reduction on a private move, yes. The tax office wants an invoice and a payment to the company\'s account.']],
     body: `
 ## How much does a move in Germany cost by size of flat?
+
+Moving costs in Germany range from €350 to €3,600 with a moving company, for flats of 35 to 120 m². The size of the flat and the distance decide.
 
 The Sparkasse gives these averages for transport with a company:
 
@@ -783,6 +787,10 @@ If you move for work, you can claim the moving company on top of the flat rate. 
     answer: 'Beginnen Sie drei Monate vorher mit der Kündigung und den Angeboten. Vier Wochen vorher beantragen Sie das Halteverbot und die Nachsendung der Post. Nach dem Einzug haben Sie zwei Wochen Zeit, sich anzumelden.',
     faq: [['Wann sollte ich mit der Umzugsplanung anfangen?', 'Drei Monate vorher. So lange dauert in der Regel auch die Kündigungsfrist für Ihre Mietwohnung.'], ['Wie schnell muss ich mich ummelden?', 'Innerhalb von zwei Wochen nach dem Einzug. Sie brauchen dafür eine Bestätigung Ihres Vermieters, die Wohnungsgeberbestätigung.'], ['Was passiert mit meinem Internetvertrag?', 'Der Anbieter muss die Leistung in der neuen Wohnung weiter liefern, wenn er sie dort anbietet. Kann er das nicht, dürfen Sie mit einem Monat Frist kündigen.']],
     body: `
+## Was gehört auf eine Umzug Checkliste?
+
+Eine Umzug Checkliste hat sechs Abschnitte: drei Monate vorher Kündigung und Angebote, vier bis sechs Wochen vorher Halteverbot und Nachsendeauftrag, zwei Wochen vorher Packen, am Tag davor die letzten Kontrollen, am Umzugstag die Übergabe und nach dem Einzug die Anmeldung innerhalb von zwei Wochen.
+
 ## Drei Monate vorher
 
 [ ] Mietvertrag kündigen, spätestens am dritten Werktag des Monats
@@ -855,6 +863,10 @@ Einen gesetzlichen Anspruch auf Sonderurlaub für den Umzug gibt es in Deutschla
     answer: 'Start three months ahead with your notice and quotes. Four weeks ahead, apply for a no-parking zone and mail forwarding. After you move in, you have two weeks to register your address (Anmeldung).',
     faq: [['How long do I have for the Anmeldung?', 'Two weeks after you move in. You need a confirmation from your landlord, called Wohnungsgeberbestätigung.'], ['When do I have to give notice on my flat?', 'By the third working day of a month, for the end of the month after next. In practice that is about three months.'], ['What happens to my internet contract?', 'Your provider has to keep supplying you at the new address if it offers the service there. If it can\'t, you can cancel with one month\'s notice.']],
     body: `
+## What belongs on a moving checklist?
+
+A moving checklist covers six stages: giving notice and getting quotes three months before, the no-parking zone and mail forwarding four to six weeks before, packing two weeks before, the last checks on the day before, the handover on moving day, and registering your new address within two weeks.
+
 ## Three months before
 
 [ ] Give notice on your flat, no later than the third working day of the month
@@ -929,6 +941,10 @@ There is no general legal right to a paid day off for a move in Germany. You get
     answer: 'Eine Halteverbotszone beantragen Sie bei der Straßenverkehrsbehörde Ihrer Stadt. Planen Sie je nach Stadt zwei bis vier Wochen ein. Die Gebühr beginnt in Kiel bei 15 Euro und in Berlin bei 21 Euro. Schilder und Aufbau kosten extra.',
     faq: [['Wie lange vorher muss ich eine Halteverbotszone beantragen?', 'Hamburg verlangt mindestens 14 Tage, Stuttgart zwei Wochen und Köln 21 Tage. In Berlin dauert die Bearbeitung etwa vier Wochen.'], ['Wann müssen die Schilder stehen?', 'In Hamburg, Köln und Leipzig vier Tage vorher, in Stuttgart mindestens drei volle Tage vorher.'], ['Darf ich ein falsch geparktes Auto abschleppen lassen?', 'Ja, wenn die Zone genehmigt ist und die Schilder rechtzeitig standen. In Stuttgart zahlen Sie das Abschleppen sonst selbst.']],
     body: `
+## Wie bekommt man ein Halteverbot in Berlin?
+
+Ein Halteverbot in Berlin beantragen Sie bei der Straßenverkehrsbehörde. Die Genehmigung kostet ab 21 Euro und dauert etwa vier Wochen. Die Schilder mieten Sie bei einer Firma für Verkehrssicherung, oder die Umzugsfirma übernimmt das.
+
 ## Kosten und Fristen nach Stadt
 
 Alle Angaben stammen von den Seiten der Städte. Geprüft am {{checked}}.
@@ -972,6 +988,10 @@ Alle Termine rund um den Umzug finden Sie in der [Umzug Checkliste](guide:checkl
     answer: 'You apply for a no-parking zone (Halteverbotszone) at your city\'s road traffic office. Allow two to four weeks, depending on the city. The fee starts at €15 in Kiel and €21 in Berlin. The signs cost extra.',
     faq: [['How far ahead do I have to apply?', 'Hamburg asks for at least 14 days, Stuttgart for two weeks and Cologne for 21 days. In Berlin it takes about four weeks.'], ['When do the signs have to be up?', 'Four days before in Hamburg, Cologne and Leipzig. At least three full days before in Stuttgart.'], ['What does Halteverbot mean?', 'It means no stopping. For a move, the city lets you close a stretch of kerb for a few hours so the van can stop there.']],
     body: `
+## How do you get a Halteverbot in Berlin?
+
+For a Halteverbot in Berlin, you apply to the road traffic office (Straßenverkehrsbehörde). The permit costs from €21 and takes about four weeks. You rent the signs from a traffic safety company, or your mover does this for you.
+
 ## Fees and deadlines by city
 
 All figures come from the cities' own websites. Checked on {{checked}}.

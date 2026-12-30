@@ -180,6 +180,10 @@ Ideen und Korrekturen sind als [Issue](https://github.com/bundlemove/bundlemove/
 
 Bei einer Beiladung nimmt ein Transporter, der ohnehin in Ihre Richtung fährt, Ihre Möbel mit. Alle zahlen nur ihren Anteil an der Fahrt. Das eignet sich für Einzelstücke, WG-Zimmer und kleine Wohnungen. Dafür sollten Sie beim Termin etwas flexibel sein.
 
+### Was ist ein Kleinumzug?
+
+Bei einem Kleinumzug ziehen nur wenige Möbel und Kartons um, kein ganzer Haushalt. Beispiele sind ein einzelnes Sofa, ein WG-Zimmer, eine kleine Wohnung oder gebraucht gekaufte Möbel. Ein Sofa, ein Bett und sechs Kartons brauchen etwa 3,9 m³. Dafür ist ein eigener Transporter selten nötig.
+
 ### Was macht Bundlemove?
 
 Bundlemove ist eine kostenlose Open-Source-App für kleine Möbeltransporte. Sie tragen ein, was wohin soll. Die App findet andere Ladungen mit derselben Strecke und denselben Tagen und teilt das Angebot des Transporteurs fair auf.

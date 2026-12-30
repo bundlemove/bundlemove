@@ -64,6 +64,10 @@ Para Alemania usamos nuestros propios precios orientativos. Para los demás paí
 
 Como regla general, el portal alemán umziehen.de indica unos 20 m³ para una vivienda de 60 m² y 30 m³ para una de 75 m². Una habitación en un piso compartido queda muy por debajo. El resultado es más exacto si introduce los muebles uno por uno.
 
+## ¿Qué no incluye el precio?
+
+La cifra solo tiene en cuenta el volumen y la distancia. Los pisos sin ascensor, un trayecto largo hasta la furgoneta, el embalaje, el desmontaje de muebles, el permiso de aparcamiento y los trámites de aduana pueden costar aparte. Indíquelo al pedir un presupuesto.
+
 ## ¿Qué precisión tiene el precio?
 
 Sirve como orientación. El precio definitivo lo fija el transportista. También depende del piso, del ascensor, de la distancia hasta la furgoneta y de la fecha. Lo que cuesta una mudanza completa dentro de Alemania se explica en [¿Cuánto cuesta una mudanza en Alemania?](guide:umzugskosten)`,
@@ -229,6 +233,7 @@ Fecha: {{checked}}`,
 
 export const faq = [
   ['¿Qué es una mudanza compartida?', 'Un vehículo lleva a la vez las cosas de varios clientes y cada uno paga solo su parte del viaje. En España también se llama grupaje, en Francia groupage, en el Reino Unido part load y en Alemania Beiladung. Es adecuada para muebles sueltos, habitaciones de estudiantes y viviendas pequeñas. A cambio, conviene ser algo flexible con la fecha.'],
+  ["¿Qué es una mudanza pequeña?", "Una mudanza pequeña es el traslado de unos pocos muebles y cajas, no de una vivienda entera. Son mudanzas pequeñas, por ejemplo, un solo sofá, una habitación de estudiante, un estudio o muebles comprados de segunda mano. Un sofá, una cama y seis cajas ocupan unos 3,9 m³. Para esa carga rara vez hace falta una furgoneta entera."],
   ['¿Qué hace Bundlemove?', 'Bundlemove es una aplicación gratuita y de código abierto para pequeños transportes de muebles. Usted indica qué hay que llevar y adónde. La app busca otras cargas con la misma ruta y los mismos días, y reparte de forma justa el presupuesto del transportista.'],
   ['¿Cuánto cuesta un transporte de muebles compartido?', 'Depende del país, del volumen y de la distancia. En Alemania, de 3 a 5 m³ de muebles cuestan aproximadamente de {town_low} a {town_high} € dentro de una ciudad y de {far_low} a {far_high} € entre Berlín y Múnich. Para otros países, la app y la calculadora dan una cifra aproximada en la moneda local. Son estimaciones, no ofertas. El precio definitivo lo fija el transportista.'],
   ['¿Cuál es la forma más barata de transportar unos pocos muebles?', 'Depende de la distancia. Para un trayecto corto, lo más barato suele ser alquilar una furgoneta y conducirla usted mismo, si tiene permiso de conducir y personas que ayuden a cargar. En rutas más largas, compartir furgoneta suele salir más barato, porque paga solo el espacio que ocupa. Compare siempre dos o tres presupuestos.'],
@@ -533,6 +538,8 @@ umzugskosten: { slug: 'cuanto-cuesta-mudanza-alemania', title: '¿Cuánto cuesta
   body: `
 ## ¿Cuánto cuesta una mudanza en Alemania según el tamaño?
 
+Una mudanza con una empresa en Alemania cuesta entre 350 y 3600 euros para viviendas de 35 a 120 m². Lo que decide es el tamaño de la vivienda y la distancia.
+
 La Sparkasse da estos valores medios para el transporte con una empresa:
 
 | Vivienda | Dentro de la ciudad | Más de 600 km |
@@ -599,6 +606,10 @@ checkliste: { slug: 'lista-mudanza-alemania', title: 'Lista de tareas para su mu
   answer: 'Empiece tres meses antes con la rescisión del contrato de alquiler y los presupuestos. Cuatro semanas antes, solicite la zona de Halteverbot y el reenvío del correo. Después de entrar en la nueva vivienda tiene dos semanas para empadronarse (Anmeldung).',
   faq: [['¿Qué plazo tengo para la Anmeldung?', 'Dos semanas después de entrar en la vivienda. Necesita una confirmación de su casero, llamada Wohnungsgeberbestätigung.'], ['¿Cuándo tengo que rescindir el contrato de alquiler?', 'Como máximo el tercer día laborable de un mes, con efecto al final del segundo mes siguiente. En la práctica son unos tres meses.'], ['¿Qué pasa con mi contrato de internet?', 'Su proveedor debe seguir prestando el servicio en la nueva dirección si lo ofrece allí. Si no puede, usted puede rescindir el contrato con un mes de preaviso.']],
   body: `
+## ¿Qué debe incluir una lista para la mudanza?
+
+Una lista para la mudanza tiene seis partes: tres meses antes, la rescisión del contrato y los presupuestos; de cuatro a seis semanas antes, la reserva de aparcamiento y el reenvío del correo; dos semanas antes, el embalaje; el día anterior, las últimas comprobaciones; el día de la mudanza, la entrega de la vivienda, y después, el empadronamiento en un plazo de dos semanas.
+
 ## Tres meses antes
 
 [ ] Rescindir el contrato de alquiler, a más tardar el tercer día laborable del mes
@@ -672,6 +683,10 @@ halteverbot: { slug: 'halteverbot-mudanza-alemania', title: 'Halteverbot: reserv
   answer: 'La zona de prohibido estacionar (Halteverbotszone) se solicita en la autoridad de tráfico de su ciudad. Cuente con entre dos y cuatro semanas, según la ciudad. La tasa empieza en 15 € en Kiel y en 21 € en Berlín. Las señales se pagan aparte.',
   faq: [['¿Con cuánta antelación tengo que solicitarla?', 'Hamburgo pide al menos 14 días, Stuttgart dos semanas y Colonia 21 días. En Berlín, la tramitación tarda unas cuatro semanas.'], ['¿Cuándo tienen que estar colocadas las señales?', 'En Hamburgo, Colonia y Leipzig, cuatro días antes. En Stuttgart, al menos tres días completos antes.'], ['¿Qué significa Halteverbot?', 'Significa prohibido parar. Para una mudanza, la ciudad le permite reservar un tramo de calle durante unas horas para que la furgoneta pueda parar allí.']],
   body: `
+## ¿Cómo se reserva aparcamiento en Berlín?
+
+En Berlín, la zona de prohibido aparcar (Halteverbot) se solicita en la oficina de tráfico (Straßenverkehrsbehörde). El permiso cuesta desde 21 euros y tarda unas cuatro semanas. Las señales se alquilan a una empresa de seguridad vial, o se encarga la empresa de mudanzas.
+
 ## Tasas y plazos por ciudad
 
 Todos los datos proceden de las páginas web de las ciudades. Comprobado el {{checked}}.

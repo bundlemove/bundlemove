@@ -52,15 +52,19 @@ Für Deutschland gelten unsere Richtpreise. Für andere Länder rechnen wir sie 
 
 Als Faustregel nennt umziehen.de etwa 20 m³ für 60 m² Wohnfläche und 30 m³ für 75 m². Ein WG-Zimmer liegt deutlich darunter. Genauer wird es, wenn Sie Ihre Möbel einzeln eintragen.
 
+## Was ist im Preis nicht enthalten?
+
+Der Richtwert zählt nur Volumen und Strecke. Etagen ohne Aufzug, ein langer Weg zum Wagen, Packen, Möbelabbau, Halteverbotszone und Zollpapiere können extra kosten. Nennen Sie diese Punkte, wenn Sie ein Angebot einholen.
+
 ## Wie genau ist der Preis?
 
 Er ist eine Orientierung. Den endgültigen Preis nennt der Transporteur. Er hängt auch von Stockwerk, Aufzug, Laufweg und Termin ab. Was ein kompletter Umzug mit einer Firma in Deutschland kostet, steht unter [Was kostet ein Umzug?](guide:umzugskosten)`, `## How do you work out the volume and cost of a move?
 
 To work out the volume of a move, multiply the length, width and height of each piece of furniture in metres and add everything up. A three-seater sofa takes up about 1.8 m³ and a moving box 0.1 m³. A sofa and six boxes therefore come to 2.4 m³. The removal cost depends on this volume, the distance and whether you share the van. The calculator does the sums for you.
 
-## How does the calculator work?
+## How does the removal cost calculator work?
 
-Every piece of furniture has a fixed volume. The figures follow the inventory lists German movers use. The distance between the two towns is added. Together they give the guide price for your share.
+The removal cost calculator adds up your furniture and the distance and shows what your share of a van costs. Every piece of furniture has a fixed volume. The figures follow the inventory lists German movers use. The distance between the two towns is added. Together they give the guide price for your share.
 
 {{volumes}}
 
@@ -73,6 +77,10 @@ For Germany, we use our own guide prices. For other countries we convert them wi
 ## How many cubic metres does a flat hold?
 
 As a rule of thumb, the German portal umziehen.de gives about 20 m³ for a flat of 60 m² and 30 m³ for 75 m². A room in a shared flat is well below that. You get a better figure if you enter your furniture piece by piece.
+
+## What does the price not include?
+
+The figure counts volume and distance only. Floors without a lift, a long way to the van, packing, taking furniture apart, a parking permit and customs papers can cost extra. Name them when you ask for a quote.
 
 ## How accurate is the price?
 

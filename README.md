@@ -180,6 +180,10 @@ Ideas and corrections are welcome as [issues](https://github.com/bundlemove/bund
 
 A van that carries the things of several customers at once. Everyone pays only for a share of the trip. In the UK it is called a part load, in the USA a consolidated load, in Australia backloading, in France groupage and in Germany Beiladung. It suits single pieces, student rooms and small flats. The price of sharing is some flexibility about the day.
 
+### What is a small move?
+
+A small move is a move of a few pieces of furniture and boxes instead of a whole household. Examples of small moves are a single sofa, a student room, a studio or furniture bought second hand. A sofa, a bed and six boxes take up about 3.9 m³. For such a load you rarely need a van of your own.
+
 ### What does Bundlemove do?
 
 Bundlemove is a free, open-source moving app for small furniture transports. You fill in what goes where, and it finds other loads on the same route and days, and splits a mover's quote fairly between them.

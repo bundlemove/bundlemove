@@ -24,7 +24,7 @@ export async function check(l) {
   keys('CITIES', [...new Set(Object.values(regions).map((r) => r.name))], web.CITIES);
   keys('text', Object.keys(T), web.text); for (const k in T) if (web.text[k]) same(`text.${k}`, T[k][1], web.text[k]);
   if (web.faq?.length !== faq.en.length) bad.push(`faq: ${faq.en.length} questions expected`);
-  if (blanks(web.faq?.[2]?.[1]) !== '{far_high},{far_low},{town_high},{town_low}') bad.push('faq[2]: needs the blanks {town_low} {town_high} {far_low} {far_high}');
+  if (blanks(web.faq?.[3]?.[1]) !== '{far_high},{far_low},{town_high},{town_low}') bad.push('faq[3]: needs the blanks {town_low} {town_high} {far_low} {far_high}');
   keys('guides', guides.map((g) => g.id), web.guides);
   for (const g of guides) { const a = g.en, b = web.guides[g.id]; if (!b) continue;
     for (const k of ['title', 'short', 'desc', 'answer', 'body']) same(`guides.${g.id}.${k}`, a[k], b[k]); same(`guides.${g.id}.faq`, a.faq, b.faq);
