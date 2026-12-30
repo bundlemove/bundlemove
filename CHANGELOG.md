@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1, 30 December 2026
+
+- One file for Claude desktop: download `bundlemove.mcpb` from the [release](https://github.com/bundlemove/bundlemove/releases/latest) and open it
+- An agent now says how to start the dashboard when there is no project folder
+
 ## 0.1.0, 30 December 2026
 
 First version. There is no public service yet: you can fill in a move and see an estimate, but requests reach movers only when somebody [runs a service](docs/hub.md).

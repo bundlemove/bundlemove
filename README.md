@@ -96,7 +96,7 @@ No Git? On the GitHub page choose **Code**, then **Download ZIP**, unpack it and
 | --- | --- |
 | Claude Code | Open this folder and allow the `bundlemove` server when asked |
 | Cursor | Open this folder and switch the `bundlemove` server on if Cursor asks |
-| Claude desktop | `npm run connect` prints the lines for its config file |
+| Claude desktop | Download [bundlemove.mcpb](https://github.com/bundlemove/bundlemove/releases/latest/download/bundlemove.mcpb) and open it. Or `npm run connect` prints the lines for its config file |
 | Codex, on a ChatGPT plan | `npm run connect` prints the lines for `~/.codex/config.toml` |
 
 Then say, in your own words: "I need to move a sofa and six boxes from Leeds to London in mid-January." `npm run connect` changes nothing itself. It also shows how to use Bundlemove in every folder.
@@ -253,6 +253,7 @@ In every country, as long as a van can drive from one place to the other. Ferrie
 | `npm run service https://hub.example.com` | Chooses the service your requests go to |
 | `npm run owner:demo` | Shows the side of a person who runs a service, with invented requests |
 | `npm test` | All tests, including a click-through in a real Chrome if one is installed |
+| `npm run bundle` | Packs the app into one file for Claude desktop |
 | `npm run screenshots` | Retakes every picture in this README |
 | `npm run site` | Builds the website and refreshes the questions and prices here |
 | `npm run site:view` | Builds the website, in the same five languages, and shows it on port 5260 |

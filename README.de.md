@@ -96,7 +96,7 @@ Kein Git? Wählen Sie auf der GitHub-Seite **Code** und dann **Download ZIP**, e
 | --- | --- |
 | Claude Code | Ordner öffnen und den Server `bundlemove` auf Nachfrage erlauben |
 | Cursor | Ordner öffnen und den Server `bundlemove` einschalten, falls Cursor danach fragt |
-| Claude Desktop | `npm run connect` zeigt die Zeilen für die Konfigurationsdatei |
+| Claude Desktop | [bundlemove.mcpb](https://github.com/bundlemove/bundlemove/releases/latest/download/bundlemove.mcpb) laden und öffnen. Oder `npm run connect` zeigt die Zeilen für die Konfigurationsdatei |
 | Codex mit ChatGPT-Tarif | `npm run connect` zeigt die Zeilen für `~/.codex/config.toml` |
 
 Sagen Sie dann zum Beispiel: „Ich möchte Mitte Januar ein Sofa und sechs Kartons von Berlin nach München bringen.“ `npm run connect` ändert selbst nichts. Der Befehl zeigt auch, wie Sie Bundlemove in jedem Ordner nutzen.
