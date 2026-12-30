@@ -2,11 +2,13 @@
 
 <img src="web/logo.svg" width="96" alt="">
 
-# Bundlemove
+# Bundlemove: Beiladung und Möbeltransport teilen
 
 **Nur ein paar Möbel? Teilen Sie sich den Transporter und die Kosten.**
 
 Tragen Sie ein, was wohin soll. Bundlemove findet andere mit derselben Strecke und teilt den Preis fair auf.<br>Name und Adresse bleiben auf Ihrem Computer.
+
+[![Tests](https://github.com/bundlemove/bundlemove/actions/workflows/test.yml/badge.svg)](https://github.com/bundlemove/bundlemove/actions/workflows/test.yml) [![Lizenz: AGPL-3.0](https://img.shields.io/badge/Lizenz-AGPL--3.0-401966)](LICENSE) ![Node.js 22.13 oder neuer](https://img.shields.io/badge/Node.js-22.13%2B-401966)
 
 [English](README.md) · [Demo starten](#ausprobieren) · [Fragen](#häufige-fragen) · [Datenschutz](docs/datenschutz.md)
 
@@ -17,7 +19,7 @@ Tragen Sie ein, was wohin soll. Bundlemove findet andere mit derselben Strecke u
   <img src="docs/images/today-de-light.png" alt="Die Startseite: die eigenen Transporte mit Platzbedarf, Preisschätzung und Knöpfen zum Bearbeiten und Löschen">
 </picture>
 
-Bundlemove ist eine kostenlose Open-Source-App für **Beiladungen** in Deutschland: Ihre Möbel fahren in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist. Die App läuft auf Ihrem eigenen Computer, auf Deutsch und Englisch. Sie funktioniert ohne KI, aber auch in Claude oder Codex mit dem Claude- oder ChatGPT-Tarif, den Sie schon haben.
+Bundlemove ist eine kostenlose Open-Source-App für **Beiladungen** in Deutschland, also für geteilte Möbeltransporte: Ihre Möbel fahren in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist. Die App läuft auf Ihrem eigenen Computer, auf Deutsch und Englisch. Sie funktioniert ohne KI, aber auch in Claude oder Codex mit dem Claude- oder ChatGPT-Tarif, den Sie schon haben.
 
 ## So funktioniert es
 
@@ -64,7 +66,7 @@ Bundlemove kann Ihnen nicht schreiben, weil es nicht weiß, wer Sie sind. Die Ap
 Sie brauchen [Node.js](https://nodejs.org) ab Version 22.13, sonst nichts.
 
 ```bash
-git clone https://github.com/OWNER/bundlemove.git
+git clone https://github.com/bundlemove/bundlemove.git
 cd bundlemove
 npm run demo
 ```
@@ -119,6 +121,10 @@ Bundlemove ist eine kostenlose Open-Source-App für kleine Möbeltransporte inne
 ### Was kostet eine Beiladung in Deutschland?
 
 Als Richtwert kosten 3 bis 5 m³ Möbel innerhalb einer Stadt etwa 150 bis 175 € und zwischen Berlin und München etwa 195 bis 340 €. Entscheidend sind Volumen und Strecke. Das sind Schätzungen nach den Richtpreisen von Bundlemove, keine Angebote. Den endgültigen Preis nennt der Transporteur.
+
+### Beiladung oder Möbeltaxi: Was passt besser?
+
+Ein Möbeltaxi fährt nur für Sie, meist innerhalb einer Stadt und zum Wunschtermin. Bei einer Beiladung teilen Sie sich den Transporter mit anderen. Das lohnt sich vor allem auf längeren Strecken und wenn Sie beim Termin flexibel sind. Bundlemove ist für den zweiten Fall gedacht.
 
 ### Sieht Bundlemove meinen Namen und meine Adresse?
 

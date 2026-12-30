@@ -1,7 +1,7 @@
 {
   "name": "bundlemove",
   "version": "0.1.0",
-  "description": "Open-source shared furniture transport (Beiladung) for Germany. Enter a small move, stay anonymous, share a van and split the cost. Runs on your Claude or ChatGPT plan.",
+  "description": "Share a van, split the cost: the open-source app for Beiladung (shared furniture transport) in Germany. Bundles small moves on the same route and splits the mover's price fairly. Your name and address stay on your computer. Works with Claude, Codex or without AI. Möbeltransport teilen, Kosten teilen.",
   "type": "module",
   "bin": {
     "bundlemove": "bin/bundlemove.mjs"
@@ -21,31 +21,31 @@
     "node": ">=22.13"
   },
   "license": "AGPL-3.0-only",
-  "homepage": "https://OWNER.github.io/bundlemove/",
+  "homepage": "https://bundlemove.github.io/bundlemove/",
   "keywords": [
     "beiladung",
     "moebeltransport",
     "umzug",
-    "moebeltaxi",
-    "furniture-transport",
-    "shared-moving",
     "moving",
+    "furniture",
+    "furniture-transport",
+    "logistics",
+    "transport",
     "germany",
-    "claude",
-    "claude-code",
-    "mcp",
-    "codex",
-    "chatgpt",
+    "sharing-economy",
+    "privacy",
     "gdpr",
     "dsgvo",
-    "privacy",
     "local-first",
     "self-hosted",
-    "logistics",
-    "bundling"
+    "mcp-server",
+    "claude",
+    "claude-code",
+    "codex",
+    "chatgpt"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OWNER/bundlemove.git"
+    "url": "git+https://github.com/bundlemove/bundlemove.git"
   }
 }

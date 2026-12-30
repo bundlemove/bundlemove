@@ -7,5 +7,5 @@ authors:
   - name: Bundlemove contributors
 version: 0.1.0
 license: AGPL-3.0-only
-repository-code: https://github.com/OWNER/bundlemove
+repository-code: https://github.com/bundlemove/bundlemove
 keywords: [Beiladung, furniture transport, Germany, privacy, local-first, MCP]

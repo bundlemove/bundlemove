@@ -2,11 +2,13 @@
 
 <img src="web/logo.svg" width="96" alt="">
 
-# Bundlemove
+# Bundlemove: shared furniture transport in Germany
 
 **Moving a few things within Germany? Share the van and split the cost.**
 
 Fill in what goes where. Bundlemove finds others going the same way and splits the mover's price fairly.<br>Your name and address stay on your computer.
+
+[![Tests](https://github.com/bundlemove/bundlemove/actions/workflows/test.yml/badge.svg)](https://github.com/bundlemove/bundlemove/actions/workflows/test.yml) [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-401966)](LICENSE) ![Node.js 22.13 or newer](https://img.shields.io/badge/Node.js-22.13%2B-401966)
 
 [Deutsch](README.de.md) · [Try the demo](#try-it) · [Questions](#questions-and-answers) · [Privacy](docs/privacy.md)
 
@@ -64,7 +66,7 @@ Bundlemove has no way to write to you, because it doesn't know who you are. Your
 You need [Node.js](https://nodejs.org) 22.13 or newer. There is nothing else to install.
 
 ```bash
-git clone https://github.com/OWNER/bundlemove.git
+git clone https://github.com/bundlemove/bundlemove.git
 cd bundlemove
 npm run demo
 ```
@@ -119,6 +121,10 @@ Bundlemove is a free, open-source app for small furniture transports within Germ
 ### How much does a shared furniture transport in Germany cost?
 
 As a guide, 3 to 5 m³ of furniture cost about €150 to €175 within a city and about €195 to €340 between Berlin and Munich. Volume and distance decide the price. These are estimates from Bundlemove's guide prices, not offers; the mover sets the final price.
+
+### Should I choose Beiladung or a furniture taxi (Möbeltaxi)?
+
+A Möbeltaxi drives only for you, usually within one city and at a time you choose. With Beiladung you share the van with others, which mainly pays off on longer routes and when you are flexible about the day. Bundlemove is for the second case.
 
 ### Does Bundlemove see my name and address?
 
