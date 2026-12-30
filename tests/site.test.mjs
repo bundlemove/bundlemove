@@ -119,3 +119,9 @@ test('the country lookup keeps no address and asks nobody else', () => {
   assert.doesNotMatch(s, /https?:|curl|error_log|file_put|fwrite|setcookie|session/);
   assert.ok(fs.existsSync(path.join(OUT, '.htaccess')) && fs.existsSync(path.join(OUT, 'ip/ipv4.bin')));
 });
+
+test('every crawler is told that search is allowed and AI training is not', () => {
+  const s = fs.readFileSync(path.join(OUT, 'robots.txt'), 'utf8'), groups = s.split(/^User-agent: /m).slice(1); assert.ok(groups.length > 10);
+  for (const g of groups) { assert.match(g, /^Content-Signal: search=yes, ai-train=no$/m, g); assert.match(g, /^Allow: \/$/m); assert.ok(!/Disallow/.test(g)); }
+  assert.match(s, /^Sitemap: https:\/\/bundlemove.com\/sitemap.xml$/m);
+});
