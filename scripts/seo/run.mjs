@@ -45,7 +45,7 @@ export function pick(serp, n) {
 export const highestPrice = (questions, pages, google = true) => questions.length * ((google ? PRICE.serp : PRICE.searchTokens * PRICE.token) + (pages * (PRICE.readTokens + EMBED_BYTES) + 110_000) * PRICE.token) + new Set(questions.map((q) => q.lang)).size * 100_000 * PRICE.token;
 
 export async function analyse({ questions, site, api, pages = 5, log = () => {} }) {
-  const own = ownPages(site), results = [], base = {};
+  const own = ownPages(site, questions.map((q) => q.page)), results = [], base = {};
   if (!own.length) throw new SeoError('site', 'There is no built website in _site. Run this first: npm run site');
   const of = async (list) => { const flat = list.flatMap((p) => p.passages.map((x) => ({ ...x, page: p.page }))), v = await api.embed(flat.map((x) => x.text), 'retrieval.passage'); return flat.map((x, i) => ({ ...x, v: v[i] })); };
   /** All our passages in one language, and how close our own answers come to our own questions. Anything clearly less close counts as not answered. */
@@ -114,7 +114,7 @@ export function report(results, { spent, day = localDay() }) {
   out.push('| Question | Language | Ours | Best other | Difference | AI Overview |', '| --- | --- | --- | --- | --- | --- |');
   for (const r of sorted) out.push(`| ${plain(r.question, 200)} | ${r.lang} | ${n(r.ours?.score)} | ${n(r.rivals[0]?.best.score)} | ${n(lead(r))} | ${r.source !== 'Google' ? 'not known' : r.ai ? 'yes' : 'no'} |`);
   for (const r of sorted) {
-    out.push('', `## ${plain(r.question, 200)}`, '', `Language ${r.lang}. ${r.page ? `Our page: \`${r.page}\`.` : `We have no page for this. The closest is \`${r.ours?.page}\`.`}${r.volume ? ` About ${r.volume} searches a month in Germany.` : ''}`, '');
+    out.push('', `## ${plain(r.question, 200)}`, '', `Language ${r.lang}. ${r.page ? `Our page: \`${r.page}\`.` : `We have no page for this. The closest is \`${r.ours?.page}\`.`}${r.volume ? ` About ${r.volume} searches a month in ${new Intl.DisplayNames('en', { type: 'region' }).of(r.country || 'DE')}.` : ''}`, '');
     if (r.ours) out.push(`Our best passage: ${plain(r.ours.heading) || 'the introduction'} (${n(r.ours.score)}).`, '');
     if (r.rivals.length) out.push('Compared with:', '', ...r.rivals.map((x) => `- ${n(x.best.score)} ${where(x.url)}, ${x.from}, passage "${plain(x.best.heading, 80)}"`), '');
     if (r.organic.length) out.push(`Ranking: ${r.organic.slice(0, 10).map((x) => { try { return `${x.rank}. ${host(x.url)}`; } catch { return ''; } }).filter(Boolean).join(', ')}.`, '');

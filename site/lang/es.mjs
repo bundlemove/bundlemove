@@ -242,7 +242,11 @@ guenstig: { slug: 'mudanzas-baratas', title: 'Mudanzas baratas: cómo trasladar 
     faq: [['¿Cuál es la forma más barata de trasladar un sofá?', 'En la misma ciudad, pida un conductor con furgoneta y pague por horas. A otra ciudad, pida una carga compartida. Según Sirelo, las mudanzas compartidas dentro de España suelen costar entre 400 y 900 euros.'],
       ['¿Sale más barato alquilar una furgoneta?', 'En un trayecto corto y con ayuda, a menudo sí. En uno largo, sume el combustible, el seguro, su tiempo y la vuelta. Compare ese total con un presupuesto de mudanza compartida.'],
       ['¿Por qué subió mi presupuesto?', 'Muchas veces porque la lista no estaba completa. En una encuesta de moveBuddha en Estados Unidos, 13 de 21 personas pagaron más que en el primer presupuesto. La mitad de esas 13 pagó al menos 900 dólares más. Envíe la misma lista completa a todas las empresas y pida el precio por escrito.']],
-    body: `## ¿Qué es lo más barato en su caso?
+    body: `## ¿Cuál es la mudanza más barata?
+
+La mudanza más barata para pocos muebles suele ser la mudanza compartida: dentro de España cuesta entre 400 y 900 euros, según Sirelo. En Estados Unidos, los palés cuestan de 900 a 2100 dólares para una carga pequeña y una empresa de mudanzas de 1500 a 4500 dólares. Si su coche puede remolcar, un remolque de carga cuesta allí aún menos: de 100 a 700 dólares sin combustible. Para un solo mueble en la misma ciudad, contrate por horas a un conductor con furgoneta.
+
+## ¿Qué es lo más barato en su caso?
 
 | Su traslado | Qué pedir primero | Por qué |
 | --- | --- | --- |
@@ -293,6 +297,10 @@ teilen: { slug: 'mudanza-compartida', title: 'Mudanza compartida: cómo se llama
     body: `## ¿Qué es una mudanza compartida?
 
 Una mudanza compartida, o grupaje, reúne en un mismo vehículo los muebles de varios clientes. Usted paga el espacio que ocupa y no todo el viaje. A cambio, ofrece a la empresa varios días posibles.
+
+## ¿Qué es el backloading?
+
+En el backloading, sus muebles viajan en el espacio libre de un camión que ya está reservado para esa ruta. La palabra es habitual en Australia. Desde Canberra cuesta de media 147,24 dólares australianos por m³, según Muval.
 
 ## ¿Cómo se llama en cada país?
 
@@ -516,7 +524,7 @@ umzugskosten: { slug: 'cuanto-cuesta-mudanza-alemania', title: '¿Cuánto cuesta
   answer: 'Con una empresa de mudanzas, una vivienda de unos 60 m² cuesta aproximadamente de 700 a 1.200 € dentro de una ciudad y de 1.000 a 2.400 € para más de 600 km. Son valores medios publicados por las cajas de ahorros alemanas (Sparkasse). A menudo se suman el embalaje, el montaje y la zona de prohibido estacionar (Halteverbot).',
   faq: [['¿Cómo se calcula el precio de una mudanza en Alemania?', 'El portal umziehen.de usa una fórmula aproximada: unos 25 € por metro cúbico más unos 80 céntimos por kilómetro. En una vivienda de 60 m² hay unos 20 m³.'], ['¿Puedo deducir los gastos de mudanza en Alemania?', 'Si se muda por trabajo, hay un importe fijo de 964 € para una persona y 643 € por cada persona más del hogar. En una mudanza privada, el 20 por ciento de la mano de obra se resta directamente del impuesto, hasta 4.000 € al año.'], ['¿Tengo que pagar por transferencia?', 'Para la reducción fiscal de una mudanza privada, sí. La oficina de impuestos (Finanzamt) exige una factura y un pago a la cuenta de la empresa.']],
   body: `
-## Precio según el tamaño de la vivienda
+## ¿Cuánto cuesta una mudanza en Alemania según el tamaño?
 
 La Sparkasse da estos valores medios para el transporte con una empresa:
 

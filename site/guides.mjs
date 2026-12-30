@@ -81,6 +81,10 @@ export const guides = [
 
 Bei einem geteilten Möbeltransport teilen sich mehrere Kunden einen Wagen. Sie zahlen für den Platz, den Sie brauchen, und nicht für die ganze Fahrt. Dafür nennen Sie der Firma mehrere mögliche Tage. In Deutschland heißt das Beiladung.
 
+## Was ist Backloading?
+
+Backloading heißt, dass Ihre Möbel im freien Platz eines Lastwagens mitfahren, der für die Strecke schon gebucht ist. Das Wort ist in Australien üblich. Ab Canberra kostet Backloading nach Angaben von Muval im Durchschnitt 147,24 australische Dollar je m³.
+
 ## Wie heißt es in welchem Land?
 
 | Land | Danach fragen | Was Sie beim Termin erwartet |
@@ -146,6 +150,10 @@ Eine grobe Schätzung für Ihre Strecke gibt der [Umzugsrechner](page:calc).
 
 A part load is a small move that shares the van with the things of other customers. You pay for the space you use, not for the whole trip. In return, you give the company several possible days. Part load removals, backloading, consolidated moves and groupage all work this way.
 
+## What is backloading?
+
+Backloading means that your furniture travels in the free space of a truck that is already booked for the route. The word is common in Australia. From Canberra, backloading costs 147.24 Australian dollars per m³ on average, according to Muval.
+
 ## What is it called in each country?
 
 | Country | Ask for | What to expect about the date |
@@ -210,7 +218,11 @@ For a rough estimate for your route, use the [moving calculator](page:calc).
     faq: [['Wie transportiere ich ein einzelnes Sofa am günstigsten?', 'In derselben Stadt fragen Sie nach einem Fahrer mit Transporter und zahlen nach Stunden. In eine andere Stadt fragen Sie nach einer Beiladung. In Deutschland kostet sie nach Angaben von Sirelo 30 bis 70 Euro je Kubikmeter.'],
       ['Ist ein Mietwagen günstiger?', 'Auf kurzer Strecke mit Helfern oft ja. Auf langer Strecke kommen Kraftstoff, Versicherung, Ihre Zeit und der Rückweg dazu. Vergleichen Sie diese Summe mit einem Angebot für eine Beiladung.'],
       ['Warum wurde mein Angebot teurer?', 'Oft war die Liste nicht vollständig. In einer Umfrage von moveBuddha in den USA zahlten 13 von 21 Personen mehr als im ersten Angebot. Die Hälfte dieser 13 zahlte mindestens 900 US-Dollar mehr. Schicken Sie allen Firmen dieselbe vollständige Liste und verlangen Sie einen schriftlichen Preis.']],
-    body: `## Was ist für Sie am günstigsten?
+    body: `## Wie transportiert man Möbel am günstigsten?
+
+Am günstigsten transportieren Sie wenige Möbel in eine andere Stadt oft mit einer Beiladung, in den USA auch auf Paletten. Dort kosten Paletten für eine kleine Ladung 900 bis 2.100 US-Dollar und eine Umzugsfirma 1.500 bis 4.500 US-Dollar. Kann Ihr Auto einen Anhänger ziehen, ist ein Lastenanhänger noch günstiger: 100 bis 700 US-Dollar ohne Kraftstoff. Für ein einzelnes Möbelstück in derselben Stadt nehmen Sie einen Fahrer mit Transporter nach Stunden.
+
+## Was ist für Sie am günstigsten?
 
 | Ihr Transport | Danach zuerst fragen | Warum |
 | --- | --- | --- |
@@ -260,7 +272,11 @@ Für Ihre Strecke rechnet der [Umzugsrechner](page:calc).
     faq: [['What is the cheapest way to move one sofa?', 'In the same town, ask for one person with a van and pay by the hour. For another city, ask for a shared load. In the UK, one moving company names about £250 for a small part load over a long distance.'],
       ['Is it cheaper to rent a van yourself?', 'For a short trip with helpers, often yes. For a long trip, add fuel, insurance, your time and the way back. Compare that total with a quote for a shared van.'],
       ['Why did my quote go up?', 'Often because the list was not complete. In a US survey by moveBuddha, 13 of 21 people paid more than their first quote. Half of those 13 paid at least 900 US dollars more. Send every company the same full list and ask for a written price.']],
-    body: `## Which way is cheapest for you?
+    body: `## What is the cheapest way to move furniture across the country?
+
+The cheapest way to move a few pieces of furniture across the country is often a shared van, or pallets in the USA. There, pallets cost $900 to $2,100 for a small load and a moving company $1,500 to $4,500. If your own car can tow, a cargo trailer costs even less: $100 to $700 before fuel. To move one piece of furniture within a town, hire one person with a van by the hour.
+
+## Which way is cheapest for you?
 
 | Your move | Ask for this first | Why |
 | --- | --- | --- |
@@ -631,7 +647,7 @@ A company brings its own team and gets everything there in one day. ImmoScout24 
     answer: 'Ein Umzug mit einer Firma kostet innerhalb der Stadt für etwa 60 m² rund 700 bis 1.200 Euro. Auf langen Strecken über 600 km sind es etwa 1.000 bis 2.400 Euro. Das sind Durchschnittswerte der Sparkasse. Packen, Montage und Halteverbot kommen oft dazu.',
     faq: [['Wie berechnet man Umzugskosten?', 'Eine grobe Formel nennt umziehen.de: etwa 25 Euro je Kubikmeter plus rund 80 Cent je gefahrenem Kilometer. Eine Wohnung mit 60 m² ergibt etwa 20 m³ Umzugsgut.'], ['Wie hoch ist die Umzugskostenpauschale?', 'Bei einem beruflichen Umzug sind es 964 Euro für eine Person und 643 Euro für jede weitere Person im Haushalt. Die Werte gelten seit dem 1. März 2024. Laut Finanztip gab es bis Mitte 2026 keine Erhöhung.'], ['Kann ich einen privaten Umzug absetzen?', 'Ja, teilweise. 20 Prozent der Arbeitskosten gehen direkt von der Steuer ab, höchstens 4.000 Euro im Jahr. Sie brauchen eine Rechnung und müssen überweisen.']],
     body: `
-## Umzugskosten nach Wohnungsgröße
+## Was kostet ein Umzug nach Wohnungsgröße?
 
 Die Sparkasse nennt diese Durchschnittswerte für den Transport mit einer Firma:
 
@@ -698,7 +714,7 @@ Bei einem beruflichen Umzug setzen Sie die Kosten für die Firma zusätzlich zur
     answer: 'With a moving company, a flat of about 60 m² costs roughly €700 to €1,200 within a city and €1,000 to €2,400 for more than 600 km. These are averages published by the German savings banks (Sparkasse). Packing, assembly and a no-parking zone often come on top.',
     faq: [['How are moving costs worked out in Germany?', 'The portal umziehen.de uses a rough formula: about €25 per cubic metre plus about 80 cents per kilometre. A flat of 60 m² holds about 20 m³.'], ['Can I deduct moving costs from German tax?', 'If you move for work, there is a flat rate of €964 for one person and €643 for each further person in the household. For a private move, 20 percent of the labour costs come off your tax, up to €4,000 a year.'], ['Do I have to pay by bank transfer?', 'For the tax reduction on a private move, yes. The tax office wants an invoice and a payment to the company\'s account.']],
     body: `
-## Costs by size of flat
+## How much does a move in Germany cost by size of flat?
 
 The Sparkasse gives these averages for transport with a company:
 

@@ -222,7 +222,11 @@ guenstig: { slug: 'demenagement-pas-cher', title: 'Déménagement pas cher : tra
     faq: [['Comment transporter un canapé pour le moins cher ?', 'Dans la même ville, demandez un chauffeur avec camionnette et payez à l’heure. Vers une autre ville, demandez un transport groupé. Selon le portail Mon Meilleur Déménageur, il coûte en général 25 à 40 % de moins qu’un camion pour vous seul.'],
       ['Louer une camionnette revient-il moins cher ?', 'Sur un trajet court et avec de l’aide, souvent oui. Sur un long trajet, ajoutez le carburant, l’assurance, votre temps et le retour. Comparez ce total avec un devis de transport groupé.'],
       ['Pourquoi mon devis a-t-il augmenté ?', 'Souvent parce que la liste était incomplète. Dans une enquête de moveBuddha aux États-Unis, 13 personnes sur 21 ont payé plus que le premier devis. La moitié de ces 13 personnes a payé au moins 900 dollars de plus. Envoyez la même liste complète à toutes les entreprises et demandez un prix écrit.']],
-    body: `## Quelle solution est la moins chère pour vous ?
+    body: `## Quel est le déménagement le moins cher ?
+
+Le déménagement le moins cher pour quelques meubles est souvent le déménagement groupé : en France, il coûte en général 25 à 40 % de moins qu’un camion pour vous seul. Aux États-Unis, les palettes coûtent 900 à 2 100 dollars pour un petit chargement et une entreprise de déménagement 1 500 à 4 500 dollars. Si votre voiture peut tracter, une remorque y coûte encore moins : 100 à 700 dollars sans le carburant. Pour un seul meuble dans la même ville, prenez un chauffeur avec camionnette à l’heure.
+
+## Quelle solution est la moins chère pour vous ?
 
 | Votre transport | À demander d’abord | Pourquoi |
 | --- | --- | --- |
@@ -273,6 +277,10 @@ teilen: { slug: 'demenagement-groupe', title: 'Déménagement groupé : son nom 
     body: `## Qu’est-ce que le déménagement groupé ?
 
 Le déménagement groupé, ou groupage, réunit les meubles de plusieurs clients dans un même véhicule. Vous payez la place que vous utilisez et non tout le trajet. En échange, vous proposez plusieurs jours possibles à l’entreprise.
+
+## Qu’est-ce que le backloading ?
+
+Avec le backloading, vos meubles voyagent dans la place libre d’un camion déjà réservé pour ce trajet. Le mot est courant en Australie. Au départ de Canberra, le backloading coûte en moyenne 147,24 dollars australiens par m³, selon Muval.
 
 ## Comment dit-on dans chaque pays ?
 
@@ -496,7 +504,7 @@ umzugskosten: { slug: 'prix-demenagement-allemagne', title: 'Combien coûte un d
   answer: 'Avec une entreprise de déménagement, un logement d’environ 60 m² coûte à peu près 700 à 1 200 € dans une même ville et 1 000 à 2 400 € pour plus de 600 km. Ce sont des moyennes publiées par les caisses d’épargne allemandes (Sparkasse). L’emballage, le montage et la réservation du stationnement s’y ajoutent souvent.',
   faq: [['Comment calcule-t-on le prix d’un déménagement en Allemagne ?', 'Le portail umziehen.de donne une formule approximative : environ 25 € par mètre cube, plus environ 80 centimes par kilomètre. Un logement de 60 m² contient environ 20 m³.'], ['Peut-on déduire un déménagement des impôts en Allemagne ?', 'Pour un déménagement professionnel, il existe un forfait de 964 € pour une personne et de 643 € pour chaque autre personne du foyer. Pour un déménagement privé, 20 % des frais de main-d’œuvre sont déduits directement de l’impôt, jusqu’à 4 000 € par an.'], ['Faut-il payer par virement ?', 'Pour la réduction d’impôt liée à un déménagement privé, oui. Le fisc demande une facture et un paiement sur le compte de l’entreprise.']],
   body: `
-## Les prix selon la surface du logement
+## Combien coûte un déménagement en Allemagne selon la surface ?
 
 La Sparkasse donne ces moyennes pour un transport par une entreprise :
 

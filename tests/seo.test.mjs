@@ -99,7 +99,7 @@ test('typing a key shows nothing', async () => {
   const stop = askHidden('Key: ', input, { write() {} }); input.emit('data', '\x03'); await assert.rejects(stop, /Stopped/);
 });
 test('text: our pages without menus and legal pages, passages with their heading and a limit', () => {
-  const [p, ...rest] = ownPages(website()); assert.equal(rest.length, 0); assert.equal(p.page, '/ratgeber/beiladung/'); assert.equal(p.faq.length, 4);
+  const [p, ...rest] = ownPages(website()); assert.equal(rest.length, 0); assert.equal(ownPages(website(), ['/nope/']).length, 1); assert.equal(p.page, '/ratgeber/beiladung/'); assert.equal(p.faq.length, 4);
   const all = p.passages.map((x) => x.text).join('\n'); assert.match(all, /340 Euro & mehr/); assert.doesNotMatch(all, /Inhalt|Weiterlesen|Menü/);
   assert.equal(p.passages[0].heading, 'Was kostet eine Beiladung?');
   const long = passages(`## A\n${'wort '.repeat(5000)}`, { limit: 5000 }); assert.ok(long.length > 2); assert.ok(long.every((x) => x.text.length < 1100)); assert.ok(long.reduce((n, x) => n + bytes(x.text), 0) <= 5000);

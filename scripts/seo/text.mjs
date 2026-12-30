@@ -42,8 +42,8 @@ export function passages(md, { size = 900, limit = 30_000 } = {}) {
 }
 
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : e.name === 'index.html' ? [path.join(dir, e.name)] : []));
-/** Our pages with questions and answers: guides and landing pages. Imprint, privacy and the rest are never read. */
-export function ownPages(site) {
+/** Our pages with questions and answers, and those the questions file names, such as the calculators. Imprint, privacy and the rest are never read. */
+export function ownPages(site, asked = []) {
   if (!fs.existsSync(site)) return [];
   return walk(site).flatMap((f) => {
     const html = fs.readFileSync(f, 'utf8'), faq = [];
@@ -51,9 +51,9 @@ export function ownPages(site) {
       let data; try { data = JSON.parse(json); } catch { continue; }
       for (const node of data['@graph'] || [data]) if (node['@type'] === 'FAQPage') for (const q of node.mainEntity || []) faq.push([q.name, q.acceptedAnswer?.text || '']);
     }
-    if (!faq.length) return [];
-    const dir = path.relative(site, path.dirname(f)).split(path.sep).join('/');
-    return [{ page: dir ? `/${dir}/` : '/', lang: /<html[^>]*\blang="([a-z]{2})/.exec(html)?.[1] || 'de', faq, passages: passages(htmlToText(html)) }];
+    const dir = path.relative(site, path.dirname(f)).split(path.sep).join('/'), page = dir ? `/${dir}/` : '/';
+    if (!faq.length && !asked.includes(page)) return [];
+    return [{ page, lang: /<html[^>]*\blang="([a-z]{2})/.exec(html)?.[1] || 'de', faq, passages: passages(htmlToText(html)) }];
   });
 }
 /** Text from strangers, made harmless for the report: one short line without any markup. */
