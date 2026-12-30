@@ -8,6 +8,8 @@ const S = {
   mybuilder: ['MyBuilder: man with a van costs (United Kingdom)', 'https://www.mybuilder.com/moving-services/price-guides/man-with-a-van-costs'],
   homerem: ['The Home Removals Company: part loads (United Kingdom)', 'https://www.thehomeremovalscompany.co.uk/long-distance-moves-special-offers.html'],
   onebed: ['moveBuddha: Ship a one-bedroom cross-country (USA)', 'https://www.movebuddha.com/blog/ship-one-bedroom-cross-country/'],
+  bgb616: ['BGB § 616 (gesetze-im-internet.de)', 'https://www.gesetze-im-internet.de/bgb/__616.html'],
+  frei: ['Immowelt: Sonderurlaub beim Umzug', 'https://www.immowelt.de/ratgeber/umziehen/umzug-sonderurlaub'],
   bar: ['BAR Code of Practice (United Kingdom)', 'https://www.tradingstandards.uk/media/3178663/bar-code-of-practice-2023.pdf'],
   buddha: ['moveBuddha: Share a moving truck (USA)', 'https://www.movebuddha.com/blog/share-moving-truck/'],
   cfr375: ['49 CFR 375, Appendix A: Your rights when you move (USA)', 'https://www.law.cornell.edu/cfr/text/49/part-375/appendix-A'],
@@ -75,7 +77,11 @@ export const guides = [
   de: { slug: 'transporter-teilen', title: 'Transporter teilen: So heißt es in anderen Ländern', short: 'Transporter teilen weltweit', desc: 'Wie ein geteilter Möbeltransport in Deutschland, Großbritannien, den USA, Australien, Frankreich und Spanien heißt und wer zahlt, wenn etwas kaputtgeht.',
     answer: 'Bei einem geteilten Möbeltransport fahren die Sachen mehrerer Kunden in einem Wagen. In Deutschland fragen Sie nach einer Beiladung, in Großbritannien nach part load, in den USA nach consolidated load, in Australien nach backloading, in Frankreich nach groupage und in Spanien nach mudanza compartida.',
     faq: [['Was ist der Unterschied zwischen part load und backload?', 'Part load heißt, dass Ihre Sachen nur einen Teil des Wagens füllen. Backload heißt, dass Sie den freien Platz auf einer Fahrt nutzen, die jemand anderes schon gebucht hat. Für Sie ist das Ergebnis dasselbe: Sie teilen sich den Wagen.'], ['Kann ich einen festen Tag verlangen?', 'Bei einem geteilten Wagen meist nicht. Lassen Sie sich den Zeitraum für Abholung und Lieferung in den Vertrag schreiben.'], ['Lohnt sich das auch für ein einzelnes Möbelstück?', 'Ja, vor allem auf langen Strecken. In einem Beispiel aus Deutschland kosteten zwei Kommoden auf 220 km als Beiladung 141,36 Euro und mit einem Direktkurier 465,71 Euro.']],
-    body: `## Wie heißt es in welchem Land?
+    body: `## Was ist ein geteilter Möbeltransport?
+
+Bei einem geteilten Möbeltransport teilen sich mehrere Kunden einen Wagen. Sie zahlen für den Platz, den Sie brauchen, und nicht für die ganze Fahrt. Dafür nennen Sie der Firma mehrere mögliche Tage. In Deutschland heißt das Beiladung.
+
+## Wie heißt es in welchem Land?
 
 | Land | Danach fragen | Was Sie beim Termin erwartet |
 | --- | --- | --- |
@@ -136,7 +142,11 @@ Eine grobe Schätzung für Ihre Strecke gibt der [Umzugsrechner](page:calc).
   en: { slug: 'shared-moving-van', title: 'Part load, backloading, shared van: prices and rules', short: 'Sharing a moving van', desc: 'What a shared furniture transport is called in the UK, USA, Australia, France, Spain and Germany, what it costs and who pays if something breaks.',
     answer: 'In a shared furniture transport, the things of several customers travel in one van. Ask for a part load in the UK, a consolidated load in the USA, backloading in Australia, groupage in France, mudanza compartida in Spain and Beiladung in Germany.',
     faq: [['What is the difference between a part load and a backload?', 'Part load means your things fill only part of the van. Backload means you use the free space on a trip somebody else has already booked. For you the result is the same: you share the van.'], ['Can I insist on a fixed day?', 'With a shared van, usually not. Have the period for pick-up and delivery written into the contract.'], ['Is it worth it for a single piece of furniture?', 'Yes, above all on long routes. In one example from Germany, two chests of drawers over 220 km cost €141.36 as a shared load and €465.71 with a direct courier.']],
-    body: `## What is it called in each country?
+    body: `## What is a part load?
+
+A part load is a small move that shares the van with the things of other customers. You pay for the space you use, not for the whole trip. In return, you give the company several possible days. Part load removals, backloading, consolidated moves and groupage all work this way.
+
+## What is it called in each country?
 
 | Country | Ask for | What to expect about the date |
 | --- | --- | --- |
@@ -525,6 +535,10 @@ The company has to tell private customers about these rules when the contract is
     answer: 'Für kurze Wege in der Stadt ist ein Möbeltaxi oder ein gemieteter Transporter meist am einfachsten. Für längere Strecken ist eine Beiladung oft günstiger, weil Sie nicht für die ganze Fahrt zahlen. Eine Umzugsfirma lohnt sich, wenn alles an einem festen Tag fertig sein muss.',
     faq: [['Was kostet es, ein Sofa transportieren zu lassen?', 'Ein Dreisitzer braucht etwa 1,8 m³. Bei einer geteilten Fahrt liegt der Richtwert von Bundlemove bei mindestens 150 Euro. Für einzelne Fahrten in der Stadt werben Möbeltaxis mit Preisen ab 29 oder 39 Euro, der Endpreis hängt von Strecke, Zeit und Helfern ab.'], ['Welchen Führerschein brauche ich für einen Umzugswagen?', 'Mit Klasse B dürfen Sie Fahrzeuge bis 3,5 Tonnen zulässige Gesamtmasse fahren. Für Wagen bis 7,5 Tonnen brauchen Sie Klasse C1.'], ['Was ist günstiger, Möbeltaxi oder Beiladung?', 'In der Stadt meist das Möbeltaxi, zwischen zwei Städten meist die Beiladung. Entscheidend ist, ob Sie beim Termin flexibel sind.']],
     body: `
+## Was kostet ein Möbeltransport?
+
+Ein Möbeltransport kostet als Beiladung ab etwa 150 Euro. Möbeltaxis werben für kurze Fahrten in der Stadt mit Preisen ab 29 Euro in Berlin und ab 39 Euro in Hamburg. Ein Umzug mit vollem Service kostet für etwa 30 m² 820 bis 1.560 Euro.
+
 ## Vier Wege im Vergleich
 
 | | Beiladung | Möbeltaxi | Transporter mieten | Umzugsfirma |
@@ -568,6 +582,10 @@ Eine Firma kommt mit eigenem Team und bringt alles an einem Tag ans Ziel. ImmoSc
     answer: 'For a short trip across town, a furniture taxi (Möbeltaxi) or a rental van is usually easiest. For longer routes, sharing a van (Beiladung) is often cheaper, because you don\'t pay for the whole trip. A moving company makes sense when everything has to arrive on a fixed day.',
     faq: [['How much does it cost to move a sofa in Germany?', 'A three-seater takes about 1.8 m³. For a shared trip, Bundlemove\'s guide price starts at €150. Furniture taxis advertise prices from €29 or €39 for small jobs in town. The final price depends on distance, time and helpers.'], ['Which licence do I need for a moving van in Germany?', 'A class B licence covers vehicles up to 3.5 tonnes maximum authorised mass. For vans up to 7.5 tonnes you need class C1.'], ['What is a Möbeltaxi?', 'A van with a driver that you book for one trip, usually within a city and at a time you choose.']],
     body: `
+## How much does furniture transport in Germany cost?
+
+Furniture transport within Germany starts at about €150 for your share of a van on a longer route. Furniture taxis advertise short trips in town from €29 in Berlin and €39 in Hamburg. A full-service move of a flat of about 30 m² costs €820 to €1,560.
+
 ## Four options compared
 
 | | Shared van (Beiladung) | Furniture taxi (Möbeltaxi) | Rental van | Moving company |
@@ -744,7 +762,7 @@ If you move for work, you can claim the moving company on top of the flat rate. 
 5. Share a van if you don't have much.
 ` } },
 
-{ id: 'checkliste', check: true, sources: src('bgb573c', 'be', 'tkg60', 'post', 'bmg17', 'bmg19', 'hgb451f'),
+{ id: 'checkliste', check: true, sources: src('bgb573c', 'be', 'tkg60', 'post', 'bmg17', 'bmg19', 'hgb451f', 'bgb616', 'frei'),
   de: { slug: 'umzug-checkliste', title: 'Umzug Checkliste zum Abhaken und Ausdrucken', short: 'Umzug Checkliste', desc: 'Die Umzug Checkliste mit allen Fristen: Kündigung, Halteverbot, Internet, Post und Anmeldung. Online abhaken oder als eine Seite ausdrucken, ohne Anmeldung.',
     answer: 'Beginnen Sie drei Monate vorher mit der Kündigung und den Angeboten. Vier Wochen vorher beantragen Sie das Halteverbot und die Nachsendung der Post. Nach dem Einzug haben Sie zwei Wochen Zeit, sich anzumelden.',
     faq: [['Wann sollte ich mit der Umzugsplanung anfangen?', 'Drei Monate vorher. So lange dauert in der Regel auch die Kündigungsfrist für Ihre Mietwohnung.'], ['Wie schnell muss ich mich ummelden?', 'Innerhalb von zwei Wochen nach dem Einzug. Sie brauchen dafür eine Bestätigung Ihres Vermieters, die Wohnungsgeberbestätigung.'], ['Was passiert mit meinem Internetvertrag?', 'Der Anbieter muss die Leistung in der neuen Wohnung weiter liefern, wenn er sie dort anbietet. Kann er das nicht, dürfen Sie mit einem Monat Frist kündigen.']],
@@ -812,6 +830,10 @@ Kündigen Sie bis zum dritten Werktag im Januar, endet der Vertrag Ende März. S
 | Versteckte Schäden melden | 14 Tage | § 451f HGB |
 | Anmelden | zwei Wochen nach dem Einzug | § 17 BMG |
 | Internetvertrag, wenn der Anbieter nicht liefern kann | ein Monat Kündigungsfrist | § 60 TKG |
+
+## Gibt es Sonderurlaub für den Umzug?
+
+Einen gesetzlichen Anspruch auf Sonderurlaub für den Umzug gibt es in Deutschland nicht. Bezahlt frei bekommen Sie nur, wenn es im Arbeitsvertrag, im Tarifvertrag oder in einer Betriebsvereinbarung steht. Im öffentlichen Dienst ist es ein Arbeitstag, wenn Sie aus dienstlichem oder betrieblichem Grund an einen anderen Ort ziehen (§ 29 TVöD). Beim privaten Umzug fragen Sie Ihren Arbeitgeber früh oder nehmen Urlaub.
 ` },
   en: { slug: 'moving-checklist-germany', title: 'Moving checklist for Germany, to tick off and print', short: 'Moving checklist', desc: 'A moving checklist for Germany with every deadline: notice, no-parking zone, internet, mail and Anmeldung. Tick it off online or print it, no sign-up.',
     answer: 'Start three months ahead with your notice and quotes. Four weeks ahead, apply for a no-parking zone and mail forwarding. After you move in, you have two weeks to register your address (Anmeldung).',
@@ -880,6 +902,10 @@ If you give notice by the third working day of January, the contract ends at the
 | Report hidden damage | 14 days | § 451f HGB |
 | Register your address | two weeks after moving in | § 17 BMG |
 | Internet contract, if the provider can't deliver | one month's notice | § 60 TKG |
+
+## Do you get a day off work for moving in Germany?
+
+There is no general legal right to a paid day off for a move in Germany. You get one if your contract, a collective agreement or a works agreement says so. In the public service, it is one working day if you move to another town for work (section 29 of the TVöD). For a private move, ask your employer early or take holiday.
 ` } },
 
 { id: 'halteverbot', sources: src('be', 'hh', 'k', 'le', 'st', 'ki'),

@@ -2,6 +2,7 @@
 // `-- --publish` stops if the imprint in site/config.mjs is incomplete. SITE=https://… sets another address.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { prices, VOLUMES, pieces, PIECES, world as routes } from '../docs/content.mjs';
 import { catalog, pricing } from '../src/core.mjs';
 import { cleanMove, estimate, volume } from '../src/move.mjs';
@@ -144,7 +145,7 @@ function page(l, id, { title, desc, body, ld = [], crumbs = [], type = 'website'
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><link rel="canonical" href="${self}">${L.map((x) => `<link rel="alternate" hreflang="${x}" href="${SITE}${url[id][x]}">`).join('')}<link rel="alternate" hreflang="x-default" href="${SITE}${url[id].en}">`}
 <link rel="icon" href="${BASE}logo.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Bundlemove ${t('nav_guides')}" href="${BASE}${LANG[l].home}feed.xml">
-<link rel="preload" href="${BASE}fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${BASE}site.css"><script src="${BASE}early.js"></script><script type="module" src="${BASE}page.js"></script>
+<link rel="preload" href="${BASE}fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${BASE}site.css?v=${VERSION}"><script src="${BASE}early.js?v=${VERSION}"></script><script type="module" src="${BASE}page.js?v=${VERSION}"></script>
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="Bundlemove"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${self ? `<meta property="og:url" content="${self}">` : ''}<meta property="og:locale" content="${LANG[l].og}"><meta property="og:image" content="${SITE}images/${social(l)}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#401966">
 <script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>
 </head>
@@ -191,6 +192,10 @@ for (const f of ['site.css', 'page.js', 'map.js', 'early.js', 'consent.js', 'eas
 fs.copyFileSync(path.join(ROOT, 'web/logo.svg'), path.join(OUT, 'logo.svg'));
 fs.writeFileSync(path.join(OUT, 'world.json'), JSON.stringify(WORLD)); fs.mkdirSync(path.join(OUT, 'places'));
 for (const [cc, list] of Object.entries(PLACES)) fs.writeFileSync(path.join(OUT, 'places', `${cc.toLowerCase()}.json`), JSON.stringify(list));
+/** Browsers keep scripts, styles and data for a week. A new address after every change keeps old and new files apart. */
+const kept = fs.readdirSync(OUT, { recursive: true }).filter((f) => /\.(js|css|json)$/.test(f)).sort();
+const VERSION = kept.reduce((h, f) => h.update(fs.readFileSync(path.join(OUT, f))), createHash('sha256')).digest('hex').slice(0, 10);
+for (const f of kept.filter((x) => x.endsWith('.js'))) fs.writeFileSync(path.join(OUT, f), fs.readFileSync(path.join(OUT, f), 'utf8').replace(/((?:from |import |import\()'\.\/[\w-]+\.js)'/g, `$1?v=${VERSION}'`));
 /** The route of the example conversation, the same towns as in the text ai_said. */
 const TALK = { en: ['London', 'Leeds'], de: ['Berlin', 'München'], es: ['Madrid', 'Valencia'], fr: ['Lyon', 'Paris'], ar: ['Cairo', 'Alexandria'] };
 const talk = (l) => { const [a, b] = TALK[l].map((n) => ({ area: findArea(n, { country: LANG[l].land }) })), e = estimate(cleanMove({ from: a, to: b, items: [{ id: 'sofa3', qty: 1 }], boxes: 6 })), f = writer(l, LANG[l].land, WORLD, LANG[l]); return { v: f.space(e.volume), km: f.way(e.km), price: f.range(e) }; };

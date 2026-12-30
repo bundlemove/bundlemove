@@ -290,7 +290,11 @@ Para su ruta, use la [calculadora de mudanza](page:calc).
 teilen: { slug: 'mudanza-compartida', title: 'Mudanza compartida: cómo se llama en cada país y qué cuesta', short: 'Mudanza compartida', desc: 'Cómo se llama el transporte de muebles compartido en España, Francia, Reino Unido, EE. UU., Australia y Alemania, qué cuesta y quién paga los daños.',
     answer: 'En una mudanza compartida, las cosas de varios clientes viajan en un mismo vehículo. En España se pide como mudanza compartida o grupaje, en Francia como groupage, en el Reino Unido como part load, en Estados Unidos como consolidated load, en Australia como backloading y en Alemania como Beiladung.',
     faq: [['¿Qué diferencia hay entre part load y backload?', 'Part load significa que sus cosas ocupan solo una parte del vehículo. Backload significa que usted usa el espacio libre de un viaje que otra persona ya ha reservado. Para usted el resultado es el mismo: comparte el vehículo.'], ['¿Puedo exigir un día fijo?', 'En un vehículo compartido, normalmente no. Pida que el plazo de recogida y entrega figure en el contrato.'], ['¿Compensa para un solo mueble?', 'Sí, sobre todo en rutas largas. En un ejemplo de Alemania, dos cómodas en un trayecto de 220 km costaron 141,36 € en carga compartida y 465,71 € con un mensajero directo.']],
-    body: `## ¿Cómo se llama en cada país?
+    body: `## ¿Qué es una mudanza compartida?
+
+Una mudanza compartida, o grupaje, reúne en un mismo vehículo los muebles de varios clientes. Usted paga el espacio que ocupa y no todo el viaje. A cambio, ofrece a la empresa varios días posibles.
+
+## ¿Cómo se llama en cada país?
 
 | País | Qué pedir | Qué esperar sobre la fecha |
 | --- | --- | --- |
@@ -464,6 +468,10 @@ moebeltransport: { slug: 'transporte-de-muebles-alemania', title: 'Transporte de
   answer: 'Para un trayecto corto dentro de la ciudad, lo más sencillo suele ser un taxi de muebles (Möbeltaxi) o una furgoneta de alquiler. En rutas más largas, compartir furgoneta (Beiladung) suele salir más barato, porque no paga todo el viaje. Una empresa de mudanzas conviene cuando todo tiene que llegar un día fijo.',
   faq: [['¿Cuánto cuesta transportar un sofá en Alemania?', 'Un sofá de tres plazas ocupa unos 1,8 m³. En un viaje compartido, el precio orientativo de Bundlemove empieza en 150 €. Los taxis de muebles anuncian precios desde 29 o 39 € para encargos pequeños en la ciudad. El precio final depende de la distancia, el tiempo y los ayudantes.'], ['¿Qué permiso de conducir necesito para una furgoneta de mudanza en Alemania?', 'Con el permiso de clase B puede conducir vehículos de hasta 3,5 toneladas de masa máxima autorizada. Para vehículos de hasta 7,5 toneladas necesita la clase C1.'], ['¿Qué es un Möbeltaxi?', 'Una furgoneta con conductor que se reserva para un viaje, normalmente dentro de una ciudad y a la hora que usted elija.']],
   body: `
+## ¿Cuánto cuesta el transporte de muebles en Alemania?
+
+El transporte de muebles en Alemania cuesta desde unos 150 € por su parte de una furgoneta en una ruta larga. Para trayectos cortos en la ciudad, los taxis de muebles anuncian precios desde 29 € en Berlín y 39 € en Hamburgo. Una mudanza con servicio completo cuesta de 820 a 1.560 € para unos 30 m².
+
 ## Comparación de cuatro opciones
 
 | | Furgoneta compartida (Beiladung) | Taxi de muebles (Möbeltaxi) | Furgoneta de alquiler | Empresa de mudanzas |
@@ -639,6 +647,10 @@ Si avisa como máximo el tercer día laborable de enero, el contrato termina a f
 | Comunicar daños ocultos | 14 días | § 451f HGB |
 | Empadronarse (Anmeldung) | dos semanas después de entrar en la vivienda | § 17 BMG |
 | Contrato de internet, si el proveedor no puede prestar el servicio | un mes de preaviso | § 60 TKG |
+
+## ¿Hay un día libre por mudanza en Alemania?
+
+En Alemania, ninguna ley da un derecho general a un día pagado por mudanza. Solo lo tiene si lo prevé su contrato, un convenio colectivo o un acuerdo de empresa. En el servicio público es un día laborable si cambia de ciudad por trabajo (artículo 29 del TVöD). Para una mudanza privada, pregunte pronto a su empresa o pida vacaciones.
 ` },
 
 halteverbot: { slug: 'halteverbot-mudanza-alemania', title: 'Halteverbot: reservar aparcamiento para la mudanza en Alemania', short: 'Reservar aparcamiento (Halteverbot)', desc: 'Cómo solicitar una Halteverbotszone para su mudanza: tasas y plazos en Berlín, Hamburgo, Colonia, Leipzig, Stuttgart y Kiel, según las propias ciudades.',

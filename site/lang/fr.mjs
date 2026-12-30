@@ -270,7 +270,11 @@ Pour votre trajet, utilisez le [calculateur de déménagement](page:calc).
 teilen: { slug: 'demenagement-groupe', title: 'Déménagement groupé : son nom et son prix selon les pays', short: 'Déménagement groupé', desc: 'Comment s’appelle le transport de meubles partagé en France, au Royaume-Uni, aux États-Unis, en Australie, en Espagne et en Allemagne, et qui paie la casse.',
     answer: 'Dans un déménagement groupé, les affaires de plusieurs clients voyagent dans un même véhicule. En France, demandez un groupage, en Espagne une mudanza compartida, au Royaume-Uni un part load, aux États-Unis un consolidated load, en Australie du backloading et en Allemagne une Beiladung.',
     faq: [['Quelle est la différence entre part load et backload ?', 'Part load veut dire que vos affaires remplissent seulement une partie du véhicule. Backload veut dire que vous utilisez la place libre d’un trajet déjà réservé par quelqu’un d’autre. Pour vous, le résultat est le même : vous partagez le véhicule.'], ['Puis-je exiger un jour fixe ?', 'Avec un véhicule partagé, en général non. Faites inscrire la période d’enlèvement et de livraison dans le contrat.'], ['Est-ce intéressant pour un seul meuble ?', 'Oui, surtout sur les longs trajets. Dans un exemple allemand, deux commodes sur 220 km ont coûté 141,36 € en transport groupé et 465,71 € avec un coursier direct.']],
-    body: `## Comment dit-on dans chaque pays ?
+    body: `## Qu’est-ce que le déménagement groupé ?
+
+Le déménagement groupé, ou groupage, réunit les meubles de plusieurs clients dans un même véhicule. Vous payez la place que vous utilisez et non tout le trajet. En échange, vous proposez plusieurs jours possibles à l’entreprise.
+
+## Comment dit-on dans chaque pays ?
 
 | Pays | À demander | À quoi s’attendre pour la date |
 | --- | --- | --- |
@@ -444,6 +448,10 @@ moebeltransport: { slug: 'transport-meubles-allemagne-prix', title: 'Transport d
   answer: 'Pour un court trajet en ville, un Möbeltaxi (fourgon avec chauffeur) ou un fourgon de location est en général le plus simple. Sur les longs trajets, partager un fourgon (Beiladung) coûte souvent moins cher, car vous ne payez pas tout le trajet. Une entreprise de déménagement est utile quand tout doit arriver à un jour fixe.',
   faq: [['Combien coûte le transport d’un canapé en Allemagne ?', 'Un canapé trois places occupe environ 1,8 m³. Pour un trajet partagé, le prix indicatif de Bundlemove commence à 150 €. Pour de petites courses en ville, des Möbeltaxis annoncent des prix à partir de 29 ou 39 €. Le prix final dépend de la distance, du temps et de l’aide au portage.'], ['Quel permis faut-il pour un camion de déménagement en Allemagne ?', 'Le permis B permet de conduire des véhicules jusqu’à 3,5 tonnes de masse maximale autorisée. Jusqu’à 7,5 tonnes, il faut le permis C1.'], ['Qu’est-ce qu’un Möbeltaxi ?', 'Un fourgon avec chauffeur que vous réservez pour un trajet, le plus souvent dans une même ville et à l’heure de votre choix.']],
   body: `
+## Combien coûte un transport de meubles en Allemagne ?
+
+Un transport de meubles en Allemagne coûte à partir d’environ 150 € pour votre part d’un fourgon sur un long trajet. Pour de courtes courses en ville, des Möbeltaxis annoncent des prix à partir de 29 € à Berlin et 39 € à Hambourg. Un déménagement avec service complet coûte 820 à 1 560 € pour environ 30 m².
+
 ## Quatre solutions comparées
 
 | | Fourgon partagé (Beiladung) | Fourgon avec chauffeur (Möbeltaxi) | Fourgon de location | Entreprise de déménagement |
@@ -619,6 +627,10 @@ Si vous donnez votre préavis au plus tard le troisième jour ouvrable de janvie
 | Signaler les dommages cachés | 14 jours | § 451f HGB |
 | Déclarer votre adresse (Anmeldung) | deux semaines après l’emménagement | § 17 BMG |
 | Contrat internet, si le fournisseur ne peut pas assurer le service | préavis d’un mois | § 60 TKG |
+
+## A-t-on droit à un jour de congé pour déménager en Allemagne ?
+
+En Allemagne, aucune loi ne donne un droit général à un jour payé pour déménager. Vous l’obtenez seulement si votre contrat, une convention collective ou un accord d’entreprise le prévoit. Dans la fonction publique, c’est un jour ouvré si vous changez de ville pour le travail (article 29 du TVöD). Pour un déménagement privé, demandez tôt à votre employeur ou posez un congé.
 ` },
 
 halteverbot: { slug: 'stationnement-demenagement-allemagne', title: 'Halteverbot : réserver le stationnement pour un déménagement', short: 'Réserver le stationnement (Halteverbot)', desc: 'Comment obtenir une Halteverbotszone pour déménager en Allemagne : tarifs et délais à Berlin, Hambourg, Cologne, Leipzig, Stuttgart et Kiel, selon les villes.',

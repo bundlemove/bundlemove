@@ -39,21 +39,17 @@
     "umzug",
     "mudanza",
     "demenagement",
-    "furniture",
     "furniture-transport",
-    "logistics",
     "moving-app",
     "sharing-economy",
     "privacy",
     "gdpr",
-    "dsgvo",
     "local-first",
     "self-hosted",
     "mcp-server",
     "claude",
     "claude-code",
-    "codex",
-    "chatgpt"
+    "codex"
   ],
   "repository": {
     "type": "git",

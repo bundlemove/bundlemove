@@ -2,7 +2,8 @@
 // on our own server), else the time zone of the computer. Nothing is sent to anybody else.
 import { recall } from './consent.js';
 const base = document.documentElement.dataset.base;
-export const get = (f) => fetch(`${base}${f}`).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
+/** The version the build gave this file goes along, so that a browser never mixes old data with new scripts. */
+export const get = (f) => fetch(`${base}${f}${f.endsWith('.json') ? new URL(import.meta.url).search : ''}`).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
 export const world = get('world.json');
 export const visitor = (async () => {
   const w = await world, known = (c) => (w.countries[c] ? c : '');

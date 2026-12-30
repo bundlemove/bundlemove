@@ -9,7 +9,7 @@
   { "lang": "de", "question": "umzugskosten steuerlich absetzen", "page": "/de/ratgeber/was-kostet-ein-umzug/", "volume": 880 },
   { "lang": "de", "question": "kühlschrank liegend transportieren", "page": "/de/ratgeber/kuehlschrank-transportieren/", "volume": 2900 },
   { "lang": "de", "question": "was muss ich bei einem umzug alles ummelden", "page": "/de/ratgeber/umzug-ummelden/", "volume": 480 },
-  { "lang": "de", "question": "sonderurlaub umzug", "page": null, "volume": 9900 },
+  { "lang": "de", "question": "sonderurlaub umzug", "page": "/de/ratgeber/umzug-checkliste/", "volume": 9900 },
   { "lang": "en", "question": "what is beiladung", "page": "/guides/beiladung-germany/" },
   { "lang": "en", "question": "moving costs in germany", "page": "/guides/moving-costs-germany/" },
   { "lang": "en", "question": "furniture transport germany", "page": "/guides/furniture-transport-germany/", "volume": 10 },

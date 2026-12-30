@@ -34,7 +34,7 @@ test('every page has its own title, description, language links and valid data f
 });
 test('every internal link, picture and jump mark exists', () => {
   for (const { f, s } of pages) for (const [, u] of s.matchAll(/(?:href|src|srcset)="(\/[^"]*|#[^"]*)"/g)) {
-    const [p, hash] = u.split('#'), target = p ? path.join(OUT, p.endsWith('/') ? `${p}index.html` : p) : path.join(OUT, f);
+    const [p, hash] = u.replace(/\?v=\w+$/, '').split('#'), target = p ? path.join(OUT, p.endsWith('/') ? `${p}index.html` : p) : path.join(OUT, f);
     assert.ok(fs.existsSync(target), `${f}: ${u}`); if (hash) assert.ok(fs.readFileSync(target, 'utf8').includes(`id="${hash}"`), `${f}: ${u}`);
   }
 });
@@ -88,6 +88,11 @@ test('the map has sensible trips in every country', () => {
   for (const cc of world.maps) for (const l of ['en', 'ar']) { const m = read(`maps/${cc.toLowerCase()}.json`), s = invent(m, [{ m3: 1, days: 3, what: 'x' }], l); assert.ok(world.countries[cc], cc); assert.ok(s.vans.length && s.loads.length > 2, cc);
     for (const v of s.vans) { const mine = s.loads.filter((x) => v.stops.some((y) => y.load === x.i)); assert.equal(v.stops.length, mine.length * 2, cc); for (const x of mine) assert.ok(v.stops.findIndex((y) => y.load === x.i && y.up) < v.stops.findIndex((y) => y.load === x.i && !y.up), cc); assert.equal(v.saved, saved(mine, v.stops, m.u)); assert.ok(v.saved < 9000, cc); }
     for (const x of s.loads) assert.ok(x.a.n && x.b.n && x.a.n !== x.b.n, `${cc} ${x.a.n}`); }
+});
+test('no page mixes new files with old ones a browser has kept', () => {
+  const v = /page\.js(\?v=[0-9a-f]{10})"/.exec(fs.readFileSync(path.join(OUT, 'index.html'), 'utf8'))[1];
+  for (const { f, s } of pages) for (const m of s.matchAll(/(?:src|href)="[^"]*\/[\w-]+\.(?:js|css)([^"]*)"/g)) assert.equal(m[1], v, f);
+  for (const f of fs.readdirSync(OUT).filter((x) => x.endsWith('.js'))) for (const m of fs.readFileSync(path.join(OUT, f), 'utf8').matchAll(/(?:from |import |import\()'\.\/[\w-]+\.js([^']*)'/g)) assert.equal(m[1], v, f);
 });
 test('old addresses lead to the new ones in one step', () => {
   const rules = [...fs.readFileSync(path.join(OUT, '.htaccess'), 'utf8').matchAll(/^RewriteRule (\^\S+) https:\/\/bundlemove\.com(\/\S*) \[R=301,L\]$/gm)].map((m) => [new RegExp(m[1]), m[2]]).filter(([re]) => re.source !== '^');
