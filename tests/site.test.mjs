@@ -125,3 +125,11 @@ test('every crawler is told that search is allowed and AI training is not', () =
   for (const g of groups) { assert.match(g, /^Content-Signal: search=yes, ai-train=no$/m, g); assert.match(g, /^Allow: \/$/m); assert.ok(!/Disallow/.test(g)); }
   assert.match(s, /^Sitemap: https:\/\/bundlemove.com\/sitemap.xml$/m);
 });
+
+test('the icon for search results is square and in a format Google accepts', () => {
+  const png = fs.readFileSync(path.join(OUT, 'icon.png')), ico = fs.readFileSync(path.join(OUT, 'favicon.ico'));
+  assert.deepEqual([png.toString('latin1', 1, 4), png.readUInt32BE(16), png.readUInt32BE(20)], ['PNG', 192, 192]);
+  assert.deepEqual([ico.readUInt16LE(2), ico.readUInt16LE(4)], [1, 2]);
+  for (const o of [6, 22]) { const at = ico.readUInt32LE(o + 12); assert.equal(ico[o], ico[o + 1]); assert.equal(ico.toString('latin1', at + 1, at + 4), 'PNG'); assert.equal(ico.readUInt32BE(at + 16), ico[o]); assert.equal(ico.readUInt32BE(at + 20), ico[o]); }
+  for (const { f, s } of pages) assert.match(s, /<link rel="icon" href="\/favicon\.ico"/, f);
+});

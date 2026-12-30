@@ -145,7 +145,7 @@ function page(l, id, { title, desc, body, ld = [], crumbs = [], type = 'website'
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="content-security-policy" content="${csp}">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><link rel="canonical" href="${self}">${L.map((x) => `<link rel="alternate" hreflang="${x}" href="${SITE}${url[id][x]}">`).join('')}<link rel="alternate" hreflang="x-default" href="${SITE}${url[id].en}">`}
-<link rel="icon" href="${BASE}logo.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Bundlemove ${t('nav_guides')}" href="${BASE}${LANG[l].home}feed.xml">
+<link rel="icon" href="${BASE}favicon.ico" sizes="48x48 96x96"><link rel="icon" href="${BASE}icon.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="${BASE}icon.png"><link rel="alternate" type="application/rss+xml" title="Bundlemove ${t('nav_guides')}" href="${BASE}${LANG[l].home}feed.xml">
 <link rel="preload" href="${BASE}fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${BASE}site.css?v=${VERSION}"><script src="${BASE}early.js?v=${VERSION}"></script><script type="module" src="${BASE}page.js?v=${VERSION}"></script>
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="Bundlemove"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${self ? `<meta property="og:url" content="${self}">` : ''}<meta property="og:locale" content="${LANG[l].og}"><meta property="og:image" content="${SITE}images/${social(l)}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#401966">
 <script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>
@@ -191,6 +191,7 @@ fs.cpSync(path.join(ROOT, 'docs/images'), path.join(OUT, 'images'), { recursive:
 for (const d of ['maps', 'fonts', 'ip']) fs.cpSync(path.join(ROOT, 'site', d), path.join(OUT, d), { recursive: true });
 for (const f of ['site.css', 'page.js', 'map.js', 'early.js', 'consent.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'calc.js', 'country.php', '.htaccess']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
 fs.copyFileSync(path.join(ROOT, 'web/logo.svg'), path.join(OUT, 'logo.svg'));
+for (const f of ['favicon.ico', 'icon.png']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
 fs.writeFileSync(path.join(OUT, 'world.json'), JSON.stringify(WORLD)); fs.mkdirSync(path.join(OUT, 'places'));
 for (const [cc, list] of Object.entries(PLACES)) fs.writeFileSync(path.join(OUT, 'places', `${cc.toLowerCase()}.json`), JSON.stringify(list));
 /** Browsers keep scripts, styles and data for a week. A new address after every change keeps old and new files apart. */
