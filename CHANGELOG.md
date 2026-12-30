@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0, not released yet
+## 0.1.0, 30 December 2026
 
-First version.
+First version. There is no public service yet: you can fill in a move and see an estimate, but requests reach movers only when somebody [runs a service](docs/hub.md).
 
 - Try it without downloading anything first: `npx github:bundlemove/bundlemove demo`
 - Works in every country: about 65,000 towns, local currency and units, moves across borders with a customs notice, messages to movers in the language of the country where we have it
@@ -12,8 +12,8 @@ First version.
 - A notice 14 days before the move if no van was found, and a dashboard of all requests
 - A separate side for the owner of a service, closed to everyone else: OpenStreetMap search, requests with approval, quotes, fair split
 - Describe a move in your own words inside Claude Code, Claude desktop, Cursor and Codex
-- A website in the same five languages: animated map and moving list, calculator for 245 countries and territories, ten guides with sources, checklist to print, consent before anything is remembered, a full accessibility menu
+- A website in the same five languages: animated map and moving list, calculator for 245 countries and territories, eleven guides with sources, a moving checklist with your own dates and as a PDF, consent before anything is remembered, a full accessibility menu
 - For whoever writes the website: a check with Jina AI and DataForSEO that shows which questions other pages answer better
 - Your data: save all moves as a file, load them on another computer, or delete everything
 - Moves whose dates have passed say so; an old move can be used as a new one; print view; errors shown at the field
-- For the owner: requests as a table (CSV), search among movers
+- For the owner: requests as a table (CSV), search among movers, and an email for every new request if you want one

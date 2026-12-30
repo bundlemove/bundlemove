@@ -2,7 +2,7 @@
 
 For maintainers. A release is a tag and a GitHub release. There is no npm package.
 
-1. Set the version in `package.json`, `CITATION.cff`, `src/mcp.mjs` (`serverInfo`) and `src/operate.mjs` (user agent, first two parts).
+1. Set the version in `package.json` and `CITATION.cff`, there with the date. The app takes it from `package.json`.
 2. In `CHANGELOG.md`, give the version its date. Say what changed for people who use the app, and what someone who runs a service has to do.
 3. Run `npm run site`, so that the questions and prices in the READMEs are current, and `npm run screenshots` if the look has changed.
 4. Run `npm test`. Merge to `main` and wait until the tests pass on Windows, macOS and Linux.
