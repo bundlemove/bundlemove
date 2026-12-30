@@ -63,9 +63,11 @@ const pill = (s) => html`<span class="pill ${['confirmed', 'done', 'accepted'].i
 // In the USA and Canada the floor at street level is the first.
 const american = (cc) => ['US', 'CA'].includes(cc);
 const floorText = (n, cc) => (n === null ? '' : n < 0 ? t('fl_b') : n === 0 ? t(american(cc) ? 'fl_us' : 'fl_0') : n >= 6 && !american(cc) ? t('fl_6') : n >= 6 ? t('fl_us6') : t('fl_n', { n: american(cc) ? n + 1 : n }));
-const endText = (e) => [german(e) ? `${e.area.padEnd(5, 'x')} ${e.region}` : `${e.region}, ${land(e.country)}`, floorText(e.floor, e.country), e.building && t(`b_${e.building}`), e.lift !== 'unknown' && (e.lift === 'none' ? t('lift_none') : `${t('lift')}: ${t(`lift_${e.lift}`)}`), e.carry_m && `${e.carry_m} m`, e.parking && t('parking')].filter(Boolean).join(', ');
-const loadText = (m) => [...m.items.map((i) => `${i.qty}× ${itemName(i)}`), m.boxes && `${m.boxes}× ${t('boxes')}`, m.small && `${m.small}× ${t('small')}`].filter(Boolean).join(', ');
-const extraText = (m) => [...m.special.map((s) => t(`sp_${s}`)), ...m.services.map((s) => t(`sv_${s}`)), m.stops && `${m.stops}× ${t('stops')}`, m.slot !== 'any' && t(`slot_${m.slot}`)].filter(Boolean).join(', ');
+const onlyDE = (s, cc) => (cc === 'DE' ? s : s.replace(/ \([^()]*(Vorderhaus|Hinterhaus|Seitenflügel|Halteverbot)[^()]*\)/, '')); // the German words help only in Germany
+const comma = () => (getLang() === 'ar' ? '، ' : ', ');
+const endText = (e) => [german(e) ? `${e.area.padEnd(5, 'x')} ${e.region}` : `${e.region}, ${land(e.country)}`, floorText(e.floor, e.country), e.building && onlyDE(t(`b_${e.building}`), e.country), e.lift !== 'unknown' && (e.lift === 'none' ? t('lift_none') : `${t('lift')}: ${t(`lift_${e.lift}`)}`), e.carry_m && `${e.carry_m} ${getLang() === 'ar' ? 'م' : 'm'}`, e.parking && onlyDE(t('parking'), e.country)].filter(Boolean).join(comma());
+const loadText = (m) => [...m.items.map((i) => `${i.qty}× ${itemName(i)}`), m.boxes && `${m.boxes}× ${t('boxes')}`, m.small && `${m.small}× ${t('small')}`].filter(Boolean).join(comma());
+const extraText = (m) => [...m.special.map((s) => t(`sp_${s}`)), ...m.services.map((s) => t(`sv_${s}`)), m.stops && `${m.stops}× ${t('stops')}`, m.slot !== 'any' && t(`slot_${m.slot}`)].filter(Boolean).join(comma());
 
 // ---- pictures
 /** The van seen from the side: every load is a block as wide as the space it takes. */
@@ -207,15 +209,16 @@ function draft(m) {
       el.setAttribute('aria-invalid', 'true'); el.closest('label').append(p);
     }
   };
+  const builds = (cc) => [['', t('b_none')], ...['front', 'back', 'side', 'house'].map((v) => [v, onlyDE(t(`b_${v}`), cc)])];
   const floors = (cc) => [['', t('floor_none')], ...[-1, 0, 1, 2, 3, 4, 5, 6].map((n) => [n, floorText(n, cc)])], townLabel = (cc) => t(cc === 'DE' ? 'area' : 'town');
   const end = (s, title) => { const e = mv[s]; return html`<fieldset class="card" data-end="${s}"><legend class="skip">${title}</legend><h2>${title}</h2><div class="grid gap">
     ${field(t('country'), sel('country', e.country, lands()))}
     <div class="add">${field(html`<span data-town>${townLabel(e.country)}</span>`, html`<input name="area" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="towns-${s}" value="${(german(e) && priv[`${s}_plz`]) || priv[`${s}_city`] || e.region}">`)}<div class="opts" id="towns-${s}" hidden></div></div>
     ${field(t('floor'), sel('floor', e.floor, floors(e.country)))}
     ${field(t('lift'), sel('lift', e.lift, ['unknown', 'none', 'small', 'medium', 'large'].map((v) => [v, t(`lift_${v}`)])))}
-    ${field(t('building'), sel('building', e.building, [['', t('b_none')], ...['front', 'back', 'side', 'house'].map((v) => [v, t(`b_${v}`)])]))}
+    ${field(t('building'), sel('building', e.building, builds(e.country)))}
     ${field(t('carry'), html`<input name="carry_m" type="number" min="0" max="200" step="5" value="${e.carry_m || ''}">`)}
-    <label class="check all"><input type="checkbox" name="parking" ${e.parking ? raw('checked') : ''}><span>${t('parking')}</span></label></div></fieldset>`; };
+    <label class="check all"><input type="checkbox" name="parking" ${e.parking ? raw('checked') : ''}><span data-park>${onlyDE(t('parking'), e.country)}</span></label></div></fieldset>`; };
   frame(started ? 'today' : 'new');
   show(html`${back('#today', t('back'))}${head(t(started ? 'edit_h' : 'nav_new'), started ? '' : t('new_p'))}<form class="stack" autocomplete="off"><div class="half">${end('from', t('from_h'))}${end('to', t('to_h'))}</div>
     <section class="card"><h2>${t('when_h')}</h2><div class="grid four gap">${field(t('date_from'), html`<input type="date" name="date_from" min="${cat.today}" value="${mv.date_from}">`)}${field(t('date_to'), html`<input type="date" name="date_to" min="${cat.today}" value="${mv.date_to}">`)}${field(t('slot'), sel('slot', mv.slot, ['any', 'morning', 'midday', 'evening'].map((v) => [v, t(`slot_${v}`)])))}${field(t('stops'), sel('stops', mv.stops, [0, 1, 2, 3].map((n) => [n, n])))}</div><p class="soft small gap">${t('when_hint')}</p></section>
@@ -288,7 +291,7 @@ function draft(m) {
       if (el.name === 'area') { const v = el.value.trim(), plz = mv[s].country === 'DE' && /^\d{5}$/.test(v); mv[s].area = v; priv = { ...priv, [`${s}_plz`]: plz ? v : '', [`${s}_city`]: plz ? '' : v }; }
       else if (el.name === 'country') {
         // Another country, another town. The delivery follows the pick-up until it has a town of its own.
-        const change = (side) => { const box = $(`[data-end=${side}]`), a = $('[name=area]', box); mv[side].country = el.value; $('[name=country]', box).value = el.value; mv[side].area = a.value = ''; priv = { ...priv, [`${side}_plz`]: '', [`${side}_city`]: '' }; $('[data-town]', box).textContent = townLabel(el.value); $('[name=floor]', box).outerHTML = put(sel('floor', mv[side].floor, floors(el.value))); };
+        const change = (side) => { const box = $(`[data-end=${side}]`), a = $('[name=area]', box); mv[side].country = el.value; $('[name=country]', box).value = el.value; mv[side].area = a.value = ''; priv = { ...priv, [`${side}_plz`]: '', [`${side}_city`]: '' }; $('[data-town]', box).textContent = townLabel(el.value); $('[name=floor]', box).outerHTML = put(sel('floor', mv[side].floor, floors(el.value))); $('[name=building]', box).outerHTML = put(sel('building', mv[side].building, builds(el.value))); $('[data-park]', box).textContent = onlyDE(t('parking'), el.value); };
         change(s); if (s === 'from') { settle(el.value); if (!mv.to.area) change('to'); }
       }
       else mv[s][el.name] = el.type === 'checkbox' ? el.checked : el.name === 'floor' ? (el.value === '' ? null : Number(el.value)) : el.name === 'carry_m' ? Number(el.value) || 0 : el.value;
@@ -306,7 +309,7 @@ async function sendPage(id) {
   if (m.status !== 'draft') { location.replace(`#move/${id}`); return; }
   if (m.missing.length) { location.replace(`#move/${id}`); return; }
   frame('today');
-  const p = m.private, empty = html`<span class="soft">${t('p_notyet')}</span>`, addr = (s) => [p[`${s}_street`], [p[`${s}_plz`], p[`${s}_city`]].filter(Boolean).join(' ')].filter(Boolean).join(', ') || empty;
+  const p = m.private, empty = html`<span class="soft">${t('p_notyet')}</span>`, addr = (s) => [p[`${s}_street`], [p[`${s}_plz`], p[`${s}_city`]].filter(Boolean).join(' ')].filter(Boolean).join(comma()) || empty;
   show(html`${back(`#move/${id}`, t('back'))}${head(t('send_h'))}
     <div class="half"><section class="card keep"><h2>${t('keep_h')}</h2><p class="soft small gap">${t('keep_p')}</p><dl class="kv gap"><dt>${t('p_name')}</dt><dd>${p.name || empty}</dd><dt>${t('p_phone')}</dt><dd>${p.phone ? html`<bdi dir="ltr">${p.phone}</bdi>` : empty}</dd><dt>${t('p_email')}</dt><dd>${p.email || empty}</dd><dt>${t('p_from')}</dt><dd>${addr('from')}</dd><dt>${t('p_to')}</dt><dd>${addr('to')}</dd></dl></section>
     <section class="card goes"><h2>${t('goes_h')}</h2><p class="soft small gap">${t('goes_p')}</p><div class="gap">${briefList(m.brief)}</div></section></div>
