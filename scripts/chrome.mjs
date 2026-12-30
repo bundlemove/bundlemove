@@ -28,7 +28,7 @@ export async function launch() {
     await Promise.all([s('Page.enable'), s('Runtime.enable'), s('Log.enable')]);
     const run = async (expression) => { const r = await s('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description); return r.result.value; };
     const until = async (cond, ms = 10000) => { for (const end = Date.now() + ms; Date.now() < end;) { if (await run(`!!(${cond})`)) return; await new Promise((r) => setTimeout(r, 60)); } throw new Error(`Timed out: ${cond}\nOn screen: ${(await run('document.body.innerText')).slice(0, 600)}\n${errors.join('\n')}`); };
-    return { run, until, errors,
+    return { run, until, errors, cdp: s,
       goto: async (url) => { await s('Page.navigate', { url }); await until("document.readyState==='complete'"); },
       clear: () => s('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } }),
       size: (width, height, scale = 2) => s('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile: false }),

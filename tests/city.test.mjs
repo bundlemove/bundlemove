@@ -1,0 +1,50 @@
+// The start page as visitors in different places see it, in a real Chrome. Skipped where no Chrome is installed.
+import { ROOT, tmp } from './setup.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import { spawnSync } from 'node:child_process';
+import { launch } from '../scripts/chrome.mjs';
+
+const chrome = await launch().catch(() => null), OUT = path.join(tmp(), 'city');
+const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', json: 'application/json', svg: 'image/svg+xml', woff2: 'font/woff2' };
+const COLOGNE = [50.933, 6.95], BERLIN = [52.524, 13.411], TUNIS = [36.819, 10.166];
+test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no Chrome', timeout: 180_000 }, async () => {
+  assert.equal(spawnSync(process.execPath, [path.join(ROOT, 'scripts/build-site.mjs')], { env: { ...process.env, OUT, SITE: '', REPO: '', NO_CITY: '1' } }).status, 0);
+  let answer = {};
+  const server = http.createServer((q, r) => {
+    if (q.url === '/country.php') return answer ? r.end(JSON.stringify(answer)) : r.writeHead(403).end();
+    let f = path.join(OUT, q.url.split('?')[0]); if (f.endsWith(path.sep)) f += 'index.html'; if (!fs.existsSync(f)) return r.writeHead(404).end();
+    r.writeHead(200, { 'content-type': TYPES[path.extname(f).slice(1)] || 'application/octet-stream' }).end(fs.readFileSync(f));
+  }); await new Promise((r) => server.listen(0, '127.0.0.1', r)); const base = `http://127.0.0.1:${server.address().port}`;
+  const visit = async (url, zone, says, size = [1300, 900]) => { answer = says; const p = await chrome.page(); await p.size(...size, 1); await p.cdp('Emulation.setTimezoneOverride', { timezoneId: zone }); await p.goto(base + url); await p.until("document.querySelector('#town')?.hidden===false"); return p; };
+  const text = (p, s) => p.run(`document.querySelector(${JSON.stringify(s)}).innerText`), town = (p, n) => p.until(`document.documentElement.dataset.town===${JSON.stringify(n)}&&document.querySelector('#city-in').children.length`);
+  const names = (p) => p.run("[...document.querySelectorAll('#board tr')].map((r)=>r.querySelector('th').innerText.replaceAll('\\n',' '))");
+  try {
+    // Cologne, on the German page: headline, map, list, prices, the city's own fee and the calculator.
+    let p = await visit('/de/', 'Europe/Berlin', { country: 'DE', at: COLOGNE }); await town(p, 'Cologne');
+    assert.match(await text(p, 'h1'), /in Köln\?/); assert.equal(await p.run("document.querySelector('#land').value"), 'DE');
+    await p.until("document.querySelector('#c-from').value==='Köln'"); await p.until("document.querySelector('.place.home text')?.textContent==='Köln'");
+    const list = await names(p); assert.equal(list.length, 7); assert.ok(list.filter((x) => x.includes('Köln')).length > 3, list.join('; ')); // the others share a van that passes through
+    const part = await text(p, '#city'); assert.match(part, /Umzug in Köln/); assert.match(part, /Köln nach Berlin/); assert.match(part, /36 Euro/); assert.doesNotMatch(part, /70 Euro/);
+    assert.match(await text(p, '#board-note'), /simuliert/); assert.match(await text(p, '#town-how'), /Geschätzt/); assert.equal(await p.run('document.documentElement.scrollWidth<=innerWidth'), true);
+    // Another town by hand, and then the exact place.
+    await p.run("document.querySelector('#town-open').click()"); await p.run("(()=>{const i=document.querySelector('#town-in');i.value='Entenhausen';document.querySelector('#town-form').requestSubmit()})()"); await p.until("document.querySelector('#town-hint').textContent"); assert.equal(await p.run('document.documentElement.dataset.town'), 'Cologne');
+    await p.run("(()=>{document.querySelector('#town-in').value='münchen';document.querySelector('#town-form').requestSubmit()})()"); await town(p, 'Munich'); assert.match(await text(p, 'h1'), /in München\?/); assert.match(await text(p, '#city'), /nicht geprüft/); await p.until("document.querySelector('#c-from').value==='München'");
+    await p.cdp('Browser.grantPermissions', { origin: base, permissions: ['geolocation'] }).catch(() => {}); await p.cdp('Emulation.setGeolocationOverride', { latitude: 50.9, longitude: 7.05, accuracy: 30 });
+    await p.run("document.querySelector('#town-open').click()"); await p.run("document.querySelector('#town-gps').click()"); await town(p, 'Cologne'); assert.equal(await text(p, '#town-how'), '');
+    // A country chosen below the map brings the general page of that country back.
+    await p.run("(()=>{const s=document.querySelector('#land');s.value='FR';s.dispatchEvent(new Event('change'))})()"); await p.until("!document.documentElement.dataset.town"); assert.match(await text(p, 'h1'), /Nur ein paar Möbel/); assert.equal(await p.run("document.querySelector('#city').hidden"), true); assert.deepEqual(p.errors, []);
+
+    p = await visit('/', 'Europe/Berlin', { country: 'DE', at: BERLIN }); await town(p, 'Berlin'); assert.match(await text(p, 'h1'), /Small move in Berlin\?/); assert.match(await text(p, '#city'), /from €21/);
+    // An American address with a German clock: Germany, and no American town.
+    p = await visit('/de/', 'Europe/Berlin', { country: 'US', at: [37.4, -122.1] }); await p.until("document.querySelector('#land').value==='DE'"); await new Promise((r) => setTimeout(r, 500)); assert.equal(await p.run('document.documentElement.dataset.town'), ''); assert.match(await text(p, 'h1'), /Nur ein paar Möbel/);
+    // Another country and right to left; then a phone.
+    p = await visit('/ar/', 'Africa/Tunis', { country: 'TN', at: TUNIS }, [375, 800]); await town(p, 'Tunis'); assert.match(await text(p, 'h1'), /تونس/); assert.doesNotMatch(await text(p, '#city'), /Halteverbot|موقف/); assert.equal(await p.run('document.documentElement.scrollWidth<=innerWidth'), true, 'nothing sticks out on a phone');
+    p = await visit('/fr/', 'Europe/Paris', { country: 'FR', at: [48.0, 0.197] }); await town(p, 'Le Mans'); assert.match(await text(p, 'h1'), /déménagement au Mans/); assert.deepEqual(p.errors, []);
+    // Crawlers may not ask for the town and read the general page.
+    p = await visit('/de/', 'Europe/Berlin', null); await new Promise((r) => setTimeout(r, 500)); assert.match(await text(p, 'h1'), /Nur ein paar Möbel/);
+  } finally { server.close(); server.closeAllConnections(); await chrome.close(); }
+});

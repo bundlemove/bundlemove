@@ -46,6 +46,10 @@ svg.gh{width:1.35em;height:1.35em;fill:currentColor;flex:none}.btn:has(.gh){disp
 .hero{background:var(--deep);color:#fff;overflow:clip}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 4rem;align-items:center;padding-block:1.5rem 2.5rem}
 .hero .lead{color:#e7dcf4;margin:1.2rem 0 1.8rem}
+.town{margin:0 0 1.6rem;max-width:32rem}.town p{margin:0}.town>p:first-child{font-size:1.15rem;font-weight:600}.town .tiny{color:#d9cbea;margin-top:.15rem}
+.town :is(#town-open,#town-gps){background:none;border:0;padding:.35rem .2rem;color:#fff;font:inherit;font-size:1rem;text-decoration:underline;cursor:pointer}#town-open{margin-inline-start:.5rem}
+#town-form{margin-top:.6rem}#town-form label{display:block;font-size:1rem}#town-form div{display:flex;flex-wrap:wrap;gap:.6rem;margin:.25rem 0}#town-form input{flex:1 1 12rem;min-width:0}#town-hint:empty{display:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin:1rem 0}.facts div{border-inline-start:4px solid var(--coral);padding-inline-start:.9rem}.facts dt{color:var(--soft);font-size:1rem}.facts dd{margin:0;font-weight:600}
 .acts{display:flex;flex-wrap:wrap;gap:.8rem}
 .status{border-inline-start:4px solid var(--amber);padding-inline-start:.9rem;margin-top:1.4rem;max-width:36rem;color:#fff}
 .map svg{direction:ltr;display:block;width:100%;height:min(37rem,62vh);overflow:visible}
@@ -55,7 +59,7 @@ svg.gh{width:1.35em;height:1.35em;fill:currentColor;flex:none}.btn:has(.gh){disp
 .other{stroke:#b795da;stroke-width:2.5;stroke-dasharray:1 9;opacity:.75}
 .wish{stroke:var(--amber);stroke-width:4;stroke-dasharray:3 11}
 .road{stroke:var(--coral);stroke-width:8}
-.place circle{fill:var(--deep);stroke:var(--amber);stroke-width:5}.place.done circle{fill:var(--amber)}
+.place circle{fill:var(--deep);stroke:var(--amber);stroke-width:5}.place.done circle{fill:var(--amber)}.place.home circle{fill:var(--coral);stroke:#fff}
 .place text{font:700 27px Sign,Plex,sans-serif;fill:#fff;paint-order:stroke;stroke:var(--deep);stroke-width:7px;stroke-linejoin:round}
 .ticker{display:flex;flex-wrap:wrap;gap:.3rem 2rem;align-items:center;margin-top:1rem}
 .ticker p{width:100%;font:700 1.35rem/1.2 Sign,Plex,sans-serif;color:var(--amber);margin:0;flex:1 0 100%;min-width:0;min-height:1.7rem}

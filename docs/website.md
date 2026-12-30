@@ -11,19 +11,31 @@ The source is in `site/`, the builder is `scripts/build-site.mjs`. `npm run site
 | `site/config.mjs` | Address, imprint, address of the service |
 | `site/map.js`, `site/trips.js` | The animated map and the moving list, and the trips simulated for each country |
 | `site/calc.js`, `site/estimate.js` | The calculator, and the price formula. A test compares it with the app |
-| `site/visitor.js` | The visitor's country, for map and calculator |
+| `site/visitor.js` | The visitor's country and town |
+| `site/city.js` | The start page for that town: headings, prices from there, parking zone, "change town" |
 | `site/consent.js` | What the browser may remember, by category |
 | `site/ease.js`, `site/early.js` | The accessibility menu |
 | `site/page.js`, `site/dates.js` | Language offer, checklist with the reader's own dates and a calendar file |
 | `scripts/pdf.mjs` | Writes the checklist as a PDF from the same text, in every language but Arabic |
 | `site/maps/` | 159 country outlines, made by `scripts/build-maps.mjs` from Natural Earth (public domain) |
 | `world.json`, `places/` | Made by the builder: currencies and price levels, and the 3,000 largest towns of each country |
-| `site/country.php` | Finds the visitor's country for the map and the calculator |
-| `site/ip/` | Which country each IP address was given to, made by `scripts/build-ip.mjs` from the public lists of the five address registries. Renew it a few times a year |
+| `site/country.php` | Looks up country and town of an IP address on our own server |
+| `site/ip/` | Country of each IP address, made by `scripts/build-ip.mjs` from DB-IP City Lite (CC BY 4.0) |
+| `site/ip-city/` | The same with towns, 50 MB, not in the repository. Used instead of `site/ip/` when it is there |
 
-## The visitor's country
+## The visitor's town
 
-`country.php` runs on our own web server and compares the visitor's IP address with `site/ip/`. It stores nothing and asks no outside service. If it finds no country, the browser's time zone decides. It names the country only, and it can be wrong behind a VPN or a company network, so visitors can change it.
+There are no pages for single towns. The start page itself changes: headline, map, moving list, calculator, prices and the fee for a parking zone are those of the visitor's town. `site/visitor.js` finds it in this order:
+
+1. The town and country they chose here before, if they allowed the page to remember it.
+2. The country of the computer's time zone. The browser works that out alone.
+3. The town `country.php` finds for the IP address, on our own server. It counts only if its country is the one of the time zone. The nearest of the 3,000 largest towns of the country is taken.
+
+The town is a guess and often a neighbouring one, sometimes one far away: it can be the place where the internet provider connects its customers. The page says so and has a button to change it. "Use my location" asks the browser, and the answer stays in the browser. Without a town the page keeps its general text.
+
+`robots.txt` keeps crawlers from `country.php`. Google would otherwise read the page for the town of its own computers. So search engines know the general page only, and this feature does not make the site rank for a town.
+
+DB-IP publishes a new table every month. Download the City Lite CSV from https://db-ip.com/db/download/ip-to-city-lite and run `node scripts/build-ip.mjs <file.csv.gz>`. The licence asks for the link to DB-IP in the footer. Try a place with `VISITOR_IP=134.95.19.1 npm run site:view`.
 
 ## Languages
 
@@ -37,7 +49,7 @@ The dashboard has the same languages (`web/i18n.js`, `web/lang/`). Messages to m
 
 ## What the browser may remember
 
-Without a yes, only the answer to the question is stored, with its date. Visitors choose by category: functions (country on the map, ticks and moving day of the checklist, closed language offer) and display (accessibility menu). After twelve months we ask again. Everything is in `localStorage`; nothing is sent. Use `remember` and `recall` from `consent.js` for anything new, give it a category there, and add it to `ck_cats` and the privacy notice in every language. Statistics and advertising are listed as not used. If you ever add statistics, they need a switch of their own that is off by default.
+Without a yes, only the answer to the question is stored, with its date. Visitors choose by category: functions (country and town of the start page, ticks and moving day of the checklist, closed language offer) and display (accessibility menu). After twelve months we ask again. Everything is in `localStorage`; nothing is sent. Use `remember` and `recall` from `consent.js` for anything new, give it a category there, and add it to `ck_cats` and the privacy notice in every language. Statistics and advertising are listed as not used. If you ever add statistics, they need a switch of their own that is off by default.
 
 ## Rules for texts
 

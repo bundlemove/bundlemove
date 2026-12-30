@@ -1,25 +1,55 @@
-// node scripts/build-ip.mjs <folder>: which country an IP address was given to, for site/country.php.
-// Run it a few times a year. The folder holds the public lists of the five address registries, saved as
-// <name>.txt, from their delegated-<name>-extended-latest files: ripencc, arin, apnic, lacnic, afrinic.
-// Result: sorted entries of start address (4 bytes, for IPv6 the first 8) and country (2 letters, or 2 zero bytes for none).
+// node scripts/build-ip.mjs <dbip-city-lite-YYYY-MM.csv.gz>: which country and town an IP address belongs to, for site/country.php.
+// The free file comes from https://db-ip.com/db/download/ip-to-city-lite once a month (CC BY 4.0, DB-IP.com). Renew it a few times a year.
+// Two results in the same format: site/ip knows countries only, is small and belongs to the repository. site/ip-city also knows towns,
+// is about 50 MB and stays out of it (.gitignore). The build puts it on the website where it exists.
+//   towns.bin  6 bytes each: country (2 letters), latitude and longitude (2 bytes each, both 0 when only the country is known)
+//   ipv4.bin   7 bytes each: start address (4), number of the entry in towns.bin (3); sorted
+//   ipv6.bin   9 bytes each: the first 6 bytes of the start address, number (3); sorted
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
+import readline from 'node:readline';
+import { towns, plain } from '../src/places.mjs';
 
-const src = process.argv[2], OUT = path.resolve(import.meta.dirname, '../site/ip');
-const v4 = (ip) => ip.split('.').reduce((n, x) => n * 256n + BigInt(x), 0n);
-const v6 = (ip) => { const [a, b = ''] = ip.split('::'), l = a ? a.split(':') : [], r = b ? b.split(':') : []; return [...l, ...Array(Math.max(0, 8 - l.length - r.length)).fill('0'), ...r].slice(0, 4).reduce((n, x) => n * 65536n + BigInt(parseInt(x, 16)), 0n); };
-const lists = { ipv4: [], ipv6: [] };
-for (const f of ['ripencc', 'arin', 'apnic', 'lacnic', 'afrinic']) for (const line of fs.readFileSync(path.join(src, `${f}.txt`), 'utf8').split('\n')) {
-  const [, cc, type, start, size, , state] = line.split('|');
-  if (!lists[type] || !/^[A-Z]{2}$/.test(cc) || !/^(allocated|assigned)/.test(state)) continue;
-  const from = type === 'ipv4' ? v4(start) : v6(start);
-  lists[type].push([from, from + (type === 'ipv4' ? BigInt(size) : 1n << BigInt(Math.max(0, 64 - size))), cc]);
+const SITE = path.resolve(import.meta.dirname, '../site'), PER_COUNTRY = 3000; // the same towns as on the website
+export const pack = (lat, lon) => [Math.round((lat + 90) * 364) || 1, Math.round((lon + 180) * 182) || 1];
+
+const known = {};
+for (const p of towns()) { const c = (known[p.cc] ??= { list: [], names: new Map() }); if (c.list.length >= PER_COUNTRY) continue; c.list.push(p); for (const n of new Set([p.name, ...p.own.split('|')].filter(Boolean).map(plain))) (c.names.get(n) ?? c.names.set(n, []).get(n)).push(p); }
+const km = (p, lat, lon) => Math.hypot((p.lat - lat) * 111, (p.lon - lon) * 111 * Math.cos((lat * Math.PI) / 180));
+const nearest = (list, lat, lon, max) => { let best = null, d = max; for (const p of list) { if (Math.abs(p.lat - lat) * 111 > d) continue; const k = km(p, lat, lon); if (k < d) { d = k; best = p; } } return best; };
+/** "Cologne (Ehrenfeld, Cologne)" is Cologne. A place we don't list goes to the nearest town within 12 km, or only names the country. */
+function townFor(cc, city, lat, lon) {
+  const c = known[cc]; if (!c || !city) return null;
+  return nearest(c.names.get(plain(city.replace(/ \(.*/, ''))) || [], lat, lon, 60) || nearest(c.list, lat, lon, 12);
 }
-for (const [type, bytes] of [['ipv4', 4], ['ipv6', 8]]) {
-  const out = []; let end = 0n, last = '\0\0';
-  const put = (at, cc) => { if (cc !== last) { const b = Buffer.alloc(bytes + 2); bytes === 4 ? b.writeUInt32BE(Number(at)) : b.writeBigUInt64BE(at); b.write(cc, bytes, 'latin1'); out.push(b); last = cc; } };
-  for (const [from, to, cc] of lists[type].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))) { if (from < end) continue; if (from > end) put(end, '\0\0'); put(from, cc); end = to; }
-  if (end < 1n << BigInt(bytes * 8)) put(end, '\0\0');
-  fs.writeFileSync(path.join(OUT, `${type}.bin`), Buffer.concat(out));
-  console.log(type, out.length, 'entries');
+
+/** One table: entries for countries and towns, and where in the address space each begins. */
+function table() {
+  const entries = [Buffer.alloc(6)], numbers = new Map([['', 0]]), rows = { 4: [], 6: [] }, last = { 4: [null, -1], 6: [null, -1] };
+  return {
+    number(cc, p) {
+      const k = p ? p.area : cc; if (numbers.has(k)) return numbers.get(k);
+      const b = Buffer.alloc(6); b.write(cc, 0, 'latin1'); if (p) { const [y, x] = pack(p.lat, p.lon); b.writeUInt16BE(y, 2); b.writeUInt16BE(x, 4); }
+      numbers.set(k, entries.length); return entries.push(b) - 1;
+    },
+    add(kind, key, n) {
+      const [was, num] = last[kind]; if (n === num || was?.equals(key)) return; // smaller parts of one /48 count as the first of them
+      const row = Buffer.alloc(key.length + 3); key.copy(row); row.writeUIntBE(n, key.length, 3); rows[kind].push(row); last[kind] = [key, n];
+    },
+    save(dir) {
+      fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'towns.bin'), Buffer.concat(entries));
+      for (const kind of [4, 6]) fs.writeFileSync(path.join(dir, `ipv${kind}.bin`), Buffer.concat(rows[kind]));
+      console.log(`${path.basename(dir)}: ${entries.length} countries and towns, ${rows[4].length} parts of IPv4, ${rows[6].length} parts of IPv6`);
+    },
+  };
 }
+const v4 = (ip) => { const b = Buffer.alloc(4); ip.split('.').forEach((x, i) => { b[i] = +x; }); return b; };
+const v6 = (ip) => { const [a, z] = ip.split('::'), l = a ? a.split(':') : [], r = z ? z.split(':') : [], b = Buffer.alloc(6); [...l, ...Array(z === undefined ? 0 : 8 - l.length - r.length).fill('0'), ...r].slice(0, 3).forEach((x, i) => b.writeUInt16BE(parseInt(x, 16), i * 2)); return b; };
+const CSV = /("(?:[^"]|"")*"|[^,]*)(?:,|$)/g, countries = table(), cities = table(), memo = new Map();
+for await (const line of readline.createInterface({ input: fs.createReadStream(process.argv[2]).pipe(zlib.createGunzip()) })) {
+  const [ip, , , cc, , city, lat, lon] = [...line.matchAll(CSV)].slice(0, 8).map((m) => m[1].replace(/^"|"$/g, '').replace(/""/g, '"')), kind = ip.includes(':') ? 6 : 4, k = `${cc}|${city}|${lat}|${lon}`;
+  if (!memo.has(k)) { const real = /^[A-Z]{2}$/.test(cc) && cc !== 'ZZ' ? cc : ''; memo.set(k, [countries.number(real), cities.number(real, real && townFor(cc, city, +lat, +lon))]); }
+  const key = kind === 4 ? v4(ip) : v6(ip), [a, b] = memo.get(k); countries.add(kind, key, a); cities.add(kind, key, b);
+}
+countries.save(path.join(SITE, 'ip')); cities.save(path.join(SITE, 'ip-city'));

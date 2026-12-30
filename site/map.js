@@ -1,10 +1,9 @@
 // The map and the moving list on the landing page. Both follow one clock: a request appears, joins others in a van,
 // is on the way and arrives. Trips are simulated unless a service is set in site/config.mjs.
-// They play in the visitor's own country, see visitor.js.
-import { remember } from './consent.js';
+// They play in the visitor's own country and start or end in their town, see visitor.js.
 import { order, invent, opening, saved } from './trips.js';
-import { writer } from './estimate.js';
-import { get, world, visitor } from './visitor.js';
+import { writer, nameOf } from './estimate.js';
+import { get, world, here, choose as settleOn } from './visitor.js';
 const NS = 'http://www.w3.org/2000/svg', root = document.documentElement;
 const el = (n, a = {}, text) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (text) e.textContent = text; return e; };
 const $ = (s) => document.querySelector(s);
@@ -18,7 +17,7 @@ const svg = $('#map svg'), live = svg.querySelector('.live'), buttons = [$('#pla
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('a-motion');
 const ROWS = 7;
 
-let scene, shot, turn = 0, clock = 0, last = 0, playing = !calm, seen = true, alone = 0, real = [];
+let scene, shot, turn = 0, clock = 0, last = 0, playing = !calm, seen = true, alone = 0, real = [], home = null;
 
 function row(l, stage) {
   const tr = document.createElement('tr'); tr.dataset.load = l.i;
@@ -60,11 +59,11 @@ function setUp(i) {
   for (const [k, p] of pts.entries()) {
     let q = places.find((x) => x.n === p.n);
     if (!q) {
-      q = { n: p.n, first: k, g: el('g', { class: 'place', transform: `translate(${p.x} ${p.y})` }) };
+      q = { n: p.n, first: k, g: el('g', { class: p.home ? 'place home' : 'place', transform: `translate(${p.x} ${p.y})` }) };
       const right = p.x < mid; let dy = 9;
       for (const o of places) if (Math.abs(o.y - p.y) < 30 && Math.abs(o.x - p.x) < 220 && o.right === right) dy = p.y >= o.y ? 30 : -14;
       Object.assign(q, { x: p.x, y: p.y, right });
-      q.g.append(el('circle', { r: 9 }), el('text', { x: right ? 18 : -18, y: dy, 'text-anchor': right ? 'start' : 'end' }, p.n)); live.append(q.g); places.push(q);
+      q.g.append(el('circle', { r: p.home ? 14 : 9 }), el('text', { x: right ? 18 : -18, y: dy, 'text-anchor': right ? 'start' : 'end' }, p.n)); live.append(q.g); places.push(q);
     }
     q.last = k;
   }
@@ -101,7 +100,7 @@ function tick(now) {
 function label() { for (const b of buttons) { b.textContent = playing ? t.pause : t.play; b.hidden = false; } }
 
 function show(map) {
-  const mine = real.map((r) => ({ ...r, a: spot(map, r.from), b: spot(map, r.to) })).filter((r) => r.a && r.b && [r.from.country, r.to.country].includes(map.code)).slice(0, 20), n = mine.length, play = invent(map, samples, lang);
+  const mine = real.map((r) => ({ ...r, a: spot(map, r.from), b: spot(map, r.to) })).filter((r) => r.a && r.b && [r.from.country, r.to.country].includes(map.code)).slice(0, 20), n = mine.length, play = invent(map, samples, lang, home && spot(map, home));
   mine.forEach((l, i) => { l.i = i; });
   const groups = [...new Set(mine.map((l) => l.group).filter(Boolean))].map((g) => mine.filter((l) => l.group === g)).filter((g) => g.length > 1);
   scene = { w: map.w, loads: [...mine, ...play.loads.map((l) => ({ ...l, i: l.i + n }))], vans: [...groups.map((g) => ({ stops: order(g), saved: saved(g, order(g), map.u) })), ...play.vans.map((v) => ({ ...v, stops: v.stops.map((s) => ({ ...s, load: s.load + n })) }))] };
@@ -134,10 +133,11 @@ for (const b of buttons) b.onclick = () => run(!playing);
 document.addEventListener('still', (e) => run(!e.detail));
 const names = new Intl.DisplayNames(lang, { type: 'region' });
 pick.replaceChildren(...w.maps.map((c) => [c, names.of(c)]).sort((a, b) => a[1].localeCompare(b[1], lang)).map(([c, n]) => new Option(n, c, c === own, c === own)));
-let moved = false; // somebody chose a country before the answer came
-pick.onchange = () => { moved = true; remember('country', pick.value); choose(pick.value); };
+pick.onchange = () => settleOn(pick.value);
 label(); show(MAP);
+/** The map follows the country and the town the page shows. */
+function follow({ cc, town }) { if (!w.maps.includes(cc)) return; const was = home, before = pick.value; home = town && { at: town.at, town: nameOf(town, lang) }; if (cc === before && !home && !was) return; pick.value = cc; choose(cc); }
+document.addEventListener('town', (e) => follow(e.detail)); if (here()) follow(here());
 const visible = new Set(), eye = new IntersectionObserver((list) => { for (const e of list) visible[e.isIntersecting ? 'add' : 'delete'](e.target); seen = visible.size > 0; }); eye.observe(svg); eye.observe(body);
 requestAnimationFrame((n) => { last = n; tick(n); });
-visitor.then((code) => { if (!moved && code !== own && w.maps.includes(code)) { pick.value = code; choose(code); } });
 if (hub) ask().catch(() => {});

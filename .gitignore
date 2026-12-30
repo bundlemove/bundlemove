@@ -6,5 +6,6 @@ node_modules/
 .DS_Store
 *.log
 _site/
+site/ip-city/
 .claude/
 _bundle/

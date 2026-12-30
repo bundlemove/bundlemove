@@ -1,9 +1,8 @@
 // The calculator: two towns anywhere, furniture, and a price in the money of the country. Everything is worked out here in the browser.
-import { estimate, tripKm, drivable, customs, start, writer, townOf, nameOf, plain } from './estimate.js';
-import { get, world, visitor } from './visitor.js';
+import { estimate, tripKm, drivable, customs, start, writer, nameOf, plain } from './estimate.js';
+import { world, places as load, here } from './visitor.js';
 const calc = document.querySelector('.calc'), lang = document.documentElement.lang, say = JSON.parse(calc.dataset.say), $ = (s, el = calc) => el.querySelector(s);
-const w = await world, names = new Intl.DisplayNames(lang, { type: 'region' }), files = {}, ends = {};
-const load = (cc) => (files[cc] ??= get(`places/${cc.toLowerCase()}.json`).then((l) => l.map(townOf)));
+const w = await world, names = new Intl.DisplayNames(lang, { type: 'region' }), ends = {};
 const put = (k, v) => { const o = $(`[data-o="${k}"]`); o.textContent = v; if (['share', 'km', 'own'].includes(k)) o.parentElement.hidden = !v; };
 
 function show() {
@@ -36,9 +35,9 @@ function end(box) {
   });
   return me;
 }
-/** Puts both ends into one country and starts with its two largest towns. */
-async function begin(cc) {
-  const towns = await load(cc), [a, b] = start(towns, cc, w);
+/** Puts both ends into one country. Starts in the visitor's town or in the largest one and goes to the next large town. */
+async function begin(cc, town) {
+  const all = await load(cc), towns = town ? [town, ...all.filter((t) => t !== town)] : all, [a, b] = start(towns, cc, w);
   for (const [k, t] of [['from', a], ['to', b]]) { ends[k].land.value = cc; ends[k].set(t); } show();
 }
 for (const k of ['from', 'to']) ends[k] = end($(`[data-end=${k}]`));
@@ -49,5 +48,7 @@ for (const k of ['from', 'to']) ends[k].land.onchange = async () => {
 };
 calc.addEventListener('input', () => { touched = true; });
 calc.addEventListener('click', (ev) => { const b = ev.target.closest('[data-d]'); if (!b) return; const o = b.parentElement.querySelector('output'); o.textContent = Math.min(99, Math.max(0, +o.textContent + +b.dataset.d)); show(); });
-await begin(own); const here = await visitor;
-if (!touched && here !== own) await begin(here);
+await begin(own);
+/** Follows the town the page shows, until somebody fills in the calculator. A town chosen at the top always counts. */
+const follow = ({ cc, town, how }) => { if (how === 'chosen' || !touched) begin(cc, town).catch(() => {}); };
+document.addEventListener('town', (e) => follow(e.detail)); if (here()) follow(here());

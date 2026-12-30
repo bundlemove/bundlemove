@@ -54,7 +54,7 @@ test('the moving list shows trips without prices and says that they are simulate
 });
 test('every page asks before it remembers settings, with two equal buttons, and has the display panel', () => {
   for (const { f, s } of pages) { const [a, b] = [...s.matchAll(/<button type="button" class="([^"]+)" data-ck="(?:yes|no)">/g)].map((m) => m[1]); assert.ok(a && a === b, f); assert.match(s, /id="ck-open"/); assert.match(s, /id="ease"/); }
-  for (const f of ['page.js', 'map.js', 'early.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'calc.js', 'dates.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8'), /setItem|document\.cookie|sessionStorage/, f);
+  for (const f of ['page.js', 'map.js', 'early.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'city.js', 'calc.js', 'dates.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8'), /setItem|document\.cookie|sessionStorage/, f);
 });
 test('the consent window switches nothing on by itself, and the accessibility menu names every button', () => {
   for (const { f, s } of pages) {
@@ -66,7 +66,7 @@ test('the consent window switches nothing on by itself, and the accessibility me
 });
 test('nothing on the website is loaded from another address', () => {
   for (const { f, s } of pages) assert.doesNotMatch(s, /<(?:script|img|iframe)[^>]+(?:src)="https?:|<link rel="(?:stylesheet|preload|preconnect)"[^>]+href="https?:/, f);
-  for (const f of ['site.css', 'page.js', 'map.js', 'consent.js', 'ease.js', 'early.js', 'estimate.js', 'trips.js', 'visitor.js', 'calc.js', 'dates.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8').replaceAll('http://www.w3.org/2000/svg', ''), /https?:/, f);
+  for (const f of ['site.css', 'page.js', 'map.js', 'consent.js', 'ease.js', 'early.js', 'estimate.js', 'trips.js', 'visitor.js', 'city.js', 'calc.js', 'dates.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8').replaceAll('http://www.w3.org/2000/svg', ''), /https?:/, f);
 });
 const read = (f) => JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')), world = read('world.json');
 const town = (cc, name) => { const t = read(`places/${cc.toLowerCase()}.json`).map(townOf).find((x) => x.n === name); return { ...t, cc }; };
@@ -89,6 +89,9 @@ test('the map has sensible trips in every country', () => {
     for (const v of s.vans) { const mine = s.loads.filter((x) => v.stops.some((y) => y.load === x.i)); assert.equal(v.stops.length, mine.length * 2, cc); for (const x of mine) assert.ok(v.stops.findIndex((y) => y.load === x.i && y.up) < v.stops.findIndex((y) => y.load === x.i && !y.up), cc); assert.equal(v.saved, saved(mine, v.stops, m.u)); assert.ok(v.saved < 9000, cc); }
     for (const x of s.loads) assert.ok(x.a.n && x.b.n && x.a.n !== x.b.n, `${cc} ${x.a.n}`); }
 });
+test('with a home town every van starts or ends there', () => {
+  for (const cc of world.maps) { const m = read(`maps/${cc.toLowerCase()}.json`), s = invent(m, [{ m3: 1, days: 3, what: 'x' }], 'en', { x: Math.round(m.w / 2), y: Math.round(m.h / 2), n: 'Home' }); assert.ok(s.vans.length && s.loads.length > 1, cc); if (m.cities.length > 3) for (const v of s.vans) { const n = (x) => (x.up ? s.loads[x.load].a : s.loads[x.load].b).n; assert.ok(v.stops.some((x) => n(x) === 'Home'), cc); } }
+});
 test('no page mixes new files with old ones a browser has kept', () => {
   const v = /page\.js(\?v=[0-9a-f]{10})"/.exec(fs.readFileSync(path.join(OUT, 'index.html'), 'utf8'))[1];
   for (const { f, s } of pages) for (const m of s.matchAll(/(?:src|href)="[^"]*\/[\w-]+\.(?:js|css)([^"]*)"/g)) assert.equal(m[1], v, f);
@@ -107,12 +110,18 @@ test('the website does not go online without an imprint', async () => {
 });
 const KNOWN = [['8.8.8.8', 'US'], ['141.84.44.56', 'DE'], ['139.141.103.49', 'KW'], ['2a01:468:1000:9::4', 'AT'], ['2001:4ca0:4f06:1:141:84:44:56', 'DE'], ['127.0.0.1', null], ['10.0.0.1', null], ['::1', null], ['0.0.0.0', null], ['255.255.255.255', null], ['nonsense', null], ['', null]];
 test('an IP address gives the right country, and private ones give none', async () => {
-  const { countryOf } = await import('../scripts/ip-country.mjs');
-  for (const [ip, c] of KNOWN) assert.equal(countryOf(ip), c, ip);
+  const { placeOf } = await import('../scripts/ip-country.mjs');
+  for (const [ip, c] of KNOWN) assert.equal(placeOf(ip, path.join(ROOT, 'site/ip')).country, c, ip);
+});
+const CITY = path.join(ROOT, 'site/ip-city');
+test('the table with towns knows the universities of Cologne and Berlin', { skip: !fs.existsSync(CITY) && 'the large table is not here, see scripts/build-ip.mjs' }, async () => {
+  const { placeOf } = await import('../scripts/ip-country.mjs'), near = (ip, lat, lon) => { const { country, at } = placeOf(ip, CITY); assert.equal(country, 'DE'); assert.ok(Math.hypot(at[0] - lat, at[1] - lon) < 0.05, ip); };
+  near('134.95.19.1', 50.93, 6.95); near('130.133.4.1', 52.52, 13.41); assert.deepEqual(placeOf('10.0.0.1', CITY), { country: null, at: null });
 });
 const php = spawnSync('php', ['-v']).status === 0;
-test('country.php gives the same answers', { skip: !php && 'PHP is not installed here' }, () => {
-  for (const [ip, c] of KNOWN) assert.deepEqual(JSON.parse(spawnSync('php', [path.join(OUT, 'country.php')], { env: { ...process.env, REMOTE_ADDR: ip }, encoding: 'utf8' }).stdout), { country: c }, ip);
+test('country.php gives the same answers', { skip: !php && 'PHP is not installed here' }, async () => {
+  const { placeOf } = await import('../scripts/ip-country.mjs');
+  for (const [ip] of KNOWN) assert.deepEqual(JSON.parse(spawnSync('php', [path.join(OUT, 'country.php')], { env: { ...process.env, REMOTE_ADDR: ip }, encoding: 'utf8' }).stdout), placeOf(ip, path.join(OUT, 'ip')), ip);
 });
 test('the country lookup keeps no address and asks nobody else', () => {
   const s = fs.readFileSync(path.join(OUT, 'country.php'), 'utf8');
@@ -122,7 +131,7 @@ test('the country lookup keeps no address and asks nobody else', () => {
 
 test('every crawler is told that search is allowed and AI training is not', () => {
   const s = fs.readFileSync(path.join(OUT, 'robots.txt'), 'utf8'), groups = s.split(/^User-agent: /m).slice(1); assert.ok(groups.length > 10);
-  for (const g of groups) { assert.match(g, /^Content-Signal: search=yes, ai-train=no$/m, g); assert.match(g, /^Allow: \/$/m); assert.ok(!/Disallow/.test(g)); }
+  for (const g of groups) { assert.match(g, /^Content-Signal: search=yes, ai-train=no$/m, g); assert.match(g, /^Allow: \/$/m); assert.deepEqual(g.match(/^Disallow: .*$/gm), ['Disallow: /country.php'], 'only the lookup of the visitor, so that search engines read the general page'); }
   assert.match(s, /^Sitemap: https:\/\/bundlemove.com\/sitemap.xml$/m);
 });
 

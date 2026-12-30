@@ -155,7 +155,7 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   e404_h: "Cette page n’existe pas",
   e404_p: "L’un de ces guides vous aidera peut-être.",
   imprint_b: "## Informations selon l’article 5 de la loi allemande DDG\n\n{{company}}\n\n{{register}}\n\n## Contact\n\nE-mail : {{email}}\n\nC’est aussi le point de contact pour les autorités et les utilisateurs au sens des articles 11 et 12 du règlement européen sur les services numériques (DSA). Vous pouvez nous écrire en allemand et en anglais.\n\n## Litiges de consommation\n\nNous ne sommes ni tenus ni disposés à participer à une procédure de règlement des litiges devant un organisme de médiation de la consommation (article 36 de la loi allemande VSBG).\n\n## Responsabilité pour les transports\n\nBundlemove sert uniquement d’intermédiaire. Vous concluez le contrat de transport avec l’entreprise de transport.",
-  privacy_b: "## Responsable du traitement\n\n{{company}}\n\nE-mail : {{email}}\n\nNotre entreprise a son siège en Tunisie. La Commission européenne n’a pas adopté de décision constatant que la Tunisie offre un niveau de protection des données équivalent. Pour ce site, nous respectons le Règlement général sur la protection des données (RGPD).\n\n## Ce qui se passe quand vous visitez ce site\n\nCe site ne dépose aucun cookie publicitaire ou statistique et ne mesure pas les visites. Les polices, les cartes et les images viennent du même serveur. Aucun service de Google ou de réseaux sociaux n’est chargé.\n\nNotre hébergeur ({{host}}) traite votre adresse IP pour afficher la page. Des fichiers journaux peuvent être créés à cette occasion. La base juridique est l’article 6, paragraphe 1, point f), du RGPD.\n\n## Stockage dans votre navigateur\n\nVotre navigateur enregistre sur votre appareil votre réponse dans la fenêtre « Cookies et réglages », avec la date. C’est nécessaire pour ne pas vous reposer la question à chaque page (article 25, paragraphe 2, de la loi allemande TDDDG).\n\nSi vous acceptez, et seulement dans ce cas, votre navigateur retient aussi, pendant douze mois au plus, le pays de la carte, les cases cochées et le jour du déménagement de la checklist, les réglages d’affichage et le fait que vous avez fermé le message proposant une autre langue. La base juridique est votre consentement (article 25, paragraphe 1, de la TDDDG). Ces informations restent sur votre appareil et ne nous sont pas envoyées. Vous pouvez retirer votre consentement en bas de chaque page, sous « Paramètres des cookies ». Les informations sont alors supprimées.\n\n## Carte\n\nLa carte et le calculateur partent du pays depuis lequel vous consultez la page. Pour le trouver, notre serveur compare votre adresse IP aux listes publiques des cinq registres d’adresses (RIPE NCC, ARIN, APNIC, LACNIC, AFRINIC). Le résultat indique seulement le pays, pas votre ville. Nous n’enregistrons pas l’adresse IP à cette fin et ne la transmettons à aucun service de localisation. La base juridique est l’article 6, paragraphe 1, point f), du RGPD. Notre intérêt est de vous montrer la bonne carte.\n\nSi aucun pays n’est trouvé, la carte se règle sur le fuseau horaire de votre ordinateur. Vous pouvez aussi choisir le pays vous-même.\n\n## Calculateur de déménagement\n\nLe calculateur charge depuis notre serveur la liste des villes du pays choisi. Il fonctionne dans votre navigateur et ne transmet rien d’autre de ce que vous saisissez.\n\n## Quand vous nous écrivez\n\nNous utilisons votre e-mail uniquement pour répondre à votre question. La base juridique est l’article 6, paragraphe 1, point b) ou f), du RGPD. Nous le supprimons une fois la question réglée, si aucune loi ne nous oblige à le conserver.\n\n## L’appli\n\nCe que l’appli enregistre et envoie est décrit dans la [page sur la protection des données de l’appli]({{gh}}/blob/main/docs/privacy.md) (en anglais).\n\n## Vos droits\n\nVous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition. Vous pouvez retirer un consentement à tout moment pour l’avenir. Vous pouvez aussi déposer une réclamation auprès d’une autorité de protection des données, par exemple celle de votre lieu de résidence.",
+  privacy_b: "## Responsable du traitement\n\n{{company}}\n\nE-mail : {{email}}\n\nNotre entreprise a son siège en Tunisie. La Commission européenne n’a pas adopté de décision constatant que la Tunisie offre un niveau de protection des données équivalent. Pour ce site, nous respectons le Règlement général sur la protection des données (RGPD).\n\n## Ce qui se passe quand vous visitez ce site\n\nCe site ne dépose aucun cookie publicitaire ou statistique et ne mesure pas les visites. Les polices, les cartes et les images viennent du même serveur. Aucun service de Google ou de réseaux sociaux n’est chargé.\n\nNotre hébergeur ({{host}}) traite votre adresse IP pour afficher la page. Des fichiers journaux peuvent être créés à cette occasion. La base juridique est l’article 6, paragraphe 1, point f), du RGPD.\n\n## Stockage dans votre navigateur\n\nVotre navigateur enregistre sur votre appareil votre réponse dans la fenêtre « Cookies et réglages », avec la date. C’est nécessaire pour ne pas vous reposer la question à chaque page (article 25, paragraphe 2, de la loi allemande TDDDG).\n\nSi vous acceptez, et seulement dans ce cas, votre navigateur retient aussi, pendant douze mois au plus, le pays de la carte, les cases cochées et le jour du déménagement de la checklist, les réglages d’affichage et le fait que vous avez fermé le message proposant une autre langue. La base juridique est votre consentement (article 25, paragraphe 1, de la TDDDG). Ces informations restent sur votre appareil et ne nous sont pas envoyées. Vous pouvez retirer votre consentement en bas de chaque page, sous « Paramètres des cookies ». Les informations sont alors supprimées.\n\n## Carte\n\nLa carte et le calculateur partent du pays auquel appartient le fuseau horaire de votre ordinateur. Votre navigateur le détermine lui-même. Pour afficher votre ville sur la page d’accueil, notre serveur compare votre adresse IP à une table du fournisseur DB-IP. Cette table se trouve sur notre serveur et DB-IP n’en apprend rien. Le résultat est une estimation : le pays et la ville, jamais votre adresse postale. Nous n’enregistrons pas l’adresse IP à cette fin et ne la transmettons à aucun service de localisation. La base juridique est l’article 6, paragraphe 1, point f), du RGPD. Notre intérêt est de vous montrer la carte et les prix de votre ville.\n\nSi vous cliquez sur « Utiliser ma position », votre navigateur vous demande d’abord l’autorisation. Il peut utiliser pour cela le service de localisation de son éditeur. La position reste dans votre navigateur et nous ne la recevons pas. La base juridique est votre consentement, article 6, paragraphe 1, point a), du RGPD.\n\nVous pouvez aussi choisir le pays et la ville vous-même.\n\n## Calculateur de déménagement\n\nLe calculateur charge depuis notre serveur la liste des villes du pays choisi. Il fonctionne dans votre navigateur et ne transmet rien d’autre de ce que vous saisissez.\n\n## Quand vous nous écrivez\n\nNous utilisons votre e-mail uniquement pour répondre à votre question. La base juridique est l’article 6, paragraphe 1, point b) ou f), du RGPD. Nous le supprimons une fois la question réglée, si aucune loi ne nous oblige à le conserver.\n\n## L’appli\n\nCe que l’appli enregistre et envoie est décrit dans la [page sur la protection des données de l’appli]({{gh}}/blob/main/docs/privacy.md) (en anglais).\n\n## Vos droits\n\nVous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition. Vous pouvez retirer un consentement à tout moment pour l’avenir. Vous pouvez aussi déposer une réclamation auprès d’une autorité de protection des données, par exemple celle de votre lieu de résidence.",
   lang_label: "Langue",
   lang_offer: "Cette page existe aussi en français.",
   lang_go: "Lire en français",
@@ -171,7 +171,7 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   ck_always: "Toujours actif",
   ck_unused: "Non utilisé",
   ck_details: "Ce qui est enregistré",
-  ck_cats: [["Nécessaires","Enregistre uniquement votre décision dans cette fenêtre.","bundlemove-consent : votre choix et la date, douze mois"],["Fonctions","Retient le pays de la carte, les cases cochées et le jour du déménagement de la liste et si vous avez fermé le message sur une autre langue.","bundlemove-settings : country, ticks, day, offer, douze mois au plus"],["Affichage","Retient vos choix dans le menu d’accessibilité pour les appliquer à chaque page.","bundlemove-settings : look, douze mois au plus"],["Statistiques","Nous ne comptons pas les visites et n’analysons pas votre comportement."],["Publicité","Ce site n’affiche aucune publicité et ne transmet aucune donnée à des réseaux publicitaires."]],
+  ck_cats: [["Nécessaires","Enregistre uniquement votre décision dans cette fenêtre.","bundlemove-consent : votre choix et la date, douze mois"],["Fonctions","Retient le pays et la ville de la page d’accueil, les cases cochées et le jour du déménagement de la liste et si vous avez fermé le message sur une autre langue.","bundlemove-settings : country, town, ticks, day, offer, douze mois au plus"],["Affichage","Retient vos choix dans le menu d’accessibilité pour les appliquer à chaque page.","bundlemove-settings : look, douze mois au plus"],["Statistiques","Nous ne comptons pas les visites et n’analysons pas votre comportement."],["Publicité","Ce site n’affiche aucune publicité et ne transmet aucune donnée à des réseaux publicitaires."]],
   a_prof: "Profils prêts à l’emploi",
   a_profs: ["Vision réduite","Dyslexie","Concentration","Épilepsie","Navigation au clavier"],
   a_text: "Texte et lecture",
@@ -180,6 +180,26 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   a_smaller: "Réduire le texte",
   a_bigger: "Agrandir le texte",
   a_tiles: ["Titres en évidence","Liens en évidence","Police pour dyslexie","Espacement des lettres","Interligne","Texte en gras","Centrer le texte","Sombre","Clair","Contraste élevé","Couleurs vives","Couleurs pâles","Niveaux de gris","Ligne de lecture","Fenêtre de lecture","Grand curseur","Arrêter le mouvement","Masquer les images","Focus en évidence","Lire à voix haute"],
+  // The start page for the visitor's town, see site/city.js.
+  t_h1: "Petit déménagement à {town} ? Partagez le fourgon.",
+  t_board: "Des déménagements depuis {town} qui vont ensemble",
+  t_calc: "Combien coûtera votre transport depuis {town} ?",
+  t_h: "Déménager à {town} : prix et stationnement",
+  t_h_all: "Déménager à {town} : prix",
+  t_p: "Prix indicatifs pour votre part d’un fourgon partagé, calculés avec la formule de prix de Bundlemove.",
+  t_here: "Votre ville : {town}",
+  t_none: "Cette page existe aussi pour votre ville.",
+  t_change: "Changer de ville",
+  t_pick: "Choisir une ville",
+  t_field: "Ville dans ce pays : {land}",
+  t_go: "Utiliser cette ville",
+  t_gps: "Utiliser ma position",
+  t_guess: "Estimée d’après votre adresse internet. Il peut s’agir d’une ville voisine.",
+  t_miss: "Nous ne connaissons pas cette ville. Prenez la ville plus grande la plus proche. Le pays se change sous la carte.",
+  t_nogps: "Votre position n’a pas pu être déterminée. Saisissez la ville, s’il vous plaît.",
+  t_park: "Réserver le stationnement (Halteverbot) à {town}",
+  t_other: "Nous n’avons pas vérifié le tarif à {town}. Le service compétent est la Straßenverkehrsbehörde.",
+  t_link: "Comment demander une zone de Halteverbot",
   hero_status: "Le service n’est pas encore lancé. Vous pouvez déjà calculer un prix et essayer l’appli, mais pas encore envoyer de demande.",
   days_m: "possible sur {n} jours",
   c_next: '**Et maintenant ?** Tant que notre service n’est pas lancé, demandez un transport groupé à deux ou trois entreprises de déménagement. Indiquez le volume, les deux villes, les étages et plusieurs jours possibles. [Son nom dans votre pays et les questions à poser](guide:teilen)',
@@ -293,7 +313,7 @@ Pour votre trajet, utilisez le [calculateur de déménagement](page:calc).
 ` },
 teilen: { slug: 'demenagement-groupe', title: 'Déménagement groupé : son nom et son prix selon les pays', short: 'Déménagement groupé', desc: 'Comment s’appelle le transport de meubles partagé en France, au Royaume-Uni, aux États-Unis, en Australie, en Espagne et en Allemagne, et qui paie la casse.',
     answer: 'Dans un déménagement groupé, les affaires de plusieurs clients voyagent dans un même véhicule. En France, demandez un groupage, en Espagne une mudanza compartida, au Royaume-Uni un part load, aux États-Unis un consolidated load, en Australie du backloading et en Allemagne une Beiladung.',
-    faq: [['Quelle est la différence entre part load et backload ?', 'Part load veut dire que vos affaires remplissent seulement une partie du véhicule. Backload veut dire que vous utilisez la place libre d’un trajet déjà réservé par quelqu’un d’autre. Pour vous, le résultat est le même : vous partagez le véhicule.'], ['Puis-je exiger un jour fixe ?', 'Avec un véhicule partagé, en général non. Faites inscrire la période d’enlèvement et de livraison dans le contrat.'], ['Est-ce intéressant pour un seul meuble ?', 'Oui, surtout sur les longs trajets. Dans un exemple allemand, deux commodes sur 220 km ont coûté 141,36 € en transport groupé et 465,71 € avec un coursier direct.']],
+    faq: [['Quelle est la différence entre part load et backload ?', 'Part load veut dire que vos affaires remplissent seulement une partie du véhicule. Backload veut dire que vous utilisez la place libre d’un trajet déjà réservé par quelqu’un d’autre. Pour vous, le résultat est le même : vous partagez le véhicule.'], ['Puis-je exiger un jour fixe ?', 'Avec un véhicule partagé, en général non. Faites inscrire la période d’enlèvement et de livraison dans le contrat.'], ['Est-ce intéressant pour un seul meuble ?', 'Oui, surtout sur les longs trajets. Dans un exemple allemand, deux commodes sur 220 km ont coûté 141,36 € en transport groupé. Un coursier qui vient les chercher sous deux heures coûtait 465,71 €. Les prix datent de 2023.']],
     body: `## Qu’est-ce que le déménagement groupé ?
 
 Le déménagement groupé, ou groupage, réunit les meubles de plusieurs clients dans un même véhicule. Vous payez la place que vous utilisez et non tout le trajet. En échange, vous proposez plusieurs jours possibles à l’entreprise.
@@ -335,9 +355,9 @@ Ces exemples ont été publiés par les pages citées plus bas. Ce sont des cas 
 
 | Pays | Exemple | Prix |
 | --- | --- | --- |
-| Allemagne | Deux commodes, 220 km | 141,36 € |
+| Allemagne | Deux commodes, 220 km, en 2023 | 141,36 € |
 | Australie | Moyenne au départ de Canberra, par m³ | 147,24 dollars australiens |
-| États-Unis | Un client, de Brooklyn à Miami | 2 181,60 dollars |
+| États-Unis | Un client en 2022, de Brooklyn à Miami | 2 181,60 dollars |
 
 Pour une estimation approximative de votre trajet, utilisez le [calculateur de déménagement](page:calc).
 
@@ -345,10 +365,10 @@ Pour une estimation approximative de votre trajet, utilisez le [calculateur de d
 
 | Pays | Ce qui s’applique | Délai |
 | --- | --- | --- |
-| Allemagne | 620 € au plus par m³ | Dommages visibles le lendemain au plus tard, cachés dans les 14 jours |
+| Allemagne | Pour un déménagement, 620 € au plus par m³ | Dommages visibles le lendemain au plus tard, cachés dans les 14 jours |
 | États-Unis, entre États | Valeur totale, sauf renoncement écrit. Alors 60 cents par livre et par objet | 9 mois |
-| France | Jusqu’à la limite fixée au contrat | Lettre recommandée dans les 10 jours calendaires |
-| Espagne | Un maximum légal par m³ | Dommages visibles tout de suite, cachés dans les 7 jours hors dimanches et jours fériés |
+| France | Jusqu’à la limite fixée au contrat | Lettre recommandée dans les 10 jours calendaires, ou 3 mois si l’entreprise ne vous a pas informé du délai |
+| Espagne | Un maximum légal par m³ | Dommages visibles tout de suite, cachés dans les 7 jours hors dimanches et jours fériés. Cela ne vaut que si l’entreprise vous a informé par écrit |
 | Royaume-Uni | Les membres de l’association BAR doivent proposer une assurance ou répondre selon la valeur que vous déclarez | Voir le contrat |
 | Australie | L’entreprise n’est pas obligée d’assurer vos affaires | Demandez avant de réserver |
 
@@ -366,36 +386,36 @@ zoll: { slug: 'demenagement-etranger-douane', title: 'Déménager à l’étrang
     body: `## Quand faut-il des documents de douane ?
 
 - **Dans l’UE :** La douane française et le ministère des Finances autrichien indiquent tous deux que les biens venant d’un pays de l’UE ne demandent aucune formalité particulière.
-- **Pour entrer dans l’UE ou en sortir :** Oui. Cela vaut aussi pour le Royaume-Uni et la Suisse.
-- **Entre deux pays hors de l’UE :** Presque toujours. Renseignez-vous auprès de la douane du pays d’arrivée.
+- **Pour entrer dans l’UE ou en sortir :** Oui. Cela vaut aussi pour la Grande-Bretagne et la Suisse. De l’UE vers l’Irlande du Nord, il ne faut pas de documents de douane.
+- **Entre deux pays hors de l’UE :** En règle générale, oui. Renseignez-vous auprès de la douane du pays d’arrivée.
 
 ## Quelles sont les conditions ?
 
 | Destination | Résidence à l’étranger | Utilisation des biens | Entrée au plus tard | Ensuite |
 | --- | --- | --- | --- | --- |
 | UE, exemple de l’Allemagne | 12 mois | 6 mois | 12 mois après le déménagement | Ni vente ni prêt pendant 12 mois |
-| Royaume-Uni | 12 mois d’affilée | 6 mois de possession | 12 mois après le déménagement | Ni vente ni prêt pendant 12 mois |
+| Grande-Bretagne | 12 mois d’affilée | 6 mois de possession | 12 mois après le déménagement | Ni vente ni prêt pendant 12 mois |
 | Suisse | Transfert du domicile | 6 mois | 2 ans après le déménagement | Continuer à les utiliser soi-même |
 | États-Unis | Non précisé | 1 an à l’étranger | En règle générale, 10 ans après votre arrivée | Ni pour autrui ni pour la vente |
 | Canada, première résidence | Non précisé | Avant l’arrivée | Sur votre liste à l’arrivée | Pas de vente pendant 12 mois |
 | Tunisie, retour définitif | 1 an | Non précisé | 2 ans après la dernière entrée | Non précisé |
 
-Pour un retour définitif en Tunisie, le mobilier est admis jusqu’à 50 000 dinars. D’autres pages de la douane tunisienne donnent d’autres montants. Renseignez-vous donc avant.
+Pour un retour définitif en Tunisie, le mobilier est admis jusqu’à 50 000 dinars. Cela vaut une seule fois, pour les citoyens tunisiens à partir de 18 ans. Dans les 365 jours avant le retour, ils ne doivent pas avoir passé plus de 183 jours en Tunisie.
 
 ## Quel formulaire vous faut-il ?
 
 | Destination | Formulaire | Quand |
 | --- | --- | --- |
 | Allemagne | 0350 | À l’entrée des biens |
-| Royaume-Uni | ToR1 | Avant le déménagement, il faut l’accord |
-| Suisse | 18.44 | Deux jours ouvrables avant la frontière |
+| Grande-Bretagne | ToR1 | Avant le déménagement, il faut l’accord |
+| Suisse | 18.44 | À l’importation, ou par e-mail au moins deux jours ouvrables avant pour un contrôle préalable |
 | États-Unis | CBP 3299 | À l’entrée des biens |
 | Canada | BSF186 et deux copies de votre liste | À l’arrivée |
 | Tunisie | 6.3.41 | Au bureau de douane |
 
 ## Qu’est-ce qui n’est pas exonéré ?
 
-Dans l’UE et au Royaume-Uni, l’alcool, le tabac et les véhicules commerciaux sont exclus. Aux États-Unis, les vêtements, les bijoux, l’électronique et les véhicules ne comptent pas comme effets de ménage.
+Dans l’UE et au Royaume-Uni, l’alcool, le tabac et les véhicules commerciaux sont exclus. Aux États-Unis, les vêtements, les bijoux et l’électronique ne comptent pas comme effets de ménage. En tant qu’effets personnels, ils sont en général tout de même exonérés s’ils ont plus d’un an. Les véhicules sont toujours taxés.
 
 ## Comment se préparer ?
 
@@ -404,11 +424,11 @@ Dans l’UE et au Royaume-Uni, l’alcool, le tabac et les véhicules commerciau
 3. **Prouvez le déménagement.** Gardez à portée de main les baux, un certificat de changement de résidence ou un contrat de travail.
 4. **Interrogez l’entreprise.** Voyez qui fait la déclaration en douane pour votre part du chargement et combien cela coûte.
 
-Si plusieurs personnes partagent un véhicule, chaque chargement a besoin de ses propres documents. Le reste est expliqué dans [Déménagement groupé](guide:teilen).
+L’exonération vaut pour la personne qui déménage. Si plusieurs personnes partagent un véhicule, demandez à l’entreprise quels documents il lui faut pour votre part. Le reste est expliqué dans [Déménagement groupé](guide:teilen).
 ` },
 beiladung: { slug: 'beiladung-transport-groupe-allemagne', title: 'Beiladung : le déménagement groupé en Allemagne expliqué', short: 'La Beiladung expliquée', desc: 'Avec la Beiladung, vos meubles partagent un fourgon qui va déjà dans votre direction. Prix, place nécessaire et règles allemandes en cas de dommage.',
   answer: 'La Beiladung est le nom allemand du transport groupé. Vos meubles voyagent dans un fourgon qui va déjà dans votre direction, et vous ne payez que la place utilisée. En Allemagne, le prix indicatif pour 3 à 5 m³ est d’environ {{range}} selon le trajet.',
-  faq: [['Que veut dire Beiladung ?', 'Vos meubles ou vos cartons voyagent en plus d’un autre chargement. Le fourgon roule de toute façon, la place libre coûte donc moins cher qu’un trajet rien que pour vous.'], ['Combien de temps faut-il pour trouver un fourgon ?', 'Cela dépend des fourgons qui passent sur votre trajet. Si un seul jour vous convient, il est plus difficile de trouver. Une période d’une semaine aide beaucoup.'], ['Mes meubles sont-ils assurés ?', 'La loi rend le transporteur responsable jusqu’à 620 € par mètre cube de volume de chargement. Pour les objets de valeur, vous pouvez convenir d’une responsabilité plus élevée ou d’une assurance.']],
+  faq: [['Que veut dire Beiladung ?', 'Vos meubles ou vos cartons voyagent en plus d’un autre chargement. Le fourgon roule de toute façon, la place libre coûte donc moins cher qu’un trajet rien que pour vous.'], ['Combien de temps faut-il pour trouver un fourgon ?', 'Cela dépend des fourgons qui passent sur votre trajet. Si un seul jour vous convient, il est plus difficile de trouver. Proposer plusieurs jours aide beaucoup.'], ['Mes meubles sont-ils assurés ?', 'Pour un déménagement, la loi rend le transporteur responsable jusqu’à 620 € par mètre cube de volume de chargement. D’autres limites valent pour un meuble acheté seul. Pour les objets de valeur, vous pouvez convenir d’une responsabilité plus élevée ou d’une assurance.']],
   body: `
 ## Comment fonctionne la Beiladung ?
 
@@ -433,7 +453,7 @@ Pour un seul meuble, voici les prix :
 
 Notre formule ne descend pas sous 150 €. D’autres entreprises annoncent aussi des prix plus bas.
 
-À titre de comparaison, l’entreprise allemande Die Möbel-Mitfahr-Zentrale annonce des prix à partir d’environ 200 € pour un meuble isolé. Les étages sans ascenseur, une longue distance jusqu’au fourgon et le montage coûtent souvent en plus. Renseignez-vous avant d’accepter.
+À titre de comparaison, l’entreprise allemande Die Möbel-Mitfahr-Zentrale annonce des prix à partir d’environ 200 € pour un meuble isolé. Les étages sans ascenseur, une longue distance jusqu’au fourgon et le montage peuvent coûter en plus. Renseignez-vous avant d’accepter.
 
 Pour votre propre trajet, utilisez le [calculateur de déménagement](page:calc).
 
@@ -461,7 +481,7 @@ L’entreprise de transport avec laquelle vous avez conclu le contrat. Pour un d
 
 > **Délais en cas de dommage :** signalez les dommages visibles au plus tard le lendemain de la livraison. Pour les dommages cachés, vous avez 14 jours. Passé ce délai, vous perdez votre droit. Envoyez un e-mail et prenez des photos.
 
-L’entreprise doit informer les particuliers de ces règles à la conclusion du contrat. Si elle ne le fait pas, elle ne peut pas invoquer la limite.
+L’entreprise doit informer les particuliers de sa responsabilité à la conclusion du contrat et, au plus tard à la livraison, de la forme et du délai pour signaler un dommage. Si elle ne le fait pas, elle ne peut pas invoquer ces règles.
 
 ## Comment obtenir une réponse rapide
 
@@ -474,11 +494,11 @@ L’entreprise doit informer les particuliers de ces règles à la conclusion du
 
 moebeltransport: { slug: 'transport-meubles-allemagne-prix', title: 'Transport de meubles en Allemagne : les prix comparés', short: 'Transport de meubles : les prix comparés', desc: 'Transporter un canapé ou quelques meubles en Allemagne : fourgon partagé, Möbeltaxi, location ou déménageurs, avec les prix et les points à surveiller.',
   answer: 'Pour un court trajet en ville, un Möbeltaxi (fourgon avec chauffeur) ou un fourgon de location est en général le plus simple. Sur les longs trajets, partager un fourgon (Beiladung) coûte souvent moins cher, car vous ne payez pas tout le trajet. Une entreprise de déménagement est utile quand tout doit arriver à un jour fixe.',
-  faq: [['Combien coûte le transport d’un canapé en Allemagne ?', 'Un canapé trois places occupe environ 1,8 m³. Pour un trajet partagé, le prix indicatif de Bundlemove commence à 150 €. Pour de petites courses en ville, des Möbeltaxis annoncent des prix à partir de 29 ou 39 €. Le prix final dépend de la distance, du temps et de l’aide au portage.'], ['Quel permis faut-il pour un camion de déménagement en Allemagne ?', 'Le permis B permet de conduire des véhicules jusqu’à 3,5 tonnes de masse maximale autorisée. Jusqu’à 7,5 tonnes, il faut le permis C1.'], ['Qu’est-ce qu’un Möbeltaxi ?', 'Un fourgon avec chauffeur que vous réservez pour un trajet, le plus souvent dans une même ville et à l’heure de votre choix.']],
+  faq: [['Combien coûte le transport d’un canapé en Allemagne ?', 'Un canapé trois places occupe environ 1,8 m³. Pour un trajet partagé, le prix indicatif de Bundlemove commence à 150 €. Pour de petites courses en ville, des Möbeltaxis annoncent des prix à partir de 29 ou 39 €. L’annonce ne dit pas ce qui est compris. Le prix final dépend de la distance, du temps et de l’aide au portage.'], ['Quel permis faut-il pour un camion de déménagement en Allemagne ?', 'Le permis B permet de conduire des véhicules jusqu’à 3,5 tonnes de masse maximale autorisée. Jusqu’à 7,5 tonnes, il faut le permis C1.'], ['Qu’est-ce qu’un Möbeltaxi ?', 'Un fourgon avec chauffeur que vous réservez pour un trajet, le plus souvent dans une même ville et à l’heure de votre choix.']],
   body: `
 ## Combien coûte un transport de meubles en Allemagne ?
 
-Un transport de meubles en Allemagne coûte à partir d’environ 150 € pour votre part d’un fourgon sur un long trajet. Pour de courtes courses en ville, des Möbeltaxis annoncent des prix à partir de 29 € à Berlin et 39 € à Hambourg. Un déménagement avec service complet coûte 820 à 1 560 € pour environ 30 m².
+Un transport de meubles en Allemagne coûte à partir d’environ 150 € pour votre part d’un fourgon sur un long trajet. Pour de courtes courses en ville, des Möbeltaxis annoncent des prix à partir de 29 € à Berlin et 39 € à Hambourg, sans dire ce qui est compris. Un déménagement avec service complet coûte 820 à 1 560 € pour environ 30 m².
 
 ## Quatre solutions comparées
 
@@ -521,12 +541,12 @@ L’entreprise vient avec sa propre équipe et livre tout en une journée. ImmoS
 ` },
 
 umzugskosten: { slug: 'prix-demenagement-allemagne', title: 'Combien coûte un déménagement en Allemagne ? Prix par surface', short: 'Prix d’un déménagement en Allemagne', desc: 'Prix d’un déménagement en Allemagne selon la surface : tableaux de la Sparkasse et d’ImmoScout24, formule simple, frais oubliés et déductions fiscales.',
-  answer: 'Avec une entreprise de déménagement, un logement d’environ 60 m² coûte à peu près 700 à 1 200 € dans une même ville et 1 000 à 2 400 € pour plus de 600 km. Ce sont des moyennes publiées par les caisses d’épargne allemandes (Sparkasse). L’emballage, le montage et la réservation du stationnement s’y ajoutent souvent.',
+  answer: 'Avec une entreprise de déménagement, le transport pour un logement d’environ 60 m² coûte à peu près 700 à 1 200 € dans une même ville et 1 000 à 2 400 € pour plus de 600 km. Ce sont des moyennes publiées par les caisses d’épargne allemandes (Sparkasse). L’emballage, le montage et la réservation du stationnement s’y ajoutent souvent.',
   faq: [['Comment calcule-t-on le prix d’un déménagement en Allemagne ?', 'Le portail umziehen.de donne une formule approximative : environ 25 € par mètre cube, plus environ 80 centimes par kilomètre. Un logement de 60 m² contient environ 20 m³.'], ['Peut-on déduire un déménagement des impôts en Allemagne ?', 'Pour un déménagement professionnel, il existe un forfait de 964 € pour une personne et de 643 € pour chaque autre personne du foyer. Pour un déménagement privé, 20 % des frais de main-d’œuvre sont déduits directement de l’impôt, jusqu’à 4 000 € par an.'], ['Faut-il payer par virement ?', 'Pour la réduction d’impôt liée à un déménagement privé, oui. Le fisc demande une facture et un paiement sur le compte de l’entreprise.']],
   body: `
 ## Combien coûte un déménagement en Allemagne selon la surface ?
 
-Un déménagement en Allemagne avec une entreprise coûte entre 350 et 3 600 € pour un logement de 35 à 120 m². La surface du logement et la distance déterminent le prix.
+Le transport seul coûte en Allemagne entre 350 et 3 600 € avec une entreprise, selon la surface du logement et la distance. Au total, un déménagement coûte en moyenne plus de 5 000 €, selon la Sparkasse.
 
 La Sparkasse donne ces moyennes pour un transport par une entreprise :
 
@@ -535,7 +555,7 @@ La Sparkasse donne ces moyennes pour un transport par une entreprise :
 | environ 35 m² | 350 à 1 050 € | 750 à 1 800 € |
 | environ 60 m² | 700 à 1 200 € | 1 000 à 2 400 € |
 | environ 85 m² | 850 à 1 450 € | 1 250 à 3 000 € |
-| 120 m² | 1 200 à 2 000 € | 2 600 à 3 600 € |
+| plus de 120 m² | 1 200 à 2 000 € | 2 600 à 3 600 € |
 
 Si l’entreprise emballe et déballe aussi, c’est plus cher. ImmoScout24 donne ces prix pour un service complet :
 
@@ -577,7 +597,7 @@ Tout dépend de la raison du déménagement.
 | Professionnelle, sans logement à vous auparavant | forfait | 193 € |
 | Privée | 20 % des frais de main-d’œuvre | jusqu’à 4 000 € par an |
 
-Pour un déménagement professionnel, vous pouvez déclarer les frais de l’entreprise en plus du forfait. Pour un déménagement privé, seule la main-d’œuvre compte, pas le matériel. Ne payez jamais en espèces, car le fisc demande une facture et un virement.
+Pour un déménagement professionnel, vous pouvez déclarer les frais de l’entreprise en plus du forfait. Pour un déménagement privé, la main-d’œuvre et les frais de déplacement comptent, pas le matériel. Ne payez jamais en espèces, car le fisc demande une facture et un virement.
 
 > **À noter :** il s’agit d’une information générale et non d’un conseil fiscal.
 
@@ -591,7 +611,7 @@ Pour un déménagement professionnel, vous pouvez déclarer les frais de l’ent
 ` },
 
 checkliste: { slug: 'checklist-demenagement-allemagne', title: 'Checklist de déménagement en Allemagne, dates et PDF', short: 'Checklist de déménagement', desc: 'Checklist de déménagement en Allemagne : indiquez le jour et voyez vos délais pour le bail, le stationnement, le courrier et l’Anmeldung. PDF gratuit.',
-  answer: 'Commencez trois mois avant avec le préavis et les devis. Quatre semaines avant, demandez la réservation du stationnement (Halteverbot) et la réexpédition du courrier. Après l’emménagement, vous avez deux semaines pour déclarer votre adresse (Anmeldung).',
+  answer: 'Commencez trois mois avant avec le préavis et les devis. Quatre à six semaines avant, demandez la réservation du stationnement (Halteverbot) et la réexpédition du courrier. Après l’emménagement, vous avez deux semaines pour déclarer votre adresse (Anmeldung).',
   faq: [['Quel est le délai pour l’Anmeldung ?', 'Deux semaines après l’emménagement. Il vous faut une attestation de votre bailleur, la Wohnungsgeberbestätigung.'], ['Quand dois-je donner mon préavis ?', 'Au plus tard le troisième jour ouvrable d’un mois, pour la fin du deuxième mois suivant. En pratique, cela fait environ trois mois.'], ['Que devient mon contrat internet ?', 'Votre fournisseur doit maintenir le service à la nouvelle adresse s’il le propose à cet endroit. S’il ne le peut pas, vous pouvez résilier avec un préavis d’un mois.'], ["Existe-t-il un PDF de la checklist de déménagement ?","Oui. Vous pouvez le télécharger en haut de cette page, gratuitement et sans inscription. Pour imprimer la liste avec vos propres dates, utilisez le bouton d’impression."]],
   body: `
 ## Que contient une checklist de déménagement ?
@@ -684,7 +704,7 @@ Les délais et les papiers pour chaque démarche sont dans [Qui prévenir quand 
 | Quoi | Délai | Source |
 | --- | --- | --- |
 | Résilier le bail | au plus tard le troisième jour ouvrable, pour la fin du deuxième mois suivant | § 573c BGB |
-| Stationnement réservé à Berlin | environ quatre semaines avant | portail de services de Berlin |
+| Stationnement réservé à Berlin | quatre à six semaines avant | portail de services de Berlin |
 | Réexpédition du courrier | au moins cinq jours ouvrables avant | Deutsche Post |
 | Contrat d’électricité du nouveau logement | avant d’emménager | Agence fédérale des réseaux |
 | Signaler les dommages visibles | au plus tard le lendemain de la livraison | § 451f HGB |
@@ -711,11 +731,11 @@ En Allemagne, aucune loi ne donne un droit général à un jour payé pour dém�
 
 halteverbot: { slug: 'stationnement-demenagement-allemagne', title: 'Halteverbot : réserver le stationnement pour un déménagement', short: 'Réserver le stationnement (Halteverbot)', desc: 'Comment obtenir une Halteverbotszone pour déménager en Allemagne : tarifs et délais à Berlin, Hambourg, Cologne, Leipzig, Stuttgart et Kiel, selon les villes.',
   answer: 'Pour réserver le stationnement devant chez vous (Halteverbotszone), adressez-vous au service de la circulation de votre ville. Prévoyez deux à quatre semaines selon la ville. La taxe commence à 15 € à Kiel et à 21 € à Berlin. Les panneaux et leur pose coûtent en plus.',
-  faq: [['Combien de temps à l’avance faut-il faire la demande ?', 'Hambourg demande au moins 14 jours, Stuttgart deux semaines et Cologne 21 jours. À Berlin, le traitement prend environ quatre semaines.'], ['Quand les panneaux doivent-ils être en place ?', 'Quatre jours avant à Hambourg, Cologne et Leipzig. Au moins trois jours pleins avant à Stuttgart.'], ['Que veut dire Halteverbot ?', 'Le mot signifie « arrêt interdit ». Pour un déménagement, la ville vous permet de réserver un bout de trottoir pendant quelques heures afin que le fourgon puisse s’y arrêter.']],
+  faq: [['Combien de temps à l’avance faut-il faire la demande ?', 'Hambourg demande au moins 14 jours, Stuttgart deux semaines. Cologne conseille trois semaines. À Berlin, le traitement prend environ quatre semaines.'], ['Quand les panneaux doivent-ils être en place ?', 'Quatre jours avant à Hambourg, Cologne et Leipzig. Au moins trois jours pleins avant à Stuttgart et à Kiel.'], ['Que veut dire Halteverbot ?', 'Le mot signifie « arrêt interdit ». Pour un déménagement, la ville vous permet de réserver un bout de trottoir pendant quelques heures afin que le fourgon puisse s’y arrêter.']],
   body: `
 ## Comment réserver un stationnement à Berlin ?
 
-À Berlin, la zone d’arrêt interdit (Halteverbot) se demande au service de la circulation (Straßenverkehrsbehörde). L’autorisation coûte à partir de 21 € et prend environ quatre semaines. Les panneaux se louent auprès d’une entreprise de signalisation, ou le déménageur s’en charge.
+À Berlin, la zone d’arrêt interdit (Halteverbot) se demande au service de la circulation (Straßenverkehrsbehörde) de l’arrondissement concerné. L’autorisation coûte à partir de 21 € et prend environ quatre semaines. Les panneaux se louent auprès d’une entreprise de signalisation, ou le déménageur s’en charge.
 
 ## Tarifs et délais par ville
 
@@ -725,10 +745,10 @@ Toutes les informations viennent des sites des villes. Vérifié le {{checked}}.
 | --- | --- | --- | --- |
 | Berlin | à partir de 21 € | environ 4 semaines de traitement | non indiqué |
 | Hambourg | 30 à 200 € | au moins 14 jours avant | au moins 4 jours avant |
-| Cologne | en général 70 € | au moins 21 jours avant | 4 jours avant |
-| Leipzig | à partir de 32 € | non indiqué | au plus tard 4 jours avant |
-| Stuttgart | calculée au cas par cas | au moins 2 semaines avant | au moins 3 jours pleins avant |
-| Kiel | 15 € | non indiqué | après l’autorisation |
+| Cologne | 36 € le premier jour, 18 € par jour en plus | si possible 3 semaines avant | 4 jours avant |
+| Leipzig | à partir de 32 € | environ 14 jours ouvrés de traitement | au plus tard 4 jours avant |
+| Stuttgart | en général 30 à 100 € | au moins 2 semaines avant | au moins 3 jours pleins avant |
+| Kiel | 15 € | au moins 1 semaine avant la pose des panneaux | au moins 3 jours pleins avant |
 
 Votre ville n’est pas dans la liste ? Cherchez son nom avec « Haltverbot Umzug ». Le service compétent s’appelle Straßenverkehrsbehörde.
 
@@ -744,7 +764,7 @@ Votre ville n’est pas dans la liste ? Cherchez son nom avec « Haltverbot Um
 
 Appelez la police ou l’Ordnungsamt (service municipal de l’ordre public). Montrez l’autorisation et votre liste de plaques. La ville de Stuttgart le précise : si les panneaux n’ont pas été posés assez tôt, c’est vous qui payez l’enlèvement du véhicule.
 
-> **Les panneaux faits maison ne comptent pas.** Un mot ou deux chaises sur la chaussée ne réservent aucune place. Sans autorisation, aucun véhicule n’est enlevé.
+> **Les panneaux faits maison ne comptent pas.** Un mot ou deux chaises sur la chaussée ne réservent aucune place. Sans autorisation, personne n’est tenu de respecter votre barrage.
 
 ## Faire la demande soi-même ou payer une entreprise ?
 
@@ -778,7 +798,7 @@ waschmaschine: { slug: 'transporter-lave-linge', title: 'Transporter un lave-lin
 3. **Vider les tuyaux.** Tenez un seau sous le tuyau d’arrivée et le tuyau d’évacuation. Fixez les tuyaux et le câble à l’arrière avec du ruban adhésif.
 4. **Poser les brides de transport.** Ces vis d’environ 5 cm entrent dans les trous à l’arrière. Elles bloquent le tambour pour qu’il ne cogne pas contre la carrosserie.
 5. **Fermer et emballer.** Fixez la porte avec du ruban adhésif et enveloppez la machine dans une couverture.
-6. **Porter à deux.** Un diable aide sur terrain plat. Dans l’escalier, la personne la plus forte se place en bas.
+6. **Porter à deux.** Un diable aide sur terrain plat. Dans l’escalier, une personne la retient par le bas.
 7. **Charger debout et sangler.** Placez la machine contre la paroi du fourgon et fixez-la avec deux sangles.
 
 > **À ne pas oublier :** les brides doivent être retirées avant le premier lavage. Sinon, le tambour peut casser. Programmez un rappel sur votre téléphone.
@@ -854,12 +874,12 @@ Le lave-linge vient aussi ? Lisez [comment transporter un lave-linge](guide:wasc
 | Logement (Anmeldung) | Bürgeramt de votre nouvelle ville | deux semaines après l’emménagement |
 | Carte d’identité allemande | Bürgeramt, de préférence au même rendez-vous | sans tarder |
 | Voiture | service des immatriculations (Zulassungsbehörde) | sans tarder |
-| Redevance audiovisuelle (Rundfunkbeitrag) | en ligne sur rundfunkbeitrag.de | peu après le déménagement |
+| Redevance audiovisuelle (Rundfunkbeitrag) | en ligne sur rundfunkbeitrag.de | sans délai |
 | Internet | votre fournisseur | un mois, si vous avez le droit de résilier |
 | Électricité et gaz | votre fournisseur | quatre à six semaines avant |
 | Courrier | réexpédition par la Deutsche Post | avant le déménagement |
 
-Aucun délai légal ne s’applique à l’électricité, au gaz et au courrier. Les durées indiquées sont nos conseils.
+Les durées pour l’électricité, le gaz et le courrier sont nos conseils. Si vous utilisez l’électricité ou le gaz du nouveau logement sans contrat à votre nom, vous devez le signaler aussitôt par écrit au fournisseur par défaut (Grundversorger), par exemple par e-mail.
 
 ## Déclarer votre logement
 
@@ -887,7 +907,7 @@ Elle s’élève à 18,36 € par mois et par logement. La page d’accueil du B
 
 ## Faut-il prévenir les impôts ?
 
-En général, non. Le Finanzamt apprend votre adresse au plus tard avec votre prochaine déclaration. Si vous attendez encore un avis d’imposition, un court message est utile. Après le déménagement, c’est le Finanzamt de votre nouvelle adresse qui est compétent.
+En général, non. Le Finanzamt apprend votre adresse au plus tard avec votre prochaine déclaration. Si vous attendez encore un avis d’imposition, un court message est utile. Après le déménagement, c’est le Finanzamt de votre nouvelle adresse qui est compétent. Il peut rester le même.
 
 ## Qui d’autre prévenir
 
@@ -898,5 +918,70 @@ En général, non. Le Finanzamt apprend votre adresse au plus tard avec votre pr
 [ ] Famille et amis
 
 Les autres tâches se trouvent dans la [checklist de déménagement](guide:checkliste). Si vous n’emportez que quelques meubles, un [fourgon partagé](guide:beiladung) peut suffire.
+` },
+  vergleich: { slug: "comparer-demenageurs-allemagne", title: "Comparer les déménageurs en Allemagne : 8 sites", short: "Sites de déménagement en Allemagne", desc: "CHECK24, ImmoScout24, Movinga et cinq autres : qui reçoit vos données, combien de devis arrivent et avec qui vous signez pour déménager en Allemagne.",
+    answer: "Les sites de déménagement allemands diffèrent surtout sur un point. Sur CHECK24, vous voyez tout de suite des prix et écrivez vous-même aux entreprises. Sur d’autres, jusqu’à cinq, six ou sept entreprises vous contactent. Le contrat se conclut avec l’entreprise de déménagement. Avec Movinga seulement, il se conclut avec Movinga.",
+    faq: [["Quel est le meilleur site de déménagement en Allemagne ?","Nous ne pouvons pas le dire. Nous avons comparé ce que les sites indiquent, mais nous n’avons pas réservé de déménagement chez eux. Choisissez ce qui vous convient : voir des prix tout de suite, choisir les entreprises ou être appelé."],["Combien coûte une demande ?","Rien. Les sept comparateurs du tableau disent que la demande est gratuite. Movinga n’est pas un comparateur, il vend le déménagement lui-même."],["Combien de devis faut-il demander ?","Le centre allemand de conseil aux consommateurs (Verbraucherzentrale) conseille de demander des devis à plusieurs entreprises. Si vous changez de ville, interrogez aussi des entreprises sur place."]],
+    body: `
+## En quoi les sites de déménagement diffèrent-ils ?
+
+Le tableau suit l’ordre alphabétique, ce n’est pas un classement. Nous avons lu les pages des sites le {{checked}}. Le nombre d’entreprises vient des sites eux-mêmes. Nous ne l’avons pas recompté. Ce sont huit prestataires connus, la liste n’est pas complète.
+
+| Site | Comment vous obtenez des prix | Devis et entreprises |
+| --- | --- | --- |
+| CHECK24 | Prix et avis tout de suite, vous écrivez aux entreprises | plus de 1 000 entreprises |
+| ImmoScout24 | Les entreprises vous contactent | jusqu’à 5 devis |
+| Movinga | Offre de Movinga | un devis |
+| umzuege.de | Compare le coût avec et sans entreprise, puis vous interrogez les entreprises | plus de 300 entreprises |
+| Umzug-365 | Les entreprises vous contactent | jusqu’à 6 devis, 498 entreprises selon la page d’accueil |
+| umzug.org | Vous choisissez les entreprises qui reçoivent votre demande | plus de 800 entreprises, toutes membres de l’association AMÖ |
+| Umzugsportal.de | Les entreprises vous contactent | jusqu’à 5 devis, plus de 1 000 entreprises |
+| umzugspreisvergleich.de | Sous 100 km, les entreprises vous contactent, dès 100 km, vous recevez des prix fixes | plus de 600 entreprises |
+
+MyHammer manque, car nous n’avons pas pu vérifier les informations sur son site.
+
+## Qui reçoit votre numéro de téléphone ?
+
+- **CHECK24 :** La comparaison des prix est anonyme, selon le site. Pour mandater une entreprise, vous vous inscrivez avec vos coordonnées.
+- **ImmoScout24 :** Vos informations vont à des déménageurs adaptés. Ils peuvent vous contacter.
+- **Movinga :** Movinga, car c’est là que vous réservez le déménagement.
+- **umzuege.de :** Les entreprises que vous interrogez par le site.
+- **Umzug-365 :** Jusqu’à 6 entreprises reçoivent votre nom, adresse, téléphone et e-mail.
+- **umzug.org :** Seulement les entreprises que vous choisissez, selon le site. Si vous souhaitez une visite chez vous, la demande va à une entreprise partenaire locale.
+- **Umzugsportal.de :** Vos données vont à Umzugsauktion GmbH & Co. KG, puis à 7 entreprises au plus. Elles peuvent vous appeler et vous envoyer des e-mails, des SMS et du courrier.
+- **umzugspreisvergleich.de :** Sous 100 km, les entreprises vous contactent directement. Dès 100 km, votre demande reste d’abord anonyme. Ensuite, vous contactez les entreprises vous-même ou le conseiller vous met en relation.
+
+Umzugsportal.de appartient à Umzugsportal GmbH. Son partenaire Umzugsauktion GmbH & Co. KG exploite umzugspreisvergleich.de. Si vous envoyez une demande aux deux, les mêmes entreprises peuvent vous contacter.
+
+## Avec qui signez-vous le contrat ?
+
+| Site | Contrat de déménagement | Médiation avec le site |
+| --- | --- | --- |
+| CHECK24 | avec le déménageur | essaie lui-même de servir d’intermédiaire, ne participe pas à la médiation de la consommation |
+| ImmoScout24 | non indiqué sur les pages lues | ne participe pas selon ses mentions légales |
+| Movinga | avec Movinga, même si une autre entreprise roule | participe à une médiation selon ses mentions légales, demandez d’abord l’organisme |
+| umzuege.de | avec le déménageur | ne participe pas selon ses mentions légales |
+| umzug.org | avec le déménageur | organisme de médiation de l’AMÖ, gratuit pour les clients |
+| umzugspreisvergleich.de | avec le déménageur | ne participe pas selon ses mentions légales |
+
+Pour Umzug-365 et Umzugsportal.de, nous n’avons rien trouvé sur la médiation dans les pages lues. Si votre déménageur est membre de l’AMÖ, vous pouvez saisir son organisme de médiation, quel que soit le site où vous l’avez trouvé.
+
+## Quels sont les points communs ?
+
+- La demande est gratuite et ne vous engage à rien.
+- Les comparateurs ne font pas le transport. Movinga est votre cocontractant, mais fait appel à d’autres entreprises.
+- Beaucoup annoncent des entreprises vérifiées. Ce qui est vérifié varie.
+
+## Comment bien comparer les devis
+
+1. **Une liste pour tous.** Donnez à chaque entreprise les mêmes meubles, cartons et étages. Le [calculateur](page:calc) indique le volume.
+2. **Demandez un prix fixe.** La Verbraucherzentrale le recommande dans la plupart des cas.
+3. **Tout par écrit.** Le Halteverbot, le monte-meubles, le matériel d’emballage, le montage et la TVA doivent figurer dans le devis.
+4. **Vérifiez la responsabilité.** Selon la loi, l’entreprise répond en général jusqu’à 620 € par mètre cube. Vous pouvez convenir de plus.
+5. **Situez les prix.** Des moyennes se trouvent dans [prix d’un déménagement en Allemagne](guide:umzugskosten).
+
+## Que fait Bundlemove de différent ?
+
+Bundlemove nous appartient, il n’est donc pas dans le tableau. Ce n’est pas un site pour des déménagements entiers, mais une application gratuite pour quelques meubles qui voyagent dans un fourgon partagé. Il n’existe pas encore de service public avec des déménageurs. Vous pouvez planifier votre déménagement et estimer le prix, mais pas encore réserver une entreprise. Pour quelques meubles, lisez aussi la [Beiladung](guide:beiladung).
 ` },
 };

@@ -137,9 +137,11 @@ Solo si usted lo acepta, el navegador recuerda además, doce meses como máximo,
 
 ## Mapa
 
-El mapa y la calculadora empiezan con el país desde el que visita la página. Para ello, nuestro servidor compara su dirección IP con las listas públicas de los cinco registros de direcciones (RIPE NCC, ARIN, APNIC, LACNIC, AFRINIC). El resultado es solo el país, no su localidad. No guardamos la dirección IP para este fin ni la transmitimos a ningún servicio de localización. La base jurídica es el art. 6, apdo. 1, letra f) del RGPD. Nuestro interés es mostrarle el mapa adecuado.
+El mapa y la calculadora empiezan con el país al que pertenece la zona horaria de su ordenador. Su navegador lo averigua por sí mismo. Para mostrar su ciudad en la página de inicio, nuestro servidor compara su dirección IP con una tabla del proveedor DB-IP. La tabla está en nuestro servidor y DB-IP no recibe ninguna información. El resultado es una estimación: país y ciudad, nunca su domicilio. No guardamos la dirección IP para este fin ni la transmitimos a ningún servicio de localización. La base jurídica es el art. 6, apdo. 1, letra f) del RGPD. Nuestro interés es mostrarle el mapa y los precios de su ciudad.
 
-Si no se encuentra ningún país, el mapa se guía por la zona horaria de su ordenador. También puede elegir el país usted mismo.
+Si pulsa «Usar mi ubicación», su navegador le pide permiso primero. Para ello puede usar el servicio de localización de su fabricante. La ubicación se queda en su navegador y nosotros no la recibimos. La base jurídica es su consentimiento, art. 6, apdo. 1, letra a) del RGPD.
+
+También puede elegir el país y la ciudad usted mismo.
 
 ## Calculadora de mudanza
 
@@ -171,7 +173,7 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   ck_always: "Siempre activo",
   ck_unused: "No se usa",
   ck_details: "Qué se guarda",
-  ck_cats: [["Necesarias","Guarda solo lo que ha decidido en esta ventana.","bundlemove-consent: su elección y la fecha, doce meses"],["Funciones","Recuerda el país del mapa, las marcas y el día de la mudanza de la lista de tareas y si ha cerrado el aviso sobre otro idioma.","bundlemove-settings: country, ticks, day, offer, doce meses como máximo"],["Visualización","Recuerda lo que ha elegido en el menú de accesibilidad para aplicarlo en todas las páginas.","bundlemove-settings: look, doce meses como máximo"],["Estadísticas","No contamos las visitas ni analizamos su comportamiento."],["Publicidad","Este sitio web no muestra publicidad ni cede datos a redes publicitarias."]],
+  ck_cats: [["Necesarias","Guarda solo lo que ha decidido en esta ventana.","bundlemove-consent: su elección y la fecha, doce meses"],["Funciones","Recuerda el país y la ciudad de la página de inicio, las marcas y el día de la mudanza de la lista de tareas y si ha cerrado el aviso sobre otro idioma.","bundlemove-settings: country, town, ticks, day, offer, doce meses como máximo"],["Visualización","Recuerda lo que ha elegido en el menú de accesibilidad para aplicarlo en todas las páginas.","bundlemove-settings: look, doce meses como máximo"],["Estadísticas","No contamos las visitas ni analizamos su comportamiento."],["Publicidad","Este sitio web no muestra publicidad ni cede datos a redes publicitarias."]],
   a_prof: "Perfiles listos",
   a_profs: ["Baja visión","Dislexia","Concentración","Epilepsia","Uso con teclado"],
   a_text: "Texto y lectura",
@@ -180,6 +182,26 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   a_smaller: "Texto más pequeño",
   a_bigger: "Texto más grande",
   a_tiles: ["Resaltar títulos","Resaltar enlaces","Letra para dislexia","Espacio entre letras","Interlineado","Texto en negrita","Centrar texto","Oscuro","Claro","Alto contraste","Colores intensos","Colores suaves","Escala de grises","Línea de lectura","Ventana de lectura","Cursor grande","Detener el movimiento","Ocultar imágenes","Resaltar el foco","Leer en voz alta"],
+  // The start page for the visitor's town, see site/city.js.
+  t_h1: "¿Mudanza pequeña en {town}? Comparta la furgoneta.",
+  t_board: "Mudanzas desde y hacia {town} que encajan entre sí",
+  t_calc: "¿Cuánto costará su transporte desde {town}?",
+  t_h: "Mudanza en {town}: precios y aparcamiento",
+  t_h_all: "Mudanza en {town}: precios",
+  t_p: "Valores orientativos de su parte en una furgoneta compartida, calculados con la fórmula de precios de Bundlemove.",
+  t_here: "Su ciudad: {town}",
+  t_none: "Puede ver esta página para su propia ciudad.",
+  t_change: "Cambiar ciudad",
+  t_pick: "Elegir ciudad",
+  t_field: "Localidad en {land}",
+  t_go: "Usar esta ciudad",
+  t_gps: "Usar mi ubicación",
+  t_guess: "Estimada a partir de su dirección de internet. Puede ser una ciudad vecina.",
+  t_miss: "No conocemos esta localidad. Tome la siguiente más grande. El país se cambia debajo del mapa.",
+  t_nogps: "No se pudo determinar la ubicación. Escriba la localidad, por favor.",
+  t_park: "Reservar aparcamiento (Halteverbot) en {town}",
+  t_other: "No hemos comprobado la tasa de {town}. Es competente la autoridad de tráfico (Straßenverkehrsbehörde).",
+  t_link: "Cómo solicitar una zona de Halteverbot",
   hero_status: "El servicio todavía no está en marcha. Ya puede calcular el precio y probar la aplicación, pero aún no enviar solicitudes.",
   days_m: "{n} días posibles",
   c_next: '**¿Y ahora?** Mientras nuestro servicio no esté en marcha, pida una carga compartida a dos o tres empresas de mudanzas. Indique el volumen, las dos localidades, los pisos y varios días posibles. [Cómo se llama en su país y qué preguntar](guide:teilen)',
@@ -313,7 +335,7 @@ Para su ruta, use la [calculadora de mudanza](page:calc).
 ` },
 teilen: { slug: 'mudanza-compartida', title: 'Mudanza compartida: cómo se llama en cada país y qué cuesta', short: 'Mudanza compartida', desc: 'Cómo se llama el transporte de muebles compartido en España, Francia, Reino Unido, EE. UU., Australia y Alemania, qué cuesta y quién paga los daños.',
     answer: 'En una mudanza compartida, las cosas de varios clientes viajan en un mismo vehículo. En España se pide como mudanza compartida o grupaje, en Francia como groupage, en el Reino Unido como part load, en Estados Unidos como consolidated load, en Australia como backloading y en Alemania como Beiladung.',
-    faq: [['¿Qué diferencia hay entre part load y backload?', 'Part load significa que sus cosas ocupan solo una parte del vehículo. Backload significa que usted usa el espacio libre de un viaje que otra persona ya ha reservado. Para usted el resultado es el mismo: comparte el vehículo.'], ['¿Puedo exigir un día fijo?', 'En un vehículo compartido, normalmente no. Pida que el plazo de recogida y entrega figure en el contrato.'], ['¿Compensa para un solo mueble?', 'Sí, sobre todo en rutas largas. En un ejemplo de Alemania, dos cómodas en un trayecto de 220 km costaron 141,36 € en carga compartida y 465,71 € con un mensajero directo.']],
+    faq: [['¿Qué diferencia hay entre part load y backload?', 'Part load significa que sus cosas ocupan solo una parte del vehículo. Backload significa que usted usa el espacio libre de un viaje que otra persona ya ha reservado. Para usted el resultado es el mismo: comparte el vehículo.'], ['¿Puedo exigir un día fijo?', 'En un vehículo compartido, normalmente no. Pida que el plazo de recogida y entrega figure en el contrato.'], ['¿Compensa para un solo mueble?', 'Sí, sobre todo en rutas largas. En un ejemplo de Alemania, dos cómodas en un trayecto de 220 km costaron 141,36 € en carga compartida. Un mensajero que recoge en menos de dos horas costaba 465,71 €. Los precios son de 2023.']],
     body: `## ¿Qué es una mudanza compartida?
 
 Una mudanza compartida, o grupaje, reúne en un mismo vehículo los muebles de varios clientes. Usted paga el espacio que ocupa y no todo el viaje. A cambio, ofrece a la empresa varios días posibles.
@@ -355,9 +377,9 @@ Estos ejemplos los publicaron las páginas citadas abajo. Son casos concretos y 
 
 | País | Ejemplo | Precio |
 | --- | --- | --- |
-| Alemania | Dos cómodas, 220 km | 141,36 € |
+| Alemania | Dos cómodas, 220 km, en 2023 | 141,36 € |
 | Australia | Media desde Canberra, por m³ | 147,24 dólares australianos |
-| Estados Unidos | Un cliente, de Brooklyn a Miami | 2181,60 dólares |
+| Estados Unidos | Un cliente en 2022, de Brooklyn a Miami | 2181,60 dólares |
 
 Para una estimación aproximada de su ruta, use la [calculadora de mudanza](page:calc).
 
@@ -365,10 +387,10 @@ Para una estimación aproximada de su ruta, use la [calculadora de mudanza](page
 
 | País | Qué se aplica | Plazo |
 | --- | --- | --- |
-| Alemania | Como máximo 620 € por m³ | Daños visibles hasta el día siguiente, ocultos en 14 días |
+| Alemania | En una mudanza, como máximo 620 € por m³ | Daños visibles hasta el día siguiente, ocultos en 14 días |
 | Estados Unidos, entre estados | Valor total, salvo renuncia por escrito. Entonces, 60 centavos por libra y objeto | 9 meses |
-| Francia | Hasta el límite del contrato | Carta certificada en 10 días naturales |
-| España | Un máximo legal por m³ | Daños visibles en el momento, ocultos en 7 días sin domingos ni festivos |
+| Francia | Hasta el límite del contrato | Carta certificada en 10 días naturales, o 3 meses si la empresa no le informó del plazo |
+| España | Un máximo legal por m³ | Daños visibles en el momento, ocultos en 7 días sin domingos ni festivos. Solo vale si la empresa le informó por escrito |
 | Reino Unido | Los miembros de la asociación BAR deben ofrecer un seguro o responder según el valor que usted declare | Consulte el contrato |
 | Australia | La empresa no está obligada a asegurar sus cosas | Pregunte antes de reservar |
 
@@ -386,36 +408,36 @@ zoll: { slug: 'mudanza-al-extranjero-aduana', title: 'Mudanza al extranjero: adu
     body: `## ¿Cuándo hacen falta documentos de aduana?
 
 - **Dentro de la UE:** La aduana de Francia y el Ministerio de Hacienda de Austria indican que los enseres procedentes de un país de la UE no necesitan formalidades especiales.
-- **Para entrar en la UE o salir de ella:** Sí. Esto incluye el Reino Unido y Suiza.
-- **Entre dos países fuera de la UE:** Casi siempre. Pregunte en la aduana del país al que se muda.
+- **Para entrar en la UE o salir de ella:** Sí. Esto incluye Gran Bretaña y Suiza. De la UE a Irlanda del Norte no hacen falta documentos de aduana.
+- **Entre dos países fuera de la UE:** Por regla general, sí. Pregunte en la aduana del país al que se muda.
 
 ## ¿Qué condiciones hay?
 
 | Destino | Haber vivido fuera | Uso de las cosas | Entrada hasta | Después |
 | --- | --- | --- | --- | --- |
 | UE, ejemplo Alemania | 12 meses | 6 meses | 12 meses tras la mudanza | No vender ni prestar durante 12 meses |
-| Reino Unido | 12 meses seguidos | 6 meses en su poder | 12 meses tras la mudanza | No vender ni prestar durante 12 meses |
+| Gran Bretaña | 12 meses seguidos | 6 meses en su poder | 12 meses tras la mudanza | No vender ni prestar durante 12 meses |
 | Suiza | Traslada su domicilio | 6 meses | 2 años tras la mudanza | Seguir usándolas usted mismo |
 | Estados Unidos | Sin datos | 1 año en el extranjero | Por regla general, 10 años tras su llegada | Ni para otras personas ni para vender |
 | Canadá, primera residencia | Sin datos | Antes de llegar | En su lista al llegar | No vender durante 12 meses |
 | Túnez, ciudadanos que regresan | 1 año | Sin datos | 2 años tras la última entrada | Sin datos |
 
-Quien regresa a Túnez puede llevar mobiliario por un valor de hasta 50.000 dinares. Otras páginas de la aduana tunecina dan otros importes, así que pregunte antes.
+Quien regresa a Túnez puede llevar mobiliario por un valor de hasta 50.000 dinares. Vale una sola vez y para ciudadanos tunecinos a partir de 18 años. En los 365 días anteriores al regreso pueden haber pasado como máximo 183 días en Túnez.
 
 ## ¿Qué formulario necesita?
 
 | Destino | Formulario | Cuándo |
 | --- | --- | --- |
 | Alemania | 0350 | Al entrar las cosas |
-| Reino Unido | ToR1 | Antes de mudarse, necesita la aprobación |
-| Suiza | 18.44 | Dos días laborables antes de la frontera |
+| Gran Bretaña | ToR1 | Antes de mudarse, necesita la aprobación |
+| Suiza | 18.44 | Al importar, o por correo electrónico al menos dos días laborables antes para una revisión previa |
 | Estados Unidos | CBP 3299 | Al entrar las cosas |
 | Canadá | BSF186 y dos copias de su lista | Al llegar |
 | Túnez | 6.3.41 | En la oficina de aduanas |
 
 ## ¿Qué no está libre de aranceles?
 
-En la UE y en el Reino Unido no se incluyen el alcohol, el tabaco ni los vehículos comerciales. En Estados Unidos, la ropa, las joyas, la electrónica y los vehículos no cuentan como enseres domésticos.
+En la UE y en el Reino Unido no se incluyen el alcohol, el tabaco ni los vehículos comerciales. En Estados Unidos, la ropa, las joyas y la electrónica no cuentan como enseres domésticos. Como efectos personales suelen entrar igualmente sin aranceles si tienen más de un año. Los vehículos siempre pagan aranceles.
 
 ## ¿Cómo prepararse?
 
@@ -424,11 +446,11 @@ En la UE y en el Reino Unido no se incluyen el alcohol, el tabaco ni los vehícu
 3. **Demuestre la mudanza.** Tenga a mano contratos de alquiler, la baja del padrón o el contrato de trabajo.
 4. **Pregunte a la empresa.** Aclare quién hace la declaración de aduana de su parte de la carga y cuánto cuesta.
 
-Si varias personas comparten un vehículo, cada carga necesita sus propios documentos. Cómo funciona lo demás está en [Mudanza compartida](guide:teilen).
+La exención vale para la persona que se muda. Si varias personas comparten un vehículo, pregunte a la empresa qué documentos necesita para su parte. Cómo funciona lo demás está en [Mudanza compartida](guide:teilen).
 ` },
 beiladung: { slug: 'beiladung-compartir-furgoneta-alemania', title: 'Beiladung: cómo compartir furgoneta de mudanza en Alemania', short: 'Qué es la Beiladung', desc: 'Con una Beiladung, sus muebles viajan en una furgoneta que ya va en su dirección. Cuánto cuesta, cuánto espacio necesita y qué dice la ley alemana sobre daños.',
   answer: 'Beiladung es la palabra alemana para una carga parcial. Sus muebles viajan en una furgoneta que ya va en su dirección, y usted paga solo el espacio que ocupa. Dentro de Alemania, transportar de 3 a 5 m³ cuesta aproximadamente {{range}}, según la ruta.',
-  faq: [['¿Qué significa Beiladung?', 'Significa que sus cosas viajan junto con la carga de otra persona. La furgoneta hace el viaje de todos modos, por eso el espacio libre cuesta menos que un viaje propio.'], ['¿Cuánto se tarda en encontrar furgoneta?', 'Depende de cuándo haga alguien su ruta. Si solo le sirve un día concreto, es más difícil encontrar algo. Un margen de una semana ayuda mucho.'], ['¿Están asegurados mis muebles?', 'Por ley, el transportista responde con hasta 620 € por metro cúbico de espacio de carga. Para objetos de valor puede acordar una responsabilidad mayor o un seguro.']],
+  faq: [['¿Qué significa Beiladung?', 'Significa que sus cosas viajan junto con la carga de otra persona. La furgoneta hace el viaje de todos modos, por eso el espacio libre cuesta menos que un viaje propio.'], ['¿Cuánto se tarda en encontrar furgoneta?', 'Depende de cuándo haga alguien su ruta. Si solo le sirve un día concreto, es más difícil encontrar algo. Tener varios días posibles ayuda mucho.'], ['¿Están asegurados mis muebles?', 'En una mudanza, el transportista responde por ley con hasta 620 € por metro cúbico de espacio de carga. Para un solo mueble comprado valen otros límites. Para objetos de valor puede acordar una responsabilidad mayor o un seguro.']],
   body: `
 ## ¿Cómo funciona una Beiladung?
 
@@ -453,7 +475,7 @@ Para muebles sueltos, los precios son estos:
 
 Nuestra fórmula no baja de 150 €. Otras empresas también anuncian precios más bajos.
 
-Para comparar: la empresa alemana Die Möbel-Mitfahr-Zentrale indica precios desde unos 200 € por muebles sueltos. Los pisos sin ascensor, un trayecto largo hasta la furgoneta y el montaje suelen pagarse aparte. Pregunte antes de aceptar.
+Para comparar: la empresa alemana Die Möbel-Mitfahr-Zentrale indica precios desde unos 200 € por muebles sueltos. Los pisos sin ascensor, un trayecto largo hasta la furgoneta y el montaje pueden costar más. Pregunte antes de aceptar.
 
 Puede calcular su propio precio con la [calculadora de mudanza](page:calc).
 
@@ -481,7 +503,7 @@ La empresa de transporte con la que tiene el contrato. En las mudanzas, el Códi
 
 > **Plazos para comunicar daños:** Comunique los daños visibles a más tardar el día siguiente a la entrega. Para los daños ocultos tiene 14 días. Después pierde el derecho a reclamar. Envíe un correo electrónico y haga fotos.
 
-La empresa debe informar a los consumidores de estas reglas al celebrar el contrato. Si no lo hace, no puede acogerse al límite.
+La empresa debe informar a los consumidores de su responsabilidad al celebrar el contrato y, como muy tarde en la entrega, de la forma y el plazo para avisar de daños. Si no lo hace, no puede acogerse a estas reglas.
 
 ## Cómo recibir una respuesta rápida
 
@@ -494,11 +516,11 @@ La empresa debe informar a los consumidores de estas reglas al celebrar el contr
 
 moebeltransport: { slug: 'transporte-de-muebles-alemania', title: 'Transporte de muebles en Alemania: precio de cada opción', short: 'Transporte de muebles: precios', desc: '¿Quiere transportar un sofá o unos pocos muebles en Alemania? Furgoneta compartida, taxi de muebles, alquiler y empresa de mudanzas, con precios y consejos.',
   answer: 'Para un trayecto corto dentro de la ciudad, lo más sencillo suele ser un taxi de muebles (Möbeltaxi) o una furgoneta de alquiler. En rutas más largas, compartir furgoneta (Beiladung) suele salir más barato, porque no paga todo el viaje. Una empresa de mudanzas conviene cuando todo tiene que llegar un día fijo.',
-  faq: [['¿Cuánto cuesta transportar un sofá en Alemania?', 'Un sofá de tres plazas ocupa unos 1,8 m³. En un viaje compartido, el precio orientativo de Bundlemove empieza en 150 €. Los taxis de muebles anuncian precios desde 29 o 39 € para encargos pequeños en la ciudad. El precio final depende de la distancia, el tiempo y los ayudantes.'], ['¿Qué permiso de conducir necesito para una furgoneta de mudanza en Alemania?', 'Con el permiso de clase B puede conducir vehículos de hasta 3,5 toneladas de masa máxima autorizada. Para vehículos de hasta 7,5 toneladas necesita la clase C1.'], ['¿Qué es un Möbeltaxi?', 'Una furgoneta con conductor que se reserva para un viaje, normalmente dentro de una ciudad y a la hora que usted elija.']],
+  faq: [['¿Cuánto cuesta transportar un sofá en Alemania?', 'Un sofá de tres plazas ocupa unos 1,8 m³. En un viaje compartido, el precio orientativo de Bundlemove empieza en 150 €. Los taxis de muebles anuncian precios desde 29 o 39 € en la ciudad. El anuncio no dice qué incluyen. El precio final depende de la distancia, el tiempo y los ayudantes.'], ['¿Qué permiso de conducir necesito para una furgoneta de mudanza en Alemania?', 'Con el permiso de clase B puede conducir vehículos de hasta 3,5 toneladas de masa máxima autorizada. Para vehículos de hasta 7,5 toneladas necesita la clase C1.'], ['¿Qué es un Möbeltaxi?', 'Una furgoneta con conductor que se reserva para un viaje, normalmente dentro de una ciudad y a la hora que usted elija.']],
   body: `
 ## ¿Cuánto cuesta el transporte de muebles en Alemania?
 
-El transporte de muebles en Alemania cuesta desde unos 150 € por su parte de una furgoneta en una ruta larga. Para trayectos cortos en la ciudad, los taxis de muebles anuncian precios desde 29 € en Berlín y 39 € en Hamburgo. Una mudanza con servicio completo cuesta de 820 a 1.560 € para unos 30 m².
+El transporte de muebles en Alemania cuesta desde unos 150 € por su parte de una furgoneta en una ruta larga. Para trayectos cortos en la ciudad, los taxis de muebles anuncian precios desde 29 € en Berlín y 39 € en Hamburgo, sin decir qué incluyen. Una mudanza con servicio completo cuesta de 820 a 1.560 € para unos 30 m².
 
 ## Comparación de cuatro opciones
 
@@ -541,12 +563,12 @@ Una empresa trae su propio equipo y lo lleva todo en un solo día. ImmoScout24 i
 ` },
 
 umzugskosten: { slug: 'cuanto-cuesta-mudanza-alemania', title: '¿Cuánto cuesta una mudanza en Alemania? Precios por tamaño', short: 'Cuánto cuesta una mudanza', desc: 'Precios de mudanza en Alemania según el tamaño de la vivienda: tablas de Sparkasse e ImmoScout24, una fórmula sencilla, gastos olvidados y qué puede deducir.',
-  answer: 'Con una empresa de mudanzas, una vivienda de unos 60 m² cuesta aproximadamente de 700 a 1.200 € dentro de una ciudad y de 1.000 a 2.400 € para más de 600 km. Son valores medios publicados por las cajas de ahorros alemanas (Sparkasse). A menudo se suman el embalaje, el montaje y la zona de prohibido estacionar (Halteverbot).',
+  answer: 'Con una empresa de mudanzas, el transporte de una vivienda de unos 60 m² cuesta aproximadamente de 700 a 1.200 € dentro de una ciudad y de 1.000 a 2.400 € para más de 600 km. Son valores medios publicados por las cajas de ahorros alemanas (Sparkasse). A menudo se suman el embalaje, el montaje y la zona de prohibido estacionar (Halteverbot).',
   faq: [['¿Cómo se calcula el precio de una mudanza en Alemania?', 'El portal umziehen.de usa una fórmula aproximada: unos 25 € por metro cúbico más unos 80 céntimos por kilómetro. En una vivienda de 60 m² hay unos 20 m³.'], ['¿Puedo deducir los gastos de mudanza en Alemania?', 'Si se muda por trabajo, hay un importe fijo de 964 € para una persona y 643 € por cada persona más del hogar. En una mudanza privada, el 20 por ciento de la mano de obra se resta directamente del impuesto, hasta 4.000 € al año.'], ['¿Tengo que pagar por transferencia?', 'Para la reducción fiscal de una mudanza privada, sí. La oficina de impuestos (Finanzamt) exige una factura y un pago a la cuenta de la empresa.']],
   body: `
 ## ¿Cuánto cuesta una mudanza en Alemania según el tamaño?
 
-Una mudanza con una empresa en Alemania cuesta entre 350 y 3600 euros para viviendas de 35 a 120 m². Lo que decide es el tamaño de la vivienda y la distancia.
+Solo el transporte con una empresa cuesta en Alemania entre 350 y 3600 euros, según el tamaño de la vivienda y la distancia. En total, una mudanza cuesta de media más de 5000 euros, según la Sparkasse.
 
 La Sparkasse da estos valores medios para el transporte con una empresa:
 
@@ -555,7 +577,7 @@ La Sparkasse da estos valores medios para el transporte con una empresa:
 | unos 35 m² | de 350 a 1.050 € | de 750 a 1.800 € |
 | unos 60 m² | de 700 a 1.200 € | de 1.000 a 2.400 € |
 | unos 85 m² | de 850 a 1.450 € | de 1.250 a 3.000 € |
-| 120 m² | de 1.200 a 2.000 € | de 2.600 a 3.600 € |
+| más de 120 m² | de 1.200 a 2.000 € | de 2.600 a 3.600 € |
 
 Si la empresa también embala y desembala, cuesta más. ImmoScout24 indica estas cifras para el servicio completo:
 
@@ -597,7 +619,7 @@ Depende del motivo de la mudanza.
 | Por trabajo, sin vivienda propia antes | importe fijo | 193 € |
 | Privado | 20 por ciento de la mano de obra | hasta 4.000 € al año |
 
-Si se muda por trabajo, puede declarar los gastos de la empresa de mudanzas además del importe fijo. En una mudanza privada solo cuenta la mano de obra, no el material. No pague nunca en efectivo, porque la oficina de impuestos exige una factura y una transferencia.
+Si se muda por trabajo, puede declarar los gastos de la empresa de mudanzas además del importe fijo. En una mudanza privada cuentan la mano de obra y los desplazamientos, no el material. No pague nunca en efectivo, porque la oficina de impuestos exige una factura y una transferencia.
 
 > **Nota:** Esta es información general y no asesoramiento fiscal.
 
@@ -611,7 +633,7 @@ Si se muda por trabajo, puede declarar los gastos de la empresa de mudanzas adem
 ` },
 
 checkliste: { slug: 'lista-mudanza-alemania', title: 'Lista para su mudanza en Alemania con fechas y PDF', short: 'Lista de tareas para la mudanza', desc: 'Lista para mudarse en Alemania: indique el día y vea sus plazos para el alquiler, el aparcamiento, el correo y el empadronamiento. PDF gratis, sin registro.',
-  answer: 'Empiece tres meses antes con la rescisión del contrato de alquiler y los presupuestos. Cuatro semanas antes, solicite la zona de Halteverbot y el reenvío del correo. Después de entrar en la nueva vivienda tiene dos semanas para empadronarse (Anmeldung).',
+  answer: 'Empiece tres meses antes con la rescisión del contrato de alquiler y los presupuestos. De cuatro a seis semanas antes, solicite la zona de Halteverbot y el reenvío del correo. Después de entrar en la nueva vivienda tiene dos semanas para empadronarse (Anmeldung).',
   faq: [['¿Qué plazo tengo para la Anmeldung?', 'Dos semanas después de entrar en la vivienda. Necesita una confirmación de su casero, llamada Wohnungsgeberbestätigung.'], ['¿Cuándo tengo que rescindir el contrato de alquiler?', 'Como máximo el tercer día laborable de un mes, con efecto al final del segundo mes siguiente. En la práctica son unos tres meses.'], ['¿Qué pasa con mi contrato de internet?', 'Su proveedor debe seguir prestando el servicio en la nueva dirección si lo ofrece allí. Si no puede, usted puede rescindir el contrato con un mes de preaviso.'], ["¿Hay un PDF de la lista de la mudanza?","Sí. Puede descargarlo al principio de esta página, gratis y sin registrarse. Para imprimir la lista con sus propias fechas, use el botón de imprimir."]],
   body: `
 ## ¿Qué debe incluir una lista para la mudanza?
@@ -704,7 +726,7 @@ Los plazos y documentos para cada caso están en [A quién avisar cuando se muda
 | Qué | Plazo | Fuente |
 | --- | --- | --- |
 | Rescindir el alquiler | hasta el tercer día laborable, con efecto al final del segundo mes siguiente | § 573c BGB |
-| Halteverbot en Berlín | unas cuatro semanas antes | Portal de servicios de Berlín |
+| Halteverbot en Berlín | de cuatro a seis semanas antes | Portal de servicios de Berlín |
 | Reenvío del correo | al menos cinco días laborables antes | Deutsche Post |
 | Contrato de electricidad de la nueva vivienda | antes de entrar | Agencia Federal de Redes |
 | Comunicar daños visibles | hasta el día siguiente a la entrega | § 451f HGB |
@@ -731,11 +753,11 @@ En Alemania, ninguna ley da un derecho general a un día pagado por mudanza. Sol
 
 halteverbot: { slug: 'halteverbot-mudanza-alemania', title: 'Halteverbot: reservar aparcamiento para la mudanza en Alemania', short: 'Reservar aparcamiento (Halteverbot)', desc: 'Cómo solicitar una Halteverbotszone para su mudanza: tasas y plazos en Berlín, Hamburgo, Colonia, Leipzig, Stuttgart y Kiel, según las propias ciudades.',
   answer: 'La zona de prohibido estacionar (Halteverbotszone) se solicita en la autoridad de tráfico de su ciudad. Cuente con entre dos y cuatro semanas, según la ciudad. La tasa empieza en 15 € en Kiel y en 21 € en Berlín. Las señales se pagan aparte.',
-  faq: [['¿Con cuánta antelación tengo que solicitarla?', 'Hamburgo pide al menos 14 días, Stuttgart dos semanas y Colonia 21 días. En Berlín, la tramitación tarda unas cuatro semanas.'], ['¿Cuándo tienen que estar colocadas las señales?', 'En Hamburgo, Colonia y Leipzig, cuatro días antes. En Stuttgart, al menos tres días completos antes.'], ['¿Qué significa Halteverbot?', 'Significa prohibido parar. Para una mudanza, la ciudad le permite reservar un tramo de calle durante unas horas para que la furgoneta pueda parar allí.']],
+  faq: [['¿Con cuánta antelación tengo que solicitarla?', 'Hamburgo pide al menos 14 días, Stuttgart dos semanas. Colonia recomienda tres semanas. En Berlín, la tramitación tarda unas cuatro semanas.'], ['¿Cuándo tienen que estar colocadas las señales?', 'En Hamburgo, Colonia y Leipzig, cuatro días antes. En Stuttgart y Kiel, al menos tres días completos antes.'], ['¿Qué significa Halteverbot?', 'Significa prohibido parar. Para una mudanza, la ciudad le permite reservar un tramo de calle durante unas horas para que la furgoneta pueda parar allí.']],
   body: `
 ## ¿Cómo se reserva aparcamiento en Berlín?
 
-En Berlín, la zona de prohibido aparcar (Halteverbot) se solicita en la oficina de tráfico (Straßenverkehrsbehörde). El permiso cuesta desde 21 euros y tarda unas cuatro semanas. Las señales se alquilan a una empresa de seguridad vial, o se encarga la empresa de mudanzas.
+En Berlín, la zona de prohibido aparcar (Halteverbot) se solicita en la oficina de tráfico (Straßenverkehrsbehörde) del distrito donde estará la zona. El permiso cuesta desde 21 euros y tarda unas cuatro semanas. Las señales se alquilan a una empresa de seguridad vial, o se encarga la empresa de mudanzas.
 
 ## Tasas y plazos por ciudad
 
@@ -745,10 +767,10 @@ Todos los datos proceden de las páginas web de las ciudades. Comprobado el {{ch
 | --- | --- | --- | --- |
 | Berlín | desde 21 € | tarda unas 4 semanas | no se indica |
 | Hamburgo | de 30 a 200 € | al menos 14 días antes | al menos 4 días antes |
-| Colonia | normalmente 70 € | al menos 21 días antes | 4 días antes |
-| Leipzig | desde 32 € | no se indica | como muy tarde 4 días antes |
-| Stuttgart | se calcula en cada caso | al menos 2 semanas antes | al menos 3 días completos antes |
-| Kiel | 15 € | no se indica | después de la autorización |
+| Colonia | 36 € el primer día, 18 € cada día más | si es posible, 3 semanas antes | 4 días antes |
+| Leipzig | desde 32 € | tarda unos 14 días laborables | como muy tarde 4 días antes |
+| Stuttgart | normalmente de 30 a 100 € | al menos 2 semanas antes | al menos 3 días completos antes |
+| Kiel | 15 € | al menos 1 semana antes de colocar las señales | al menos 3 días completos antes |
 
 ¿No aparece su ciudad? Busque el nombre de la ciudad junto con «Haltverbot Umzug». El organismo competente es la Straßenverkehrsbehörde (autoridad de tráfico).
 
@@ -764,7 +786,7 @@ Todos los datos proceden de las páginas web de las ciudades. Comprobado el {{ch
 
 Llame a la policía o a la oficina de orden público (Ordnungsamt). Muestre el permiso y su lista de matrículas. La ciudad de Stuttgart advierte de que, si las señales no estuvieron colocadas el tiempo suficiente, la grúa la paga quien hizo la solicitud.
 
-> **Las señales caseras no valen.** Un papel o dos sillas en la calle no reservan ningún aparcamiento. Sin permiso, la grúa no se lleva ningún coche.
+> **Las señales caseras no valen.** Un papel o dos sillas en la calle no reservan ningún aparcamiento. Sin permiso, nadie tiene que respetar su reserva.
 
 ## ¿Solicitarla usted mismo o encargarla a una empresa?
 
@@ -798,7 +820,7 @@ waschmaschine: { slug: 'transportar-lavadora', title: 'Cómo transportar una lav
 3. **Vacíe las mangueras.** Ponga un cubo debajo de la manguera de entrada y la de desagüe. Pegue las mangueras y el cable a la parte trasera.
 4. **Ponga los tornillos de transporte.** Miden unos 5 cm y van en los agujeros de la parte trasera. Sujetan el tambor para que no golpee la carcasa.
 5. **Cierre la puerta y envuelva la lavadora.** Pegue la puerta con cinta y cubra el aparato con una manta.
-6. **Llévela entre dos personas.** En terreno llano ayuda una carretilla. En la escalera, la persona más fuerte va abajo.
+6. **Llévela entre dos personas.** En terreno llano ayuda una carretilla. En la escalera, una persona la sujeta desde abajo.
 7. **Cárguela de pie y sujétela.** Coloque la lavadora contra la pared de la furgoneta y use dos correas.
 
 > **No lo olvide:** hay que quitar los tornillos antes del primer lavado. Si no, el tambor puede romperse. Póngase un recordatorio en el teléfono.
@@ -874,12 +896,12 @@ Un frigorífico ocupa unos 0,9 m³. Para un solo aparato dentro de la ciudad sue
 | Vivienda (Anmeldung) | Bürgeramt de la nueva localidad | dos semanas después de mudarse |
 | Documento de identidad alemán | Bürgeramt, mejor en la misma cita | sin demora |
 | Coche | oficina de matriculación (Zulassungsbehörde) | sin demora |
-| Cuota de radio y televisión (Rundfunkbeitrag) | en línea, en rundfunkbeitrag.de | poco después de la mudanza |
+| Cuota de radio y televisión (Rundfunkbeitrag) | en línea, en rundfunkbeitrag.de | sin demora |
 | Internet | su proveedor | un mes, si tiene derecho a rescindir |
 | Luz y gas | su compañía | de cuatro a seis semanas antes |
 | Correo | reenvío con Deutsche Post | antes de la mudanza |
 
-Para la luz, el gas y el correo no hay un plazo legal. Los tiempos indicados son nuestra recomendación.
+Los tiempos para la luz, el gas y el correo son nuestra recomendación. Si en la nueva vivienda usa luz o gas sin contrato propio, debe comunicarlo enseguida por escrito al proveedor básico (Grundversorger), por ejemplo por correo electrónico.
 
 ## Empadronarse
 
@@ -907,7 +929,7 @@ La cuota es de 18,36 € al mes por vivienda. En la página de inicio del Beitra
 
 ## ¿Hay que avisar a Hacienda?
 
-Por lo general, no. El Finanzamt conocerá su dirección como muy tarde con la próxima declaración de impuestos. Si aún espera una liquidación, conviene avisar. Después de la mudanza le corresponde el Finanzamt de su nueva dirección.
+Por lo general, no. El Finanzamt conocerá su dirección como muy tarde con la próxima declaración de impuestos. Si aún espera una liquidación, conviene avisar. Después de la mudanza le corresponde el Finanzamt de su nueva dirección. Puede seguir siendo el mismo.
 
 ## A quién más avisar
 
@@ -918,5 +940,70 @@ Por lo general, no. El Finanzamt conocerá su dirección como muy tarde con la p
 [ ] Familia y amigos
 
 Las demás tareas están en la [lista de mudanza](guide:checkliste). Si solo tiene que llevar unos pocos muebles, puede bastar una [furgoneta compartida](guide:beiladung).
+` },
+  vergleich: { slug: "comparar-empresas-de-mudanzas-alemania", title: "Comparar empresas de mudanzas en Alemania: 8 webs", short: "Webs de mudanzas en Alemania", desc: "CHECK24, ImmoScout24, Movinga y cinco más: quién recibe sus datos, cuántos presupuestos llegan y con quién firma el contrato al mudarse en Alemania.",
+    answer: "Las webs alemanas de mudanzas se diferencian sobre todo en una cosa. En CHECK24 ve precios enseguida y escribe usted a las empresas. En otras le contactan hasta cinco, seis o siete empresas. El contrato lo firma con la empresa de mudanzas. Solo con Movinga lo firma con la propia Movinga.",
+    faq: [["¿Cuál es la mejor web de mudanzas de Alemania?","No podemos decirlo. Hemos comparado lo que indican los proveedores, pero no hemos contratado una mudanza con ellos. Decida qué le conviene: ver precios enseguida, elegir usted las empresas o que le llamen."],["¿Cuánto cuesta una solicitud?","Nada. Las siete webs de comparación de la tabla dicen que la solicitud es gratuita. Movinga no es una web de comparación, sino que vende la mudanza."],["¿Cuántos presupuestos debo pedir?","La oficina alemana de defensa del consumidor (Verbraucherzentrale) aconseja pedir presupuesto a varias empresas. Si se muda a otra ciudad, pregunte también a empresas de allí."]],
+    body: `
+## ¿En qué se diferencian las webs de mudanzas?
+
+La tabla está en orden alfabético y no es una clasificación. Leímos las páginas de los proveedores el {{checked}}. El número de empresas lo indican los propios proveedores. No lo hemos contado. Son ocho proveedores conocidos y la lista no es completa.
+
+| Proveedor | Cómo obtiene precios | Presupuestos y empresas |
+| --- | --- | --- |
+| CHECK24 | Precios y opiniones enseguida, usted escribe a las empresas | más de 1.000 empresas |
+| ImmoScout24 | Las empresas le contactan | hasta 5 presupuestos |
+| Movinga | Presupuesto de la propia Movinga | un presupuesto |
+| umzuege.de | Compara el coste con y sin empresa, después pregunta usted a las empresas | más de 300 empresas |
+| Umzug-365 | Las empresas le contactan | hasta 6 presupuestos, 498 empresas según la página de inicio |
+| umzug.org | Usted elige qué empresas reciben su solicitud | más de 800 empresas, todas de la asociación AMÖ |
+| Umzugsportal.de | Las empresas le contactan | hasta 5 presupuestos, más de 1.000 empresas |
+| umzugspreisvergleich.de | Con menos de 100 km le contactan las empresas, desde 100 km recibe precios fijos | más de 600 empresas |
+
+Falta MyHammer porque no pudimos comprobar los datos en su web.
+
+## ¿Quién recibe su número de teléfono?
+
+- **CHECK24:** Según el proveedor, la comparación de precios es anónima. Para contratar a una empresa, se registra con sus datos.
+- **ImmoScout24:** Sus datos llegan a empresas de mudanzas adecuadas. Estas pueden contactarle.
+- **Movinga:** La propia Movinga, porque allí contrata la mudanza.
+- **umzuege.de:** Las empresas a las que pregunta a través de la web.
+- **Umzug-365:** Hasta 6 empresas reciben su nombre, dirección, teléfono y correo electrónico.
+- **umzug.org:** Según el proveedor, solo las empresas que usted elija. Si quiere una visita en su casa, la solicitud va a una empresa asociada de la zona.
+- **Umzugsportal.de:** Sus datos pasan a Umzugsauktion GmbH & Co. KG y de allí a 7 empresas como máximo. Estas pueden llamarle y enviarle correos, SMS y cartas.
+- **umzugspreisvergleich.de:** Con menos de 100 km, las empresas le contactan directamente. Desde 100 km, su solicitud es anónima al principio. Después contacta usted con las empresas o lo hace el asesor por usted.
+
+Umzugsportal.de pertenece a Umzugsportal GmbH. Su socio Umzugsauktion GmbH & Co. KG gestiona umzugspreisvergleich.de. Si envía una solicitud a las dos, pueden contactarle las mismas empresas.
+
+## ¿Con quién firma el contrato?
+
+| Proveedor | Contrato de la mudanza | Conciliación con el proveedor |
+| --- | --- | --- |
+| CHECK24 | con la empresa de mudanzas | intenta mediar, no participa en la conciliación de consumo |
+| ImmoScout24 | no se indica en las páginas que leímos | no participa según su aviso legal |
+| Movinga | con Movinga, aunque conduzca otra empresa | participa en una conciliación según su aviso legal, pregunte antes en qué organismo |
+| umzuege.de | con la empresa de mudanzas | no participa según su aviso legal |
+| umzug.org | con la empresa de mudanzas | organismo de conciliación de mudanzas de la AMÖ, gratis para clientes |
+| umzugspreisvergleich.de | con la empresa de mudanzas | no participa según su aviso legal |
+
+De Umzug-365 y Umzugsportal.de no encontramos nada sobre conciliación en las páginas que leímos. Si su empresa de mudanzas es miembro de la AMÖ, puede acudir a su organismo de conciliación, la haya encontrado en la web que sea.
+
+## ¿Qué tienen en común?
+
+- La solicitud es gratuita y no le obliga a nada.
+- Las webs de comparación no hacen el transporte. Movinga es su parte contratante, pero recurre a otras empresas.
+- Muchas anuncian empresas comprobadas. Lo que se comprueba varía.
+
+## Cómo comparar bien los presupuestos
+
+1. **Una lista para todas.** Dé a cada empresa los mismos muebles, cajas y pisos. La [calculadora de mudanza](page:calc) muestra el volumen.
+2. **Pida un precio fijo.** La Verbraucherzentrale lo recomienda en la mayoría de los casos.
+3. **Todo por escrito.** La zona de Halteverbot, el elevador exterior, el material de embalaje, el montaje y el IVA deben figurar en el presupuesto.
+4. **Compruebe la responsabilidad.** Por ley, la empresa responde normalmente con hasta 620 € por metro cúbico. Puede acordar más.
+5. **Sitúe los precios.** Hay valores medios en [gastos de mudanza en Alemania](guide:umzugskosten).
+
+## ¿Qué hace Bundlemove de otra manera?
+
+Bundlemove es nuestro, por eso no está en la tabla. No es una web para mudanzas completas, sino una aplicación gratuita para pocos muebles que viajan en una furgoneta compartida. Todavía no hay un servicio público con empresas de mudanzas. Puede planificar su mudanza y estimar el precio, pero aún no puede contratar una empresa. Para pocos muebles, lea también sobre la [Beiladung](guide:beiladung).
 ` },
 };

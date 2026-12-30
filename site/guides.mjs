@@ -1,6 +1,6 @@
 // The guides on the website, German and English. Rules: see docs/website.md.
 // Every figure has a source at the end of its guide, or comes from the app itself ({{prices}}, {{volumes}}).
-export const CHECKED = '2026-12-30';
+export const CHECKED = '2026-12-31';
 const S = {
   mmd: ['Mon Meilleur Déménageur: déménagement groupé petit volume (France)', 'https://monmeilleurdemenageur.fr/blog/demenagement-groupe-petit-volume'],
   sireloes: ['Sirelo: mudanzas compartidas (Spain)', 'https://sirelo.es/consejos-mudanza/mudanzas-compartidas/'],
@@ -22,7 +22,7 @@ const S = {
   inc: ['Institut national de la consommation: déménagement (France)', 'https://www.inc-conso.fr/node/10006'],
   justice: ['Justice.fr: déménageur professionnel (France)', 'https://www.justice.fr/fiche/demenagement-faire-appel-demenageur-professionnel'],
   trallero: ['Trallero: mudanzas compartidas o grupajes (Spain)', 'https://trallero.com/mudanzas-compartidas-o-grupajes-que-son-y-cuando-interesan/'],
-  andalucia: ['Consumo Responde, Junta de Andalucía: mudanzas (Spain)', 'http://www.consumoresponde.es/art%C3%ADculos/informacion_sobre_la_contratacion_de_servicios_de_mudanzas'],
+  andalucia: ['Consumo Responde, Junta de Andalucía: mudanzas (Spain)', 'https://www.consumoresponde.es/art%C3%ADculos/informacion_sobre_la_contratacion_de_servicios_de_mudanzas'],
   hausjournal: ['Hausjournal: Möbeltransport Kosten (Germany)', 'https://www.hausjournal.net/moebeltransport-kosten'],
   vzumzug: ['Verbraucherzentrale: Umzugsunternehmen (Germany)', 'https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/umzugsunternehmen-so-fallen-sie-nicht-auf-umzugsabzocker-rein-10470'],
   zollde: ['Zoll: Transferring residence to Germany', 'https://www.zoll.de/EN/Private-individuals/Staying-in-Germany/Transferring-residence/transferring-residence_node.html'],
@@ -30,6 +30,7 @@ const S = {
   bmfat: ['Bundesministerium für Finanzen: Übersiedlung aus EU-Staat (Austria)', 'https://www.bmf.gv.at/themen/zoll/uebersiedlung-fahrzeugeigenimport/uebersiedlung-aus-eu-staat.html'],
   torgb: ['GOV.UK: Transfer of residence to Great Britain', 'https://www.gov.uk/guidance/transfer-of-residence-to-great-britain'],
   bazg: ['BAZG: Relocation, import to Switzerland', 'https://www.bazg.admin.ch/en/relocation-import-switzerland-procedure'],
+  bazg44: ['BAZG: Formular 18.44 (Switzerland)', 'https://www.bazg.admin.ch/dam/en/sd-web/lokVGdOnQG-l/18_44_uebersiedlungsgut_d.pdf'],
   cbp: ['CBP: Duty-free household items (USA)', 'https://www.cbp.gov/travel/us-citizens/know-before-you-go/shopping-abroad-duty-free-gifts-household-items'],
   cfr148: ['19 CFR 148.52: Household effects (USA)', 'https://www.govinfo.gov/content/pkg/CFR-2024-title19-vol2/xml/CFR-2024-title19-vol2-sec148-52.xml'],
   cbsa: ['CBSA: Settling in Canada', 'https://www.cbsa-asfc.gc.ca/travel-voyage/mrc-drc-eng.html'],
@@ -55,6 +56,11 @@ const S = {
   lieb: ['Liebherr, Kühlschrank transportieren', 'https://www.liebherr.com/de-de/gefrier-kuehlschraenke/ratgeber-kuehlschrank-transportieren-2451743'],
   aeg: ['AEG, Kühlschrank transportieren', 'https://support.aeg.de/support-articles/article/wie-kann-ich-meinen-kuhlschrank-transportieren'],
   bmg21: ['§ 21 BMG (Mehrere Wohnungen)', 'https://www.gesetze-im-internet.de/bmg/__21.html'],
+  bmg23: ['§ 23 BMG (Meldeschein und Unterlagen)', 'https://www.gesetze-im-internet.de/bmg/__23.html'],
+  rbstv: ['§ 8 RBeitrStV (Rundfunkbeitrag, Anzeigepflicht)', 'https://www.gesetze-bayern.de/Content/Document/RBeitrStV-8'],
+  stromgvv: ['§ 2 StromGVV (Strom ohne Vertrag)', 'https://www.gesetze-im-internet.de/stromgvv/__2.html'],
+  gasgvv: ['§ 2 GasGVV (Gas ohne Vertrag)', 'https://www.gesetze-im-internet.de/gasgvv/__2.html'],
+  beanm: ['Service-Portal Berlin, Anmeldung einer Wohnung', 'https://service.berlin.de/dienstleistung/120686/'],
   bmg23a: ['§ 23a BMG (Elektronische Anmeldung)', 'https://www.gesetze-im-internet.de/bmg/__23a.html'],
   bmg54: ['§ 54 BMG (Bußgeld)', 'https://www.gesetze-im-internet.de/bmg/__54.html'],
   fzv15: ['§ 15 FZV (Adresse beim Auto ändern)', 'https://www.gesetze-im-internet.de/fzv_2023/__15.html'],
@@ -68,10 +74,28 @@ const S = {
   mtb: ['Möbeltaxi Berlin', 'https://www.moebeltaxi-berlin.de/'], mth: ['Möbeltaxi Hamburg', 'https://www.moebeltaxi-hamburg.de/'],
   be: ['Service-Portal Berlin, Haltverbot für Umzüge', 'https://service.berlin.de/dienstleistung/325649/'],
   hh: ['Stadt Hamburg, Halteverbotszone beantragen', 'https://www.hamburg.de/service/info/11263054/n0/'],
-  k: ['Stadt Köln, Haltverbotszone', 'https://www.stadt-koeln.de/service/produkte/00147/index.html'],
+  k: ['Stadt Köln, Umzug oder Anlieferung', 'https://www.stadt-koeln.de/service/produkt/umzug-oder-anlieferung-durchfuehren'],
   le: ['Stadt Leipzig, Haltverbot bei Umzug', 'https://www.leipzig.de/service-portal/dienstleistung/antrag-fuer-eine-haltverbotszone-bei-umzug-598ad33d5cc1a'],
   st: ['Stadt Stuttgart, Halteverbotszone für Umzug', 'https://www.stuttgart.de/organigramm/leistungen/parkplatzabsperrung-oder-halteverbotszone-fuer-umzug-beantragen'],
   ki: ['Stadt Kiel, Halteverbotszone', 'https://www.kiel.de/de/politik_verwaltung/service/_leistung.php?id=296543894'],
+  c24: ['CHECK24, Umzugsunternehmen', 'https://umzug.check24.de/umzug/umzugsunternehmen'],
+  c24agb: ['CHECK24 Profis, Geschäftsbedingungen', 'https://consumer.profis.check24.de/portal/cs/agb'],
+  is24v: ['ImmoScout24, Umzugsunternehmen vergleichen', 'https://www.immobilienscout24.de/umzug/umzugsunternehmen/vergleichen.html'],
+  mov: ['Movinga, Geschäftsbedingungen', 'https://movinga.com/de/de/terms-and-conditions/'],
+  uzde: ['umzuege.de, Häufige Fragen', 'https://www.umzuege.de/de/faq/'],
+  uznutz: ['umzuege.de, Nutzungsbedingungen', 'https://www.umzuege.de/de/nutzungsbedingungen/'],
+  uorg: ['umzug.org', 'https://umzug.org/'],
+  amoe: ['AMÖ, Schlichtungsstelle Umzug', 'https://www.amoe.de/umziehen/schlichtungsstelle-umzug/'],
+  u365: ['Umzug-365, Datenschutz', 'https://www.umzug-365.de/privacy'],
+  upv: ['umzugspreisvergleich.de, Häufige Fragen', 'https://www.umzugspreisvergleich.de/faq/'],
+  upvimp: ['umzugspreisvergleich.de, Impressum', 'https://www.umzugspreisvergleich.de/impressum/'],
+  uport: ['Umzugsportal.de, Datenschutz', 'https://www.umzugsportal.de/impressum-datenschutz/'],
+  upstart: ['Umzugsportal.de, Startseite', 'https://www.umzugsportal.de/'],
+  is24imp: ['ImmoScout24, Impressum', 'https://www.immobilienscout24.de/impressum.html'],
+  movimp: ['Movinga, Impressum', 'https://movinga.com/de/de/imprint/'],
+  uzimp: ['umzuege.de, Impressum', 'https://www.umzuege.de/de/impressum/'],
+  uorgpriv: ['umzug.org, Datenschutz', 'https://umzug.org/index.php/privacy-policy/'],
+  u365home: ['Umzug-365, Startseite', 'https://www.umzug-365.de/'],
 };
 const src = (...k) => k.map((x) => S[x]);
 
@@ -79,7 +103,7 @@ export const guides = [
 { id: 'teilen', world: true, sources: src('bar', 'cfr375', 'buddha', 'nsw', 'muval', 'transcor', 'justice', 'inc', 'andalucia', 'trallero', 'vzumzug', 'hausjournal', 'mmd', 'sireloes'),
   de: { slug: 'transporter-teilen', title: 'Transporter teilen: So heißt es in anderen Ländern', short: 'Transporter teilen weltweit', desc: 'Wie ein geteilter Möbeltransport in Deutschland, Großbritannien, den USA, Australien, Frankreich und Spanien heißt und wer zahlt, wenn etwas kaputtgeht.',
     answer: 'Bei einem geteilten Möbeltransport fahren die Sachen mehrerer Kunden in einem Wagen. In Deutschland fragen Sie nach einer Beiladung, in Großbritannien nach part load, in den USA nach consolidated load, in Australien nach backloading, in Frankreich nach groupage und in Spanien nach mudanza compartida.',
-    faq: [['Was ist der Unterschied zwischen part load und backload?', 'Part load heißt, dass Ihre Sachen nur einen Teil des Wagens füllen. Backload heißt, dass Sie den freien Platz auf einer Fahrt nutzen, die jemand anderes schon gebucht hat. Für Sie ist das Ergebnis dasselbe: Sie teilen sich den Wagen.'], ['Kann ich einen festen Tag verlangen?', 'Bei einem geteilten Wagen meist nicht. Lassen Sie sich den Zeitraum für Abholung und Lieferung in den Vertrag schreiben.'], ['Lohnt sich das auch für ein einzelnes Möbelstück?', 'Ja, vor allem auf langen Strecken. In einem Beispiel aus Deutschland kosteten zwei Kommoden auf 220 km als Beiladung 141,36 Euro und mit einem Direktkurier 465,71 Euro.']],
+    faq: [['Was ist der Unterschied zwischen part load und backload?', 'Part load heißt, dass Ihre Sachen nur einen Teil des Wagens füllen. Backload heißt, dass Sie den freien Platz auf einer Fahrt nutzen, die jemand anderes schon gebucht hat. Für Sie ist das Ergebnis dasselbe: Sie teilen sich den Wagen.'], ['Kann ich einen festen Tag verlangen?', 'Bei einem geteilten Wagen meist nicht. Lassen Sie sich den Zeitraum für Abholung und Lieferung in den Vertrag schreiben.'], ['Lohnt sich das auch für ein einzelnes Möbelstück?', 'Ja, vor allem auf langen Strecken. In einem Beispiel aus Deutschland kosteten zwei Kommoden auf 220 km als Beiladung 141,36 Euro. Ein Kurier, der sie innerhalb von zwei Stunden abholt, kostete 465,71 Euro. Die Preise sind von 2023.']],
     body: `## Was ist ein geteilter Möbeltransport?
 
 Bei einem geteilten Möbeltransport teilen sich mehrere Kunden einen Wagen. Sie zahlen für den Platz, den Sie brauchen, und nicht für die ganze Fahrt. Dafür nennen Sie der Firma mehrere mögliche Tage. In Deutschland heißt das Beiladung.
@@ -93,7 +117,7 @@ Backloading heißt, dass Ihre Möbel im freien Platz eines Lastwagens mitfahren,
 | Land | Danach fragen | Was Sie beim Termin erwartet |
 | --- | --- | --- |
 | Deutschland | Beiladung | Etwas Spielraum, oft klappt es in wenigen Tagen |
-| Großbritannien | Part load, groupage | Die Firma soll klare Angaben zum Zeitraum machen |
+| Großbritannien | Part load, groupage | Mitglieder des Verbands BAR sollen klare Angaben zum Zeitraum machen |
 | USA | Consolidated load | Ein Zeitraum für die Lieferung statt eines festen Tages |
 | Australien | Backloading | Ein Zeitfenster für die Abholung |
 | Frankreich | Groupage, déménagement groupé | Günstiger, wenn Sie beim Termin flexibel sind |
@@ -121,9 +145,9 @@ Diese Beispiele haben die genannten Seiten veröffentlicht. Es sind Einzelfälle
 
 | Land | Beispiel | Preis |
 | --- | --- | --- |
-| Deutschland | Zwei Kommoden, 220 km | 141,36 € |
+| Deutschland | Zwei Kommoden, 220 km, Stand 2023 | 141,36 € |
 | Australien | Durchschnitt ab Canberra, je m³ | 147,24 australische Dollar |
-| USA | Ein Einzelfall, Brooklyn nach Miami | 2.181,60 US-Dollar |
+| USA | Ein Einzelfall von 2022, Brooklyn nach Miami | 2.181,60 US-Dollar |
 
 Eine grobe Schätzung für Ihre Strecke gibt der [Umzugsrechner](page:calc).
 
@@ -131,10 +155,10 @@ Eine grobe Schätzung für Ihre Strecke gibt der [Umzugsrechner](page:calc).
 
 | Land | Was gilt | Frist |
 | --- | --- | --- |
-| Deutschland | Höchstens 620 € je m³ | Sichtbare Schäden bis zum Tag danach, verdeckte bis 14 Tage |
+| Deutschland | Bei Umzugsgut höchstens 620 € je m³ | Sichtbare Schäden bis zum Tag danach, verdeckte bis 14 Tage |
 | USA, zwischen Bundesstaaten | Voller Ersatz, außer Sie verzichten schriftlich. Dann 60 Cent je Pfund und Gegenstand | 9 Monate |
-| Frankreich | Bis zur Grenze im Vertrag | Einschreiben innerhalb von 10 Kalendertagen |
-| Spanien | Gesetzliche Höchstgrenze je m³ | Sichtbare Schäden sofort, verdeckte in 7 Tagen ohne Sonn- und Feiertage |
+| Frankreich | Bis zur Grenze im Vertrag | Einschreiben innerhalb von 10 Kalendertagen, 3 Monate, wenn die Firma Sie nicht über die Frist informiert hat |
+| Spanien | Gesetzliche Höchstgrenze je m³ | Sichtbare Schäden sofort, verdeckte in 7 Tagen ohne Sonn- und Feiertage. Das gilt nur, wenn die Firma Sie schriftlich darüber informiert hat |
 | Großbritannien | Mitglieder des Verbands BAR müssen eine Versicherung anbieten oder nach Ihrer Wertangabe haften | Steht im Vertrag |
 | Australien | Die Firma muss Ihre Sachen nicht versichern | Fragen Sie vorher |
 
@@ -148,7 +172,7 @@ Eine grobe Schätzung für Ihre Strecke gibt der [Umzugsrechner](page:calc).
 ` },
   en: { slug: 'shared-moving-van', title: 'Part load, backloading, shared van: prices and rules', short: 'Sharing a moving van', desc: 'What a shared furniture transport is called in the UK, USA, Australia, France, Spain and Germany, what it costs and who pays if something breaks.',
     answer: 'In a shared furniture transport, the things of several customers travel in one van. Ask for a part load in the UK, a consolidated load in the USA, backloading in Australia, groupage in France, mudanza compartida in Spain and Beiladung in Germany.',
-    faq: [['What is the difference between a part load and a backload?', 'Part load means your things fill only part of the van. Backload means you use the free space on a trip somebody else has already booked. For you the result is the same: you share the van.'], ['Can I insist on a fixed day?', 'With a shared van, usually not. Have the period for pick-up and delivery written into the contract.'], ['Is it worth it for a single piece of furniture?', 'Yes, above all on long routes. In one example from Germany, two chests of drawers over 220 km cost €141.36 as a shared load and €465.71 with a direct courier.']],
+    faq: [['What is the difference between a part load and a backload?', 'Part load means your things fill only part of the van. Backload means you use the free space on a trip somebody else has already booked. For you the result is the same: you share the van.'], ['Can I insist on a fixed day?', 'With a shared van, usually not. Have the period for pick-up and delivery written into the contract.'], ['Is it worth it for a single piece of furniture?', 'Yes, above all on long routes. In one example from Germany, two chests of drawers over 220 km cost €141.36 as a shared load. A courier who collects within two hours cost €465.71. The prices are from 2023.']],
     body: `## What is a part load?
 
 A part load is a small move that shares the van with the things of other customers. You pay for the space you use, not for the whole trip. In return, you give the company several possible days. Part load removals, backloading, consolidated moves and groupage all work this way.
@@ -161,7 +185,7 @@ Backloading means that your furniture travels in the free space of a truck that 
 
 | Country | Ask for | What to expect about the date |
 | --- | --- | --- |
-| United Kingdom | Part load, groupage | The company should give you clear information on timing |
+| United Kingdom | Part load, groupage | Members of the trade body BAR should give you clear information on timing |
 | USA | Consolidated load | A period for delivery instead of a fixed day |
 | Australia | Backloading | A window for pick-up |
 | France | Groupage, déménagement groupé | Cheaper if you are flexible about the date |
@@ -190,9 +214,9 @@ These examples were published by the pages named below. They are single cases an
 
 | Country | Example | Price |
 | --- | --- | --- |
-| Germany | Two chests of drawers, 220 km | €141.36 |
+| Germany | Two chests of drawers, 220 km, in 2023 | €141.36 |
 | Australia | Average from Canberra, per m³ | 147.24 Australian dollars |
-| USA | One customer, Brooklyn to Miami | 2,181.60 US dollars |
+| USA | One customer in 2022, Brooklyn to Miami | 2,181.60 US dollars |
 
 For a rough estimate for your route, use the [moving calculator](page:calc).
 
@@ -200,10 +224,10 @@ For a rough estimate for your route, use the [moving calculator](page:calc).
 
 | Country | What applies | Time limit |
 | --- | --- | --- |
-| Germany | At most €620 per m³ | Visible damage by the next day, hidden damage within 14 days |
+| Germany | For a household move, at most €620 per m³ | Visible damage by the next day, hidden damage within 14 days |
 | USA, between states | Full value, unless you waive it in writing. Then 60 cents per pound and article | 9 months |
-| France | Up to the limit in the contract | Registered letter within 10 calendar days |
-| Spain | A legal maximum per m³ | Visible damage at once, hidden damage within 7 days without Sundays and holidays |
+| France | Up to the limit in the contract | Registered letter within 10 calendar days, or 3 months if the company didn't tell you about the deadline |
+| Spain | A legal maximum per m³ | Visible damage at once, hidden damage within 7 days without Sundays and holidays. This only applies if the company told you in writing |
 | United Kingdom | Members of the trade body BAR must offer insurance or accept liability based on the value you declare | See the contract |
 | Australia | The company does not have to insure your things | Ask before you book |
 
@@ -223,7 +247,7 @@ For a rough estimate for your route, use the [moving calculator](page:calc).
       ['Warum wurde mein Angebot teurer?', 'Oft war die Liste nicht vollständig. In einer Umfrage von moveBuddha in den USA zahlten 13 von 21 Personen mehr als im ersten Angebot. Die Hälfte dieser 13 zahlte mindestens 900 US-Dollar mehr. Schicken Sie allen Firmen dieselbe vollständige Liste und verlangen Sie einen schriftlichen Preis.']],
     body: `## Wie transportiert man Möbel am günstigsten?
 
-Am günstigsten transportieren Sie wenige Möbel in eine andere Stadt oft mit einer Beiladung, in den USA auch auf Paletten. Dort kosten Paletten für eine kleine Ladung 900 bis 2.100 US-Dollar und eine Umzugsfirma 1.500 bis 4.500 US-Dollar. Kann Ihr Auto einen Anhänger ziehen, ist ein Lastenanhänger noch günstiger: 100 bis 700 US-Dollar ohne Kraftstoff. Für ein einzelnes Möbelstück in derselben Stadt nehmen Sie einen Fahrer mit Transporter nach Stunden.
+Am günstigsten transportieren Sie wenige Möbel in eine andere Stadt oft mit einer Beiladung, in den USA auch auf Paletten. Für eine Einzimmerwohnung quer durch das Land kosten Paletten dort 900 bis 2.100 US-Dollar und eine Umzugsfirma 1.500 bis 4.500 US-Dollar. Kann Ihr Auto einen Anhänger ziehen, ist ein Lastenanhänger noch günstiger: 100 bis 700 US-Dollar ohne Kraftstoff. Für ein einzelnes Möbelstück in derselben Stadt nehmen Sie einen Fahrer mit Transporter nach Stunden.
 
 ## Was ist für Sie am günstigsten?
 
@@ -277,7 +301,7 @@ Für Ihre Strecke rechnet der [Umzugsrechner](page:calc).
       ['Why did my quote go up?', 'Often because the list was not complete. In a US survey by moveBuddha, 13 of 21 people paid more than their first quote. Half of those 13 paid at least 900 US dollars more. Send every company the same full list and ask for a written price.']],
     body: `## What are the cheapest ways to move across the country?
 
-The cheapest ways to move across the country with a few pieces of furniture are a cargo trailer behind your own car, pallets and a shared van. In the USA, a cargo trailer costs $100 to $700 before fuel, pallets $900 to $2,100 for a small load and a moving company $1,500 to $4,500. To move one piece of furniture within a town, hire one person with a van by the hour.
+The cheapest ways to move across the country with a few pieces of furniture are a cargo trailer behind your own car, pallets and a shared van. For a one-bedroom flat across the USA, a cargo trailer costs $100 to $700 before fuel, pallets $900 to $2,100 for a small load and a moving company $1,500 to $4,500. To move one piece of furniture within a town, hire one person with a van by the hour.
 
 ## Which way is cheapest for you?
 
@@ -324,15 +348,15 @@ For your own route, use the [moving calculator](page:calc).
 - **You have a whole flat.** From a certain size, a van of your own costs little more. Get both prices.
 - **The price is far below all others.** Ask for the company's full address, its insurance and a written contract before you pay anything.
 ` } },
-{ id: 'zoll', world: true, sources: src('zollde', 'douanefr', 'bmfat', 'torgb', 'bazg', 'cbp', 'cfr148', 'cbsa', 'douanetn'),
+{ id: 'zoll', world: true, sources: src('zollde', 'douanefr', 'bmfat', 'torgb', 'bazg', 'bazg44', 'cbp', 'cfr148', 'cbsa', 'douanetn'),
   de: { slug: 'umzug-ins-ausland-zoll', title: 'Zoll beim Umzug: Möbel ins Ausland mitnehmen', short: 'Zoll beim Umzug ins Ausland', desc: 'Wann Möbel beim Umzug ins Ausland zollfrei sind: Fristen und Formulare für EU, Großbritannien, Schweiz, USA, Kanada und Tunesien, geprüft bei den Behörden.',
     answer: 'Innerhalb der EU brauchen Sie für Möbel beim Umzug keine Zollpapiere. Über eine Zollgrenze ist gebrauchtes Umzugsgut meist zollfrei, wenn Sie wirklich umziehen, die Sachen schon länger benutzen und sie anmelden. In die EU gilt: mindestens 12 Monate außerhalb gewohnt und die Sachen 6 Monate benutzt.',
     faq: [['Brauche ich für einen Umzug von Deutschland nach Frankreich Zollpapiere?', 'Nein. Der französische Zoll schreibt, dass bei einem Umzug aus einem EU-Land keine besonderen Zollformalitäten nötig sind.'], ['Darf ich zollfrei eingeführte Möbel verkaufen?', 'In der EU und in Großbritannien erst nach 12 Monaten. In Kanada werden beim Verkauf innerhalb von 12 Monaten Abgaben fällig.'], ['Gelten die Regeln auch für neue Möbel?', 'Meist nicht. Neue Sachen erfüllen die Bedingung nicht, dass Sie sie schon mehrere Monate benutzt haben. Fragen Sie vorher beim Zoll.']],
     body: `## Wann brauchen Sie Zollpapiere?
 
 - **Innerhalb der EU:** Der Zoll in Frankreich und das Finanzministerium in Österreich schreiben beide, dass Umzugsgut aus einem EU-Land keine besonderen Formalitäten braucht.
-- **In die EU oder aus ihr hinaus:** Ja. Das gilt auch für Großbritannien und die Schweiz.
-- **Zwischen zwei Ländern außerhalb der EU:** Fast immer. Fragen Sie beim Zoll des Ziellandes.
+- **In die EU oder aus ihr hinaus:** Ja. Das gilt auch für Großbritannien und die Schweiz. Von der EU nach Nordirland brauchen Sie keine Zollpapiere.
+- **Zwischen zwei Ländern außerhalb der EU:** In der Regel. Fragen Sie beim Zoll des Ziellandes.
 
 ## Welche Bedingungen gelten?
 
@@ -345,7 +369,7 @@ For your own route, use the [moving calculator](page:calc).
 | Kanada, erster Wohnsitz | Keine Angabe | Vor der Ankunft | Auf der Liste bei der Ankunft | 12 Monate nicht verkaufen |
 | Tunesien, Rückkehrer | 1 Jahr | Keine Angabe | 2 Jahre nach der letzten Einreise | Keine Angabe |
 
-Wer nach Tunesien zurückkehrt, kann Einrichtung bis 50.000 Dinar mitbringen. Auf anderen Seiten des tunesischen Zolls stehen andere Beträge. Fragen Sie deshalb nach.
+Wer nach Tunesien zurückkehrt, kann Einrichtung bis 50.000 Dinar mitbringen. Das gilt einmal und für tunesische Staatsangehörige ab 18 Jahren. In den 365 Tagen vor der Rückkehr dürfen sie höchstens 183 Tage in Tunesien gewesen sein.
 
 ## Welches Formular brauchen Sie?
 
@@ -353,14 +377,14 @@ Wer nach Tunesien zurückkehrt, kann Einrichtung bis 50.000 Dinar mitbringen. Au
 | --- | --- | --- |
 | Deutschland | 0350 | Bei der Einfuhr |
 | Großbritannien | ToR1 | Vor dem Umzug, Sie brauchen die Zusage |
-| Schweiz | 18.44 | Zwei Arbeitstage vor dem Grenzübertritt |
+| Schweiz | 18.44 | Bei der Einfuhr, zur Vorprüfung mindestens zwei Arbeitstage vorher per E-Mail |
 | USA | CBP 3299 | Bei der Einfuhr |
 | Kanada | BSF186 und zwei Kopien der Liste | Bei der Ankunft |
 | Tunesien | 6.3.41 | Beim Zollamt |
 
 ## Was ist nicht zollfrei?
 
-In der EU und in Großbritannien gehören Alkohol, Tabak und gewerbliche Fahrzeuge nicht dazu. In den USA zählen Kleidung, Schmuck, Elektronik und Fahrzeuge nicht als Hausrat.
+In der EU und in Großbritannien gehören Alkohol, Tabak und gewerbliche Fahrzeuge nicht dazu. In den USA zählen Kleidung, Schmuck und Elektronik nicht als Hausrat. Als persönliche Sachen sind sie in der Regel trotzdem zollfrei, wenn sie älter als ein Jahr sind. Fahrzeuge sind immer zu verzollen.
 
 ## Wie bereiten Sie sich vor?
 
@@ -369,44 +393,44 @@ In der EU und in Großbritannien gehören Alkohol, Tabak und gewerbliche Fahrzeu
 3. **Umzug nachweisen.** Halten Sie Mietverträge, Abmeldung oder Arbeitsvertrag bereit.
 4. **Firma fragen.** Klären Sie, wer die Zollanmeldung für Ihren Teil der Ladung macht und was das kostet.
 
-Wenn sich mehrere Leute einen Wagen teilen, braucht jede Ladung ihre eigenen Papiere. Wie das Teilen sonst funktioniert, steht unter [Transporter teilen](guide:teilen).
+Die Zollbefreiung gilt für die Person, die umzieht. Teilen sich mehrere Leute einen Wagen, klären Sie mit der Firma, welche Papiere sie für Ihren Teil braucht. Wie das Teilen sonst funktioniert, steht unter [Transporter teilen](guide:teilen).
 ` },
   en: { slug: 'moving-abroad-customs', title: 'Moving furniture abroad: customs rules and forms', short: 'Customs when you move abroad', desc: 'When your furniture is duty-free if you move abroad: time limits and forms for the EU, UK, Switzerland, USA, Canada and Tunisia, checked with the authorities.',
     answer: 'Within the EU, you need no customs papers for furniture when you move. Across a customs border, used household goods are usually duty-free if you really move, have used the things for some time and declare them. For the EU: at least 12 months lived outside and the goods used for 6 months.',
-    faq: [['Do I need customs papers to move from Germany to France?', 'No. French customs says there is no special customs formality when you move from an EU country.'], ['Can I sell furniture I brought in duty-free?', 'In the EU and the UK only after 12 months. In Canada, duty is due if you sell within 12 months.'], ['Do the rules cover new furniture?', "Usually not. New things don't meet the condition that you have used them for several months. Ask customs first."]],
+    faq: [['Do I need customs papers to move from Germany to France?', 'No. French customs says there is no special customs formality when you move from an EU country.'], ['Can I sell furniture I brought in duty-free?', 'In the EU and Great Britain only after 12 months. In Canada, duty is due if you sell within 12 months.'], ['Do the rules cover new furniture?', "Usually not. New things don't meet the condition that you have used them for several months. Ask customs first."]],
     body: `## When do you need customs papers?
 
 - **Within the EU:** Customs in France and the finance ministry in Austria both say that household goods from an EU country need no special formalities.
-- **Into or out of the EU:** Yes. This includes the United Kingdom and Switzerland.
-- **Between two countries outside the EU:** Almost always. Ask customs in the country you are moving to.
+- **Into or out of the EU:** Yes. This includes Great Britain and Switzerland. From the EU to Northern Ireland, no customs papers are needed.
+- **Between two countries outside the EU:** As a rule, yes. Ask customs in the country you are moving to.
 
 ## What are the conditions?
 
 | Destination | Lived abroad before | Goods used | Bring them in by | Afterwards |
 | --- | --- | --- | --- | --- |
 | EU, example Germany | 12 months | 6 months | 12 months after the move | No selling or lending for 12 months |
-| United Kingdom | 12 months in a row | Owned for 6 months | 12 months after the move | No selling or lending for 12 months |
+| Great Britain | 12 months in a row | Owned for 6 months | 12 months after the move | No selling or lending for 12 months |
 | Switzerland | You move your home | 6 months | 2 years after the move | Keep using them yourself |
 | USA | Not stated | 1 year abroad | As a rule 10 years after you arrive | Not for others and not for sale |
 | Canada, first home there | Not stated | Before you arrive | On your list when you arrive | No selling for 12 months |
 | Tunisia, returning citizens | 1 year | Not stated | 2 years after the last entry | Not stated |
 
-People returning to Tunisia can bring furnishings worth up to 50,000 dinars. Other pages of Tunisian customs show other amounts, so ask first.
+People returning to Tunisia can bring furnishings worth up to 50,000 dinars. This applies once, to Tunisian citizens aged 18 or over. In the 365 days before their return they may have spent at most 183 days in Tunisia.
 
 ## Which form do you need?
 
 | Destination | Form | When |
 | --- | --- | --- |
 | Germany | 0350 | When the goods arrive |
-| United Kingdom | ToR1 | Before you move, you need the approval |
-| Switzerland | 18.44 | Two working days before the border |
+| Great Britain | ToR1 | Before you move, you need the approval |
+| Switzerland | 18.44 | On import, or by email at least two working days before for an early check |
 | USA | CBP 3299 | When the goods arrive |
 | Canada | BSF186 and two copies of your list | When you arrive |
 | Tunisia | 6.3.41 | At the customs office |
 
 ## What is not duty-free?
 
-In the EU and the UK, alcohol, tobacco and commercial vehicles are not included. In the USA, clothing, jewellery, electronics and vehicles don't count as household effects.
+In the EU and Great Britain, alcohol, tobacco and commercial vehicles are not included. In the USA, clothing, jewellery and electronics don't count as household effects. As personal effects they are usually still duty-free if they are more than one year old. Vehicles are always dutiable.
 
 ## How do you prepare?
 
@@ -415,12 +439,12 @@ In the EU and the UK, alcohol, tobacco and commercial vehicles are not included.
 3. **Show that you are moving.** Have rental contracts, a deregistration or a work contract ready.
 4. **Ask the company.** Settle who makes the customs declaration for your part of the load and what it costs.
 
-If several people share a van, each load needs its own papers. How sharing works otherwise is in [sharing a moving van](guide:teilen).
+The exemption applies to the person who is moving. If several people share a van, ask the company which papers it needs for your part. How sharing works otherwise is in [sharing a moving van](guide:teilen).
 ` } },
-{ id: 'beiladung', sources: src('umz', 'mfz', 'hgb451e', 'hgb451f', 'hgb451g'),
+{ id: 'beiladung', sources: src('umz', 'umzk', 'mfz', 'hgb451e', 'hgb451f', 'hgb451g'),
   de: { slug: 'beiladung', title: 'Beiladung: Was ist das und was kostet sie? Mit Preistabelle', short: 'Beiladung einfach erklärt', desc: 'Was ist eine Beiladung, was kostet sie und wann lohnt sie sich? Mit Preistabelle für sieben Strecken, Volumen typischer Möbel und den Regeln zur Haftung.',
     answer: 'Bei einer Beiladung fahren Ihre Möbel in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist. Sie zahlen nur für den Platz, den Sie brauchen. Innerhalb Deutschlands liegt der Richtwert für 3 bis 5 m³ je nach Strecke bei etwa {{range}}.',
-    faq: [['Was bedeutet Beiladung?', 'Beiladung heißt, dass Möbel oder Kartons zusätzlich zu einer anderen Ladung mitfahren. Der Transporter ist sowieso unterwegs, deshalb kostet der freie Platz weniger als eine eigene Fahrt.'], ['Wie lange dauert eine Beiladung?', 'Das hängt davon ab, wann ein passender Transporter fährt. Wer nur einen einzigen Tag nennen kann, findet seltener etwas. Ein Zeitraum von einer Woche hilft sehr.'], ['Ist eine Beiladung versichert?', 'Der Transporteur haftet gesetzlich mit bis zu 620 Euro je Kubikmeter Laderaum. Für wertvolle Stücke können Sie eine höhere Haftung oder eine Versicherung vereinbaren.']],
+    faq: [['Was bedeutet Beiladung?', 'Beiladung heißt, dass Möbel oder Kartons zusätzlich zu einer anderen Ladung mitfahren. Der Transporter ist sowieso unterwegs, deshalb kostet der freie Platz weniger als eine eigene Fahrt.'], ['Wie lange dauert eine Beiladung?', 'Das hängt davon ab, wann ein passender Transporter fährt. Wer nur einen einzigen Tag nennen kann, findet seltener etwas. Mehrere mögliche Tage helfen sehr.'], ['Ist eine Beiladung versichert?', 'Bei einem Umzug haftet der Transporteur gesetzlich mit bis zu 620 Euro je Kubikmeter Laderaum. Für ein einzeln gekauftes Möbelstück gelten andere Grenzen. Für wertvolle Stücke können Sie eine höhere Haftung oder eine Versicherung vereinbaren.']],
     body: `
 ## Wie funktioniert eine Beiladung?
 
@@ -445,7 +469,7 @@ Fahren nur einzelne Stücke mit, sieht es so aus:
 
 Unter 150 Euro geht unsere Formel nicht. Andere Anbieter werben auch mit niedrigeren Preisen.
 
-Zum Vergleich: Die Möbel-Mitfahr-Zentrale nennt für einzelne Möbelstücke Preise ab rund 200 Euro. Etagen ohne Aufzug, lange Wege zum Wagen und Montage kosten bei den meisten Firmen extra. Fragen Sie danach, bevor Sie zusagen.
+Zum Vergleich: Die Möbel-Mitfahr-Zentrale nennt für einzelne Möbelstücke Preise ab rund 200 Euro. Etagen ohne Aufzug, lange Wege zum Wagen und Montage können extra kosten. Fragen Sie danach, bevor Sie zusagen.
 
 Ihren eigenen Wert berechnen Sie mit dem [Umzugsrechner](page:calc).
 
@@ -473,7 +497,7 @@ Es haftet das Transportunternehmen, mit dem Sie den Vertrag schließen. Das Hand
 
 > **Fristen für Schäden:** Sichtbare Schäden melden Sie spätestens am Tag nach der Lieferung. Für versteckte Schäden haben Sie 14 Tage. Danach erlischt der Anspruch. Schreiben Sie eine E-Mail und machen Sie Fotos.
 
-Die Firma muss Verbraucher beim Vertragsabschluss über diese Regeln informieren. Tut sie das nicht, kann sie sich auf die Begrenzung nicht berufen.
+Die Firma muss Verbraucher beim Vertragsabschluss über die Haftung informieren, und spätestens bei der Lieferung über Form und Frist der Schadensanzeige. Tut sie das nicht, kann sie sich nicht darauf berufen.
 
 ## So wird Ihre Anfrage schneller beantwortet
 
@@ -485,7 +509,7 @@ Die Firma muss Verbraucher beim Vertragsabschluss über diese Regeln informieren
 ` },
   en: { slug: 'beiladung-germany', title: 'Beiladung explained: how to share a moving van in Germany', short: 'Beiladung explained', desc: 'Beiladung means your furniture shares a van that is already going your way. What it costs, how much space you need and what German law says about damage.',
     answer: 'Beiladung is the German word for a part load. Your furniture travels in a van that is already going your way, and you pay only for the space you use. Within Germany, 3 to 5 m³ cost roughly {{range}}, depending on the route.',
-    faq: [['What does Beiladung mean?', 'It means your things ride along with someone else\'s load. The van is on the road anyway, so the free space costs less than a trip of your own.'], ['How long does it take to find a van?', 'It depends on who is driving your route. If only one day works for you, finding a match is harder. A window of a week helps a lot.'], ['Is my furniture insured?', 'By law the mover is liable for up to €620 per cubic metre of loading space. For valuable things you can agree on higher liability or insurance.']],
+    faq: [['What does Beiladung mean?', 'It means your things ride along with someone else\'s load. The van is on the road anyway, so the free space costs less than a trip of your own.'], ['How long does it take to find a van?', 'It depends on who is driving your route. If only one day works for you, finding a match is harder. Several possible days help a lot.'], ['Is my furniture insured?', 'For a household move, the mover is by law liable for up to €620 per cubic metre of loading space. Other limits apply to a single piece you have bought. For valuable things you can agree on higher liability or insurance.']],
     body: `
 ## How does Beiladung work?
 
@@ -510,7 +534,7 @@ For single pieces it looks like this:
 
 Our formula never goes below €150. Others also advertise lower prices.
 
-For comparison, the German company Die Möbel-Mitfahr-Zentrale names prices from about €200 for single pieces. Floors without a lift, a long walk to the van and assembly often cost extra. Ask before you agree.
+For comparison, the German company Die Möbel-Mitfahr-Zentrale names prices from about €200 for single pieces. Floors without a lift, a long walk to the van and assembly can cost extra. Ask before you agree.
 
 You can work out your own figure with the [moving calculator](page:calc).
 
@@ -538,7 +562,7 @@ The moving company you have the contract with. For removal goods, the German Com
 
 > **Deadlines for damage:** Report visible damage no later than the day after delivery. For hidden damage you have 14 days. After that the claim is gone. Send an email and take photos.
 
-The company has to tell private customers about these rules when the contract is made. If it doesn't, it cannot rely on the limit.
+The company has to tell private customers about its liability when the contract is made, and about the form and deadline for reporting damage by the time of delivery. If it doesn't, it cannot rely on these rules.
 
 ## How to get a quick answer
 
@@ -552,11 +576,11 @@ The company has to tell private customers about these rules when the contract is
 { id: 'moebeltransport', sources: src('is24', 'mtb', 'mth', 'mfz', 'fev6', 'stvo22'),
   de: { slug: 'moebeltransport-kosten', title: 'Möbeltransport: Kosten von Beiladung, Möbeltaxi und Mietwagen', short: 'Möbeltransport: Kosten im Vergleich', desc: 'Sofa, Schrank oder WG-Zimmer transportieren lassen: Vier Wege im Vergleich, mit Preisen, Vor- und Nachteilen und einer Empfehlung für jede Strecke.',
     answer: 'Für kurze Wege in der Stadt ist ein Möbeltaxi oder ein gemieteter Transporter meist am einfachsten. Für längere Strecken ist eine Beiladung oft günstiger, weil Sie nicht für die ganze Fahrt zahlen. Eine Umzugsfirma lohnt sich, wenn alles an einem festen Tag fertig sein muss.',
-    faq: [['Was kostet es, ein Sofa transportieren zu lassen?', 'Ein Dreisitzer braucht etwa 1,8 m³. Bei einer geteilten Fahrt liegt der Richtwert von Bundlemove bei mindestens 150 Euro. Für einzelne Fahrten in der Stadt werben Möbeltaxis mit Preisen ab 29 oder 39 Euro, der Endpreis hängt von Strecke, Zeit und Helfern ab.'], ['Welchen Führerschein brauche ich für einen Umzugswagen?', 'Mit Klasse B dürfen Sie Fahrzeuge bis 3,5 Tonnen zulässige Gesamtmasse fahren. Für Wagen bis 7,5 Tonnen brauchen Sie Klasse C1.'], ['Was ist günstiger, Möbeltaxi oder Beiladung?', 'In der Stadt meist das Möbeltaxi, zwischen zwei Städten meist die Beiladung. Entscheidend ist, ob Sie beim Termin flexibel sind.']],
+    faq: [['Was kostet es, ein Sofa transportieren zu lassen?', 'Ein Dreisitzer braucht etwa 1,8 m³. Bei einer geteilten Fahrt liegt der Richtwert von Bundlemove bei mindestens 150 Euro. Für einzelne Fahrten in der Stadt werben Möbeltaxis mit Preisen ab 29 oder 39 Euro. Was dafür enthalten ist, steht in der Werbung nicht. Der Endpreis hängt von Strecke, Zeit und Helfern ab.'], ['Welchen Führerschein brauche ich für einen Umzugswagen?', 'Mit Klasse B dürfen Sie Fahrzeuge bis 3,5 Tonnen zulässige Gesamtmasse fahren. Für Wagen bis 7,5 Tonnen brauchen Sie Klasse C1.'], ['Was ist günstiger, Möbeltaxi oder Beiladung?', 'In der Stadt meist das Möbeltaxi, zwischen zwei Städten meist die Beiladung. Entscheidend ist, ob Sie beim Termin flexibel sind.']],
     body: `
 ## Was kostet ein Möbeltransport?
 
-Ein Möbeltransport kostet als Beiladung ab etwa 150 Euro. Möbeltaxis werben für kurze Fahrten in der Stadt mit Preisen ab 29 Euro in Berlin und ab 39 Euro in Hamburg. Ein Umzug mit vollem Service kostet für etwa 30 m² 820 bis 1.560 Euro.
+Ein Möbeltransport kostet als Beiladung ab etwa 150 Euro. Möbeltaxis werben für kurze Fahrten in der Stadt mit Preisen ab 29 Euro in Berlin und ab 39 Euro in Hamburg, ohne die Leistung dafür zu nennen. Ein Umzug mit vollem Service kostet für etwa 30 m² 820 bis 1.560 Euro.
 
 ## Vier Wege im Vergleich
 
@@ -599,11 +623,11 @@ Eine Firma kommt mit eigenem Team und bringt alles an einem Tag ans Ziel. ImmoSc
 ` },
   en: { slug: 'furniture-transport-germany', title: 'Furniture transport in Germany: what each option costs', short: 'Furniture transport costs', desc: 'Moving a sofa or a few pieces of furniture within Germany? Shared van, furniture taxi, rental van and movers compared, with prices and what to watch for.',
     answer: 'For a short trip across town, a furniture taxi (Möbeltaxi) or a rental van is usually easiest. For longer routes, sharing a van (Beiladung) is often cheaper, because you don\'t pay for the whole trip. A moving company makes sense when everything has to arrive on a fixed day.',
-    faq: [['How much does it cost to move a sofa in Germany?', 'A three-seater takes about 1.8 m³. For a shared trip, Bundlemove\'s guide price starts at €150. Furniture taxis advertise prices from €29 or €39 for small jobs in town. The final price depends on distance, time and helpers.'], ['Which licence do I need for a moving van in Germany?', 'A class B licence covers vehicles up to 3.5 tonnes maximum authorised mass. For vans up to 7.5 tonnes you need class C1.'], ['What is a Möbeltaxi?', 'A van with a driver that you book for one trip, usually within a city and at a time you choose.']],
+    faq: [['How much does it cost to move a sofa in Germany?', 'A three-seater takes about 1.8 m³. For a shared trip, Bundlemove\'s guide price starts at €150. Furniture taxis advertise prices from €29 or €39 in town. The adverts don\'t say what is included. The final price depends on distance, time and helpers.'], ['Which licence do I need for a moving van in Germany?', 'A class B licence covers vehicles up to 3.5 tonnes maximum authorised mass. For vans up to 7.5 tonnes you need class C1.'], ['What is a Möbeltaxi?', 'A van with a driver that you book for one trip, usually within a city and at a time you choose.']],
     body: `
 ## How much does furniture transport in Germany cost?
 
-Furniture transport within Germany starts at about €150 for your share of a van on a longer route. Furniture taxis advertise short trips in town from €29 in Berlin and €39 in Hamburg. A full-service move of a flat of about 30 m² costs €820 to €1,560.
+Furniture transport within Germany starts at about €150 for your share of a van on a longer route. Furniture taxis advertise short trips in town from €29 in Berlin and €39 in Hamburg, without saying what that covers. A full-service move of a flat of about 30 m² costs €820 to €1,560.
 
 ## Four options compared
 
@@ -647,12 +671,12 @@ A company brings its own team and gets everything there in one day. ImmoScout24 
 
 { id: 'umzugskosten', sources: src('spark', 'is24', 'umzk', 'ftip', 'estg35a', 'post'),
   de: { slug: 'was-kostet-ein-umzug', title: 'Was kostet ein Umzug? Preise nach Wohnungsgröße', short: 'Was kostet ein Umzug?', desc: 'Umzugskosten 2026 nach Wohnungsgröße: Preistabellen von Sparkasse und ImmoScout24, Faustformel, versteckte Kosten und was Sie von der Steuer absetzen können.',
-    answer: 'Ein Umzug mit einer Firma kostet innerhalb der Stadt für etwa 60 m² rund 700 bis 1.200 Euro. Auf langen Strecken über 600 km sind es etwa 1.000 bis 2.400 Euro. Das sind Durchschnittswerte der Sparkasse. Packen, Montage und Halteverbot kommen oft dazu.',
+    answer: 'Der Transport mit einer Firma kostet innerhalb der Stadt für etwa 60 m² rund 700 bis 1.200 Euro. Auf langen Strecken über 600 km sind es etwa 1.000 bis 2.400 Euro. Das sind Durchschnittswerte der Sparkasse. Packen, Montage und Halteverbot kommen oft dazu.',
     faq: [['Wie berechnet man Umzugskosten?', 'Eine grobe Formel nennt umziehen.de: etwa 25 Euro je Kubikmeter plus rund 80 Cent je gefahrenem Kilometer. Eine Wohnung mit 60 m² ergibt etwa 20 m³ Umzugsgut.'], ['Wie hoch ist die Umzugskostenpauschale?', 'Bei einem beruflichen Umzug sind es 964 Euro für eine Person und 643 Euro für jede weitere Person im Haushalt. Die Werte gelten seit dem 1. März 2024. Laut Finanztip gab es bis Mitte 2026 keine Erhöhung.'], ['Kann ich einen privaten Umzug absetzen?', 'Ja, teilweise. 20 Prozent der Arbeitskosten gehen direkt von der Steuer ab, höchstens 4.000 Euro im Jahr. Sie brauchen eine Rechnung und müssen überweisen.']],
     body: `
 ## Was kostet ein Umzug nach Wohnungsgröße?
 
-Ein Umzug kostet mit einer Firma etwa 350 bis 3.600 Euro, für Wohnungen von 35 bis 120 m². Entscheidend sind die Wohnungsgröße und die Strecke.
+Der reine Transport kostet mit einer Firma etwa 350 bis 3.600 Euro, je nach Wohnungsgröße und Strecke. Insgesamt kostet ein Umzug laut Sparkasse im Schnitt mehr als 5.000 Euro.
 
 Die Sparkasse nennt diese Durchschnittswerte für den Transport mit einer Firma:
 
@@ -661,7 +685,7 @@ Die Sparkasse nennt diese Durchschnittswerte für den Transport mit einer Firma:
 | ca. 35 m² | 350 bis 1.050 Euro | 750 bis 1.800 Euro |
 | ca. 60 m² | 700 bis 1.200 Euro | 1.000 bis 2.400 Euro |
 | ca. 85 m² | 850 bis 1.450 Euro | 1.250 bis 3.000 Euro |
-| 120 m² | 1.200 bis 2.000 Euro | 2.600 bis 3.600 Euro |
+| über 120 m² | 1.200 bis 2.000 Euro | 2.600 bis 3.600 Euro |
 
 Wer auch ein- und auspacken lässt, zahlt mehr. ImmoScout24 gibt für den Umzug mit vollem Service an:
 
@@ -703,7 +727,7 @@ Es kommt darauf an, warum Sie umziehen.
 | Beruflich, vorher keine eigene Wohnung | Pauschale | 193 Euro |
 | Privat | 20 Prozent der Arbeitskosten | höchstens 4.000 Euro im Jahr |
 
-Bei einem beruflichen Umzug setzen Sie die Kosten für die Firma zusätzlich zur Pauschale an. Bei einem privaten Umzug zählt nur die Arbeitszeit, kein Material. Zahlen Sie nie bar, denn das Finanzamt verlangt eine Rechnung und eine Überweisung.
+Bei einem beruflichen Umzug setzen Sie die Kosten für die Firma zusätzlich zur Pauschale an. Bei einem privaten Umzug zählen Arbeitszeit und Fahrtkosten, kein Material. Zahlen Sie nie bar, denn das Finanzamt verlangt eine Rechnung und eine Überweisung.
 
 > **Hinweis:** Das ist eine allgemeine Information und keine Steuerberatung.
 
@@ -716,12 +740,12 @@ Bei einem beruflichen Umzug setzen Sie die Kosten für die Firma zusätzlich zur
 5. Teilen Sie sich bei kleinen Mengen den Transporter.
 ` },
   en: { slug: 'moving-costs-germany', title: 'What does moving cost in Germany? Prices by flat size', short: 'Moving costs in Germany', desc: 'Moving costs in Germany by flat size, with price tables from Sparkasse and ImmoScout24, a simple formula, costs people forget and what you can deduct.',
-    answer: 'With a moving company, a flat of about 60 m² costs roughly €700 to €1,200 within a city and €1,000 to €2,400 for more than 600 km. These are averages published by the German savings banks (Sparkasse). Packing, assembly and a no-parking zone often come on top.',
+    answer: 'With a moving company, transport for a flat of about 60 m² costs roughly €700 to €1,200 within a city and €1,000 to €2,400 for more than 600 km. These are averages published by the German savings banks (Sparkasse). Packing, assembly and a no-parking zone often come on top.',
     faq: [['How are moving costs worked out in Germany?', 'The portal umziehen.de uses a rough formula: about €25 per cubic metre plus about 80 cents per kilometre. A flat of 60 m² holds about 20 m³.'], ['Can I deduct moving costs from German tax?', 'If you move for work, there is a flat rate of €964 for one person and €643 for each further person in the household. For a private move, 20 percent of the labour costs come off your tax, up to €4,000 a year.'], ['Do I have to pay by bank transfer?', 'For the tax reduction on a private move, yes. The tax office wants an invoice and a payment to the company\'s account.']],
     body: `
 ## How much does a move in Germany cost by size of flat?
 
-Moving costs in Germany range from €350 to €3,600 with a moving company, for flats of 35 to 120 m². The size of the flat and the distance decide.
+Transport alone costs €350 to €3,600 with a moving company in Germany, depending on the size of the flat and the distance. All in all, a move costs more than €5,000 on average, says the Sparkasse.
 
 The Sparkasse gives these averages for transport with a company:
 
@@ -730,7 +754,7 @@ The Sparkasse gives these averages for transport with a company:
 | about 35 m² | €350 to €1,050 | €750 to €1,800 |
 | about 60 m² | €700 to €1,200 | €1,000 to €2,400 |
 | about 85 m² | €850 to €1,450 | €1,250 to €3,000 |
-| 120 m² | €1,200 to €2,000 | €2,600 to €3,600 |
+| over 120 m² | €1,200 to €2,000 | €2,600 to €3,600 |
 
 If the company also packs and unpacks, it costs more. ImmoScout24 gives these figures for full service:
 
@@ -772,7 +796,7 @@ It depends on why you move.
 | For work, no flat of your own before | flat rate | €193 |
 | Private | 20 percent of labour costs | up to €4,000 a year |
 
-If you move for work, you can claim the moving company on top of the flat rate. For a private move only labour counts, not materials. Never pay in cash, because the tax office wants an invoice and a bank transfer.
+If you move for work, you can claim the moving company on top of the flat rate. For a private move, labour and travel costs count, but not materials. Never pay in cash, because the tax office wants an invoice and a bank transfer.
 
 > **Please note:** This is general information and not tax advice.
 
@@ -787,7 +811,7 @@ If you move for work, you can claim the moving company on top of the flat rate. 
 
 { id: 'checkliste', check: true, sources: src('bgb573c', 'bgb568', 'bgb126', 'be', 'tkg60', 'post', 'bnetza', 'bmg17', 'bmg19', 'hgb451f', 'fzv15', 'rund', 'bgb616', 'frei'),
   de: { slug: 'umzug-checkliste', title: 'Umzug Checkliste mit Terminen, zum Abhaken und als PDF', short: 'Umzug Checkliste', desc: 'Umzug Checkliste zum Abhaken: Umzugstag eingeben, eigene Fristen für Kündigung, Halteverbot, Post und Anmeldung sehen. Kostenlos als PDF, ohne Anmeldung.',
-    answer: 'Beginnen Sie drei Monate vorher mit der Kündigung und den Angeboten. Vier Wochen vorher beantragen Sie das Halteverbot und die Nachsendung der Post. Nach dem Einzug haben Sie zwei Wochen Zeit, sich anzumelden.',
+    answer: 'Beginnen Sie drei Monate vorher mit der Kündigung und den Angeboten. Vier bis sechs Wochen vorher beantragen Sie das Halteverbot und die Nachsendung der Post. Nach dem Einzug haben Sie zwei Wochen Zeit, sich anzumelden.',
     faq: [['Wann sollte ich mit der Umzugsplanung anfangen?', 'Drei Monate vorher. So lange dauert in der Regel auch die Kündigungsfrist für Ihre Mietwohnung.'], ['Wie schnell muss ich mich ummelden?', 'Innerhalb von zwei Wochen nach dem Einzug. Sie brauchen dafür eine Bestätigung Ihres Vermieters, die Wohnungsgeberbestätigung.'], ['Was passiert mit meinem Internetvertrag?', 'Der Anbieter muss die Leistung in der neuen Wohnung weiter liefern, wenn er sie dort anbietet. Kann er das nicht, dürfen Sie mit einem Monat Frist kündigen.'], ["Gibt es die Umzug Checkliste als PDF?","Ja. Sie laden die Checkliste oben auf dieser Seite kostenlos und ohne Anmeldung als PDF herunter. Mit Ihren eigenen Terminen drucken Sie sie direkt aus dem Browser."]],
     body: `
 ## Was gehört auf eine Umzug Checkliste?
@@ -880,7 +904,7 @@ Welche Fristen gelten und welche Unterlagen Sie brauchen, steht unter [Was muss 
 | Was | Frist | Grundlage |
 | --- | --- | --- |
 | Wohnung kündigen | bis zum dritten Werktag, zum Ende des übernächsten Monats | § 573c BGB |
-| Halteverbot in Berlin | etwa vier Wochen vorher | Service-Portal Berlin |
+| Halteverbot in Berlin | vier bis sechs Wochen vorher | Service-Portal Berlin |
 | Nachsendeauftrag | spätestens fünf Werktage vorher | Deutsche Post |
 | Stromvertrag für die neue Wohnung | vor dem Einzug | Bundesnetzagentur |
 | Sichtbare Schäden melden | bis zum Tag nach der Lieferung | § 451f HGB |
@@ -902,10 +926,10 @@ Suchen Sie einen neuen Platz in Kita oder Schule, sobald die neue Adresse festst
 
 ## Gibt es Sonderurlaub für den Umzug?
 
-Einen gesetzlichen Anspruch auf Sonderurlaub für den Umzug gibt es in Deutschland nicht. Bezahlt frei bekommen Sie nur, wenn es im Arbeitsvertrag, im Tarifvertrag oder in einer Betriebsvereinbarung steht. Im öffentlichen Dienst ist es ein Arbeitstag, wenn Sie aus dienstlichem oder betrieblichem Grund an einen anderen Ort ziehen (§ 29 TVöD). Beim privaten Umzug fragen Sie Ihren Arbeitgeber früh oder nehmen Urlaub.
+Einen gesetzlichen Anspruch auf Sonderurlaub für den Umzug gibt es in Deutschland nicht. Bezahlt frei bekommen Sie in der Regel nur, wenn es im Arbeitsvertrag, im Tarifvertrag oder in einer Betriebsvereinbarung steht oder im Betrieb üblich ist. Im öffentlichen Dienst ist es ein Arbeitstag, wenn Sie aus dienstlichem oder betrieblichem Grund an einen anderen Ort ziehen (§ 29 TVöD). Beim privaten Umzug fragen Sie Ihren Arbeitgeber früh oder nehmen Urlaub.
 ` },
   en: { slug: 'moving-checklist-germany', title: 'Moving checklist for Germany with your own dates and PDF', short: 'Moving checklist', desc: 'Moving checklist for Germany: enter your moving day and see your own deadlines for notice, no-parking zone, mail and Anmeldung. Free PDF, no sign-up.',
-    answer: 'Start three months ahead with your notice and quotes. Four weeks ahead, apply for a no-parking zone and mail forwarding. After you move in, you have two weeks to register your address (Anmeldung).',
+    answer: 'Start three months ahead with your notice and quotes. Four to six weeks ahead, apply for a no-parking zone and mail forwarding. After you move in, you have two weeks to register your address (Anmeldung).',
     faq: [['How long do I have for the Anmeldung?', 'Two weeks after you move in. You need a confirmation from your landlord, called Wohnungsgeberbestätigung.'], ['When do I have to give notice on my flat?', 'By the third working day of a month, for the end of the month after next. In practice that is about three months.'], ['What happens to my internet contract?', 'Your provider has to keep supplying you at the new address if it offers the service there. If it can\'t, you can cancel with one month\'s notice.'], ["Is there a PDF of the moving checklist?","Yes. You can download it at the top of this page, free and without signing up. To print it with your own dates, use the print button."]],
     body: `
 ## What belongs on a moving checklist?
@@ -998,7 +1022,7 @@ The deadlines and papers for each are in [Who to tell when you move](guide:ummel
 | What | Deadline | Source |
 | --- | --- | --- |
 | Give notice on the flat | by the third working day, for the end of the month after next | § 573c BGB |
-| No-parking zone in Berlin | about four weeks before | Berlin service portal |
+| No-parking zone in Berlin | four to six weeks before | Berlin service portal |
 | Mail forwarding | at least five working days before | Deutsche Post |
 | Electricity contract for the new flat | before you move in | Federal Network Agency |
 | Report visible damage | by the day after delivery | § 451f HGB |
@@ -1020,17 +1044,17 @@ Look for a new nursery or school place as soon as you know the new address. Find
 
 ## Do you get a day off work for moving in Germany?
 
-There is no general legal right to a paid day off for a move in Germany. You get one if your contract, a collective agreement or a works agreement says so. In the public service, it is one working day if you move to another town for work (section 29 of the TVöD). For a private move, ask your employer early or take holiday.
+There is no general legal right to a paid day off for a move in Germany. You usually get one only if your contract, a collective agreement or a works agreement says so, or if it is common practice in the company. In the public service, it is one working day if you move to another town for work (section 29 of the TVöD). For a private move, ask your employer early or take holiday.
 ` } },
 
 { id: 'halteverbot', sources: src('be', 'hh', 'k', 'le', 'st', 'ki'),
   de: { slug: 'halteverbotszone-umzug', title: 'Halteverbotszone für den Umzug beantragen: Kosten und Fristen', short: 'Halteverbotszone für den Umzug', desc: 'Halteverbotszone für den Umzug beantragen: Gebühren und Fristen für Berlin, Hamburg, Köln, Leipzig, Stuttgart und Kiel aus den Angaben der Städte.',
     answer: 'Eine Halteverbotszone beantragen Sie bei der Straßenverkehrsbehörde Ihrer Stadt. Planen Sie je nach Stadt zwei bis vier Wochen ein. Die Gebühr beginnt in Kiel bei 15 Euro und in Berlin bei 21 Euro. Schilder und Aufbau kosten extra.',
-    faq: [['Wie lange vorher muss ich eine Halteverbotszone beantragen?', 'Hamburg verlangt mindestens 14 Tage, Stuttgart zwei Wochen und Köln 21 Tage. In Berlin dauert die Bearbeitung etwa vier Wochen.'], ['Wann müssen die Schilder stehen?', 'In Hamburg, Köln und Leipzig vier Tage vorher, in Stuttgart mindestens drei volle Tage vorher.'], ['Darf ich ein falsch geparktes Auto abschleppen lassen?', 'Ja, wenn die Zone genehmigt ist und die Schilder rechtzeitig standen. In Stuttgart zahlen Sie das Abschleppen sonst selbst.']],
+    faq: [['Wie lange vorher muss ich eine Halteverbotszone beantragen?', 'Hamburg verlangt mindestens 14 Tage, Stuttgart zwei Wochen. Köln empfiehlt drei Wochen. In Berlin dauert die Bearbeitung etwa vier Wochen.'], ['Wann müssen die Schilder stehen?', 'In Hamburg, Köln und Leipzig vier Tage vorher, in Stuttgart und Kiel mindestens drei volle Tage vorher.'], ['Darf ich ein falsch geparktes Auto abschleppen lassen?', 'Rufen Sie die Polizei oder das Ordnungsamt. Voraussetzung ist, dass die Zone genehmigt ist und die Schilder rechtzeitig standen. Einen Anspruch darauf haben Sie nicht überall: Leipzig schließt ihn ausdrücklich aus.']],
     body: `
 ## Wie bekommt man ein Halteverbot in Berlin?
 
-Ein Halteverbot in Berlin beantragen Sie bei der Straßenverkehrsbehörde. Die Genehmigung kostet ab 21 Euro und dauert etwa vier Wochen. Die Schilder mieten Sie bei einer Firma für Verkehrssicherung, oder die Umzugsfirma übernimmt das.
+Ein Halteverbot in Berlin beantragen Sie bei der Straßenverkehrsbehörde des Bezirks, in dem die Zone liegt. Die Genehmigung kostet ab 21 Euro und dauert etwa vier Wochen. Die Schilder mieten Sie bei einer Firma für Verkehrssicherung, oder die Umzugsfirma übernimmt das.
 
 ## Kosten und Fristen nach Stadt
 
@@ -1040,10 +1064,10 @@ Alle Angaben stammen von den Seiten der Städte. Geprüft am {{checked}}.
 | --- | --- | --- | --- |
 | Berlin | ab 21 Euro | etwa 4 Wochen Bearbeitung | nicht angegeben |
 | Hamburg | 30 bis 200 Euro | mindestens 14 Tage vorher | mindestens 4 Tage vorher |
-| Köln | in der Regel 70 Euro | mindestens 21 Tage vorher | 4 Tage vorher |
-| Leipzig | ab 32 Euro | nicht angegeben | spätestens 4 Tage vorher |
-| Stuttgart | wird im Einzelfall berechnet | mindestens 2 Wochen vorher | mindestens 3 volle Tage vorher |
-| Kiel | 15 Euro | nicht angegeben | nach der Genehmigung |
+| Köln | 36 Euro für den ersten Tag, 18 Euro je weiterer Tag | möglichst 3 Wochen vorher | 4 Tage vorher |
+| Leipzig | ab 32 Euro | etwa 14 Arbeitstage Bearbeitung | spätestens 4 Tage vorher |
+| Stuttgart | in der Regel 30 bis 100 Euro | mindestens 2 Wochen vorher | mindestens 3 volle Tage vorher |
+| Kiel | 15 Euro | mindestens 1 Woche vor dem Aufstellen | mindestens 3 volle Tage vorher |
 
 Ihre Stadt fehlt? Suchen Sie nach dem Namen der Stadt und „Haltverbot Umzug“. Zuständig ist die Straßenverkehrsbehörde.
 
@@ -1059,7 +1083,7 @@ Ihre Stadt fehlt? Suchen Sie nach dem Namen der Stadt und „Haltverbot Umzug“
 
 Rufen Sie die Polizei oder das Ordnungsamt. Zeigen Sie die Genehmigung und Ihre Liste mit den Kennzeichen. Die Stadt Stuttgart weist darauf hin: Standen die Schilder zu kurz, trägt der Antragsteller die Kosten für das Abschleppen.
 
-> **Selbst gemachte Schilder gelten nicht.** Ein Zettel oder zwei Stühle auf der Straße sperren keinen Parkplatz. Ohne Genehmigung wird niemand abgeschleppt.
+> **Selbst gemachte Schilder gelten nicht.** Ein Zettel oder zwei Stühle auf der Straße sperren keinen Parkplatz. Ohne Genehmigung muss niemand Ihre Absperrung beachten.
 
 ## Selbst beantragen oder eine Firma beauftragen?
 
@@ -1073,11 +1097,11 @@ Alle Termine rund um den Umzug finden Sie in der [Umzug Checkliste](guide:checkl
 ` },
   en: { slug: 'no-parking-zone-moving-germany', title: 'Halteverbot: get a no-parking zone for your move in Germany', short: 'No-parking zone (Halteverbot)', desc: 'How to get a Halteverbotszone for your move: fees and deadlines for Berlin, Hamburg, Cologne, Leipzig, Stuttgart and Kiel, taken from the cities themselves.',
     answer: 'You apply for a no-parking zone (Halteverbotszone) at your city\'s road traffic office. Allow two to four weeks, depending on the city. The fee starts at €15 in Kiel and €21 in Berlin. The signs cost extra.',
-    faq: [['How far ahead do I have to apply?', 'Hamburg asks for at least 14 days, Stuttgart for two weeks and Cologne for 21 days. In Berlin it takes about four weeks.'], ['When do the signs have to be up?', 'Four days before in Hamburg, Cologne and Leipzig. At least three full days before in Stuttgart.'], ['What does Halteverbot mean?', 'It means no stopping. For a move, the city lets you close a stretch of kerb for a few hours so the van can stop there.']],
+    faq: [['How far ahead do I have to apply?', 'Hamburg asks for at least 14 days, Stuttgart for two weeks. Cologne recommends three weeks. In Berlin it takes about four weeks.'], ['When do the signs have to be up?', 'Four days before in Hamburg, Cologne and Leipzig. At least three full days before in Stuttgart.'], ['What does Halteverbot mean?', 'It means no stopping. For a move, the city lets you close a stretch of kerb for a few hours so the van can stop there.']],
     body: `
 ## How do you get a Halteverbot in Berlin?
 
-For a Halteverbot in Berlin, you apply to the road traffic office (Straßenverkehrsbehörde). The permit costs from €21 and takes about four weeks. You rent the signs from a traffic safety company, or your mover does this for you.
+For a Halteverbot in Berlin, you apply to the road traffic office (Straßenverkehrsbehörde) of the district where the zone will be. The permit costs from €21 and takes about four weeks. You rent the signs from a traffic safety company, or your mover does this for you.
 
 ## Fees and deadlines by city
 
@@ -1087,10 +1111,10 @@ All figures come from the cities' own websites. Checked on {{checked}}.
 | --- | --- | --- | --- |
 | Berlin | from €21 | takes about 4 weeks | not stated |
 | Hamburg | €30 to €200 | at least 14 days before | at least 4 days before |
-| Cologne | usually €70 | at least 21 days before | 4 days before |
-| Leipzig | from €32 | not stated | 4 days before at the latest |
-| Stuttgart | set case by case | at least 2 weeks before | at least 3 full days before |
-| Kiel | €15 | not stated | after approval |
+| Cologne | €36 for the first day, €18 for each further day | 3 weeks before if possible | 4 days before |
+| Leipzig | from €32 | takes about 14 working days | 4 days before at the latest |
+| Stuttgart | usually €30 to €100 | at least 2 weeks before | at least 3 full days before |
+| Kiel | €15 | at least 1 week before the signs go up | at least 3 full days before |
 
 Your city isn't listed? Search for its name and "Haltverbot Umzug". The office in charge is the Straßenverkehrsbehörde.
 
@@ -1106,7 +1130,7 @@ Your city isn't listed? Search for its name and "Haltverbot Umzug". The office i
 
 Call the police or the public order office (Ordnungsamt). Show the permit and your list of number plates. The city of Stuttgart points out that if the signs were not up long enough, you pay for the towing yourself.
 
-> **Home-made signs don't count.** A note or two chairs in the road do not reserve a space. Without a permit, nobody gets towed.
+> **Home-made signs don't count.** A note or two chairs in the road do not reserve a space. Without a permit, nobody has to respect your barrier.
 
 ## Apply yourself or pay a company?
 
@@ -1141,12 +1165,12 @@ Transportieren Sie die Waschmaschine stehend. Im Liegen hat die Trommel mehr Spi
 ## So transportieren Sie die Waschmaschine
 
 1. **Strom und Wasser trennen.** Ziehen Sie den Stecker und drehen Sie den Wasserhahn zu.
-2. **Restwasser ablassen.** Unten vorne sitzt eine Klappe. Stellen Sie eine flache Schale darunter und öffnen Sie den Verschluss langsam. Danach wieder zudrehen.
+2. **Restwasser ablassen.** Meist sitzt unten vorne eine Klappe. Stellen Sie eine flache Schale darunter und öffnen Sie den Verschluss langsam. Danach wieder zudrehen.
 3. **Schläuche leeren.** Halten Sie einen Eimer unter Zulauf und Ablauf. Kleben Sie Schläuche und Kabel an der Rückseite fest.
 4. **Transportsicherung einbauen.** Die etwa 5 cm langen Bolzen kommen in die Löcher auf der Rückseite. Sie halten die Trommel fest, damit sie nicht gegen das Gehäuse schlägt.
 5. **Tür sichern und einpacken.** Kleben Sie die Tür zu und legen Sie eine Decke um das Gerät.
-6. **Zu zweit tragen.** Auf ebenen Wegen hilft eine Sackkarre. Auf der Treppe geht die kräftigere Person unten.
-7. **Aufrecht verladen und festzurren.** Stellen Sie die Maschine an die Wand des Laderaums und sichern Sie sie mit zwei Gurten.
+6. **Zu zweit tragen.** Auf ebenen Wegen hilft eine Sackkarre. Auf der Treppe sichert eine Person von unten.
+7. **Aufrecht verladen und festzurren.** Stellen Sie die Maschine an die Wand des Laderaums und sichern Sie sie mit Spanngurten.
 
 > **Nicht vergessen:** Die Bolzen müssen vor dem ersten Waschgang wieder raus. Sonst kann die Trommel kaputtgehen. Stellen Sie sich eine Erinnerung ins Handy.
 
@@ -1184,12 +1208,12 @@ Nennen Sie in der Anfrage immer das Stockwerk und ob es einen Aufzug gibt. Bei s
 ## How to move the washing machine
 
 1. **Disconnect power and water.** Pull the plug and close the tap.
-2. **Drain the machine.** There is a flap at the bottom front. Put a flat dish under it and open the cap slowly. Then close it again.
+2. **Drain the machine.** There is usually a flap at the bottom front. Put a flat dish under it and open the cap slowly. Then close it again.
 3. **Empty the hoses.** Hold a bucket under both hoses. Tape the hoses and cable to the back.
 4. **Fit the transit bolts.** The bolts are about 5 cm long and go into the holes at the back. They hold the drum so it can't hit the casing.
 5. **Close and wrap it.** Tape the door shut and put a blanket around the machine.
-6. **Carry it with two people.** A sack truck helps on level ground. On stairs, the stronger person goes below.
-7. **Load it upright and strap it down.** Stand the machine against the wall of the van and use two straps.
+6. **Carry it with two people.** A sack truck helps on level ground. On stairs, one person steadies it from below.
+7. **Load it upright and strap it down.** Stand the machine against the wall of the van and use ratchet straps.
 
 > **Don't forget:** the bolts have to come out before the first wash. Otherwise the drum can break. Set a reminder on your phone.
 
@@ -1297,7 +1321,7 @@ A fridge takes about 0.9 m³. For a single one within a city, a furniture taxi o
 
 Is the washing machine coming too? Read [how to move a washing machine](guide:waschmaschine).
 ` } },
-{ id: 'ummelden', sources: src('bmg17', 'bmg19', 'bmg21', 'bmg23a', 'bmg54', 'fzv15', 'pausw27', 'rund', 'tkg60', 'fabw'),
+{ id: 'ummelden', sources: src('bmg17', 'bmg19', 'bmg21', 'bmg23', 'bmg23a', 'bmg54', 'beanm', 'fzv15', 'pausw27', 'rund', 'rbstv', 'tkg60', 'bnetza', 'stromgvv', 'gasgvv', 'post', 'fabw'),
   de: { slug: "umzug-ummelden", title: "Umzug: Was muss ich alles ummelden? Liste mit Fristen", short: "Umzug: alles ummelden", desc: "Was muss ich beim Umzug alles ummelden? Tabelle mit Stelle, Frist und Unterlagen: Wohnsitz, Auto, Rundfunkbeitrag, Strom, Internet, Post und Finanzamt.",
     answer: "Zuerst melden Sie Ihren Wohnsitz um. Dafür haben Sie nach dem Einzug zwei Wochen Zeit. Haben Sie ein Auto, melden Sie die neue Adresse unverzüglich der Zulassungsbehörde. Danach folgen Rundfunkbeitrag, Verträge und Post.",
     faq: [["Kann ich mich schon vor dem Umzug ummelden?","Nein. Die Anmeldung ist erst nach dem Einzug vorgesehen. Dann haben Sie zwei Wochen Zeit."],["Was kostet es, wenn ich die Frist verpasse?","Das Gesetz erlaubt ein Bußgeld von bis zu 1.000 Euro. Holen Sie die Anmeldung so schnell wie möglich nach."],["Muss ich mich am alten Wohnort abmelden?","Nur wenn Sie keine neue Wohnung in Deutschland beziehen, zum Beispiel weil Sie ins Ausland ziehen. Das geht frühestens eine Woche vor dem Auszug und spätestens zwei Wochen danach."],["Muss ich nach dem Umzug ein neues Kennzeichen nehmen?","Nein. Sie dürfen das bisherige Kennzeichen behalten. Die neue Adresse müssen Sie trotzdem eintragen lassen."]],
@@ -1309,12 +1333,12 @@ Is the washing machine coming too? Read [how to move a washing machine](guide:wa
 | Wohnsitz | Bürgeramt am neuen Wohnort | zwei Wochen nach dem Einzug |
 | Personalausweis | Bürgeramt, am besten beim selben Termin | unverzüglich |
 | Auto | Zulassungsbehörde am neuen Wohnort | unverzüglich |
-| Rundfunkbeitrag | online bei rundfunkbeitrag.de | bald nach dem Umzug |
+| Rundfunkbeitrag | online bei rundfunkbeitrag.de | unverzüglich |
 | Internet | Ihr Anbieter | ein Monat, falls Sie kündigen dürfen |
 | Strom und Gas | Ihr Versorger | vier bis sechs Wochen vorher |
 | Post | Nachsendeauftrag der Deutschen Post | vor dem Umzug |
 
-Zu Strom, Gas und Post gibt es keine gesetzliche Meldefrist. Die Zeiten dort sind unsere Empfehlung.
+Die Zeiten für Strom, Gas und Post sind unsere Empfehlung. Nutzen Sie in der neuen Wohnung Strom oder Gas ohne eigenen Vertrag, müssen Sie das dem Grundversorger sofort in Textform melden, zum Beispiel per E-Mail.
 
 ## Wohnsitz ummelden
 
@@ -1342,7 +1366,7 @@ Der Beitrag gilt je Wohnung und beträgt 18,36 Euro im Monat. Auf der Startseite
 
 ## Muss ich das Finanzamt informieren?
 
-In der Regel nicht. Es erfährt die Adresse spätestens mit Ihrer nächsten Steuererklärung. Warten Sie noch auf einen Steuerbescheid, ist eine kurze Nachricht sinnvoll. Zuständig ist nach dem Umzug das Finanzamt am neuen Wohnort.
+In der Regel nicht. Es erfährt die Adresse spätestens mit Ihrer nächsten Steuererklärung. Warten Sie noch auf einen Steuerbescheid, ist eine kurze Nachricht sinnvoll. Zuständig ist nach dem Umzug das Finanzamt am neuen Wohnort. Das kann auch dasselbe bleiben.
 
 ## Wem Sie sonst noch Bescheid geben
 
@@ -1365,12 +1389,12 @@ Alle übrigen Aufgaben stehen in der [Umzug Checkliste](guide:checkliste). Müss
 | Your home (Anmeldung) | Bürgeramt in your new town | two weeks after moving in |
 | German identity card | Bürgeramt, best at the same appointment | without delay |
 | Car | vehicle registration office (Zulassungsbehörde) | without delay |
-| Broadcasting fee (Rundfunkbeitrag) | online at rundfunkbeitrag.de | soon after the move |
+| Broadcasting fee (Rundfunkbeitrag) | online at rundfunkbeitrag.de | without delay |
 | Internet | your provider | one month, if you have the right to cancel |
 | Electricity and gas | your supplier | four to six weeks before |
 | Post | forwarding order with Deutsche Post | before the move |
 
-There is no legal deadline for electricity, gas and post. The times there are our advice.
+The times for electricity, gas and post are our advice. If you use electricity or gas in the new home without a contract of your own, you must tell the default supplier (Grundversorger) at once in text form, for example by email.
 
 ## Registering your home
 
@@ -1398,7 +1422,7 @@ The fee is €18.36 a month for each home. The start page of the Beitragsservice
 
 ## Do I have to tell the tax office?
 
-Usually not. It learns your address with your next tax return at the latest. If you are still waiting for a tax assessment, a short message makes sense. After the move, the tax office for your new home is responsible.
+Usually not. It learns your address with your next tax return at the latest. If you are still waiting for a tax assessment, a short message makes sense. After the move, the tax office for your new home is responsible. It may stay the same one.
 
 ## Who else to tell
 
@@ -1409,5 +1433,136 @@ Usually not. It learns your address with your next tax return at the latest. If 
 [ ] Family and friends
 
 All other jobs are in the [moving checklist](guide:checkliste). If only a few pieces of furniture have to go along, a [shared van](guide:beiladung) may be enough.
+` } },
+{ id: 'vergleich', sources: src('c24', 'c24agb', 'is24v', 'mov', 'uzde', 'uznutz', 'uorg', 'amoe', 'u365', 'upv', 'upvimp', 'uport', 'upstart', 'is24imp', 'movimp', 'uzimp', 'uorgpriv', 'u365home', 'vzumzug'),
+  de: { slug: "umzugsunternehmen-vergleichen", title: "Umzugsunternehmen vergleichen: 8 Anbieter im Überblick", short: "Umzugsportale im Vergleich", desc: "CHECK24, ImmoScout24, Movinga und fünf weitere Anbieter: wer Ihre Daten bekommt, wie viele Angebote kommen und mit wem Sie den Vertrag schließen.",
+    answer: "Umzugsportale unterscheiden sich vor allem in einem Punkt: Bei CHECK24 sehen Sie sofort Preise und schreiben Firmen selbst an, bei anderen melden sich bis zu fünf, sechs oder sieben Firmen bei Ihnen. Den Vertrag schließen Sie mit der Umzugsfirma, nur bei Movinga mit Movinga selbst.",
+    faq: [["Welches Umzugsportal ist das beste?","Das können wir nicht sagen. Wir haben die Angaben der Anbieter verglichen, aber keinen Umzug über sie gebucht. Wichtig ist, was zu Ihnen passt: sofort Preise sehen, selbst Firmen auswählen oder sich anrufen lassen."],["Was kostet eine Anfrage bei einem Umzugsportal?","Nichts. Die sieben Vergleichsportale in der Tabelle nennen die Anfrage kostenlos. Movinga ist kein Vergleichsportal, sondern verkauft den Umzug selbst."],["Wie viele Angebote sollte ich einholen?","Die Verbraucherzentrale rät zu Angeboten von mehreren Firmen. Ziehen Sie in eine andere Stadt, fragen Sie auch Firmen am neuen Wohnort."]],
+    body: `
+## Wie unterscheiden sich die Umzugsportale?
+
+Die Tabelle ist nach dem Alphabet sortiert und keine Rangliste. Wir haben die Seiten der Anbieter am {{checked}} gelesen. Die Zahlen zu den Firmen stammen von den Anbietern selbst, wir haben sie nicht nachgezählt. Die Auswahl sind acht bekannte Anbieter, die Liste ist nicht vollständig.
+
+| Anbieter | So kommen Sie an Preise | Angebote und Firmen |
+| --- | --- | --- |
+| CHECK24 | Preise und Bewertungen sofort, Sie schreiben die Firmen an | über 1.000 Firmen |
+| ImmoScout24 | Firmen melden sich bei Ihnen | bis zu 5 Angebote |
+| Movinga | Angebot von Movinga selbst | ein Angebot |
+| umzuege.de | Vergleich der Kosten mit und ohne Firma, danach fragen Sie Firmen an | über 300 Firmen |
+| Umzug-365 | Firmen melden sich bei Ihnen | bis zu 6 Angebote, laut Startseite 498 Firmen |
+| umzug.org | Sie wählen, welche Firmen Ihre Anfrage bekommen | über 800 Firmen, alle im Verband AMÖ |
+| Umzugsportal.de | Firmen melden sich bei Ihnen | bis zu 5 Angebote, über 1.000 Firmen |
+| umzugspreisvergleich.de | unter 100 km melden sich Firmen, ab 100 km bekommen Sie Festpreise | über 600 Firmen |
+
+MyHammer fehlt, weil wir die Angaben auf der Seite nicht prüfen konnten.
+
+## Wer bekommt Ihre Telefonnummer?
+
+- **CHECK24:** Der Preisvergleich ist laut Anbieter anonym. Um eine Firma zu beauftragen, melden Sie sich mit Ihren Daten an.
+- **ImmoScout24:** Ihre Angaben gehen an passende Umzugsfirmen. Diese Firmen können sich bei Ihnen melden.
+- **Movinga:** Movinga selbst, denn dort buchen Sie den Umzug.
+- **umzuege.de:** Firmen, die Sie über das Portal anfragen.
+- **Umzug-365:** Bis zu 6 Firmen bekommen Name, Adresse, Telefonnummer und E-Mail.
+- **umzug.org:** Laut Anbieter nur Firmen, die Sie auswählen. Wünschen Sie eine Besichtigung, geht die Anfrage an ein Partnerunternehmen vor Ort.
+- **Umzugsportal.de:** Ihre Daten gehen an die Umzugsauktion GmbH & Co. KG und von dort an höchstens 7 Umzugsfirmen. Diese dürfen anrufen, E-Mails, SMS und Post schicken.
+- **umzugspreisvergleich.de:** Unter 100 km melden sich die Firmen direkt. Ab 100 km bleibt Ihre Anfrage zunächst anonym. Danach melden Sie sich selbst, oder der Umzugsberater stellt den Kontakt her.
+
+Umzugsportal.de gehört zur Umzugsportal GmbH. Deren Partner Umzugsauktion GmbH & Co. KG betreibt umzugspreisvergleich.de. Fragen Sie bei beiden an, können sich deshalb dieselben Firmen melden.
+
+## Mit wem schließen Sie den Vertrag?
+
+| Anbieter | Vertrag über den Umzug | Schlichtung mit dem Anbieter |
+| --- | --- | --- |
+| CHECK24 | mit der Umzugsfirma | versucht selbst zu vermitteln, keine Teilnahme an der Verbraucherschlichtung |
+| ImmoScout24 | auf den gelesenen Seiten nicht genannt | keine Teilnahme laut Impressum |
+| Movinga | mit Movinga, auch wenn eine andere Firma fährt | Teilnahme an einer Schlichtung laut Impressum, die Stelle vorher erfragen |
+| umzuege.de | mit der Umzugsfirma | keine Teilnahme laut Impressum |
+| umzug.org | mit der Umzugsfirma | Schlichtungsstelle Umzug der AMÖ, für Kunden kostenlos |
+| umzugspreisvergleich.de | mit der Umzugsfirma | keine Teilnahme laut Impressum |
+
+Zu Umzug-365 und Umzugsportal.de haben wir auf den gelesenen Seiten nichts zur Schlichtung gefunden. Ist Ihre Umzugsfirma Mitglied der AMÖ, können Sie die Schlichtungsstelle Umzug anrufen, egal über welches Portal Sie sie gefunden haben.
+
+## Was haben die Portale gemeinsam?
+
+- Die Anfrage kostet nichts und verpflichtet Sie zu nichts.
+- Die Vergleichsportale fahren nicht selbst. Movinga wird Ihr Vertragspartner, setzt aber andere Firmen ein.
+- Viele werben mit geprüften Firmen. Was geprüft wird, ist unterschiedlich.
+
+## So vergleichen Sie Angebote richtig
+
+1. **Eine Liste für alle.** Geben Sie jeder Firma dieselben Möbel, Kartons und Stockwerke an. Der [Umzugsrechner](page:calc) zeigt das Volumen.
+2. **Festpreis verlangen.** Die Verbraucherzentrale empfiehlt ihn in den meisten Fällen.
+3. **Alles aufschreiben lassen.** Halteverbot, Außenlift, Packmaterial, Montage und Mehrwertsteuer gehören ins Angebot.
+4. **Haftung prüfen.** Gesetzlich haftet die Firma in der Regel bis 620 Euro je Kubikmeter. Mehr können Sie vereinbaren.
+5. **Preise einordnen.** Durchschnittswerte stehen unter [Umzugskosten](guide:umzugskosten).
+
+## Was macht Bundlemove anders?
+
+Bundlemove gehört uns, deshalb steht es nicht in der Tabelle. Es ist kein Portal für ganze Umzüge, sondern eine kostenlose App für wenige Möbel, die in einem geteilten Transporter mitfahren. Ein öffentlicher Dienst mit Umzugsfirmen läuft noch nicht. Sie können Ihren Umzug planen und den Preis schätzen, aber noch keine Firma darüber buchen. Für wenige Möbel lesen Sie auch [Beiladung](guide:beiladung).
+` },
+  en: { slug: "compare-moving-companies-germany", title: "Compare moving companies in Germany: 8 websites", short: "German moving websites compared", desc: "CHECK24, ImmoScout24, Movinga and five more: who gets your data, how many quotes you receive and who your contract is with when you move in Germany.",
+    answer: "German moving websites differ mainly in one way. On CHECK24 you see prices at once and write to movers yourself. On others, up to five, six or seven movers contact you. Your contract is with the moving company. Only with Movinga is it with Movinga itself.",
+    faq: [["Which German moving website is the best?","We can't say. We compared what the providers state, but we have not booked a move through them. Decide what suits you: seeing prices at once, choosing movers yourself or being called."],["How much does a request cost?","Nothing. The seven comparison websites in the table call the request free. Movinga is not a comparison website. It sells the move itself."],["How many quotes should I get?","The German consumer advice centre (Verbraucherzentrale) recommends quotes from several companies. If you move to another town, ask movers there too."]],
+    body: `
+## How do the moving websites differ?
+
+The table is in alphabetical order and is not a ranking. We read the providers' pages on {{checked}}. The numbers of companies are the providers' own statements. We have not counted them. These are eight well-known providers, and the list is not complete.
+
+| Provider | How you get prices | Quotes and companies |
+| --- | --- | --- |
+| CHECK24 | Prices and reviews at once, you write to the movers | over 1,000 companies |
+| ImmoScout24 | Movers contact you | up to 5 quotes |
+| Movinga | Quote from Movinga itself | one quote |
+| umzuege.de | Compares the cost with and without a mover, then you ask movers | over 300 companies |
+| Umzug-365 | Movers contact you | up to 6 quotes, 498 companies according to the home page |
+| umzug.org | You choose which movers get your request | over 800 companies, all in the trade body AMÖ |
+| Umzugsportal.de | Movers contact you | up to 5 quotes, over 1,000 companies |
+| umzugspreisvergleich.de | Under 100 km movers contact you, from 100 km you get fixed prices | over 600 companies |
+
+MyHammer is missing because we could not check the details on its website.
+
+## Who gets your phone number?
+
+- **CHECK24:** The price comparison is anonymous, says the provider. To hire a mover, you register with your details.
+- **ImmoScout24:** Your details go to suitable movers. They can contact you.
+- **Movinga:** Movinga itself, because you book the move there.
+- **umzuege.de:** The movers you ask through the website.
+- **Umzug-365:** Up to 6 movers get your name, address, phone number and email.
+- **umzug.org:** Only the movers you choose, says the provider. If you want a visit to your home, the request goes to a local partner company.
+- **Umzugsportal.de:** Your data goes to Umzugsauktion GmbH & Co. KG and from there to 7 movers at most. They may call and send emails, text messages and post.
+- **umzugspreisvergleich.de:** Under 100 km the movers contact you directly. From 100 km your request stays anonymous at first. Then you contact the movers yourself or an adviser puts you in touch.
+
+Umzugsportal.de belongs to Umzugsportal GmbH. Its partner Umzugsauktion GmbH & Co. KG runs umzugspreisvergleich.de. If you send a request to both, the same movers may contact you.
+
+## Who is your contract with?
+
+| Provider | Contract for the move | Settling a dispute with the provider |
+| --- | --- | --- |
+| CHECK24 | with the mover | tries to mediate itself, does not take part in consumer dispute resolution |
+| ImmoScout24 | not stated on the pages we read | does not take part according to its legal notice |
+| Movinga | with Movinga, even if another company drives | takes part in dispute resolution according to its legal notice, ask which body first |
+| umzuege.de | with the mover | does not take part according to its legal notice |
+| umzug.org | with the mover | AMÖ dispute resolution body for moves, free for customers |
+| umzugspreisvergleich.de | with the mover | does not take part according to its legal notice |
+
+For Umzug-365 and Umzugsportal.de we found nothing about dispute resolution on the pages we read. If your mover is a member of AMÖ, you can use its dispute resolution body, whichever website you found the mover on.
+
+## What do the websites have in common?
+
+- A request is free and commits you to nothing.
+- The comparison websites do not drive. Movinga is your contract partner, but uses other companies.
+- Many advertise checked companies. What they check differs.
+
+## How to compare quotes properly
+
+1. **One list for all.** Give every mover the same furniture, boxes and floors. The [moving calculator](page:calc) shows the volume.
+2. **Ask for a fixed price.** The Verbraucherzentrale recommends it in most cases.
+3. **Get everything in writing.** The no-parking zone, outside lift, packing material, assembly and VAT belong in the quote.
+4. **Check the liability.** By law, a mover is usually liable for up to €620 per cubic metre. You can agree on more.
+5. **Put prices in context.** Averages are in [moving costs in Germany](guide:umzugskosten).
+
+## What does Bundlemove do differently?
+
+Bundlemove is ours, so it is not in the table. It is not a website for whole moves, but a free app for a few pieces of furniture that ride along in a shared van. There is no public service with movers yet. You can plan your move and estimate the price, but you can't book a mover with it yet. For a few pieces, also read about [Beiladung](guide:beiladung).
 ` } },
 ];

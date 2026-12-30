@@ -37,6 +37,7 @@ export function writer(lang, cc, w, words) {
     cash, range: (e) => (e.low === e.high ? cash(e.low, e.cur) : `${cash(e.low, e.cur)} ${words.upto} ${cash(e.high, e.cur)}`),
   };
 }
-/** A town as it stands in places/<cc>.json: [English name, latitude, longitude, region, names in other languages]. */
-export const townOf = ([n, lat, lon, adm, more]) => ({ n, lat, lon, adm, more });
+/** A town as it stands in places/<cc>.json: [English name, latitude, longitude, region, names in other languages, where it really is].
+    Prices in Germany count from the middle of a postal region, as in the app; the last part says where the town lies. */
+export const townOf = ([n, lat, lon, adm, more, at]) => ({ n, lat, lon, adm, more: more || undefined, at: at || [lat, lon] });
 export const nameOf = (t, lang) => t.more?.[lang] || t.n;
