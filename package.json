@@ -1,7 +1,7 @@
 {
   "name": "bundlemove",
   "version": "0.1.0",
-  "description": "Share a van, split the cost: the open-source app for Beiladung (shared furniture transport) in Germany. Bundles small moves on the same route and splits the mover's price fairly. Your name and address stay on your computer. Works with Claude, Codex or without AI. Möbeltransport teilen, Kosten teilen.",
+  "description": "Open-source moving app for Germany: share a van and split the cost of small furniture transports (Beiladung). Bundles moves on the same route and splits the mover's price fairly. Your name and address stay on your computer. Works with Claude, Codex or without AI. Möbeltransport teilen, Kosten teilen.",
   "type": "module",
   "bin": {
     "bundlemove": "bin/bundlemove.mjs"
@@ -30,7 +30,7 @@
     "furniture",
     "furniture-transport",
     "logistics",
-    "transport",
+    "moving-app",
     "germany",
     "sharing-economy",
     "privacy",

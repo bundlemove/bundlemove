@@ -122,6 +122,10 @@ Bundlemove ist eine kostenlose Open-Source-App für kleine Möbeltransporte inne
 
 Als Richtwert kosten 3 bis 5 m³ Möbel innerhalb einer Stadt etwa 150 bis 175 € und zwischen Berlin und München etwa 195 bis 340 €. Entscheidend sind Volumen und Strecke. Das sind Schätzungen nach den Richtpreisen von Bundlemove, keine Angebote. Den endgültigen Preis nennt der Transporteur.
 
+### Wie transportiere ich ein paar Möbel am günstigsten?
+
+Das hängt von der Strecke ab. Für kurze Wege ist ein selbst gefahrener Mietwagen oft am günstigsten, wenn Sie einen Führerschein und Hilfe beim Tragen haben. Auf längeren Strecken ist eine Beiladung oft günstiger, weil Sie nur den Platz bezahlen, den Sie brauchen. Vergleichen Sie immer zwei oder drei Angebote.
+
 ### Beiladung oder Möbeltaxi: Was passt besser?
 
 Ein Möbeltaxi fährt nur für Sie, meist innerhalb einer Stadt und zum Wunschtermin. Bei einer Beiladung teilen Sie sich den Transporter mit anderen. Das lohnt sich vor allem auf längeren Strecken und wenn Sie beim Termin flexibel sind. Bundlemove ist für den zweiten Fall gedacht.

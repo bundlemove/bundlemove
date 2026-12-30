@@ -2,7 +2,7 @@
 
 <img src="web/logo.svg" width="96" alt="">
 
-# Bundlemove: shared furniture transport in Germany
+# Bundlemove: the moving app for shared furniture transport in Germany
 
 **Moving a few things within Germany? Share the van and split the cost.**
 
@@ -19,7 +19,7 @@ Fill in what goes where. Bundlemove finds others going the same way and splits t
   <img src="docs/images/today-en-light.png" alt="The start page: your moves with the space they take, a price estimate, and buttons to edit and delete">
 </picture>
 
-Bundlemove is a free, open-source app for **Beiladung**, the German name for sending furniture as a part load in a van that is already going your way. It runs on your own computer, in English and German. It works without AI, and also inside Claude or Codex on the Claude or ChatGPT plan you already have.
+Bundlemove is a free, open-source moving app for **Beiladung**, the German name for sending furniture as a part load in a van that is already going your way. It runs on your own computer, in English and German. It works without AI, and also inside Claude or Codex on the Claude or ChatGPT plan you already have.
 
 ## How it works
 
@@ -116,11 +116,15 @@ Beiladung is the German word for sending your furniture as a part load: a van th
 
 ### What does Bundlemove do?
 
-Bundlemove is a free, open-source app for small furniture transports within Germany. You fill in what goes where, and it finds other loads on the same route and days, and splits a mover's quote fairly between them.
+Bundlemove is a free, open-source moving app for small furniture transports within Germany. You fill in what goes where, and it finds other loads on the same route and days, and splits a mover's quote fairly between them.
 
 ### How much does a shared furniture transport in Germany cost?
 
 As a guide, 3 to 5 m³ of furniture cost about €150 to €175 within a city and about €195 to €340 between Berlin and Munich. Volume and distance decide the price. These are estimates from Bundlemove's guide prices, not offers; the mover sets the final price.
+
+### What is the cheapest way to move a few pieces of furniture in Germany?
+
+It depends on the distance. For a short trip, renting a van and driving yourself is often cheapest if you have a licence and people to help carry. On longer routes, sharing a van (Beiladung) is often cheaper, because you pay only for the space you use. Always compare two or three quotes.
 
 ### Should I choose Beiladung or a furniture taxi (Möbeltaxi)?
 
