@@ -9,7 +9,7 @@ import { launch } from '../scripts/chrome.mjs';
 
 const tongue = (l) => `(()=>{const s=document.querySelector('#lang');s.value='${l}';s.dispatchEvent(new Event('change'))})()`;
 const chrome = await launch().catch(() => null);
-test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no Chrome', timeout: 90_000 }, async () => {
+test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no Chrome', timeout: 180_000 }, async () => {
   const [me, hub] = await Promise.all([instance(5471), instance(5472)]);
   try {
     await hub.own(); hub.set({ accept_briefs: true }); me.set({ hub_url: hub.base });
@@ -82,21 +82,22 @@ test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
     await new Promise((r) => setTimeout(r, 80)); await o.run("location.hash='#movers'"); await new Promise((r) => setTimeout(r, 900));
     assert.ok(await o.run("!!document.querySelector('#near')"), 'the slow page came back'); await o.run('window.fetch=window.__f');
 
-    // No page may scroll sideways on a phone, in any language.
-    for (const [pg, l] of [[p, 'de'], [o, 'de'], [o, 'en'], [p, 'ar'], [o, 'ar'], [p, 'es'], [o, 'fr']]) {
-      await pg.size(375, 800, 1); await pg.run(tongue(l));
-      for (const h of ['today', 'new', `move/${two.id}`, 'requests', 'bundles', 'bundle/1', 'movers', 'outbox']) {
-        await pg.run(`location.hash='#${h}'`); await new Promise((r) => setTimeout(r, 180));
-        const wide = await pg.run("[...document.querySelectorAll('main *')].filter(e=>!e.closest('.table')&&!e.closest('svg,.skip')&&(e.getBoundingClientRect().right>innerWidth+1||e.getBoundingClientRect().left<-1)).map(e=>e.className||e.tagName).slice(0,4).join()");
-        assert.equal(wide, '', `${h} ${l}`); assert.ok((await pg.run('document.documentElement.scrollWidth')) <= 375, `${h} ${l} scrolls`);
+    // No page may stick out sideways on a phone, in any language, also a very narrow one and where the system's letters are wider than here.
+    const pages = [[p, ['today', 'new', `move/${two.id}`]], [o, ['today', 'new', 'requests', 'bundles', 'bundle/1', 'movers', 'outbox']]], tight = [];
+    await Promise.all(pages.map(async ([pg, list]) => {
+      for (const [w, font] of [[375, 'system-ui'], [375, 'Verdana,"DejaVu Sans"'], [320, 'Verdana,"DejaVu Sans"']]) {
+        await pg.size(w, 800, 1); await pg.run(`(()=>{const s=new CSSStyleSheet();s.replaceSync('body{font-family:${font},sans-serif!important}');document.adoptedStyleSheets=[s]})()`);
+        for (const l of ['de', 'en', 'ar', 'es', 'fr']) {
+          await pg.run(tongue(l));
+          for (const h of list) {
+            await pg.run(`location.hash='#${h}'`); await new Promise((r) => setTimeout(r, 180));
+            const wide = await pg.run("[...document.querySelectorAll('main *')].filter(e=>!e.closest('.table')&&!e.closest('svg,.skip')&&(e.getBoundingClientRect().right>innerWidth+1||e.getBoundingClientRect().left<-1)).map(e=>(e.className||e.tagName)+' '+e.textContent.trim().slice(0,30)).slice(0,4).join()");
+            if (wide || (await pg.run('document.documentElement.scrollWidth')) > w) tight.push(`${h} ${l} ${w} ${font.slice(0, 7)}: ${wide || 'scrolls'}`);
+          }
+        }
       }
-    }
-    // Other systems have wider letters than this one. The form must fit there too, also on a very narrow phone.
-    await p.run(`(()=>{const s=new CSSStyleSheet();s.replaceSync('body{font-family:Verdana,"DejaVu Sans",sans-serif!important}');document.adoptedStyleSheets=[s]})()`);
-    for (const l of ['de', 'en', 'ar', 'es', 'fr']) for (const w of [320, 375]) {
-      await p.size(w, 800, 1); await p.run(tongue(l));
-      for (const h of ['today', 'new', `move/${two.id}`]) { await p.run(`location.hash='#${h}'`); await new Promise((r) => setTimeout(r, 180)); assert.ok((await p.run('document.documentElement.scrollWidth')) <= w, `${h} ${l} ${w} with wide letters scrolls`); }
-    }
+    }));
+    assert.deepEqual(tight, []);
     // The browser logs every refused answer; those are expected (no consent, page not for this user). Script errors are not.
     assert.deepEqual(p.errors.filter((e) => !/Failed to load resource/.test(e)), []);
   } finally { await Promise.all([me.stop(), hub.stop()]); }
