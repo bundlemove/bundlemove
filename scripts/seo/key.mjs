@@ -10,7 +10,7 @@ export function askHidden(label, input = process.stdin, output = process.stdout)
     const on = (chunk) => {
       // Pasting adds marks around the text, and arrow keys send sequences. Neither belongs to a key.
       for (const c of String(chunk).replace(/\x1b\[[0-9;?]*[~A-Za-z]/g, '')) {
-        if (c === '\r' || c === '\n') return end(ok, text.trim());
+        if (c === '\r' || c === '\n') { output.write(text.trim() ? ` ${text.trim().length} characters received` : ''); return end(ok, text.trim()); }
         if (c === '\x03' || c === '\x04') return end(bad, new SeoError('stopped', 'Stopped. Nothing was stored.'));
         if (c === '\x7f' || c === '\b') text = text.slice(0, -1);
         else if (c >= ' ') text += c;
@@ -25,7 +25,7 @@ async function main() {
   if (process.argv.includes('--status')) { for (const [n, s] of status()) console.log(`${n}: ${s}`); return; }
   if (process.argv.includes('--delete')) { saveKeys(Object.fromEntries(NAMES.map((n) => [n, null]))); console.log('The stored keys are deleted.'); return; }
   if (!process.stdin.isTTY) throw new SeoError('tty', 'Run this in a terminal window, so that the key stays hidden. Or set the environment variables JINA_API_KEY, DATAFORSEO_LOGIN and DATAFORSEO_PASSWORD.');
-  console.log('Paste each key and press Enter. Nothing is shown while you type.\nPress Enter alone to skip a line and keep what is stored.\n');
+  console.log('Paste each key and press Enter. Paste it once: nothing is shown until you press Enter.\nPress Enter alone to skip a line and keep what is stored.\n');
   const values = {
     JINA_API_KEY: await askHidden('Jina API key: '),
     DATAFORSEO_LOGIN: await askHidden('DataForSEO API login (optional): '),

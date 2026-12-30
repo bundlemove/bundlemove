@@ -20,6 +20,13 @@ const stored = () => { try { return JSON.parse(fs.readFileSync(file(), 'utf8'));
 /** What a header can carry. Without this check, Node would name the whole value in its error. */
 export const looksRight = (name, v) => (name === 'JINA_API_KEY' ? /^[\x21-\x7e]{8,300}$/.test(v) : v.length > 0 && v.length <= 300 && !/[\x00-\x1f\x7f]/.test(v) && !(name === 'DATAFORSEO_LOGIN' && v.includes(':')));
 
+/** Nothing shows while a key is pasted, so people paste it twice. A Jina key starts with jina_: repeats of the same key count as one. */
+export function once(name, v) {
+  if (name !== 'JINA_API_KEY') return v;
+  const parts = v.split(/(?=jina_)/), whole = parts.reduce((a, b) => (b.length > a.length ? b : a), '');
+  return parts.length > 1 && parts.every((p) => whole.startsWith(p)) ? whole : v;
+}
+
 /** Environment variables win over stored keys. */
 export function loadKeys(env = process.env) {
   const saved = stored(), keys = {};
@@ -28,6 +35,7 @@ export function loadKeys(env = process.env) {
     if (!v && typeof saved[name] === 'string' && saved[name].startsWith('enc1:')) {
       try { v = unseal(saved[name]); } catch { throw new SeoError('locked', 'The stored keys cannot be opened on this computer. Enter them again with: npm run seo:key'); }
     }
+    v = once(name, v);
     if (v && !looksRight(name, v)) throw new SeoError('shape', `${name} does not look right. Enter it again with: npm run seo:key`);
     if (v) keys[name] = v;
   }
@@ -41,8 +49,9 @@ export function status(env = process.env) {
 export function saveKeys(values) {
   outside();
   const next = stored();
-  for (const [name, v] of Object.entries(values)) {
+  for (const [name, given] of Object.entries(values)) {
     if (!NAMES.includes(name)) continue;
+    const v = given === null ? null : once(name, given);
     if (v === null) { delete next[name]; continue; }
     if (!looksRight(name, v)) throw new SeoError('shape', `${name} does not look right. Nothing was stored.`);
     next[name] = seal(v);

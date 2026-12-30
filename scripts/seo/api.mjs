@@ -16,7 +16,7 @@ export const PRICE = {
   searchTokens: 20_000, // Jina search costs 10,000 tokens or more
 };
 /** DataForSEO: 2000 plus the number of the country in ISO 3166. */
-export const COUNTRY = { DE: 2276, GB: 2826, US: 2840, ES: 2724, FR: 2250, EG: 2818 }, DIMENSIONS = 256;
+export const COUNTRY = { DE: 2276, GB: 2826, US: 2840, ES: 2724, FR: 2250, EG: 2818, AU: 2036, SA: 2682 }, DIMENSIONS = 256;
 const sha = (v) => crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex');
 
 /** Keeps the bill below the cap: the highest possible price is set aside before every call. */

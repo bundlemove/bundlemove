@@ -28,5 +28,11 @@
   { "lang": "fr", "country": "FR", "question": "calcul volume déménagement", "page": "/fr/calculateur-demenagement/", "volume": 390 },
   { "lang": "fr", "country": "FR", "question": "déménagement groupé", "page": "/fr/guides/demenagement-groupe/", "volume": 320 },
   { "lang": "es", "country": "ES", "question": "mudanzas pequeñas", "page": "/es/", "volume": 320 },
-  { "lang": "es", "country": "ES", "question": "mudanza compartida", "page": "/es/guias/mudanza-compartida/", "volume": 40 }
+  { "lang": "es", "country": "ES", "question": "mudanza compartida", "page": "/es/guias/mudanza-compartida/", "volume": 40 },
+  { "lang": "en", "country": "US", "question": "cheapest way to move across country", "page": "/guides/cheapest-way-to-move-furniture/", "volume": 2400 },
+  { "lang": "en", "country": "US", "question": "move one piece of furniture", "page": "/guides/cheapest-way-to-move-furniture/", "volume": 320 },
+  { "lang": "en", "country": "AU", "question": "backloading", "page": "/guides/shared-moving-van/", "volume": 390 },
+  { "lang": "fr", "country": "FR", "question": "déménagement pas cher", "page": "/fr/guides/demenagement-pas-cher/", "volume": 4400 },
+  { "lang": "es", "country": "ES", "question": "mudanzas baratas", "page": "/es/guias/mudanzas-baratas/", "volume": 720 },
+  { "lang": "ar", "country": "SA", "question": "نقل عفش", "page": "/ar/guides/cheapest-way-to-move-furniture/", "volume": 40500 }
 ]

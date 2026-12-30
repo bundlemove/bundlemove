@@ -92,7 +92,7 @@ test('the map has sensible trips in every country', () => {
 test('old addresses lead to the new ones in one step', () => {
   const rules = [...fs.readFileSync(path.join(OUT, '.htaccess'), 'utf8').matchAll(/^RewriteRule (\^\S+) https:\/\/bundlemove\.com(\/\S*) \[R=301,L\]$/gm)].map((m) => [new RegExp(m[1]), m[2]]).filter(([re]) => re.source !== '^');
   const go = (u) => { const r = rules.find(([re]) => re.test(u)); return r && u.replace(...r); };
-  for (const g of guides.slice(2)) { assert.equal(go(`ratgeber/${g.de.slug}/`), `/de/ratgeber/${g.de.slug}/`); assert.equal(go(`en/guides/${g.en.slug}/`), `/guides/${g.en.slug}/`); }
+  for (const g of guides.slice(3)) { assert.equal(go(`ratgeber/${g.de.slug}/`), `/de/ratgeber/${g.de.slug}/`); assert.equal(go(`en/guides/${g.en.slug}/`), `/guides/${g.en.slug}/`); }
   for (const u of ['ratgeber/', 'umzugsrechner/', 'impressum/', 'datenschutz/', 'barrierefreiheit/', 'en/', 'en', 'en/moving-calculator/', 'en/imprint/']) { const t = go(u); assert.ok(fs.existsSync(path.join(OUT, t, 'index.html')), `${u} > ${t}`); assert.equal(go(t.slice(1)), undefined, 'no second step'); }
   for (const p of pages) assert.equal(go(p.f.replace(/index\.html$/, '')), undefined, p.f); assert.equal(go('hub/wp-admin/'), undefined);
 });

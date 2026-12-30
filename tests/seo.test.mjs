@@ -83,6 +83,11 @@ test('keys are stored encrypted outside the project, and the environment wins', 
   try { assert.throws(() => saveKeys({ JINA_API_KEY: JINA }), /inside the project/); } finally { process.env.BUNDLEMOVE_HOME = home; }
   assert.ok(!fs.existsSync(path.join(ROOT, 'data', 'x')));
 });
+test('a key pasted several times counts once', () => {
+  const k = `jina_${'a1B2'.repeat(15)}`;
+  assert.equal(loadKeys({ JINA_API_KEY: k + k + k.slice(0, -2) + k }).JINA_API_KEY, k);
+  assert.equal(loadKeys({ JINA_API_KEY: k }).JINA_API_KEY, k);
+});
 test('a key with a strange shape is refused without repeating it', () => {
   for (const f of [() => saveKeys({ JINA_API_KEY: 'jina_abc\ndef_secret' }), () => loadKeys({ JINA_API_KEY: 'jina_schlüssel_secret' })]) assert.throws(f, (e) => e instanceof SeoError && !e.message.includes('secret') && !e.message.includes('jina_'));
 });
@@ -90,7 +95,7 @@ test('typing a key shows nothing', async () => {
   const input = Object.assign(new EventEmitter(), { setRawMode(v) { this.raw = v; }, setEncoding() {}, resume() {}, pause() {} }), shown = [];
   const wait = askHidden('Key: ', input, { write: (s) => shown.push(s) });
   assert.equal(input.raw, true); input.emit('data', `\x1b[200~${JINA}x\x1b[201~`); input.emit('data', '\x7f'); input.emit('data', '\r');
-  assert.equal(await wait, JINA); assert.deepEqual(shown, ['Key: ', '\n']); assert.equal(input.raw, false);
+  assert.equal(await wait, JINA); assert.deepEqual(shown, ['Key: ', ` ${JINA.length} characters received`, '\n']); assert.equal(input.raw, false);
   const stop = askHidden('Key: ', input, { write() {} }); input.emit('data', '\x03'); await assert.rejects(stop, /Stopped/);
 });
 test('text: our pages without menus and legal pages, passages with their heading and a limit', () => {

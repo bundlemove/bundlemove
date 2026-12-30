@@ -2,6 +2,12 @@
 // Every figure has a source at the end of its guide, or comes from the app itself ({{prices}}, {{volumes}}).
 export const CHECKED = '2026-12-30';
 const S = {
+  mmd: ['Mon Meilleur Déménageur: déménagement groupé petit volume (France)', 'https://monmeilleurdemenageur.fr/blog/demenagement-groupe-petit-volume'],
+  sireloes: ['Sirelo: mudanzas compartidas (Spain)', 'https://sirelo.es/consejos-mudanza/mudanzas-compartidas/'],
+  sirelode: ['Sirelo: Beiladung beim Umzug (Germany)', 'https://sirelo.de/umzug/beiladung-umzug/'],
+  mybuilder: ['MyBuilder: man with a van costs (United Kingdom)', 'https://www.mybuilder.com/moving-services/price-guides/man-with-a-van-costs'],
+  homerem: ['The Home Removals Company: part loads (United Kingdom)', 'https://www.thehomeremovalscompany.co.uk/long-distance-moves-special-offers.html'],
+  onebed: ['moveBuddha: Ship a one-bedroom cross-country (USA)', 'https://www.movebuddha.com/blog/ship-one-bedroom-cross-country/'],
   bar: ['BAR Code of Practice (United Kingdom)', 'https://www.tradingstandards.uk/media/3178663/bar-code-of-practice-2023.pdf'],
   buddha: ['moveBuddha: Share a moving truck (USA)', 'https://www.movebuddha.com/blog/share-moving-truck/'],
   cfr375: ['49 CFR 375, Appendix A: Your rights when you move (USA)', 'https://www.law.cornell.edu/cfr/text/49/part-375/appendix-A'],
@@ -65,7 +71,7 @@ const S = {
 const src = (...k) => k.map((x) => S[x]);
 
 export const guides = [
-{ id: 'teilen', world: true, sources: src('bar', 'cfr375', 'buddha', 'nsw', 'muval', 'transcor', 'justice', 'inc', 'andalucia', 'trallero', 'vzumzug', 'hausjournal'),
+{ id: 'teilen', world: true, sources: src('bar', 'cfr375', 'buddha', 'nsw', 'muval', 'transcor', 'justice', 'inc', 'andalucia', 'trallero', 'vzumzug', 'hausjournal', 'mmd', 'sireloes'),
   de: { slug: 'transporter-teilen', title: 'Transporter teilen: So heißt es in anderen Ländern', short: 'Transporter teilen weltweit', desc: 'Wie ein geteilter Möbeltransport in Deutschland, Großbritannien, den USA, Australien, Frankreich und Spanien heißt und wer zahlt, wenn etwas kaputtgeht.',
     answer: 'Bei einem geteilten Möbeltransport fahren die Sachen mehrerer Kunden in einem Wagen. In Deutschland fragen Sie nach einer Beiladung, in Großbritannien nach part load, in den USA nach consolidated load, in Australien nach backloading, in Frankreich nach groupage und in Spanien nach mudanza compartida.',
     faq: [['Was ist der Unterschied zwischen part load und backload?', 'Part load heißt, dass Ihre Sachen nur einen Teil des Wagens füllen. Backload heißt, dass Sie den freien Platz auf einer Fahrt nutzen, die jemand anderes schon gebucht hat. Für Sie ist das Ergebnis dasselbe: Sie teilen sich den Wagen.'], ['Kann ich einen festen Tag verlangen?', 'Bei einem geteilten Wagen meist nicht. Lassen Sie sich den Zeitraum für Abholung und Lieferung in den Vertrag schreiben.'], ['Lohnt sich das auch für ein einzelnes Möbelstück?', 'Ja, vor allem auf langen Strecken. In einem Beispiel aus Deutschland kosteten zwei Kommoden auf 220 km als Beiladung 141,36 Euro und mit einem Direktkurier 465,71 Euro.']],
@@ -79,6 +85,14 @@ export const guides = [
 | Australien | Backloading | Ein Zeitfenster für die Abholung |
 | Frankreich | Groupage, déménagement groupé | Günstiger, wenn Sie beim Termin flexibel sind |
 | Spanien | Mudanza compartida, grupaje | Der Termin richtet sich nach den anderen Ladungen |
+
+## Wann lohnt es sich?
+
+- **Wenige Sachen.** Sirelo nennt für Spanien etwa 3 bis 15 m³ als passende Größe für einen geteilten Umzug.
+- **Eine lange Strecke.** Nach einem französischen Umzugsportal macht erst die Entfernung das Teilen lohnend.
+- **Flexible Termine.** Je mehr Tage Sie anbieten, desto leichter passen Ihre Sachen in eine geplante Fahrt.
+
+Wie viel Sie sparen, hängt von der Strecke ab. Das französische Portal nennt 25 bis 40 % weniger als für einen eigenen Wagen, Sirelo in Spanien 30 bis 50 %. Alle Wege im Vergleich: [Möbel günstig transportieren](guide:guenstig).
 
 ## Wie läuft es ab?
 
@@ -119,7 +133,7 @@ Eine grobe Schätzung für Ihre Strecke gibt der [Umzugsrechner](page:calc).
 - Werden die Sachen unterwegs umgeladen oder gelagert?
 - Geht die Fahrt über eine Grenze? Dann lesen Sie [Zoll beim Umzug](guide:zoll).
 ` },
-  en: { slug: 'shared-moving-van', title: 'Sharing a moving van: what to ask for in each country', short: 'Sharing a moving van', desc: 'What a shared furniture transport is called in the UK, USA, Australia, France, Spain and Germany, what it costs and who pays if something breaks.',
+  en: { slug: 'shared-moving-van', title: 'Part load, backloading, shared van: prices and rules', short: 'Sharing a moving van', desc: 'What a shared furniture transport is called in the UK, USA, Australia, France, Spain and Germany, what it costs and who pays if something breaks.',
     answer: 'In a shared furniture transport, the things of several customers travel in one van. Ask for a part load in the UK, a consolidated load in the USA, backloading in Australia, groupage in France, mudanza compartida in Spain and Beiladung in Germany.',
     faq: [['What is the difference between a part load and a backload?', 'Part load means your things fill only part of the van. Backload means you use the free space on a trip somebody else has already booked. For you the result is the same: you share the van.'], ['Can I insist on a fixed day?', 'With a shared van, usually not. Have the period for pick-up and delivery written into the contract.'], ['Is it worth it for a single piece of furniture?', 'Yes, above all on long routes. In one example from Germany, two chests of drawers over 220 km cost €141.36 as a shared load and €465.71 with a direct courier.']],
     body: `## What is it called in each country?
@@ -132,6 +146,14 @@ Eine grobe Schätzung für Ihre Strecke gibt der [Umzugsrechner](page:calc).
 | France | Groupage, déménagement groupé | Cheaper if you are flexible about the date |
 | Spain | Mudanza compartida, grupaje | The date depends on the other loads |
 | Germany | Beiladung | Some flexibility, often it works within a few days |
+
+## When is it worth it?
+
+- **Few things.** Sirelo names about 3 to 15 m³ as a good size for a shared move in Spain.
+- **A long way.** A French moving portal says the distance is what makes sharing pay off.
+- **Flexible dates.** The more days you offer, the easier your things fit into a planned trip.
+
+How much you save depends on the route. The French portal says 25 to 40% less than a truck of your own, Sirelo in Spain says 30 to 50%. All ways are compared in [the cheapest way to move furniture](guide:guenstig).
 
 ## How does it work?
 
@@ -171,6 +193,107 @@ For a rough estimate for your route, use the [moving calculator](page:calc).
 - Up to what amount are you liable, and what does more cover cost?
 - Will my things be moved to another van or stored on the way?
 - Does the trip cross a border? Then read [customs when you move abroad](guide:zoll).
+` } },
+{ id: 'guenstig', world: true, sources: src('mybuilder', 'homerem', 'onebed', 'cfr375', 'muval', 'mmd', 'sireloes', 'sirelode'),
+  de: { slug: 'moebel-guenstig-transportieren', title: 'Einzelne Möbel günstig transportieren: der Vergleich', short: 'Möbel günstig transportieren', desc: 'Beiladung, Fahrer mit Transporter, Mietwagen oder Palette: Was für wenige Möbel am günstigsten ist, mit veröffentlichten Preisen aus sechs Ländern.',
+    answer: 'Für wenige Möbel auf langer Strecke ist ein geteilter Transporter oft am günstigsten, wenn Sie beim Termin flexibel sind. In derselben Stadt passt meist ein Fahrer mit Transporter, der nach Stunden abrechnet. Ein Mietwagen lohnt sich, wenn Sie Helfer haben und selbst fahren.',
+    faq: [['Wie transportiere ich ein einzelnes Sofa am günstigsten?', 'In derselben Stadt fragen Sie nach einem Fahrer mit Transporter und zahlen nach Stunden. In eine andere Stadt fragen Sie nach einer Beiladung. In Deutschland kostet sie nach Angaben von Sirelo 30 bis 70 Euro je Kubikmeter.'],
+      ['Ist ein Mietwagen günstiger?', 'Auf kurzer Strecke mit Helfern oft ja. Auf langer Strecke kommen Kraftstoff, Versicherung, Ihre Zeit und der Rückweg dazu. Vergleichen Sie diese Summe mit einem Angebot für eine Beiladung.'],
+      ['Warum wurde mein Angebot teurer?', 'Oft war die Liste nicht vollständig. In einer Umfrage von moveBuddha in den USA zahlten 13 von 21 Personen mehr als im ersten Angebot. Die Hälfte dieser 13 zahlte mindestens 900 US-Dollar mehr. Schicken Sie allen Firmen dieselbe vollständige Liste und verlangen Sie einen schriftlichen Preis.']],
+    body: `## Was ist für Sie am günstigsten?
+
+| Ihr Transport | Danach zuerst fragen | Warum |
+| --- | --- | --- |
+| Wenige Möbel, andere Stadt, flexibler Termin | Geteilter Transporter | Sie zahlen Ihren Platz, nicht den ganzen Wagen |
+| Wenige Möbel, dieselbe Stadt | Ein Fahrer mit Transporter, nach Stunden | Die Strecke ist kurz und die Arbeit schnell getan |
+| Helfer und ein Führerschein | Mietwagen | Sie zahlen nur Wagen, Kraftstoff und Versicherung |
+| Ein fester Tag | Ein eigener Wagen | Die Termine anderer spielen keine Rolle |
+| Abgenutzte oder billige Möbel | Verkaufen und am neuen Ort neu kaufen | Der Transport kann mehr kosten als das Möbelstück |
+
+Wie der geteilte Wagen in Ihrem Land heißt, steht unter [Transporter teilen](guide:teilen).
+
+## Was kostet es?
+
+Diese Preise haben die unten genannten Seiten veröffentlicht. Es sind Richtwerte, keine Angebote.
+
+| Land | Was Sie buchen | Preis |
+| --- | --- | --- |
+| Deutschland | Beiladung, je m³ | 30 bis 70 € |
+| Großbritannien | Ein Fahrer mit Transporter | 35 bis 60 Pfund je Stunde |
+| Großbritannien | Kleine Beiladung, lange Strecke | Etwa 250 Pfund |
+| USA | Paletten für wenige Möbel und Kartons, quer durch das Land | 900 bis 2.100 US-Dollar |
+| USA | Umzugsfirma, Einzimmerwohnung, quer durch das Land | 1.500 bis 4.500 US-Dollar |
+| Australien | Backloading ab Canberra, Durchschnitt je m³ | 147,24 australische Dollar |
+| Spanien | Geteilter Umzug im Land | 400 bis 900 € |
+| Frankreich | Eigener Wagen, 10 m³, 200 bis 400 km | 800 bis 1.200 € |
+| Frankreich | Derselbe Umzug, geteilt | 25 bis 40 % weniger |
+
+Für Ihre Strecke rechnet der [Umzugsrechner](page:calc).
+
+## Wie zahlen Sie weniger?
+
+1. **Weniger mitnehmen.** Verkaufen oder verschenken Sie, was im Transport mehr kostet als neu. Bezahlt wird das Volumen.
+2. **Mehrere Tage nennen.** Ein französisches Umzugsportal rät zu einem Zeitraum von 5 bis 10 Tagen. So passen Ihre Sachen in eine Fahrt, die schon geplant ist.
+3. **Möbel abbauen.** Ein zerlegtes Bett oder ein zerlegter Schrank braucht weniger Platz.
+4. **Alles aufschreiben.** Zählen Sie jeden Karton und nennen Sie Stockwerk und Aufzug. Dann steigt der Preis nicht am Umzugstag.
+5. **Zwei oder drei Angebote vergleichen.** Schicken Sie allen dieselbe Liste und fragen Sie, was enthalten ist.
+
+## Wann ist der günstigste Weg der falsche?
+
+- **Sie brauchen einen festen Tag.** Beim geteilten Wagen bekommen Sie einen Zeitraum, keinen Termin.
+- **Etwas ist zerbrechlich oder wertvoll.** In den USA zahlt der kostenlose Grundschutz zwischen Bundesstaaten 60 Cent je Pfund. Für einen Tisch von 100 Pfund gäbe es 60 Dollar.
+- **Sie haben eine ganze Wohnung.** Ab einer gewissen Größe kostet ein eigener Wagen kaum mehr. Holen Sie beide Preise ein.
+- **Der Preis liegt weit unter allen anderen.** Verlangen Sie vor jeder Zahlung die volle Anschrift, die Versicherung und einen schriftlichen Vertrag.
+` },
+  en: { slug: 'cheapest-way-to-move-furniture', title: 'Cheapest way to move a few pieces of furniture', short: 'Cheapest way to move furniture', desc: 'Shared van, man and van, rental van or pallets: which is the cheapest way to move a few pieces of furniture, with published prices from six countries.',
+    answer: 'For a few pieces of furniture over a long distance, sharing a van is often the cheapest way, if your dates are flexible. In the same town, a driver with a van paid by the hour usually fits better. A rental van pays off if you have helpers and drive yourself.',
+    faq: [['What is the cheapest way to move one sofa?', 'In the same town, ask for one person with a van and pay by the hour. For another city, ask for a shared load. In the UK, one moving company names about £250 for a small part load over a long distance.'],
+      ['Is it cheaper to rent a van yourself?', 'For a short trip with helpers, often yes. For a long trip, add fuel, insurance, your time and the way back. Compare that total with a quote for a shared van.'],
+      ['Why did my quote go up?', 'Often because the list was not complete. In a US survey by moveBuddha, 13 of 21 people paid more than their first quote. Half of those 13 paid at least 900 US dollars more. Send every company the same full list and ask for a written price.']],
+    body: `## Which way is cheapest for you?
+
+| Your move | Ask for this first | Why |
+| --- | --- | --- |
+| A few pieces, another city, flexible dates | Shared van | You pay for your space, not for the whole van |
+| A few pieces, same town | One person with a van, by the hour | The trip is short and the job is done quickly |
+| Helpers and a driving licence | Rental van | You pay for the van, fuel and insurance only |
+| A fixed day | A van of your own | Nobody else's dates count |
+| Worn or cheap furniture | Sell it and buy again there | The transport can cost more than the piece |
+
+What a shared van is called in your country is in [sharing a moving van](guide:teilen).
+
+## What does it cost?
+
+These prices were published by the pages named below. They are guide prices, not offers.
+
+| Country | What you book | Price |
+| --- | --- | --- |
+| United Kingdom | One person with a van | £35 to £60 an hour |
+| United Kingdom | Small part load, long distance | About £250 |
+| USA | Pallets for a few pieces and boxes, across the country | $900 to $2,100 |
+| USA | Moving company, one bedroom, across the country | $1,500 to $4,500 |
+| Australia | Backloading from Canberra, average per m³ | 147.24 Australian dollars |
+| Germany | Shared load, per m³ | €30 to €70 |
+| Spain | Shared move within the country | €400 to €900 |
+| France | A van of your own, 10 m³, 200 to 400 km | €800 to €1,200 |
+| France | The same move, shared | 25 to 40% less |
+
+For your own route, use the [moving calculator](page:calc).
+
+## How do you pay less?
+
+1. **Leave things behind.** Sell or give away what costs more to move than to replace. You pay for volume.
+2. **Give several days.** A French moving portal advises naming a window of 5 to 10 days, so that your things fit into a trip that is already planned.
+3. **Take furniture apart.** A bed or a wardrobe in parts needs less room.
+4. **Write a full list.** Count every box and name the floor and the lift. This keeps the price from rising on the day.
+5. **Compare two or three quotes.** Send everyone the same list and ask what is included.
+
+## When is the cheapest way the wrong one?
+
+- **You need a fixed day.** With a shared van you get a period, not a date.
+- **You have something fragile or valuable.** In the USA, the free basic cover between states pays 60 cents per pound. A table of 100 pounds would bring 60 dollars.
+- **You have a whole flat.** From a certain size, a van of your own costs little more. Get both prices.
+- **The price is far below all others.** Ask for the company's full address, its insurance and a written contract before you pay anything.
 ` } },
 { id: 'zoll', world: true, sources: src('zollde', 'douanefr', 'bmfat', 'torgb', 'bazg', 'cbp', 'cfr148', 'cbsa', 'douanetn'),
   de: { slug: 'umzug-ins-ausland-zoll', title: 'Zoll beim Umzug: Möbel ins Ausland mitnehmen', short: 'Zoll beim Umzug ins Ausland', desc: 'Wann Möbel beim Umzug ins Ausland zollfrei sind: Fristen und Formulare für EU, Großbritannien, Schweiz, USA, Kanada und Tunesien, geprüft bei den Behörden.',

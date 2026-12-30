@@ -237,6 +237,56 @@ export const faq = [
 ];
 
 export const guides = {
+guenstig: { slug: 'mudanzas-baratas', title: 'Mudanzas baratas: cómo trasladar pocos muebles', short: 'Mudanzas baratas', desc: 'Mudanza compartida, conductor con furgoneta, alquiler o palés: qué es más barato para pocos muebles, con precios publicados en seis países.',
+    answer: 'Para pocos muebles y una distancia larga, compartir furgoneta suele ser lo más barato si sus fechas son flexibles. En la misma ciudad suele convenir más un conductor con furgoneta que cobra por horas. Alquilar compensa si tiene ayuda y conduce usted.',
+    faq: [['¿Cuál es la forma más barata de trasladar un sofá?', 'En la misma ciudad, pida un conductor con furgoneta y pague por horas. A otra ciudad, pida una carga compartida. Según Sirelo, las mudanzas compartidas dentro de España suelen costar entre 400 y 900 euros.'],
+      ['¿Sale más barato alquilar una furgoneta?', 'En un trayecto corto y con ayuda, a menudo sí. En uno largo, sume el combustible, el seguro, su tiempo y la vuelta. Compare ese total con un presupuesto de mudanza compartida.'],
+      ['¿Por qué subió mi presupuesto?', 'Muchas veces porque la lista no estaba completa. En una encuesta de moveBuddha en Estados Unidos, 13 de 21 personas pagaron más que en el primer presupuesto. La mitad de esas 13 pagó al menos 900 dólares más. Envíe la misma lista completa a todas las empresas y pida el precio por escrito.']],
+    body: `## ¿Qué es lo más barato en su caso?
+
+| Su traslado | Qué pedir primero | Por qué |
+| --- | --- | --- |
+| Pocos muebles, otra ciudad, fechas flexibles | Mudanza compartida | Paga su espacio, no todo el vehículo |
+| Pocos muebles, misma ciudad | Un conductor con furgoneta, por horas | El trayecto es corto y se termina pronto |
+| Ayuda y permiso de conducir | Furgoneta de alquiler | Solo paga el vehículo, el combustible y el seguro |
+| Un día fijo | Un vehículo solo para usted | Las fechas de otros no cuentan |
+| Muebles gastados o baratos | Venderlos y comprar otros allí | El transporte puede costar más que el mueble |
+
+Cómo se llama en su país está en [Mudanza compartida](guide:teilen).
+
+## ¿Cuánto cuesta?
+
+Estos precios los publicaron las páginas citadas abajo. Son orientativos, no ofertas.
+
+| País | Qué se contrata | Precio |
+| --- | --- | --- |
+| España | Mudanza compartida dentro del país | De 400 a 900 € |
+| Francia | Camión solo para usted, 10 m³, de 200 a 400 km | De 800 a 1200 € |
+| Francia | La misma mudanza, compartida | Entre un 25 y un 40 % menos |
+| Alemania | Carga compartida, por m³ | De 30 a 70 € |
+| Reino Unido | Un conductor con furgoneta | De 35 a 60 libras por hora |
+| Reino Unido | Carga compartida pequeña, larga distancia | Unas 250 libras |
+| Estados Unidos | Palés para pocos muebles y cajas, a través del país | De 900 a 2100 dólares |
+| Estados Unidos | Empresa de mudanzas, un dormitorio, a través del país | De 1500 a 4500 dólares |
+| Australia | Backloading desde Canberra, media por m³ | 147,24 dólares australianos |
+
+Para su ruta, use la [calculadora de mudanza](page:calc).
+
+## ¿Cómo pagar menos?
+
+1. **Lleve menos cosas.** Venda o regale lo que cuesta más trasladar que reponer. Se paga el volumen.
+2. **Ofrezca varios días.** Un portal francés aconseja dar un margen de 5 a 10 días. Así sus cosas caben en un viaje ya previsto.
+3. **Desmonte los muebles.** Una cama o un armario en piezas ocupa menos.
+4. **Apúntelo todo.** Cuente cada caja e indique el piso y el ascensor. Así el precio no sube el mismo día.
+5. **Compare dos o tres presupuestos.** Envíe la misma lista a todos y pregunte qué incluye el precio.
+
+## ¿Cuándo lo más barato no es lo mejor?
+
+- **Necesita un día fijo.** En una mudanza compartida recibe un plazo, no una fecha.
+- **Tiene algo frágil o valioso.** En Estados Unidos, la cobertura básica gratuita entre estados paga 60 centavos por libra. Por una mesa de 100 libras serían 60 dólares.
+- **Traslada un piso entero.** A partir de cierto tamaño, un vehículo solo para usted cuesta poco más. Pida los dos precios.
+- **El precio está muy por debajo de los demás.** Antes de pagar, pida la dirección completa, el seguro y un contrato por escrito.
+` },
 teilen: { slug: 'mudanza-compartida', title: 'Mudanza compartida: cómo se llama en cada país y qué cuesta', short: 'Mudanza compartida', desc: 'Cómo se llama el transporte de muebles compartido en España, Francia, Reino Unido, EE. UU., Australia y Alemania, qué cuesta y quién paga los daños.',
     answer: 'En una mudanza compartida, las cosas de varios clientes viajan en un mismo vehículo. En España se pide como mudanza compartida o grupaje, en Francia como groupage, en el Reino Unido como part load, en Estados Unidos como consolidated load, en Australia como backloading y en Alemania como Beiladung.',
     faq: [['¿Qué diferencia hay entre part load y backload?', 'Part load significa que sus cosas ocupan solo una parte del vehículo. Backload significa que usted usa el espacio libre de un viaje que otra persona ya ha reservado. Para usted el resultado es el mismo: comparte el vehículo.'], ['¿Puedo exigir un día fijo?', 'En un vehículo compartido, normalmente no. Pida que el plazo de recogida y entrega figure en el contrato.'], ['¿Compensa para un solo mueble?', 'Sí, sobre todo en rutas largas. En un ejemplo de Alemania, dos cómodas en un trayecto de 220 km costaron 141,36 € en carga compartida y 465,71 € con un mensajero directo.']],
@@ -250,6 +300,14 @@ teilen: { slug: 'mudanza-compartida', title: 'Mudanza compartida: cómo se llama
 | Estados Unidos | Consolidated load | Un periodo de entrega en lugar de un día fijo |
 | Australia | Backloading | Un margen de días para la recogida |
 | Alemania | Beiladung | Algo de flexibilidad, a menudo se logra en pocos días |
+
+## ¿Cuándo compensa?
+
+- **Pocas cosas.** Sirelo cita unos 3 a 15 m³ como buen volumen para una mudanza compartida en España.
+- **Un trayecto largo.** Según un portal francés, la distancia es lo que hace rentable compartir.
+- **Fechas flexibles.** Cuantos más días ofrezca, más fácil será que sus cosas quepan en un viaje previsto.
+
+El ahorro depende de la ruta. Sirelo indica en España entre un 30 y un 50 % menos, y el portal francés entre un 25 y un 40 % menos que un camión solo para usted. Todas las opciones se comparan en [Mudanzas baratas](guide:guenstig).
 
 ## ¿Cómo funciona?
 

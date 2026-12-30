@@ -217,6 +217,56 @@ export const faq = [
 ];
 
 export const guides = {
+guenstig: { slug: 'demenagement-pas-cher', title: 'Déménagement pas cher : transporter quelques meubles', short: 'Déménagement pas cher', desc: 'Groupage, chauffeur avec camionnette, location ou palettes : la solution la moins chère pour quelques meubles, avec des prix publiés dans six pays.',
+    answer: 'Pour quelques meubles sur une longue distance, le transport groupé est souvent le moins cher si vos dates sont souples. Dans la même ville, un chauffeur avec camionnette payé à l’heure convient mieux en général. La location vaut la peine si vous avez de l’aide et conduisez vous-même.',
+    faq: [['Comment transporter un canapé pour le moins cher ?', 'Dans la même ville, demandez un chauffeur avec camionnette et payez à l’heure. Vers une autre ville, demandez un transport groupé. Selon le portail Mon Meilleur Déménageur, il coûte en général 25 à 40 % de moins qu’un camion pour vous seul.'],
+      ['Louer une camionnette revient-il moins cher ?', 'Sur un trajet court et avec de l’aide, souvent oui. Sur un long trajet, ajoutez le carburant, l’assurance, votre temps et le retour. Comparez ce total avec un devis de transport groupé.'],
+      ['Pourquoi mon devis a-t-il augmenté ?', 'Souvent parce que la liste était incomplète. Dans une enquête de moveBuddha aux États-Unis, 13 personnes sur 21 ont payé plus que le premier devis. La moitié de ces 13 personnes a payé au moins 900 dollars de plus. Envoyez la même liste complète à toutes les entreprises et demandez un prix écrit.']],
+    body: `## Quelle solution est la moins chère pour vous ?
+
+| Votre transport | À demander d’abord | Pourquoi |
+| --- | --- | --- |
+| Quelques meubles, autre ville, dates souples | Transport groupé | Vous payez votre place, pas tout le véhicule |
+| Quelques meubles, même ville | Un chauffeur avec camionnette, à l’heure | Le trajet est court et le travail vite fait |
+| De l’aide et un permis | Location d’une camionnette | Vous payez seulement le véhicule, le carburant et l’assurance |
+| Un jour fixe | Un véhicule pour vous seul | Les dates des autres ne comptent pas |
+| Meubles usés ou bon marché | Vendre et racheter sur place | Le transport peut coûter plus que le meuble |
+
+Le nom du transport groupé dans votre pays se trouve dans [Déménagement groupé](guide:teilen).
+
+## Combien cela coûte-t-il ?
+
+Ces prix ont été publiés par les pages citées plus bas. Ce sont des repères, pas des offres.
+
+| Pays | Ce que vous réservez | Prix |
+| --- | --- | --- |
+| France | Camion pour vous seul, 10 m³, 200 à 400 km | 800 à 1 200 € |
+| France | Le même déménagement, groupé | 25 à 40 % de moins |
+| Espagne | Déménagement partagé dans le pays | 400 à 900 € |
+| Allemagne | Transport groupé, par m³ | 30 à 70 € |
+| Royaume-Uni | Un chauffeur avec camionnette | 35 à 60 livres de l’heure |
+| Royaume-Uni | Petit chargement partagé, longue distance | Environ 250 livres |
+| États-Unis | Palettes pour quelques meubles et cartons, à travers le pays | 900 à 2 100 dollars |
+| États-Unis | Entreprise de déménagement, deux-pièces, à travers le pays | 1 500 à 4 500 dollars |
+| Australie | Backloading au départ de Canberra, moyenne par m³ | 147,24 dollars australiens |
+
+Pour votre trajet, utilisez le [calculateur de déménagement](page:calc).
+
+## Comment payer moins ?
+
+1. **Emportez moins.** Vendez ou donnez ce qui coûte plus cher à transporter qu’à remplacer. Vous payez le volume.
+2. **Proposez plusieurs jours.** Un portail français conseille d’annoncer une période de 5 à 10 jours. Vos affaires trouvent ainsi place dans un trajet déjà prévu.
+3. **Démontez les meubles.** Un lit ou une armoire en pièces prend moins de place.
+4. **Notez tout.** Comptez chaque carton et indiquez l’étage et l’ascenseur. Le prix n’augmente alors pas le jour même.
+5. **Comparez deux ou trois devis.** Envoyez la même liste à tous et demandez ce qui est compris.
+
+## Quand la solution la moins chère est-elle la mauvaise ?
+
+- **Il vous faut un jour fixe.** Avec un transport groupé, vous obtenez une période, pas une date.
+- **Vous avez un objet fragile ou de valeur.** Aux États-Unis, la couverture de base gratuite entre États paie 60 cents par livre. Pour une table de 100 livres, cela ferait 60 dollars.
+- **Vous avez tout un appartement.** À partir d’une certaine taille, un véhicule pour vous seul coûte à peine plus. Demandez les deux prix.
+- **Le prix est très inférieur aux autres.** Avant de payer, demandez l’adresse complète, l’assurance et un contrat écrit.
+` },
 teilen: { slug: 'demenagement-groupe', title: 'Déménagement groupé : son nom et son prix selon les pays', short: 'Déménagement groupé', desc: 'Comment s’appelle le transport de meubles partagé en France, au Royaume-Uni, aux États-Unis, en Australie, en Espagne et en Allemagne, et qui paie la casse.',
     answer: 'Dans un déménagement groupé, les affaires de plusieurs clients voyagent dans un même véhicule. En France, demandez un groupage, en Espagne une mudanza compartida, au Royaume-Uni un part load, aux États-Unis un consolidated load, en Australie du backloading et en Allemagne une Beiladung.',
     faq: [['Quelle est la différence entre part load et backload ?', 'Part load veut dire que vos affaires remplissent seulement une partie du véhicule. Backload veut dire que vous utilisez la place libre d’un trajet déjà réservé par quelqu’un d’autre. Pour vous, le résultat est le même : vous partagez le véhicule.'], ['Puis-je exiger un jour fixe ?', 'Avec un véhicule partagé, en général non. Faites inscrire la période d’enlèvement et de livraison dans le contrat.'], ['Est-ce intéressant pour un seul meuble ?', 'Oui, surtout sur les longs trajets. Dans un exemple allemand, deux commodes sur 220 km ont coûté 141,36 € en transport groupé et 465,71 € avec un coursier direct.']],
@@ -230,6 +280,14 @@ teilen: { slug: 'demenagement-groupe', title: 'Déménagement groupé : son nom 
 | États-Unis | Consolidated load | Une période de livraison au lieu d’un jour fixe |
 | Australie | Backloading | Un créneau de plusieurs jours pour l’enlèvement |
 | Allemagne | Beiladung | Un peu de souplesse, souvent possible en quelques jours |
+
+## Quand est-ce intéressant ?
+
+- **Peu d’affaires.** Pour l’Espagne, Sirelo cite environ 3 à 15 m³ comme bon volume pour un déménagement partagé.
+- **Un long trajet.** Selon le portail Mon Meilleur Déménageur, c’est la distance qui rend le partage rentable.
+- **Des dates souples.** Plus vous proposez de jours, plus vos affaires trouvent facilement place dans un trajet prévu.
+
+L’économie dépend du trajet. Le portail français indique 25 à 40 % de moins qu’un camion pour vous seul, Sirelo en Espagne 30 à 50 %. Toutes les solutions sont comparées dans [Déménagement pas cher](guide:guenstig).
 
 ## Comment cela se passe-t-il ?
 
