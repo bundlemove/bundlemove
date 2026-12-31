@@ -18,13 +18,14 @@
 Bundlemove est une application gratuite et open source pour transporter quelques meubles dans tous les pays, ou d’un pays à l’autre si un fourgon peut y aller. C’est un **déménagement groupé**, aussi appelé groupage : vos affaires voyagent dans un fourgon qui va déjà dans votre direction, et vous ne payez que votre part. L’application fonctionne sur votre propre ordinateur, en français, allemand, anglais, arabe et espagnol. Elle n’a pas besoin d’intelligence artificielle, mais vous pouvez aussi l’utiliser depuis Claude, Cursor ou Codex.
 
 > [!NOTE]
-> Il n’existe pas encore de service public Bundlemove. Vous pouvez déjà essayer la démo, saisir votre transport et voir un prix indicatif. Pour envoyer des demandes aux transporteurs, il faut que quelqu’un mette un service en place.
+> Vous pouvez déjà utiliser Bundlemove pour un vrai déménagement : l’application trouve des entreprises près de chez vous et rédige votre demande, et vous l’envoyez depuis votre propre messagerie. Pour réunir votre chargement avec d’autres, il faut un service. Il n’en existe pas encore de public.
 
 ## Comment ça marche
 
 1. **Remplissez le formulaire.** Indiquez l’enlèvement, la livraison, les jours et les meubles. Vous voyez la place nécessaire et un prix indicatif.
 2. **Vérifiez ce qui est partagé.** Votre nom, votre téléphone et votre adresse restent chiffrés sur votre ordinateur. Les transporteurs voient un numéro aléatoire, la zone approximative, les étages, les dates et la liste des affaires.
-3. **Acceptez votre part ou refusez.** Le transporteur donne un prix pour tout le fourgon, et chaque chargement paie sa part. Vous n’envoyez votre adresse que lorsque tout le monde a accepté.
+3. **Contactez des transporteurs proches.** L’application les cherche dans OpenStreetMap et prépare le message. Vous notez les prix reçus et vous choisissez. Dans certains pays, peu d’entreprises y figurent, voire aucune, mais vous pouvez toujours en ajouter une.
+4. **Avec un service, acceptez votre part ou refusez.** Le transporteur donne un prix pour tout le fourgon, et chaque chargement paie sa part. Vous n’envoyez votre adresse que lorsque tout le monde a accepté.
 
 S’il n’y a aucune offre 14 jours avant la date prévue, l’application vous prévient. Pour cela, elle doit être ouverte.
 

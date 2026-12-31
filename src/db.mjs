@@ -20,6 +20,7 @@ export function open() {
     CREATE TABLE IF NOT EXISTS movers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, area TEXT NOT NULL, city TEXT, email TEXT, phone TEXT, website TEXT, capacity REAL, licensed INTEGER DEFAULT 0, insured INTEGER DEFAULT 0, no_contact INTEGER DEFAULT 0, source TEXT, source_id TEXT UNIQUE);
     CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY, bundle_id INTEGER NOT NULL REFERENCES bundles(id) ON DELETE CASCADE, mover_id INTEGER NOT NULL REFERENCES movers(id) ON DELETE CASCADE, kind TEXT NOT NULL, language TEXT, subject TEXT, body TEXT, status TEXT NOT NULL, created TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS quotes (id INTEGER PRIMARY KEY, bundle_id INTEGER NOT NULL REFERENCES bundles(id) ON DELETE CASCADE, mover_id INTEGER NOT NULL REFERENCES movers(id) ON DELETE CASCADE, cents INTEGER NOT NULL, day TEXT NOT NULL, insured INTEGER, note TEXT, created TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS asks (id INTEGER PRIMARY KEY, move_id TEXT NOT NULL REFERENCES moves(id) ON DELETE CASCADE, source_id TEXT, side TEXT NOT NULL, name TEXT NOT NULL, email TEXT, phone TEXT, website TEXT, km REAL, status TEXT NOT NULL, cents INTEGER, day TEXT, insured INTEGER, source TEXT, created TEXT NOT NULL, UNIQUE(move_id, source_id));
     CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, at TEXT NOT NULL, actor TEXT NOT NULL, kind TEXT NOT NULL, ref TEXT);
   `);
   // Columns added after 0.1.0's first tables, for data folders that already exist.

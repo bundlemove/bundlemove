@@ -41,7 +41,9 @@ The links from your agent work only while the dashboard is running. Start it wit
 
 ## I can't send my request
 
-There is no public service yet. If you know the address of one, run `npm run service https://hub.example.com` with that address. `npm run service` without an address disconnects it again.
+Without a service, you ask movers yourself: the app finds companies nearby and writes the request, and you send it from your mailbox. If the search finds nobody, add a company by hand.
+
+There is no public service yet that brings loads together. If you know the address of one, run `npm run service https://hub.example.com` with that address. `npm run service` without an address disconnects it again.
 
 ## Where is my data?
 

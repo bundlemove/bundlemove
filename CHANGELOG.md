@@ -2,6 +2,7 @@
 
 ## Next
 
+- Ask movers yourself, without a service: the app finds moving companies near both towns in OpenStreetMap and writes the request, you send it from your own mailbox, note the prices and choose one
 - A service can run on a web hosting plan with Node.js (`bin/service.mjs`), and its owner sees the requests on their own computer
 - With a service, the website takes requests itself: a form under the calculator and a page that shows offers, without installing anything
 - The website asks for the device's location when it opens, and it follows the start town entered in the calculator. The town of an internet address is often wrong

@@ -41,7 +41,9 @@ Die Links Ihres Agenten funktionieren nur, solange das Dashboard läuft. Sie sta
 
 ## Ich kann meine Anfrage nicht abschicken
 
-Einen öffentlichen Dienst gibt es noch nicht. Wenn Sie die Adresse eines Dienstes kennen, geben Sie `npm run service https://hub.example.com` mit dieser Adresse ein. `npm run service` ohne Adresse trennt die Verbindung wieder.
+Ohne Dienst fragen Sie Transporteure selbst an: Die App sucht Firmen in der Nähe und schreibt die Anfrage, Sie schicken sie aus Ihrem Postfach. Findet die Suche niemanden, tragen Sie eine Firma von Hand ein.
+
+Einen öffentlichen Dienst, der Ladungen zusammenbringt, gibt es noch nicht. Wenn Sie die Adresse eines Dienstes kennen, geben Sie `npm run service https://hub.example.com` mit dieser Adresse ein. `npm run service` ohne Adresse trennt die Verbindung wieder.
 
 ## Wo liegen meine Daten?
 

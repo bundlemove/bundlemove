@@ -34,7 +34,7 @@ Bundlemove is a free, open-source moving app for small furniture transports. You
 The app works in every country where a van can drive from one place to the other. It finds your country, shows prices in local money, and uses miles and cubic feet where people do. It runs on your own computer, in English, German, Arabic, Spanish and French. It works without AI, and also inside Claude, Cursor or Codex.
 
 > [!NOTE]
-> There is no public Bundlemove service yet. You can try the demo, fill in your move and see an estimate, but you cannot send a request to movers until someone runs a service. Anyone can [run one](docs/hub.md).
+> You can use Bundlemove for a real move today: the app finds moving companies near you and writes your request, and you send it from your own mailbox. Matching your load with other people's needs a service. There is no public one yet, and anyone can [run one](docs/hub.md).
 
 ## How it works
 
@@ -56,7 +56,13 @@ Name, phone number and addresses stay with you, stored encrypted. Movers see a r
   <img src="docs/images/privacy-en-light.png" alt="Two columns: what stays on this computer, and what goes to Bundlemove and movers">
 </picture>
 
-### 3. Get your share of one price
+### 3. Ask movers near you
+
+The app looks up moving companies near both towns in OpenStreetMap. Tick up to ten and your mail app opens with the finished request, in the language of the mover's country. Note the prices you get back, compare them with the estimate and choose one. Only then do you send your address.
+
+How many companies turn up depends on the place. In December 2026, OpenStreetMap listed 36 within 35 km of Berlin, 16 around Munich, 9 around Hamburg and none around Tunis. You can always add a mover yourself.
+
+### 4. With a service: get your share of one price
 
 Loads that fit together go into one bundle. Movers quote for the whole van, and each load gets its share. You accept or decline. Only when everyone has accepted do you learn how to reach the mover, and you send them your address from your own mailbox.
 
@@ -163,7 +169,7 @@ All of them are estimated from volume and distance and are not offers.
 - **What is sent is one short function.** `toBrief` in [src/move.mjs](src/move.mjs) decides what leaves your computer. The app shows you the same list before you send it.
 - **Tests guard it.** [tests/privacy.test.mjs](tests/privacy.test.mjs) fails if the code that talks to the service or to your agent starts to read your personal details.
 - **No other packages.** The app uses only what comes with Node.js, so there is no third-party code to trust.
-- **No tracking.** The app contacts only the service you choose. If you run a service, searching for movers also asks OpenStreetMap.
+- **No tracking.** The app contacts only the service you choose, and OpenStreetMap when you search for movers.
 - **Your agent cannot act for you.** It has no tool to send, accept or approve.
 
 Nobody outside the project has audited it yet. [Privacy](docs/privacy.md) describes the limits too.
@@ -171,7 +177,8 @@ Nobody outside the project has audited it yet. [Privacy](docs/privacy.md) descri
 ## What it cannot do yet
 
 - **Send your request to a public service.** There is none. This is the most important missing piece.
-- **Find movers by itself.** The person who runs a service asks movers by email and enters their quotes.
+- **Write to movers by itself.** It prepares the message, and you send it. It does not read your mailbox, so you enter the prices you get.
+- **Know every mover.** It finds the ones listed in OpenStreetMap. Whether they are licensed and insured is for you to check.
 - **Understand free text in every language.** The form has five languages. It understands descriptions in your own words in German and English. An agent translates other languages for it.
 - **Name a checked price outside Germany.** The figures there are calculated, and for 30 countries there are none.
 - **Look up streets or postal codes outside Germany.** There it knows towns, by name.
@@ -196,7 +203,7 @@ A small move is a move of a few pieces of furniture and boxes instead of a whole
 
 ### What does Bundlemove do?
 
-Bundlemove is a free, open-source moving app for small furniture transports. You fill in what goes where, and it finds other loads on the same route and days, and splits a mover's quote fairly between them.
+Bundlemove is a free, open-source moving app for small furniture transports. You fill in what goes where. The app estimates the price, finds moving companies near you and writes the request that you send them. With a service, it also finds other loads on the same route and days and splits a mover's quote fairly between them.
 
 ### How much does a shared furniture transport cost?
 

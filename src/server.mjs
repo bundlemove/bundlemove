@@ -12,6 +12,7 @@ import { suggest, countries, zones, PRICE_YEAR } from './places.mjs';
 import { regionOf, countryAt, areaName, talk } from './geo.mjs';
 import * as moves from './moves.mjs';
 import * as ops from './operate.mjs';
+import * as asks from './asks.mjs';
 import * as hub from './hub.mjs';
 import { ring, check, send as mail, saveMailbox, forgetMailbox, mailbox, example } from './alert.mjs';
 import { handover, posted } from './messages.mjs';
@@ -59,7 +60,7 @@ const publicSettings = (owner) => { const { hub_url, van_m3 } = settings(); retu
 async function overview(owner, lang) {
   const mine = moves.listMoves(), needs = [];
   for (const m of mine) {
-    if (m.status === 'draft') needs.push({ kind: m.missing.length ? 'finish' : 'send', id: m.id, count: m.missing.length, move: m });
+    if (m.status === 'draft') needs.push({ kind: m.missing.length ? 'finish' : asks.waiting(m.id) ? 'replies' : 'send', id: m.id, count: m.missing.length || asks.waiting(m.id), move: m });
     if (m.status === 'offered') needs.push({ kind: 'offer', id: m.id, move: m });
     const waiting = ['open', 'bundled'].includes(m.status);
     if (waiting && m.past) needs.push({ kind: 'past', id: m.id, move: m });
@@ -107,11 +108,11 @@ const routes = [
     if (left) throw left;
     moves.forgetEvents(); return { ok: true };
   }],
-  ['GET', '/export', () => ({ app: 'bundlemove', version: 1, exported: new Date().toISOString(), moves: moves.exportMoves().map((m) => ({ ...m, private: readPrivate(m.id) })), events: moves.exportEvents() })],
+  ['GET', '/export', () => ({ app: 'bundlemove', version: 1, exported: new Date().toISOString(), moves: moves.exportMoves().map((m) => ({ ...m, private: readPrivate(m.id), movers: asks.saved(m.id) })), events: moves.exportEvents() })],
   ['POST', '/import', (_, b) => {
     if (b.app !== 'bundlemove' || !Array.isArray(b.moves)) throw new AppError('bad_file');
     const added = moves.importMoves(b.moves);
-    for (const m of b.moves) if (added.includes(m?.id)) putPrivate(m.id, m.private || {});
+    for (const m of b.moves) if (added.includes(m?.id)) { putPrivate(m.id, m.private || {}); asks.restore(m.id, m.movers); }
     return { added: added.length };
   }],
   ['GET', '/moves/:id', async ([id], _, q) => full(q.get('refresh') ? await moves.refresh(id) : moves.getMove(id))],
@@ -123,6 +124,14 @@ const routes = [
   ['POST', '/moves/:id/handed', ([id]) => full(moves.handedOver(id))],
   ['POST', '/moves/:id/copy', ([id]) => { const m = moves.copyMove(id); putPrivate(m.id, readPrivate(id)); return full(m); }],
   ['POST', '/moves/:id/reopen', async ([id]) => full(await moves.reopen(id))],
+  // The movers the person asks themselves, for this one move.
+  ['GET', '/moves/:id/movers', ([id], _, __, ___, lang) => asks.state(id, lang)],
+  ['POST', '/moves/:id/movers', ([id], b, _, __, lang) => { asks.addOwn(id, b); return asks.state(id, lang); }],
+  ['POST', '/moves/:id/movers/find', async ([id], _, __, ___, lang) => { const { added } = await asks.find(id, demo ? asks.invented : undefined); return { ...asks.state(id, lang), added }; }],
+  ['POST', '/moves/:id/movers/asked', ([id], b, _, __, lang) => { asks.markAsked(id, b.ids); return asks.state(id, lang); }],
+  ['PUT', '/moves/:id/movers/:n', ([id, n], b, _, __, lang) => { asks.note(id, n, b); return asks.state(id, lang); }],
+  ['DELETE', '/moves/:id/movers/:n', ([id, n], _, __, ___, lang) => { asks.drop(id, n); return asks.state(id, lang); }],
+  ['POST', '/moves/:id/movers/:n/book', ([id, n]) => { asks.book(id, n); return full(moves.getMove(id)); }],
   ['GET', '/requests', () => { return { requests: ops.requests(), van_m3: settings().van_m3 }; }],
   ['POST', '/requests/:id/tell', ([id]) => { ops.tellNow(id); return { ok: true }; }],
   ['GET', '/bundles', () => { return { bundles: ops.bundles(), suggestions: ops.suggestions(), briefs: ops.briefs(), van_m3: settings().van_m3 }; }],

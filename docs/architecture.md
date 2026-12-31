@@ -14,7 +14,8 @@ flowchart LR
   M -->|random number, area, dates, things| H[Hub]
   H -->|offer| M
   H --> O[Operator asks movers]
-  S -.->|your own email, after you accept| T[Mover]
+  S -->|the two towns, when you search| N[OpenStreetMap]
+  S -.->|your own email: request, later your address| T[Mover]
 ```
 
 ## Files
@@ -29,6 +30,7 @@ flowchart LR
 | `src/match.mjs` | Which loads fit together, the order of stops, and the fair split |
 | `src/places.mjs`, `src/geo.mjs` | Towns, countries, distances, customs borders, and which town is coarse enough to send |
 | `src/moves.mjs` | Your own moves: draft, send, answer, delete, save to and load from a file |
+| `src/asks.mjs` | Asking movers yourself, without a service: search, request, prices, choice |
 | `src/notice.mjs` | The 14-day rule, worked out the same way on both sides |
 | `src/hub.mjs` | Receiving requests, and calling a hub |
 | `src/operate.mjs` | Bundles, movers, requests, quotes |

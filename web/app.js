@@ -102,7 +102,7 @@ const dot = (i) => html`<svg class="dot" viewBox="0 0 12 12" aria-hidden="true">
 // ---- frame
 // Two sides of one app: the person who moves, and whoever organises the vans.
 // Only the owner gets the switch; the server refuses the owner's pages to anyone else. A page always opens on its own side.
-const SIDE = { new: 'customer', move: 'customer', send: 'customer', requests: 'owner', bundles: 'owner', bundle: 'owner', movers: 'owner', outbox: 'owner' };
+const SIDE = { new: 'customer', move: 'customer', send: 'customer', ask: 'customer', requests: 'owner', bundles: 'owner', bundle: 'owner', movers: 'owner', outbox: 'owner' };
 let view = 'customer'; try { view = localStorage.getItem('view') === 'owner' ? 'owner' : 'customer'; } catch { /* private mode */ }
 const setView = (v) => { view = v; try { localStorage.setItem('view', v); } catch { /* private mode */ } };
 const OWNER_NEEDS = ['deadline', 'bundles', 'approve', 'mail', 'quotes', 'service_down'];
@@ -119,7 +119,7 @@ const head = (h, p, right) => html`<div class="head"><div><h1>${h}</h1>${p ? htm
 
 // ---- today
 const needText = (x) => { const v = { route: x.move && route(x.move.move), n: x.count, km: dist(x.saved || 0), id: x.id }; return t(x.count === 1 && TEXT[`n_${x.kind}1`] ? `n_${x.kind}1` : `n_${x.kind}`, v); };
-const needLink = (x) => ({ finish: `#move/${x.id}`, send: `#send/${x.id}`, offer: `#move/${x.id}`, handover: `#move/${x.id}`, notfound: `#move/${x.id}`, past: `#move/${x.id}`, deadline: '#requests/soon', bundles: '#bundles', approve: '#outbox', mail: '#outbox', quotes: `#bundle/${x.id}`, service_down: '#today' }[x.kind]);
+const needLink = (x) => ({ finish: `#move/${x.id}`, send: `#send/${x.id}`, replies: `#ask/${x.id}`, offer: `#move/${x.id}`, handover: `#move/${x.id}`, notfound: `#move/${x.id}`, past: `#move/${x.id}`, deadline: '#requests/soon', bundles: '#bundles', approve: '#outbox', mail: '#outbox', quotes: `#bundle/${x.id}`, service_down: '#today' }[x.kind]);
 async function today() {
   const o = await api('GET', '/overview'), owner = view === 'owner';
   o.needs = o.needs.filter((x) => OWNER_NEEDS.includes(x.kind) === owner);
@@ -308,17 +308,69 @@ async function sendPage(id) {
   const m = await api('GET', `/moves/${id}`);
   if (m.status !== 'draft') { location.replace(`#move/${id}`); return; }
   if (m.missing.length) { location.replace(`#move/${id}`); return; }
+  if (!conf.hub_url && !conf.pool) { location.replace(`#ask/${id}`); return; } // no service: the person asks movers themselves
   frame('today');
   const p = m.private, empty = html`<span class="soft">${t('p_notyet')}</span>`, addr = (s) => [p[`${s}_street`], [p[`${s}_plz`], p[`${s}_city`]].filter(Boolean).join(' ')].filter(Boolean).join(comma()) || empty;
   show(html`${back(`#move/${id}`, t('back'))}${head(t('send_h'))}
     <div class="half"><section class="card keep"><h2>${t('keep_h')}</h2><p class="soft small gap">${t('keep_p')}</p><dl class="kv gap"><dt>${t('p_name')}</dt><dd>${p.name || empty}</dd><dt>${t('p_phone')}</dt><dd>${p.phone ? html`<bdi dir="ltr">${p.phone}</bdi>` : empty}</dd><dt>${t('p_email')}</dt><dd>${p.email || empty}</dd><dt>${t('p_from')}</dt><dd>${addr('from')}</dd><dt>${t('p_to')}</dt><dd>${addr('to')}</dd></dl></section>
     <section class="card goes"><h2>${t('goes_h')}</h2><p class="soft small gap">${t('goes_p')}</p><div class="gap">${briefList(m.brief)}</div></section></div>
     <section class="card"><label class="check"><input type="checkbox" id="c1"><span>${t('c_share')}</span></label><label class="check"><input type="checkbox" id="c2"><span>${t('c_broker')}</span></label>${conf.hub_url ? html`<label class="check"><input type="checkbox" id="c3"><span>${t('c_map')}</span></label>` : ''}
-    ${daysTo(m.move.date_from) < 14 ? html`<p class="note warn gap">${t('wt_short')}</p>` : ''}${conf.hub_url || conf.pool ? '' : html`<p class="note gap">${t('send_nohub')}</p>`}<div class="row gap">${conf.hub_url ? html`<button class="btn main" data-via="hub">${t('send_hub')}</button>` : ''}${conf.pool ? html`<button class="btn ${conf.hub_url ? '' : 'main'}" data-via="self">${t(conf.demo && !conf.hub_url ? 'send_hub' : 'send_self')}</button>` : ''}</div></section>`);
+    ${daysTo(m.move.date_from) < 14 ? html`<p class="note warn gap">${t('wt_short')}</p>` : ''}<div class="row gap">${conf.hub_url ? html`<button class="btn main" data-via="hub">${t('send_hub')}</button>` : ''}${conf.pool ? html`<button class="btn ${conf.hub_url ? '' : 'main'}" data-via="self">${t(conf.demo && !conf.hub_url ? 'send_hub' : 'send_self')}</button>` : ''}<a class="btn" href="#ask/${id}">${t('a_self')}</a></div></section>`);
   on('[data-via]', 'click', (_, b) => busy(b, async () => {
     await api('POST', `/moves/${id}/send`, { via: b.dataset.via, consent: { share: $('#c1').checked, broker: $('#c2').checked, map: !!$('#c3')?.checked } });
     toast(t('sent')); location.hash = `#move/${id}`;
   }));
+}
+
+// ---- asking movers yourself: no service needed, every message goes out from the person's own mailbox
+const chosen = { id: '', ticked: new Set(), lang: {} }, AT_ONCE = 10, SHOWN = 8;
+async function askPage(id, s) {
+  s ||= await api('GET', `/moves/${id}/movers`);
+  if (s.status !== 'draft') { location.replace(`#move/${id}`); return; }
+  if (chosen.id !== id) Object.assign(chosen, { id, ticked: new Set(), lang: {} });
+  frame('today');
+  const again = (n) => askPage(id, n), url = `/moves/${id}/movers`, e = s.estimate, of = (st) => s.movers.filter((m) => m.status === st), found = of('found');
+  for (const n of chosen.ticked) if (!found.some((m) => m.id === n && m.email)) chosen.ticked.delete(n);
+  const two = place(s.move.from) !== place(s.move.to), towns = new Intl.ListFormat(loc(), { type: 'conjunction' }).format(two ? [place(s.move.from), place(s.move.to)] : [place(s.move.from)]);
+  const reach = (m) => html`${m.phone ? html`<a href="tel:${m.phone.replace(/[^+\d]/g, '')}"><bdi dir="ltr">${m.phone}</bdi></a>` : ''}${m.phone && (m.website || m.email) ? ' · ' : ''}${m.website ? html`<a href="${m.website}" target="_blank" rel="noopener noreferrer">${t('m_web')}</a>` : ''}${m.website && m.email ? ' · ' : ''}${m.email ? html`<bdi dir="ltr">${m.email}</bdi>` : ''}`;
+  const who = (m) => html`<b>${m.name}</b><div class="soft small">${m.km === null ? '' : `${t('a_km', { km: dist(m.km), town: m.town })} · `}${reach(m)}</div>`;
+  const quote = (m) => html`<details><summary>${t(m.cents ? 'edit' : 'a_price')}</summary><form class="grid gap" data-quote="${m.id}">${field(t('q_total', { cur: s.cur }), html`<input name="amount" type="number" min="0.01" step="0.01" required value="${m.cents ? m.cents / 100 : ''}">`)}${field(t('q_day'), html`<input name="day" type="date" required min="${cat.today}" value="${m.day || s.move.date_from}">`)}<label class="check all"><input type="checkbox" name="insured" ${m.insured ? raw('checked') : ''}><span>${t('q_ins')}</span></label><div class="all"><button class="btn main">${t('save')}</button></div></form></details>`;
+  const set = (m, st, key) => html`<button class="btn sm" data-set="${st}" data-n="${m.id}">${t(key)}</button>`, gone = (m) => html`<button class="btn sm quiet danger" data-drop="${m.id}" aria-label="${t('remove')}: ${m.name}">${t('remove')}</button>`;
+  const row = (m) => html`<li><div>${m.email ? html`<label class="check"><input type="checkbox" data-tick="${m.id}" ${chosen.ticked.has(m.id) ? raw('checked') : ''}><span><b>${m.name}</b></span></label><div class="soft small">${m.km === null ? '' : `${t('a_km', { km: dist(m.km), town: m.town })} · `}${reach(m)}</div>` : who(m)}</div><div class="row end">${m.email ? '' : set(m, 'asked', 'a_mark')}${gone(m)}</div></li>`;
+  const side = (k) => { const list = found.filter((m) => m.side === k); if (!list.length) return ''; const l = (chosen.lang[k] ||= list[0].lang), mail = s.mails[l];
+    return html`<section class="card" data-side="${k}"><h2>${t('a_near', { town: list[0].town })}</h2><ul class="list gap">${list.slice(0, SHOWN).map(row)}</ul>${list.length > SHOWN ? html`<details><summary>${t('a_more', { n: list.length - SHOWN })}</summary><ul class="list gap">${list.slice(SHOWN).map(row)}</ul></details>` : ''}
+      ${list.some((m) => m.email) ? html`<div class="row gap"><button class="btn main" data-mail="${k}"></button></div><p class="soft small gap">${t('a_bcc', { n: AT_ONCE })}</p>` : ''}
+      <details class="gap"><summary>${t('a_text')}</summary><div class="row gap">${field(t('a_lang'), sel('lang', l, Object.keys(s.mails).map((x) => [x, LANGS[x][0]])))}<button class="btn" data-copy="${l}">${t('copy')}</button></div><p class="gap"><b dir="auto">${mail.subject}</b></p><pre class="mail gap" dir="auto">${mail.body}</pre></details></section>`; };
+  show(html`${back(`#move/${id}`, t('edit_move'))}${head(t('a_h'), t('a_p'))}<div class="cols"><div class="stack">
+    ${of('quoted').length ? html`<section class="card goes"><h2>${t('a_quotes')}</h2><ul class="list gap">${of('quoted').map((m) => html`<li><div><div class="big">${cash(m.cents / 100, s.cur, true)}</div>${who(m)}<p class="small">${day(m.day, { weekday: 'long', day: 'numeric', month: 'long' })} · ${t(m.insured ? 'insured_y' : 'insured_n')}</p>${quote(m)}</div><div class="row end"><button class="btn main" data-book="${m.id}">${t('a_book')}</button>${set(m, 'no', 'a_no')}</div></li>`)}</ul></section>` : ''}
+    ${of('asked').length ? html`<section class="card"><h2>${t('a_asked')}</h2><ul class="list gap">${of('asked').map((m) => html`<li><div>${who(m)}${quote(m)}</div><div class="row end">${set(m, 'no', 'a_no')}${set(m, 'found', 'a_undo')}</div></li>`)}</ul></section>` : ''}
+    <section class="card"><button class="btn ${found.length ? '' : 'main'}" id="search">${t('a_find', { x: towns })}</button><p class="soft small gap">${t('a_osm')}</p><p class="note gap" id="nobody" hidden>${t('a_none')}</p></section>
+    ${side('from')}${side('to')}
+    <section class="card"><details><summary>${t('m_add')}</summary><form class="grid gap" id="add-own">${field(t('m_name'), html`<input name="name" required maxlength="120">`)}${field(t('p_email'), html`<input name="email" type="email">`)}${field(t('p_phone'), html`<input name="phone">`)}${field(t('m_web'), html`<input name="website">`)}<div class="all"><button class="btn main">${t('save')}</button></div></form></details></section>
+    ${of('no').length ? html`<section class="card"><details><summary>${t('a_nos', { n: of('no').length })}</summary><ul class="list gap">${of('no').map((m) => html`<li><div>${who(m)}</div><div class="row end">${set(m, 'asked', 'a_back')}${gone(m)}</div></li>`)}</ul></details></section>` : ''}
+  </div><aside class="stack">${e ? html`<section class="card"><h2>${t('est_h')}</h2><div class="big">${cash(e.low, e.cur)} – ${cash(e.high, e.cur)}</div><p class="soft small">${t('est_own', { eur: cash(e.dedicated, e.cur) })}<br>${e.rough ? t('est_rough', { y: cat.price_year }) : t('est_note')}</p></section>` : ''}<section class="card"><p class="small">${t('a_check')}</p><p class="soft small gap">${t('osm')}</p></section></aside></div>`);
+  const picked = (k) => found.filter((m) => m.side === k && chosen.ticked.has(m.id));
+  const count = () => main.querySelectorAll('[data-mail]').forEach((b) => { const n = picked(b.dataset.mail).length; b.disabled = !n || n > AT_ONCE; b.textContent = n === 1 ? t('a_mail1') : t('a_mail', { n }); });
+  count();
+  on('[data-tick]', 'change', (ev, x) => { chosen.ticked[ev.target.checked ? 'add' : 'delete'](Number(x.dataset.tick)); count(); });
+  on('[data-mail]', 'click', (_, b) => {
+    const k = b.dataset.mail, list = picked(k), mail = s.mails[chosen.lang[k]], one = list.length === 1;
+    const a = document.createElement('a'); a.href = mailto(one ? list[0].email : '', mail.subject, mail.body) + (one ? '' : `&bcc=${list.map((m) => encodeURIComponent(m.email)).join(',')}`); toast(t('a_opened')); document.body.append(a); a.click(); a.remove();
+    busy(b, async () => again(await api('POST', `${url}/asked`, { ids: list.map((m) => m.id) })));
+  });
+  on('[name=lang]', 'change', (ev, x) => { chosen.lang[x.closest('[data-side]').dataset.side] = ev.target.value; const k = x.closest('[data-side]').dataset.side; again(s).then(() => { const d = $(`[data-side=${k}] details:last-of-type`); d.open = true; $('[name=lang]', d).focus(); }); });
+  on('[data-copy]', 'click', (_, b) => navigator.clipboard.writeText(s.mails[b.dataset.copy].body).then(() => toast(t('copied'))));
+  on('[data-set]', 'click', (_, b) => busy(b, async () => again(await api('PUT', `${url}/${b.dataset.n}`, { status: b.dataset.set }))));
+  on('[data-drop]', 'click', (_, b) => busy(b, async () => again(await api('DELETE', `${url}/${b.dataset.drop}`))));
+  on('[data-quote]', 'submit', (ev, f) => { ev.preventDefault(); busy(ev.submitter, async () => { again(await api('PUT', `${url}/${f.dataset.quote}`, { status: 'quoted', amount: f.amount.value, day: f.day.value, insured: f.insured.checked })); toast(t('saved')); }); });
+  on('[data-book]', 'click', (_, b) => { const m = s.movers.find((x) => x.id === Number(b.dataset.book)); if (confirm(t('a_sure', { name: m.name, eur: cash(m.cents / 100, s.cur, true) }))) busy(b, async () => { await api('POST', `${url}/${m.id}/book`, {}); location.hash = `#move/${id}`; }); });
+  $('#add-own').onsubmit = (ev) => { ev.preventDefault(); busy(ev.submitter, async () => again(await api('POST', url, Object.fromEntries(new FormData(ev.target))))); };
+  $('#search').onclick = (ev) => busy(ev.target, async () => {
+    const n = await api('POST', `${url}/find`, {}), old = new Set(s.movers.map((m) => m.id));
+    // The nearest ones are ticked to start with; the person sees them and decides.
+    for (const m of n.movers.filter((x) => x.side === 'from' && x.email && x.status === 'found' && !old.has(x.id)).slice(0, 5)) chosen.ticked.add(m.id);
+    await again(n); toast(t('found', { n: n.added })); if (!n.movers.length) $('#nobody').hidden = false;
+  });
 }
 
 // ---- a sent move
@@ -327,15 +379,16 @@ async function movePage(id) {
   if (m.status === 'draft') return draft(m);
   frame('today');
   const steps = ['open', 'bundled', 'offered', 'accepted', 'confirmed'], at = m.status === 'done' ? 5 : steps.indexOf(m.status), o = m.offer;
-  show(html`${back('#today', t('back'))}${head(route(m.move), html`<bdi>${m.id}</bdi> · ${span(m.move.date_from, m.move.date_to)}`, html`<div class="row"><button class="btn" id="print">${t('print')}</button><button class="btn" id="ref">${t('refresh')}</button></div>`)}
-  <div class="cols"><div class="stack"><section class="card"><h2>${t('track_h')}</h2><ol class="track gap">${steps.map((s, i) => html`<li class="${i <= at ? 'on' : ''}" ${i === at ? raw('aria-current="step"') : ''}>${t(`st_${s}`)}</li>`)}</ol>${TEXT[`ex_${m.status}`] && !(m.past && m.status !== 'done') ? html`<p class="gap">${t(`ex_${m.status}`)}</p>` : ''}</section>
+  show(html`${back('#today', t('back'))}${head(route(m.move), html`<bdi>${m.id}</bdi> · ${span(m.move.date_from, m.move.date_to)}`, html`<div class="row"><button class="btn" id="print">${t('print')}</button>${m.via === 'own' ? '' : html`<button class="btn" id="ref">${t('refresh')}</button>`}</div>`)}
+  <div class="cols"><div class="stack">${m.via === 'own' ? html`<section class="card">${m.status === 'done' ? html`<p>${t('ex_done')}</p>` : html`<p>${t('a_ex')}</p><button class="btn gap" id="unbook">${t('a_unbook')}</button>`}</section>` : html`<section class="card"><h2>${t('track_h')}</h2><ol class="track gap">${steps.map((s, i) => html`<li class="${i <= at ? 'on' : ''}" ${i === at ? raw('aria-current="step"') : ''}>${t(`st_${s}`)}</li>`)}</ol>${TEXT[`ex_${m.status}`] && !(m.past && m.status !== 'done') ? html`<p class="gap">${t(`ex_${m.status}`)}</p>` : ''}</section>`}
   ${m.via === 'self' && !conf.demo && m.status === 'open' ? html`<section class="card"><p>${t('self_p')}</p><a class="btn gap" href="#requests">${t('self_go')}</a></section>` : ''}${noticeCard(m)}
-  ${o ? html`<section class="card goes"><h2>${t('offer_h')}</h2><div class="big gap">${offered(o)}</div><p>${t('offer_by', { mover: o.mover, city: o.city, day: day(o.day, { weekday: 'long', day: 'numeric', month: 'long' }) })}</p><p class="soft">${o.loads > 1 ? t('offer_loads', { n: o.loads }) : t('offer_solo')}</p><p class="note ${o.insured ? '' : 'warn'} gap">${t(o.insured ? 'insured_y' : 'insured_n')}</p>${o.note ? html`<p class="gap">${o.note}</p>` : ''}${m.status === 'offered' ? html`<div class="row gap"><button class="btn main" id="yes">${t('accept')}</button><button class="btn" id="no">${t('decline')}</button></div>` : ''}</section>` : ''}
+  ${o ? html`<section class="card goes"><h2>${t('offer_h')}</h2><div class="big gap">${offered(o)}</div><p>${t('offer_by', { mover: o.mover, city: o.city, day: day(o.day, { weekday: 'long', day: 'numeric', month: 'long' }) }).replace(/([,،])\s*[,،]/, '$1')}</p>${m.via === 'own' ? '' : html`<p class="soft">${o.loads > 1 ? t('offer_loads', { n: o.loads }) : t('offer_solo')}</p>`}<p class="note ${o.insured ? '' : 'warn'} gap">${t(o.insured ? 'insured_y' : 'insured_n')}</p>${o.note ? html`<p class="gap">${o.note}</p>` : ''}${m.status === 'offered' ? html`<div class="row gap"><button class="btn main" id="yes">${t('accept')}</button><button class="btn" id="no">${t('decline')}</button></div>` : ''}</section>` : ''}
   ${m.handover && m.status !== 'done' ? html`<section class="card keep"><h2>${t('hand_h', { mover: o.mover })}</h2>${m.handed ? html`<p class="note gap">${t('hand_done')}</p>` : ''}<p class="soft gap">${t('hand_p')}</p><p class="gap">${t('hand_contact', { x: [o.contact.email, o.contact.phone, o.contact.website].filter(Boolean).join(', ') || '–' })}</p><form class="grid gap" id="priv">${field(t('p_name'), html`<input name="name" autocomplete="name" value="${m.private.name}">`)}${field(t('p_phone'), html`<input name="phone" autocomplete="tel" value="${m.private.phone}">`)}${['from', 'to'].map((s) => html`<h3 class="all">${t(`p_${s}`)}</h3>${field(t('p_street'), html`<input name="${s}_street" value="${m.private[`${s}_street`]}">`)}${field(t('p_extra'), html`<input name="${s}_extra" value="${m.private[`${s}_extra`]}">`)}${field(t('p_plz'), html`<input name="${s}_plz" value="${m.private[`${s}_plz`]}">`)}${field(t('p_city'), html`<input name="${s}_city" value="${m.private[`${s}_city`]}">`)}`)}<div class="all"><button class="btn">${t('save')}</button></div></form>
     ${m.handover_missing.length ? html`<p class="note warn gap">${t('hand_miss')} ${m.handover_missing.map((k) => (/^(from|to)_/.test(k) ? `${t(`p_${k.split('_')[0]}`)}: ${t(`p_${k.split('_')[1]}`)}` : t(`p_${k}`))).join(' · ')}</p>` : html`<pre class="mail gap" dir="auto">${m.handover.body}</pre><div class="row gap">${o.contact.email ? html`<a class="btn main" href="${mailto(o.contact.email, m.handover.subject, m.handover.body)}">${t('hand_mail')}</a>` : html`<span>${t('hand_nomail', { phone: o.contact.phone || o.contact.website })}</span>`}<button class="btn" id="cp">${t('copy')}</button>${m.handed ? '' : html`<button class="btn" id="handed">${t('mark_sent')}</button>`}</div>`}</section>` : ''}
   </div><aside><section class="card">${van([{ m3: m.brief.volume_m3 }], conf.van_m3)}<div class="gap">${briefList(m.brief)}</div></section>${canEdit(m) ? html`<button class="btn wide gap" id="edit">${t('edit_move')}</button>` : ''}<button class="btn wide gap" id="again">${t('copy_move')}</button><button class="btn quiet danger wide gap" id="del">${t('del_move')}</button></aside></div>`);
   $('#del').onclick = (e) => deleteMove(id, e.target); if ($('#edit')) $('#edit').onclick = (e) => editMove(m, e.target);
-  $('#ref').onclick = (e) => busy(e.target, async () => { const n = await api('GET', `/moves/${id}?refresh=1`); if (n.status === 'open' && ['offered', 'accepted', 'bundled'].includes(m.status)) toast(t('reopened')); await movePage(id); });
+  if ($('#ref')) $('#ref').onclick = (e) => busy(e.target, async () => { const n = await api('GET', `/moves/${id}?refresh=1`); if (n.status === 'open' && ['offered', 'accepted', 'bundled'].includes(m.status)) toast(t('reopened')); await movePage(id); });
+  if ($('#unbook')) $('#unbook').onclick = (e) => { if (confirm(t('a_unsure'))) busy(e.target, async () => { await api('POST', `/moves/${id}/reopen`, {}); goTo(`#ask/${id}`); }); };
   bindNotice(m); $('#print').onclick = () => print();
   $('#again').onclick = (e) => busy(e.target, async () => { const n = await api('POST', `/moves/${id}/copy`, {}); toast(t('copied_move')); location.hash = `#move/${n.id}`; });
   if ($('#handed')) $('#handed').onclick = (e) => busy(e.target, async () => { await api('POST', `/moves/${id}/handed`, {}); await movePage(id); });
@@ -476,6 +529,13 @@ async function outboxPage(editing) {
   on('[data-save]', 'submit', (e, f) => { e.preventDefault(); busy(e.submitter, async () => { await api('PUT', `/messages/${f.dataset.save}`, Object.fromEntries(new FormData(f))); await outboxPage(); }); });
 }
 
+/** Windows cuts off long mail links, and Arabic makes them long. Then the text goes to the clipboard and only the rest into the link. */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest?.('a[href^="mailto:"]'); if (!a || a.href.length <= 1900) return;
+  e.preventDefault(); const full = a.href, short = full.replace(/([?&])body=[^&]*&?/, '$1').replace(/[?&]$/, ''), text = decodeURIComponent(/[?&]body=([^&]*)/.exec(full)[1]);
+  navigator.clipboard.writeText(text.replace(/\r/g, '')).then(() => { toast(t('a_pasted'), 12_000); location.href = short; }, () => { location.href = full; });
+});
+
 // ---- go
 const locked = () => { unlocked = false; frame(''); show(html`<div class="card empty"><h1>${t('locked_h')}</h1><p class="gap">${t('locked_p')}</p></div>`); };
 // One page is drawn at a time, and only the latest click counts, so a slow page never lands on top of a newer one.
@@ -488,7 +548,7 @@ async function draw() {
     if (!cat) { cat = await api('GET', '/catalog'); settle(); } conf ??= await api('GET', '/settings'); unlocked = true;
     const [page, id] = location.hash.slice(1).split('/');
     if (!conf.operator) view = 'customer'; else if (SIDE[page] && SIDE[page] !== view) setView(SIDE[page]);
-    await ({ new: fresh, requests: () => requestsPage(id), move: () => movePage(id), send: () => sendPage(id), bundles: bundlesPage, bundle: () => bundlePage(id), movers: () => moversPage(), outbox: () => outboxPage()}[page] || today)();
+    await ({ new: fresh, requests: () => requestsPage(id), move: () => movePage(id), send: () => sendPage(id), ask: () => askPage(id), bundles: bundlesPage, bundle: () => bundlePage(id), movers: () => moversPage(), outbox: () => outboxPage()}[page] || today)();
     document.title = `${$('h1')?.textContent || ''} · Bundlemove`;
   } catch (e) { if (e.message === 'locked') return locked(); fail(e); if (e.message === 'not_found' && location.hash !== '#today') location.replace('#today'); }
 }

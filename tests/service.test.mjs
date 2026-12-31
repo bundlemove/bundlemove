@@ -22,7 +22,7 @@ async function service(port, home, env = {}) {
 const site = (dir, port) => new Promise((ok) => { const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml' }; const s = http.createServer((q, r) => { let f = path.join(dir, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (f.endsWith(path.sep)) f += 'index.html'; if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[f.split('.').pop()] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); }).listen(port, '127.0.0.1', () => ok(s)); });
 
 test('the service starts with a key of its own, shows no dashboard and never makes a second key for old data', async () => {
-  const home = tmp(), s = await service(5491, home);
+  const home = tmp(), s = await service(5511, home);
   try {
     assert.match(fs.readFileSync(s.key, 'utf8'), /^[0-9a-f]{64}$/);
     for (const p of ['/', '/app.js', '/api/moves', '/api/overview', '/api/requests', '/hub/v1/owner/requests', '/hub/v1/owner/overview', '/hub/v1/requests']) assert.equal((await fetch(s.base + p)).status, 404, p);
@@ -33,11 +33,11 @@ test('the service starts with a key of its own, shows no dashboard and never mak
     assert.equal((await fetch(`${s.base}/hub/v1/owner/requests`, { method: 'OPTIONS' })).headers.get('access-control-allow-origin'), null);
   } finally { await s.stop(); }
   assert.ok(!fs.readdirSync(home).includes('dashboard-token'), 'no dashboard, no key to it');
-  fs.rmSync(s.key); await assert.rejects(service(5491, home), /no key for it/); assert.ok(!fs.existsSync(s.key));
+  fs.rmSync(s.key); await assert.rejects(service(5511, home), /no key for it/); assert.ok(!fs.existsSync(s.key));
 });
 
 test('one address cannot fill the list', async () => {
-  const s = await service(5492, tmp());
+  const s = await service(5512, tmp());
   try {
     const post = (ip) => fetch(`${s.base}/hub/v1/briefs`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': ip }, body: '{}' }).then((r) => r.status);
     const got = []; for (let i = 0; i < 21; i++) got.push(await post('203.0.113.5')); assert.deepEqual([got[19], got[20]], [400, 429]); assert.equal(await post('203.0.113.6'), 400, 'others go on');
@@ -46,20 +46,20 @@ test('one address cannot fill the list', async () => {
 
 const chrome = await launch().catch(() => null);
 test('a stranger on the website and one with the app share a van the owner arranges from home', { skip: !chrome && 'no Chrome', timeout: 180_000 }, async () => {
-  const home = tmp(), boss = await instance(5495), app = await instance(5496), out = path.join(tmp(), 'site'); let s, web;
+  const home = tmp(), boss = await instance(5515), app = await instance(5516), out = path.join(tmp(), 'site'); let s, web;
   try {
     // The owner's computer makes the key and prints only its hash.
-    const said = command(boss.home, 'owner', '--service=http://127.0.0.1:5493'), hash = /BUNDLEMOVE_OWNER=([0-9a-f]{64})/.exec(said.stdout)?.[1]; assert.ok(hash, said.stdout + said.stderr);
+    const said = command(boss.home, 'owner', '--service=http://127.0.0.1:5513'), hash = /BUNDLEMOVE_OWNER=([0-9a-f]{64})/.exec(said.stdout)?.[1]; assert.ok(hash, said.stdout + said.stderr);
     assert.ok(!fs.readFileSync(path.join(boss.home, 'owner.json'), 'utf8').includes('key"'), 'the key is stored encrypted');
-    s = await service(5493, home, { BUNDLEMOVE_OWNER: hash, BUNDLEMOVE_KEY: process.env.BUNDLEMOVE_KEY });
-    const built = spawnSync(process.execPath, [path.join(ROOT, 'scripts/build-site.mjs')], { env: { ...process.env, OUT: out, HUB: s.base, SITE: 'http://127.0.0.1:5494/' }, encoding: 'utf8' }); assert.equal(built.status, 0, built.stderr);
-    web = await site(out, 5494);
+    s = await service(5513, home, { BUNDLEMOVE_OWNER: hash, BUNDLEMOVE_KEY: process.env.BUNDLEMOVE_KEY });
+    const built = spawnSync(process.execPath, [path.join(ROOT, 'scripts/build-site.mjs')], { env: { ...process.env, OUT: out, HUB: s.base, SITE: 'http://127.0.0.1:5514/' }, encoding: 'utf8' }); assert.equal(built.status, 0, built.stderr);
+    web = await site(out, 5514);
 
     // Somebody on the website, in German, without installing anything.
     const p = await chrome.page(); await p.size(1240, 900, 1);
     const set = (q, v) => p.run(`(()=>{const e=document.querySelector(${JSON.stringify(q)});if(e.type==='checkbox')e.checked=${JSON.stringify(v)};else e.value=${JSON.stringify(v)};e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))})()`), click = (q) => p.run(`document.querySelector(${JSON.stringify(q)}).click()`);
     const town = async (k, n) => { await set(`#c-${k}`, n); await p.until(`document.querySelector('#c-${k}-list button')`); await click(`#c-${k}-list button`); };
-    await p.goto('http://127.0.0.1:5494/de/umzugsrechner/'); await p.until("!document.querySelector('#rq-open').hidden");
+    await p.goto('http://127.0.0.1:5514/de/umzugsrechner/'); await p.until("!document.querySelector('#rq-open').hidden");
     await town('from', 'Berlin'); await town('to', 'München'); await click('#rq-open'); await p.until("!document.querySelector('#rq').hidden");
     const error = "document.querySelector('#rq-err').textContent"; await click('#rq [type=submit]'); await p.until(`${error}.length`); assert.equal(await p.run('document.activeElement.name'), 'from_floor', 'the first gap has the focus');
     await set('#rq-from-floor', '3'); await set('#rq-from-lift', 'none'); await set('#rq-to-floor', '0'); await set('#rq-date_from', soon(20)); await set('#rq-date_to', soon(40));
@@ -98,11 +98,11 @@ test('a stranger on the website and one with the app share a van the owner arran
     assert.equal((await fetch(`${s.base}/hub/v1/briefs/${id}`, { headers: { authorization: `Bearer ${'y'.repeat(43)}` } })).status, 404);
 
     // A second request, deleted again on the page. A wrong link shows nothing.
-    await p.goto('http://127.0.0.1:5494/moving-calculator/'); await p.until("!document.querySelector('#rq-open').hidden"); await set('#c-from-land', 'GB'); await p.until("document.querySelector('#c-to-land').value==='GB'"); await town('from', 'Leeds'); await town('to', 'London'); await click('#rq-open');
+    await p.goto('http://127.0.0.1:5514/moving-calculator/'); await p.until("!document.querySelector('#rq-open').hidden"); await set('#c-from-land', 'GB'); await p.until("document.querySelector('#c-to-land').value==='GB'"); await town('from', 'Leeds'); await town('to', 'London'); await click('#rq-open');
     for (const [k, v] of [['#rq-from-floor', '0'], ['#rq-to-floor', '0'], ['#rq-date_from', soon(30)], ['#rq-date_to', soon(31)], ['[name=share]', true], ['[name=broker]', true]]) await set(k, v);
     await click('#rq [type=submit]'); await p.until("document.querySelector('.rq-steps')"); assert.equal((await boss.api('GET', '/requests')).requests.length, 3);
     await p.run("[...document.querySelectorAll('.rq-card button')].find(b=>b.textContent==='Delete request').click()"); await p.until("document.querySelector('#mine').innerText.includes('is deleted')"); assert.equal((await boss.api('GET', '/requests')).requests.length, 2);
-    await p.goto('about:blank'); await p.goto(`http://127.0.0.1:5494/my-request/#${id}.${'z'.repeat(43)}`); await p.until("document.querySelector('#mine .note')"); assert.ok(!(await text()).includes('Berlin'));
+    await p.goto('about:blank'); await p.goto(`http://127.0.0.1:5514/my-request/#${id}.${'z'.repeat(43)}`); await p.until("document.querySelector('#mine .note')"); assert.ok(!(await text()).includes('Berlin'));
     assert.deepEqual(p.errors.filter((e) => !/404/.test(e)), []);
 
     // The email about new moves is set up from the owner's computer too. Without a mailbox that works, nothing is stored.

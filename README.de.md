@@ -34,7 +34,7 @@ Bundlemove ist eine kostenlose Open-Source-App für **Beiladungen**, also für g
 Die App funktioniert in Deutschland und in jedem anderen Land, auch über Grenzen, solange ein Transporter von einem Ort zum anderen fahren kann. Preise zeigt sie in der Währung vor Ort. Sie läuft auf Ihrem eigenen Computer, auf Deutsch, Englisch, Arabisch, Spanisch und Französisch. Sie funktioniert ohne KI, aber auch in Claude, Cursor oder Codex.
 
 > [!NOTE]
-> Einen öffentlichen Bundlemove-Dienst gibt es noch nicht. Sie können die Demo ausprobieren, Ihren Transport eintragen und den Preis schätzen lassen. Anfragen an Transporteure können Sie erst abschicken, wenn jemand einen Dienst betreibt. [Betreiben](docs/hub.md) kann ihn jeder (Anleitung auf Englisch).
+> Für einen echten Umzug können Sie Bundlemove schon heute nutzen: Die App findet Umzugsfirmen in Ihrer Nähe und schreibt Ihre Anfrage, Sie schicken sie aus Ihrem eigenen Postfach ab. Um Ihre Ladung mit anderen zusammenzubringen, braucht es einen Dienst. Einen öffentlichen gibt es noch nicht, [betreiben](docs/hub.md) kann ihn jeder (Anleitung auf Englisch).
 
 ## So funktioniert es
 
@@ -56,7 +56,13 @@ Name, Telefonnummer und Adressen bleiben bei Ihnen und sind verschlüsselt gespe
   <img src="docs/images/privacy-de-light.png" alt="Zwei Spalten: was auf diesem Computer bleibt und was an Bundlemove und Transporteure geht">
 </picture>
 
-### 3. Zahlen Sie nur Ihren Anteil
+### 3. Fragen Sie Transporteure in Ihrer Nähe
+
+Die App sucht in OpenStreetMap nach Umzugsfirmen bei beiden Orten. Haken Sie bis zu zehn an, dann öffnet sich Ihr Mailprogramm mit der fertigen Anfrage in der Sprache des Landes. Tragen Sie die Preise ein, die Sie bekommen, vergleichen Sie sie mit der Schätzung und wählen Sie einen Transporteur. Erst dann schicken Sie Ihre Adresse.
+
+Wie viele Firmen Sie finden, hängt vom Ort ab. Im Dezember 2026 standen in OpenStreetMap 36 im Umkreis von 35 km um Berlin, 16 um München, 9 um Hamburg und keine um Tunis. Eigene Kontakte können Sie immer eintragen.
+
+### 4. Mit einem Dienst: Zahlen Sie nur Ihren Anteil
 
 Passende Ladungen kommen in ein Bündel. Transporteure nennen einen Preis für die ganze Fahrt, und jede Ladung bekommt ihren Anteil. Sie nehmen an oder lehnen ab. Erst wenn alle zugesagt haben, erfahren Sie, wie Sie den Transporteur erreichen, und schicken ihm Ihre Adresse aus dem eigenen Postfach.
 
@@ -163,7 +169,7 @@ Geschätzt nach Volumen und Strecke, kein Angebot.
 - **Was gesendet wird, steht in einer kurzen Funktion.** `toBrief` in [src/move.mjs](src/move.mjs) legt fest, was Ihren Computer verlässt. Die App zeigt Ihnen dieselbe Liste vor dem Abschicken.
 - **Tests wachen darüber.** [tests/privacy.test.mjs](tests/privacy.test.mjs) schlägt fehl, sobald der Teil, der mit dem Dienst oder Ihrem Agenten spricht, persönliche Angaben liest.
 - **Keine fremden Pakete.** Die App nutzt nur, was Node.js mitbringt.
-- **Kein Tracking.** Die App kontaktiert nur den Dienst, den Sie wählen. Wenn Sie selbst einen Dienst betreiben, fragt die Suche nach Transporteuren auch OpenStreetMap.
+- **Kein Tracking.** Die App kontaktiert nur den Dienst, den Sie wählen, und OpenStreetMap, wenn Sie nach Transporteuren suchen.
 - **Ihr Agent kann nicht für Sie handeln.** Er hat kein Werkzeug zum Abschicken, Annehmen oder Freigeben.
 
 Von außen geprüft wurde das Projekt noch nicht. Auch die Grenzen stehen unter [Datenschutz](docs/datenschutz.md).
@@ -171,7 +177,8 @@ Von außen geprüft wurde das Projekt noch nicht. Auch die Grenzen stehen unter 
 ## Was noch nicht geht
 
 - **Anfragen an einen öffentlichen Dienst schicken.** Es gibt noch keinen. Das ist die wichtigste Lücke.
-- **Transporteure von selbst finden.** Wer einen Dienst betreibt, fragt Transporteure per E-Mail und trägt ihre Angebote ein.
+- **Von selbst an Transporteure schreiben.** Sie bereitet die Nachricht vor, und Sie schicken sie ab. Ihr Postfach liest sie nicht, deshalb tragen Sie die Preise selbst ein.
+- **Jeden Transporteur kennen.** Sie findet die, die in OpenStreetMap stehen. Genehmigung und Versicherung prüfen Sie selbst.
 - **Freien Text in jeder Sprache verstehen.** Das Formular gibt es in fünf Sprachen. Freie Beschreibungen versteht die App auf Deutsch und Englisch. Andere Sprachen übersetzt ein Agent für sie.
 - **Geprüfte Preise außerhalb Deutschlands nennen.** Dort sind die Werte berechnet, und für 30 Länder gibt es keine.
 - **Straßen oder Postleitzahlen außerhalb Deutschlands nachschlagen.** Dort kennt sie die Orte mit Namen.
@@ -196,7 +203,7 @@ Bei einem Kleinumzug ziehen nur wenige Möbel und Kartons um, kein ganzer Hausha
 
 ### Was macht Bundlemove?
 
-Bundlemove ist eine kostenlose Open-Source-App für kleine Möbeltransporte. Sie tragen ein, was wohin soll. Die App findet andere Ladungen mit derselben Strecke und denselben Tagen und teilt das Angebot des Transporteurs fair auf.
+Bundlemove ist eine kostenlose Open-Source-App für kleine Möbeltransporte. Sie tragen ein, was wohin soll. Die App schätzt den Preis, findet Umzugsfirmen in Ihrer Nähe und schreibt die Anfrage, die Sie ihnen schicken. Mit einem Dienst findet sie auch andere Ladungen mit derselben Strecke und denselben Tagen und teilt das Angebot des Transporteurs fair auf.
 
 ### Was kostet eine Beiladung?
 

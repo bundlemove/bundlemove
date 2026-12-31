@@ -22,6 +22,6 @@ test('every text the dashboard asks for exists', () => {
 });
 test('every logged event has a text', () => {
   const kinds = new Set();
-  for (const f of ['moves', 'operate', 'hub']) for (const [, k] of fs.readFileSync(path.join(ROOT, `src/${f}.mjs`), 'utf8').matchAll(/log\([^,]+, '(\w+)'/g)) kinds.add(k);
+  for (const f of ['moves', 'asks', 'operate', 'hub']) for (const [, k] of fs.readFileSync(path.join(ROOT, `src/${f}.mjs`), 'utf8').matchAll(/log\([^,]+, '(\w+)'/g)) kinds.add(k);
   assert.ok(kinds.size > 8); for (const k of kinds) assert.ok(TEXT[`ev_${k}`], k);
 });

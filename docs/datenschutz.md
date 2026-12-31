@@ -37,9 +37,15 @@ Wenn Sie das zusätzliche Häkchen setzen, zeigt die Karte auf der Website Ihre 
 
 Der Dienst speichert keine IP-Adressen. Gegen Massenanfragen zählt er im Arbeitsspeicher mit, wie oft eine Adresse anfragt, höchstens eine Stunde lang.
 
+## Wenn Sie Transporteure selbst anfragen
+
+Ein Dienst ist nicht beteiligt. Die App schreibt die Anfrage aus derselben Liste wie oben, also ohne Namen, Straße und vollständige Postleitzahl. Sie schicken sie aus Ihrem eigenen Postfach. Die angeschriebenen Transporteure sehen deshalb Ihre E-Mail-Adresse und den dort eingestellten Namen. Mehrere Transporteure in einer E-Mail sehen einander nicht. Antworten und Preise, die Sie eintragen, bleiben verschlüsselt auf Ihrem Computer und verschwinden, wenn Sie den Transport löschen.
+
+Ihre Adresse schicken Sie erst, wenn Sie einen Transporteur gewählt haben.
+
 ## Wann ein Transporteur erfährt, wer Sie sind
 
-Sobald alle im Bündel zugesagt haben, erhalten Sie die Kontaktdaten des Transporteurs. Die App schreibt eine E-Mail mit Ihrer Adresse, und Sie schicken sie aus Ihrem eigenen Postfach an den Transporteur.
+Mit einem Dienst: Sobald alle im Bündel zugesagt haben, erhalten Sie die Kontaktdaten des Transporteurs. Die App schreibt eine E-Mail mit Ihrer Adresse, und Sie schicken sie aus Ihrem eigenen Postfach an den Transporteur.
 
 ## Löschen
 
@@ -48,7 +54,7 @@ Sobald alle im Bündel zugesagt haben, erhalten Sie die Kontaktdaten des Transpo
 ## Wann Daten an andere gehen können
 
 - **Ihr Agent.** Wenn Sie Bundlemove in Claude Code, Claude Desktop, Cursor oder Codex nutzen, sieht der Anbieter, was Sie dort schreiben. Das Dashboard selbst nutzt keine KI.
-- **Transporteure suchen.** Das Suchgebiet geht an den Overpass-Dienst von OpenStreetMap.
+- **Transporteure suchen.** Die ungefähre Lage der beiden Orte geht an den Overpass-Dienst von OpenStreetMap. Wie jede Website sieht er dabei Ihre Internetadresse, sonst erfährt er nichts über den Transport. Gefragt wird nur, wenn Sie auf Suchen klicken.
 
 ## Wenn Sie einen Dienst betreiben
 

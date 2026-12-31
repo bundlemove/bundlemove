@@ -405,7 +405,7 @@ out('llms.txt', `# Bundlemove
 
 > ${texts.en.desc}
 
-Bundlemove is a free, open-source app for shared furniture transport: part loads, backloading, consolidated moves, groupage, mudanza compartida, Beiladung. It works in every country where a van can drive from one place to the other, in English, German, Spanish, French and Arabic. It runs on the user's own computer. It introduces people and movers and is not a moving company. Prices for Germany are guide prices. Prices for other countries are rough calculations with World Bank price levels for ${PRICE_YEAR}, not market prices.${HUB ? '' : ' There is no public matching service yet: people can enter a move and see an estimate, but not send it.'}
+Bundlemove is a free, open-source app for shared furniture transport: part loads, backloading, consolidated moves, groupage, mudanza compartida, Beiladung. It works in every country where a van can drive from one place to the other, in English, German, Spanish, French and Arabic. It runs on the user's own computer. It introduces people and movers and is not a moving company. Prices for Germany are guide prices. Prices for other countries are rough calculations with World Bank price levels for ${PRICE_YEAR}, not market prices.${HUB ? '' : ' There is no public matching service yet: people enter a move, see an estimate, and the app finds movers nearby and writes a request that they send from their own mailbox.'}
 
 ## About
 

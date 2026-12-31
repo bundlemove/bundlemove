@@ -37,9 +37,15 @@ The service also notes when your app picked up the message that no van was found
 
 The service stores no IP addresses. To limit floods, it counts calls per address in memory, for one hour at most.
 
+## When you ask movers yourself
+
+No service is involved. The app writes the request from the same list as above, so it holds no name, street or full postal code. You send it from your own mailbox, so the movers you write to see your email address and the name set there. Several movers in one email don't see each other. The answers and prices you note stay on your computer, encrypted, and go when you delete the move.
+
+You send your address only after you have chosen a mover.
+
 ## When a mover learns who you are
 
-After everyone in the bundle has accepted, you get the mover's contact details. The app writes an email with your address, and you send it from your own mailbox to the mover.
+With a service: after everyone in the bundle has accepted, you get the mover's contact details. The app writes an email with your address, and you send it from your own mailbox to the mover.
 
 ## Deleting
 
@@ -48,7 +54,7 @@ After everyone in the bundle has accepted, you get the mover's contact details. 
 ## Where data can go to others
 
 - **Your agent.** If you use Bundlemove in Claude Code, Claude desktop, Cursor or Codex, the provider sees what you write there. The dashboard itself uses no AI.
-- **Searching for movers.** The area you search in goes to OpenStreetMap's Overpass service.
+- **Searching for movers.** The rough position of the two towns goes to OpenStreetMap's Overpass service, and as with any website it sees your internet address. It learns nothing else about the move. The app asks only when you press the search button.
 
 ## If you run a service
 

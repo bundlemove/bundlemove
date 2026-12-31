@@ -68,6 +68,8 @@ function store(id, p) {
 export async function refresh(id) {
   const r = row(id);
   if (['draft', 'withdrawn', 'done'].includes(r.status)) return getMove(id);
+  // Booked with a mover the person asked themselves (asks.mjs): no service knows about it.
+  if (r.via === 'own') { if (getMove(id).past) run("UPDATE moves SET status='done' WHERE id=?", id); return getMove(id); }
   try { store(id, await talk(r, 'GET', '', undefined, () => hub.progress(id, r.secret))); } catch (e) {
     // The service forgets a finished transport after 30 days. That is no error.
     if (r.status !== 'confirmed' || !getMove(id).past || !['not_found', 'hub_not_found'].includes(e.code)) throw e;
@@ -76,7 +78,7 @@ export async function refresh(id) {
   return getMove(id);
 }
 export async function answer(id, accept) {
-  const r = row(id);
+  const r = row(id); if (r.via === 'own') throw new AppError('wrong_step', 409);
   store(id, await talk(r, 'POST', '/answer', { accept }, () => hub.answer(id, r.secret, accept)));
   log('you', accept ? 'offer_accepted' : 'offer_declined', id);
   return getMove(id);
@@ -97,19 +99,19 @@ export function handedOver(id) {
   run('UPDATE moves SET handed=? WHERE id=?', now(), id);
   return getMove(id);
 }
-/** Takes the request back and makes it a draft again, to change the dates and send it once more. */
+/** Takes the request back and makes it a draft again, to change the dates and send it once more. With a mover asked directly, it undoes the booking here; telling the mover is up to the person. */
 export async function reopen(id) {
   const r = row(id);
-  if (!['open', 'bundled'].includes(r.status)) throw new AppError('wrong_step', 409);
-  try { await talk(r, 'DELETE', '', undefined, () => hub.withdraw(id, r.secret)); } catch (e) { if (!['not_found', 'hub_not_found'].includes(e.code)) throw e; }
-  run("UPDATE moves SET status='draft', offer=NULL, sent=NULL, notice_early=NULL, notice_ack=NULL WHERE id=?", id);
+  const mine = r.via === 'own' && r.status === 'confirmed'; if (!mine && !['open', 'bundled'].includes(r.status)) throw new AppError('wrong_step', 409);
+  if (!mine) try { await talk(r, 'DELETE', '', undefined, () => hub.withdraw(id, r.secret)); } catch (e) { if (!['not_found', 'hub_not_found'].includes(e.code)) throw e; }
+  run("UPDATE moves SET status='draft', via=NULL, offer=NULL, sent=NULL, notice_early=NULL, notice_ack=NULL, handed=NULL WHERE id=?", id);
   log('you', 'move_reopened', id);
   return getMove(id);
 }
 /** Deletes the move here and, if it was sent, the brief at the hub too. `hereOnly` skips the hub: your own data must be deletable even if the hub is gone. */
 export async function remove(id, { hereOnly = false } = {}) {
   const r = row(id);
-  if (!hereOnly && r.status !== 'draft' && r.status !== 'done') {
+  if (!hereOnly && r.via !== 'own' && r.status !== 'draft' && r.status !== 'done') {
     try { await talk(r, 'DELETE', '', undefined, () => hub.withdraw(id, r.secret)); } catch (e) { if (!['not_found', 'hub_not_found'].includes(e.code)) throw e; }
   }
   run('DELETE FROM moves WHERE id=?', id);
@@ -117,7 +119,7 @@ export async function remove(id, { hereOnly = false } = {}) {
 }
 
 // ---- the person's own data: take it along, bring it back, wipe it
-export const CUSTOMER_EVENTS = ['move_created', 'move_updated', 'move_deleted', 'move_reopened', 'sent_hub', 'sent_self', 'offer_accepted', 'offer_declined'];
+export const CUSTOMER_EVENTS = ['move_created', 'move_updated', 'move_deleted', 'move_reopened', 'sent_hub', 'sent_self', 'offer_accepted', 'offer_declined', 'own_found', 'own_asked', 'own_booked'];
 const OWN = `actor IN ('you','agent') AND kind IN (${CUSTOMER_EVENTS.map((k) => `'${k}'`)})`;
 /** Everything stored about the person's moves, except the private part, which server.mjs adds. The secret goes along: without it another computer could not follow a request. */
 export const exportMoves = () => all('SELECT * FROM moves ORDER BY created').map((r) => ({ ...r, data: undefined, move: JSON.parse(r.data), offer: r.offer ? JSON.parse(r.offer) : null }));
@@ -134,8 +136,9 @@ export function importMoves(list) {
       let base = ''; try { base = x.via === 'hub' ? hubUrl(x.hub) : ''; } catch { /* then it comes back as a draft */ }
       const known = /^[\w-]{43}$/.test(x.secret), offer = cleanOffer(x.offer);
       // Only the service still knows a request that is under way. A search of one's own starts again as a draft.
-      const status = x.status === 'done' || (base && known && STATES.includes(x.status)) ? x.status : 'draft', sent = status !== 'draft';
-      run('INSERT INTO moves (id,status,via,hub,secret,data,offer,created,sent,notice_ack,handed) VALUES (?,?,?,?,seal(?),seal(?),seal(?),?,?,?,?)', x.id, status, sent ? (base ? 'hub' : 'self') : null, sent ? base : null, known ? x.secret : newSecret(),
+      const booked = x.via === 'own' && x.status === 'confirmed' && !!offer?.contact;
+      const status = x.status === 'done' || booked || (base && known && STATES.includes(x.status)) ? x.status : 'draft', sent = status !== 'draft';
+      run('INSERT INTO moves (id,status,via,hub,secret,data,offer,created,sent,notice_ack,handed) VALUES (?,?,?,?,seal(?),seal(?),seal(?),?,?,?,?)', x.id, status, sent ? (base ? 'hub' : x.via === 'own' ? 'own' : 'self') : null, sent ? base : null, known ? x.secret : newSecret(),
         JSON.stringify(cleanMove(x.move)), sent && offer ? JSON.stringify(offer) : null, time(x.created) || now(), sent ? time(x.sent) || now() : null, sent ? time(x.notice_ack) : null, sent ? time(x.handed) : null);
       log('you', 'move_created', x.id); added.push(x.id);
     }

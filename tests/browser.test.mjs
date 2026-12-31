@@ -150,4 +150,25 @@ test('demo: the customer starts empty, edits and deletes; only the owner sees th
     for (const x of [p, o]) assert.deepEqual(x.errors.filter((e) => !/Failed to load resource/.test(e)), []);
   } finally { child.kill(); }
 });
+test('without a service: ask movers, note a price, choose one', { skip: !chrome && 'no Chrome', timeout: 90_000 }, async () => {
+  const me = await instance(5474);
+  try {
+    const p = await chrome.page(), m = await me.api('POST', '/moves', { move: aMove({ from: { area: 'TN2464470', floor: 1, lift: 'none' }, to: { area: 'TN2464915', floor: 0, lift: 'none' } }) }), url = `/moves/${m.id}/movers`, wait = () => new Promise((r) => setTimeout(r, 400));
+    for (const n of [1, 2]) await me.api('POST', url, { name: `Example Movers ${n}`, email: `movers${n}@example.com` });
+    await p.size(390, 844, 1); await p.goto(`${me.base}/#token=${me.token}`); await p.until("document.querySelector('#lang')"); await p.run(tongue('en')); await wait();
+    // Keeps the mail app closed, and remembers what it would have been given.
+    await p.run("window.mails=[];navigator.clipboard.writeText=async(t)=>{window.clip=t};window.confirm=()=>true;addEventListener('click',(e)=>{const a=e.target.closest('a[href^=\"mailto:\"]');if(a){mails.push(a.href);e.preventDefault()}},true)");
+    await p.run(`location.hash='#send/${m.id}'`); await p.until("location.hash.startsWith('#ask/')&&document.querySelectorAll('[data-tick]').length===2");
+    assert.equal(await p.run("document.querySelector('[data-mail]').disabled"), true, 'nobody is ticked for the person');
+    await p.run("document.querySelectorAll('[data-tick]').forEach((x)=>x.click())"); assert.match(await p.run("document.querySelector('[data-mail]').textContent"), /2 movers/);
+    await p.run("document.querySelector('[data-mail]').click()"); await p.until("document.querySelectorAll('[data-quote]').length===2");
+    const [link] = await p.run('mails'); assert.match(link, /^mailto:\?/); assert.match(decodeURIComponent(link), /bcc=movers1@example\.com,movers2@example\.com/);
+    // An Arabic text is too long for a mail link on Windows: it goes to the clipboard instead.
+    assert.ok(link.length > 1900); assert.match(await p.run('window.clip'), /مرحبًا/);
+    assert.equal(await p.run('document.documentElement.scrollWidth<=innerWidth'), true, 'fits a phone');
+    await p.run("(()=>{const f=document.querySelector('[data-quote]');f.amount.value='150';f.requestSubmit()})()"); await p.until("document.querySelector('[data-book]')"); await p.run("document.querySelector('[data-book]').click()"); await p.until("document.querySelector('#priv')&&document.querySelector('#unbook')");
+    assert.equal((await me.api('GET', `/moves/${m.id}`)).status, 'confirmed'); assert.deepEqual(p.errors.filter((e) => !/Failed to load resource/.test(e)), []);
+  } finally { await me.stop(); }
+});
+
 test('close', { skip: !chrome }, () => chrome.close());
