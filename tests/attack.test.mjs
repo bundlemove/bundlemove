@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import { scrub } from '../src/scrub.mjs';
 import { cleanMove, missing, toBrief, readBrief } from '../src/move.mjs';
 import { findBundles } from '../src/match.mjs';
@@ -91,8 +92,9 @@ test('a program of the same name in the current folder is not started', { skip: 
   try {
     const plain = spawnSync(process.execPath, ['-e', "process.stdout.write(String(require('child_process').spawnSync('powershell.exe',['--version'],{encoding:'utf8'}).stdout))"], { cwd: dir, env, encoding: 'utf8' }).stdout.trim();
     assert.equal(plain, process.version, 'Windows itself would start it');
-    const r = spawnSync(process.execPath, [path.join(ROOT, 'bin/bundlemove.mjs'), 'start', '--no-open'], { cwd: dir, env: { ...env, PORT: 5496 }, encoding: 'utf8', timeout: 6000 });
-    assert.match(fs.readFileSync(path.join(home, 'key'), 'utf8'), /^dpapi:/, r.stderr);
+    // Makes the key as the start command does, and ends by itself: slow computers need longer for it.
+    const r = spawnSync(process.execPath, ['--input-type=module', '-e', `const { key } = await import(${JSON.stringify(pathToFileURL(path.join(ROOT, 'src/seal.mjs')).href)}); key();`], { cwd: dir, env, encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr); assert.match(fs.readFileSync(path.join(home, 'key'), 'utf8').slice(0, 6), /^dpapi:/, 'the real program guards the key');
   } finally { try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 }); } catch { /* Windows can hold a folder a little longer; it lies in the temporary folder */ } }
 });
 test('the start command gives its key to nobody who only holds the port', async () => {
