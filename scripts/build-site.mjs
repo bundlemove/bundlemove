@@ -155,6 +155,8 @@ const size = (f) => { const b = fs.readFileSync(path.join(ROOT, 'docs/images', f
 const pic = (lang, n, alt) => { const l = fs.existsSync(path.join(ROOT, 'docs/images', `${n}-${lang}-light.png`)) ? lang : 'en'; return `<picture><source media="(prefers-color-scheme:dark)" srcset="${BASE}images/${n}-${l}-dark.png"><img src="${BASE}images/${n}-${l}-light.png" alt="${esc(alt)}" ${size(`${n}-${l}-light.png`)} loading="lazy" decoding="async"></picture>`; };
 const social = (l) => (fs.existsSync(path.join(ROOT, 'docs/images', `social-${l}.png`)) ? `social-${l}.png` : 'social-en.png');
 const pages = [];
+/** The fonts of the first screen, asked for at once. One that still comes late is not used on that page (font-display: optional), so no text moves. */
+const FONTS = (l) => (l === 'ar' ? ['ibm-plex-sans-arabic-arabic-700', 'ibm-plex-sans-arabic-arabic-400', 'ibm-plex-sans-arabic-arabic-600'] : ['barlow-semi-condensed-latin-700', 'barlow-latin-400', 'barlow-latin-600']);
 function page(l, id, { title, desc, body, ld = [], crumbs = [], type = 'website', noindex = false, file, image = `images/${social(l)}` }) {
   const t = (k) => texts[l][k], self = file ? null : SITE + url[id][l];
   const trail = [[t('home'), SITE + url.home[l]], ...crumbs];
@@ -166,7 +168,7 @@ function page(l, id, { title, desc, body, ld = [], crumbs = [], type = 'website'
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><link rel="canonical" href="${self}">${L.map((x) => `<link rel="alternate" hreflang="${x}" href="${SITE}${url[id][x]}">`).join('')}<link rel="alternate" hreflang="x-default" href="${SITE}${url[id].en}">`}
 <link rel="icon" href="${BASE}favicon.ico" sizes="48x48 96x96"><link rel="icon" href="${BASE}icon.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="${BASE}icon.png"><link rel="alternate" type="application/rss+xml" title="Bundlemove ${t('nav_guides')}" href="${BASE}${LANG[l].home}feed.xml">
-<link rel="preload" href="${BASE}fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${BASE}site.css?v=${VERSION}"><script src="${BASE}early.js?v=${VERSION}"></script><script type="module" src="${BASE}page.js?v=${VERSION}"></script>
+${FONTS(l).map((n) => `<link rel="preload" href="${BASE}fonts/${n}-normal.woff2" as="font" type="font/woff2" crossorigin>`).join('')}<link rel="stylesheet" href="${BASE}site.css?v=${VERSION}"><script src="${BASE}early.js?v=${VERSION}"></script><script type="module" src="${BASE}page.js?v=${VERSION}"></script>
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="Bundlemove"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${self ? `<meta property="og:url" content="${self}">` : ''}<meta property="og:locale" content="${LANG[l].og}"><meta property="og:image" content="${SITE}${image}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#401966">
 <script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>
 </head>

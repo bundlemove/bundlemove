@@ -13,11 +13,11 @@ const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/jav
 const COLOGNE = [50.933, 6.95], BERLIN = [52.524, 13.411], TUNIS = [36.819, 10.166];
 test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no Chrome', timeout: 180_000 }, async () => {
   assert.equal(spawnSync(process.execPath, [path.join(ROOT, 'scripts/build-site.mjs')], { env: { ...process.env, OUT, SITE: '', REPO: '', NO_CITY: '1' } }).status, 0);
-  let answer = {};
+  let answer = {}, late = 0;
   const server = http.createServer((q, r) => {
     if (q.url === '/country.php') return answer ? r.end(JSON.stringify(answer)) : r.writeHead(403).end();
     let f = path.join(OUT, q.url.split('?')[0]); if (f.endsWith(path.sep)) f += 'index.html'; if (!fs.existsSync(f)) return r.writeHead(404).end();
-    r.writeHead(200, { 'content-type': TYPES[path.extname(f).slice(1)] || 'application/octet-stream' }).end(fs.readFileSync(f));
+    setTimeout(() => r.writeHead(200, { 'content-type': TYPES[path.extname(f).slice(1)] || 'application/octet-stream' }).end(fs.readFileSync(f)), f.endsWith('.woff2') ? late : 0);
   }); await new Promise((r) => server.listen(0, '127.0.0.1', r)); const base = `http://127.0.0.1:${server.address().port}`;
   const visit = async (url, zone, says, size = [1300, 900]) => { answer = says; const p = await chrome.page(); await p.size(...size, 1); await p.cdp('Emulation.setTimezoneOverride', { timezoneId: zone }); await p.goto(base + url); await p.until("document.querySelector('#town')?.hidden===false"); return p; };
   const text = (p, s) => p.run(`document.querySelector(${JSON.stringify(s)}).innerText`), town = (p, n) => p.until(`document.documentElement.dataset.town===${JSON.stringify(n)}&&document.querySelector('#city-in').children.length`);
@@ -44,9 +44,10 @@ test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no
     // Another country and right to left; then a phone.
     p = await visit('/ar/', 'Africa/Tunis', { country: 'TN', at: TUNIS }, [375, 800]); await town(p, 'Tunis'); assert.match(await text(p, 'h1'), /تونس/); assert.doesNotMatch(await text(p, '#city'), /Halteverbot|موقف/); assert.equal(await p.run('document.documentElement.scrollWidth<=innerWidth'), true, 'nothing sticks out on a phone');
     p = await visit('/fr/', 'Europe/Paris', { country: 'FR', at: [48.0, 0.197] }); await town(p, 'Le Mans'); assert.match(await text(p, 'h1'), /déménagement au Mans/); assert.deepEqual(p.errors, []);
-    // The town arrives late and nothing jumps. Google calls a page good below 0.1.
+    // The town and the fonts arrive late and nothing jumps. Google calls a page good below 0.1.
+    late = 500;
     p = await visit('/de/', 'Europe/Berlin', { country: 'DE', at: BERLIN }, [412, 823]); await town(p, 'Berlin'); await new Promise((r) => setTimeout(r, 700));
-    const moved = await p.run("new Promise((r)=>{let s=0;new PerformanceObserver((l)=>{for(const e of l.getEntries())s+=e.value}).observe({type:'layout-shift',buffered:true});setTimeout(()=>r(s),300)})"); assert.ok(moved < 0.1, `moved ${moved}`);
+    const moved = await p.run("new Promise((r)=>{let s=0;new PerformanceObserver((l)=>{for(const e of l.getEntries())s+=e.value}).observe({type:'layout-shift',buffered:true});setTimeout(()=>r(s),300)})"); assert.ok(moved < 0.1, `moved ${moved}`); late = 0;
     // Crawlers may not ask for the town and read the general page.
     p = await visit('/de/', 'Europe/Berlin', null); await new Promise((r) => setTimeout(r, 500)); assert.match(await text(p, 'h1'), /Nur ein paar Möbel/);
   } finally { server.close(); server.closeAllConnections(); await chrome.close(); }

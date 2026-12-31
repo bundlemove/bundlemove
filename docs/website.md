@@ -38,7 +38,7 @@ The town is a guess and often a neighbouring one, sometimes one far away: it can
 
 `robots.txt` keeps crawlers from `country.php`. Google would otherwise read the page for the town of its own computers. So search engines know the general start page only. For searches with a town in them there are the city pages.
 
-The town arrives a moment after the page, so its place is kept free from the start (`.hold` in `site/site.css`), and `early.js` decides before the first drawing whether to offer another language. Otherwise the page jumps, which Google counts against it. `tests/city.test.mjs` measures it.
+The town arrives a moment after the page, so its place is kept free from the start (`.hold` in `site/site.css`), and `early.js` decides before the first drawing whether to offer another language. Fonts are asked for early, and one that comes late is not used on that page. Otherwise the page jumps, which Google counts against it. `tests/city.test.mjs` measures it.
 
 DB-IP publishes a new table every month. Download the City Lite CSV from https://db-ip.com/db/download/ip-to-city-lite and run `node scripts/build-ip.mjs <file.csv.gz>`. The licence asks for the link to DB-IP in the footer. Try a place with `VISITOR_IP=134.95.19.1 npm run site:view`.
 
