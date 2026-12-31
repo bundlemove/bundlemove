@@ -97,6 +97,17 @@ test('a program of the same name in the current folder is not started', { skip: 
     assert.equal(r.status, 0, r.stderr); assert.match(fs.readFileSync(path.join(home, 'key'), 'utf8').slice(0, 6), /^dpapi:/, 'the real program guards the key');
   } finally { try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 }); } catch { /* Windows can hold a folder a little longer; it lies in the temporary folder */ } }
 });
+test('a slow key store never leads to a key without protection, and a bare key gets it later', () => {
+  const home = tmp(), env = { ...process.env, BUNDLEMOVE_HOME: home }; delete env.BUNDLEMOVE_KEY;
+  const seal = JSON.stringify(pathToFileURL(path.join(ROOT, 'src/seal.mjs')).href), go = (code) => spawnSync(process.execPath, ['--input-type=module', '-e', code], { env, encoding: 'utf8' });
+  const slow = `import cp from 'node:child_process';import { syncBuiltinESMExports } from 'node:module';cp.spawnSync=()=>({status:null,error:{code:'ETIMEDOUT'}});syncBuiltinESMExports();const s=await import(${seal});try{s.key();console.log('made one')}catch(e){console.log(e.code)}`;
+  assert.equal(go(slow).stdout.trim(), 'key_store_slow'); assert.deepEqual(fs.readdirSync(home), [], 'nothing is stored');
+  const b64 = crypto.randomBytes(32).toString('base64'); fs.writeFileSync(path.join(home, 'key'), `file:${b64}`);
+  assert.equal(go(slow.replace('s.key();console.log(', "console.log(s.key().toString('base64')||")).stdout.trim(), b64, 'data with a bare key still opens');
+  const r = go(`const s=await import(${seal});console.log(s.key().toString('base64'),s.keyIsBare())`), kept = fs.readFileSync(path.join(home, 'key'), 'utf8');
+  assert.equal(r.stdout.trim(), `${b64} ${kept.startsWith('file:')}`, r.stderr); if (process.platform === 'win32') { assert.match(kept, /^dpapi:/); assert.ok(!kept.includes(b64)); }
+  assert.equal(go(`const s=await import(${seal});console.log(s.key().toString('base64'))`).stdout.trim(), b64, 'the same key as before'); assert.deepEqual(fs.readdirSync(home), ['key']);
+});
 test('the start command gives its key to nobody who only holds the port', async () => {
   const heard = [], squat = await listen((q, r) => { heard.push(`${q.method} ${q.url} ${q.headers.authorization || ''}`); q.resume(); r.setHeader('content-type', 'application/json'); r.end('{"proof":"' + 'a'.repeat(64) + '"}'); });
   try {

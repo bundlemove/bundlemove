@@ -9,7 +9,12 @@ import { spawnSync } from 'node:child_process';
 import { AppError, ensureHome, sha256 } from './core.mjs';
 
 const MARK = 'enc1:';
-const call = (bin, args, input) => { const r = spawnSync(bin, args, { input, encoding: 'utf8', windowsHide: true, timeout: 30_000 }); return r.status === 0 ? r.stdout.trim() : ''; };
+const call = (bin, args, input) => {
+  const r = spawnSync(bin, args, { input, encoding: 'utf8', windowsHide: true, timeout: 120_000 });
+  // Slow is not the same as missing. A computer that has just started must not end up with a key nobody guards.
+  if (r.error?.code === 'ETIMEDOUT') throw new AppError('key_store_slow', 503);
+  return r.status === 0 ? r.stdout.trim() : '';
+};
 // Full paths on Windows and macOS. Windows would otherwise look in the current folder first, and a program of the same name there would get the key.
 const POWERSHELL = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe'), SECURITY = '/usr/bin/security';
 const dpapi = (fn, b64) => call(POWERSHELL, ['-NoProfile', '-NonInteractive', '-Command', `$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.Security; [Convert]::ToBase64String([Security.Cryptography.ProtectedData]::${fn}([Convert]::FromBase64String([Console]::In.ReadLine()),$null,'CurrentUser'))`], `${b64}\n`);
@@ -48,8 +53,19 @@ export function key() {
     const [, name, value] = /^(\w+):(.*)$/s.exec(fs.readFileSync(file, 'utf8').trim()) || [];
     const k = STORES[name] && valid(STORES[name].get(id, value));
     if (!k) throw new AppError('no_key');
-    bare = name === 'file';
+    bare = name === 'file' && !guard(value);
     return (cached = k);
+  };
+  /** Hands a key that lay next to the data to the system's store, if there is one by now. */
+  const guard = (b64) => {
+    try {
+      for (const [name, s] of Object.entries(STORES)) {
+        if (s.on !== process.platform) continue;
+        const value = s.put(id, b64); if (!value || s.get(id, value) !== b64) continue;
+        fs.writeFileSync(`${file}.${process.pid}`, `${name}:${value}`, { mode: 0o600 }); fs.renameSync(`${file}.${process.pid}`, file); return true;
+      }
+    } catch { fs.rmSync(`${file}.${process.pid}`, { force: true }); /* then it stays as it was, and the app says so */ }
+    return false;
   };
   if (fs.existsSync(file)) return read();
   if (fs.readdirSync(dir).some((f) => f.endsWith('.db'))) throw new AppError('no_key');

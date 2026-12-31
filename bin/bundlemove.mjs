@@ -24,6 +24,7 @@ const once = (url, code) => url.replace(/#token=.+$/, `#once=${code}`);
 async function start(port) {
   const { key, keyIsBare } = await import('../src/seal.mjs');
   try { key(); } catch (e) {
+    if (e.code === 'key_store_slow') { console.error('This computer took too long to protect the key. Nothing was stored. Please start Bundlemove again.'); process.exit(1); }
     if (!['no_key', 'bad_key'].includes(e.code)) throw e;
     console.error(e.code === 'bad_key' ? 'BUNDLEMOVE_KEY must be 64 hexadecimal characters.' : `The data in ${home()} is encrypted, and its key is not available here.\nIt opens only for the user account and computer it was created on. Nothing was changed.`); process.exit(1);
   }

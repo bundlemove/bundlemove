@@ -78,9 +78,11 @@ function closeBundles(pool, van) {
   const out = [], seen = new Map(); let rest = pool;
   while (rest.length > 1) {
     let best = null;
-    for (const seed of rest) for (const day of new Set(rest.map((b) => b.date_from).filter((d) => d >= seed.date_from && d <= seed.date_to))) {
-      const group = [seed];
-      for (const c of rest) if (c !== seed && c.date_from <= day && c.date_to >= day && group.every((g) => close(g, c))) group.push(c);
+    // Requests for the same route and days lead to the same group, so one of them is enough. And a load that starts and ends like one in the group needs no second look.
+    const seeds = new Map(), route = (b) => `${b.from.area} ${b.to.area}`; for (const b of rest) { const k = `${route(b)} ${b.date_from} ${b.date_to}`; if (!seeds.has(k)) seeds.set(k, b); }
+    for (const seed of seeds.values()) for (const day of new Set(rest.map((b) => b.date_from).filter((d) => d >= seed.date_from && d <= seed.date_to))) {
+      const group = [seed], routes = new Map([[route(seed), seed]]);
+      for (const c of rest) if (c !== seed && c.date_from <= day && c.date_to >= day && (routes.has(route(c)) || [...routes.values()].every((g) => close(g, c)))) { group.push(c); routes.set(route(c), c); }
       if (group.length < 2) continue;
       const key = group.map((b) => b.id).sort().join(); if (!seen.has(key)) { const m = fill([...group].sort((a, b) => a.id.localeCompare(b.id)), van), p = m.length > 1 && planBundle(m, van); seen.set(key, p && p.saved_km > 0 ? { p, members: m, m3: Math.round(p.volume), areas: areas(p.stops) } : null); }
       const x = seen.get(key); if (x && (!best || x.m3 > best.m3 || (x.m3 === best.m3 && (x.areas < best.areas || (x.areas === best.areas && x.p.km < best.p.km))))) best = x;
