@@ -20,7 +20,7 @@ To practise with invented movers, use `node bin/bundlemove.mjs mcp --demo`; send
 
 Without the MCP tools, start the dashboard with `npm start`. `npm run demo` is for trying things out.
 
-How the agents work together, and a template for a new one, is in `docs/agents.md`. Only the owner of a service has buckets of other people's moves: `show_buckets`, in Claude Code through the agent `mover-bundler`.
+How the agents work together, and a template for a new one, is in `docs/agents.md`. Only the owner of a service has buckets of other people's moves: `show_buckets`, in Claude Code through the agent `mover-bundler`. What movers answer about a van is in the owner's mailbox: `show_van_requests` and `note_van_reply`, in Claude Code through `van-reader`. Only the owner chooses a price.
 
 ## If you change the code
 

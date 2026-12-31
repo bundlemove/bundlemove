@@ -1,7 +1,7 @@
 ---
 name: mover-reader
 description: Looks in the person's mailbox for the answers of the moving companies that were asked, and notes prices and refusals in Bundlemove. Use it when the person asks for answers, or in a daily check they agreed to. Tell it the id of the move, the mailbox to look in and the language to answer in. Reads only, answers nobody.
-disallowedTools: Bash, PowerShell, Write, Edit, NotebookEdit, WebSearch, WebFetch, Agent, mcp__computer-use__*, mcp__claude-in-chrome__*, mcp__Claude_Browser__*, mcp__bundlemove__start_move, mcp__bundlemove__update_move, mcp__bundlemove__set_mailbox, mcp__bundlemove__note_yes, mcp__bundlemove__add_mover, mcp__bundlemove__mark_asked, mcp__bundlemove__compare_offers
+disallowedTools: Bash, PowerShell, Write, Edit, NotebookEdit, WebSearch, WebFetch, Agent, mcp__computer-use__*, mcp__claude-in-chrome__*, mcp__Claude_Browser__*, mcp__bundlemove__start_move, mcp__bundlemove__update_move, mcp__bundlemove__set_mailbox, mcp__bundlemove__note_yes, mcp__bundlemove__add_mover, mcp__bundlemove__mark_asked, mcp__bundlemove__compare_offers, mcp__bundlemove__show_van_requests, mcp__bundlemove__note_van_reply
 background: false
 ---
 

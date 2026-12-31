@@ -14,6 +14,7 @@ The files for Claude Code are in [`.claude/agents/`](../.claude/agents/). In oth
 | **Reader** (`mover-reader`) | Finds the answers in the mailbox and notes prices and refusals | Answer, delete or forward mail |
 | **Comparer** (`mover-comparer`) | Puts the prices side by side, says what is open, hands over a draft that asks for a better price | Choose, recommend or send |
 | **Bundler** (`mover-bundler`) | Tells the owner of a service how full each van is and which one needs a look | Bundle, ask movers or change anything itself |
+| **Van reader** (`van-reader`) | Finds the movers' answers about a shared van in the owner's mailbox and notes prices and refusals | Answer mail, choose a price |
 
 Three parts of this are the program and not an agent. Which moves share a van is worked out in `src/match.mjs`, so the same moves always give the same van. The comparison of prices and the drafts come from `src/asks.mjs` and `src/messages.mjs`. And for the owner of a service, `src/bundler.mjs` can ask movers by itself, once the owner has switched that on.
 
@@ -55,7 +56,7 @@ flowchart LR
   B --> C{80% full, or 21 days left?}
   C -->|no| B
   C -->|yes| D[Up to 10 movers are asked]
-  D --> E[Quotes] --> F[The owner chooses one]
+  D --> E[Van reader notes the prices] --> F[The owner chooses one]
   F --> G[Each person sees their share] --> H[Each says yes or no]
 ```
 
@@ -70,6 +71,13 @@ The rules stand in one place, `RULES` in `src/match.mjs`:
 | Space left over | Goes to moves on the way, if each saves at least 35% of its own trip. Up to 6 people in such a van |
 
 Asking by itself is off until the owner switches it on, on the page **Bundles**. It needs the mailbox set with `node bin/bundlemove.mjs alert`. It asks at most ten movers per van and sends at most 50 emails a day. Each mover is asked once per van, and those marked "do not contact" are left out. The emails hold no name and no address. The owner gets an email each time and can switch it off at any moment. If a van falls apart afterwards, its moves wait for the owner, so that the same movers are not asked again.
+
+The van reader works in the owner's mailbox, the one the requests left from. The program accepts a price only from a mover who was asked about that van, only from a mail that came after the request, and only for a day the van can go. A new price from the same mover replaces the old one. Conditions in a mail are reported to the owner and not stored, because the note on a price is shown to everyone in the van.
+
+| From | To | What is handed over |
+| --- | --- | --- |
+| Orchestrator | Van reader | mailbox, language, number of the van if only one is meant |
+| Van reader | Orchestrator | prices and refusals it noted, conditions, movers who want no more emails, and answers that need the owner |
 
 ## Template for another agent
 

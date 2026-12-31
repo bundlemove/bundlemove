@@ -85,6 +85,8 @@ It asks for the mailbox password without showing it, sends an example, and store
 
 Several moves within a minute come in one email. If the mail server cannot be reached, the service tries again every five minutes. The email holds the number, the two regions or towns, floors, dates, furniture, volume, guide price and deadline. The sender's note is left out. A copy stays in your mailbox even if the request is withdrawn, so delete the email then. Your mail provider processes the email for you: add it to your record of processing and your privacy notice.
 
+With an agent connected to your mailbox, you don't have to type the prices in: ask it "Any answers about my vans?". It notes what the asked movers wrote, and you choose. It counts only requests marked as sent in the Outbox. Conditions in a mail, such as an extra charge for stairs, are told to you and not stored.
+
 ## Asking movers by itself
 
 On the page **Bundles** you see each van that is filling up: route, days, people, volume, how full it is and when movers are asked. A van is ready at 80% of its volume, or 21 days before its first possible day with two people or more.

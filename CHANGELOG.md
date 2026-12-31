@@ -5,6 +5,8 @@
 - Your agent puts the prices movers named side by side: which is cheapest, earliest and insured, how each compares with the estimate, and what is still open (`compare_offers`). It chooses nothing
 - It also has a draft in each mover's language that asks for a better price, a day that suits you, or the insurance. A lower offer is mentioned only if there is one, and never whose it is. Nothing goes out without your yes to that text
 - `mover-comparer`, an agent for Claude Code that does this and nothing else
+- For the owner of a service: `van-reader`, an agent that finds the movers' answers about shared vans in the owner's mailbox and notes prices and refusals, so nobody has to type them in (`show_van_requests`, `note_van_reply`). A price counts only from a mover who was asked, and only from a mail that came after the request. If your service runs on a server, update it too
+- The page of a van shows how many movers were asked, how many answered and who declined
 
 ## 0.1.4, 31 December 2026
 

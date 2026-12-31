@@ -103,7 +103,7 @@ function ownerPart() {
 }
 
 /** Everyone's requests. Answered only to the owner: the switch set with `npm run owner`, and the key of this computer. */
-const OWNER_ONLY = /^\/(requests|bundles|bundler|quotes|movers|messages)(\/|$)/;
+const OWNER_ONLY = /^\/(requests|replies|bundles|bundler|quotes|movers|messages)(\/|$)/;
 const routes = [
   ['GET', '/overview', (_, __, ___, owner, lang) => overview(owner, lang)],
   ['GET', '/catalog', () => ({ rooms: catalog.rooms, items: catalog.items.map(({ syn, ...i }) => i), box_m3: catalog.box_m3, small_m3: catalog.small_m3, today: localDay(), countries, zones, price_year: PRICE_YEAR })],
@@ -149,6 +149,9 @@ const routes = [
   ['GET', '/bundles', () => { return { bundles: ops.bundles(), suggestions: bundler.vans(), auto: bundler.state(), briefs: ops.briefs(), van_m3: settings().van_m3 }; }],
   ['POST', '/bundles', (_, b) => { return ops.bundle(ops.createBundle(b.ids)); }],
   ['PUT', '/bundler', (_, b) => { const s = bundler.turn(b.on === true); bundler.wake(); return s; }],
+  // What the owner's agent reads and notes. The vans it may write to are those that movers were asked about.
+  ['GET', '/replies', () => ({ vans: ops.replies(), mailbox: bundler.state().mailbox })],
+  ['POST', '/replies', (_, b) => ops.noteReply(b)],
   ['GET', '/bundles/:id', ([id]) => { return { ...ops.bundle(id), van_m3: settings().van_m3 }; }],
   ['DELETE', '/bundles/:id', ([id]) => { ops.dissolve(id); return { ok: true }; }],
   ['POST', '/bundles/:id/ask', ([id], b) => { return { written: ops.askMovers(id, b.movers) }; }],

@@ -65,8 +65,9 @@ What each one hands to the next, the rules for full vans and a template for furt
 | `mover-reader` | Finds the answers in the mailbox and notes prices and refusals | Browse, add companies, note who was asked |
 | `mover-comparer` | Puts the prices side by side, with what is open and a draft that asks for a better price | Anything but look |
 | `mover-bundler` | Tells the owner of a service how full each van is and which one needs a look | Anything but look |
+| `van-reader` | Finds the answers about shared vans in the owner's mailbox and notes prices and refusals | Browse, choose a price, see a person's own moves |
 
-The finder reads the pages of strangers and gets no tool to send with. The reader needs the person's mail tool, which can often send as well, so there the rule never to send is an instruction and not a lock. The sender opens only the websites of agreed companies. Its limits beyond its tools are instructions too. So leave the question your app asks before it sends switched on. `tests/agent.test.mjs` checks this.
+The finder reads the pages of strangers and gets no tool to send with. Both readers need a mail tool, which can often send as well, so there the rule never to send is an instruction and not a lock. The sender opens only the websites of agreed companies. Its limits beyond its tools are instructions too. So leave the question your app asks before it sends switched on. `tests/agent.test.mjs` checks this.
 
 ## How loads are matched
 

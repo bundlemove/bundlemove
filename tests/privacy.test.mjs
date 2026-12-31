@@ -47,10 +47,11 @@ test('what the agent hears goes to the vault and is not repeated back', () => {
 test('the agent has no tool to send, accept or approve', () => {
   const names = handle({ jsonrpc: '2.0', id: 1, method: 'tools/list' }).result.tools.map((t) => t.name);
   assert.deepEqual(names, ['start_move', 'update_move', 'show_moves', 'estimate_price', 'find_movers', 'add_mover', 'set_mailbox', 'note_yes', 'mark_asked', 'note_reply', 'compare_offers', 'whats_next']);
-  // The owner of a service gets one more, and it only looks.
-  saveSettings({ operator: true }); const own = handle({ jsonrpc: '2.0', id: 1, method: 'tools/list' }).result.tools.map((t) => t.name); saveSettings({ operator: false }); assert.deepEqual(own, [...names, 'show_buckets']);
+  // The owner of a service gets three more. Two only look, and one notes what a mover answered.
+  saveSettings({ operator: true }); const own = handle({ jsonrpc: '2.0', id: 1, method: 'tools/list' }).result.tools.map((t) => t.name); saveSettings({ operator: false }); assert.deepEqual(own, [...names, 'show_buckets', 'show_van_requests', 'note_van_reply']);
   assert.ok(!/import[^;]*\b(send|answer|chooseQuote|moveMessage|book)\b[^;]*from/.test(src('mcp.mjs')));
   assert.ok(!/asks\.(book|drop)\b|\bfetch\(|readPrivate/.test(src('mcp.mjs')), 'choosing a mover and sending stay out of here');
+  assert.match(src('mcp.mjs'), /import \{ bundles, suggestions, replies, noteReply \} from '\.\/operate\.mjs'/, 'an agent can neither ask movers about a van nor choose a price');
   assert.match(src('mcp.mjs'), /import \{ vans, state as automatic \} from '\.\/bundler\.mjs'/, 'an agent sees the buckets but cannot switch automatic asking on or start it');
   assert.ok(!/readPrivate|vault/.test(src('bundler.mjs')));
 });

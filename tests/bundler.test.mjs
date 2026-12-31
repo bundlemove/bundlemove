@@ -13,6 +13,7 @@ import { receive } from '../src/hub.mjs';
 import { asked } from '../src/messages.mjs';
 import * as ops from '../src/operate.mjs';
 import * as bundler from '../src/bundler.mjs';
+import { handle } from '../src/mcp.mjs';
 
 /** Only what the matcher reads. */
 const load = (from, to, m3, a = 30, b = 36) => ({ id: newMoveId(), from: { area: from, region: from }, to: { area: to, region: to }, volume_m3: m3, date_from: soon(a), date_to: soon(b) });
@@ -102,4 +103,27 @@ test('not more than fifty emails leave in one day', async () => {
 test('the notice to the owner reads well in every language', () => {
   clear(); post4(10); const v = findBundles(ops.briefs())[0], b = { ...v, id: 7 };
   for (const l of ['en', 'de', 'es', 'fr', 'ar']) for (const n of [1, 4]) { const m = asked(b, n, l), s = m.subject + m.body; assert.ok(!/undefined|NaN|null|\{|Wasserbett/.test(s), s); assert.match(s, /7/); }
+});
+const use = async (name, args = {}) => { const r = (await handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } })).result; return r.isError ? { error: r.content[0].text } : JSON.parse(r.content[0].text); };
+/** A van movers have been asked about, the requests approved and marked as sent, except the last one. */
+const askedVan = (n, day = 10) => { const ids = post4(day), van = ops.createBundle(ids), movers = Array.from({ length: n }, (_, i) => mover(i + 1)); ops.askMovers(van, movers); for (const x of ops.messages().filter((m) => m.bundle_id === van && m.mover_id !== movers.at(-1))) { ops.moveMessage(x.id, { status: 'approved' }); ops.moveMessage(x.id, { status: 'sent' }); } return { van, movers }; };
+test('an agent notes what asked movers answered about a van, and only that', async () => {
+  clear(); saveSettings({ operator: true }); assert.match((await use('show_van_requests')).none, /No mover has been asked/);
+  const { van, movers: [a, b, c, d] } = askedVan(4), says = (mover, o) => use('note_van_reply', { van, mover, answer: 'price', mail_date: soon(0), price: 640, day: soon(11), ...o }), at = (r, id) => r.movers.find((x) => x.mover === id);
+  let s = (await use('show_van_requests')).vans; assert.equal(s.length, 1); assert.deepEqual(s[0].movers.map((x) => [x.mover, x.status, x.asked_on]), [a, b, c].map((x) => [x, 'asked', soon(0)])); assert.ok(s[0].subjects_sent[0].includes('m³')); assert.ok(!/50667|10437|Wasserbett/.test(JSON.stringify(s.map(({ movers, ...x }) => x))));
+  // What does not count: nobody asked, too old, wrong day, no day, no total.
+  assert.match((await says(d)).error, /was not asked/); assert.match((await says(99999)).error, /was not asked/); assert.match((await says(a, { mail_date: soon(-3) })).error, /older mail/); assert.match((await says(a, { mail_date: 'gestern' })).error, /older mail/); assert.match((await says(a, { mail_date: soon(5) })).error, /older mail/);
+  assert.match((await says(a, { day: soon(20) })).error, /one of the days/); assert.match((await says(a, { day: undefined })).error, /one of the days/); assert.match((await says(a, { price: undefined })).error, /one total/); assert.match((await says(a, { answer: 'vielleicht' })).error, /bad_request/); assert.match((await use('note_van_reply', { van: van + 7, mover: a, answer: 'no_offer', mail_date: soon(0) })).error, /No van/);
+  assert.equal(one('SELECT count(*) n FROM quotes').n, 0, 'nothing is half noted');
+  let r = await says(a, { insured: true }); assert.deepEqual([at(r, a).price, at(r, a).insured, at(r, b).status], [640, true, 'asked']); r = await says(b, { price: 590.5 }); assert.equal(at(r, b).insured, 'not mentioned');
+  // The newest mail counts, whatever came before.
+  r = await says(a, { price: 610, day: soon(12) }); assert.deepEqual([at(r, a).price, at(r, a).day], [610, soon(12)]); assert.equal(one('SELECT count(*) n FROM quotes WHERE mover_id=?', a).n, 1);
+  r = await use('note_van_reply', { van, mover: c, answer: 'no_offer', mail_date: soon(0) }); assert.equal(at(r, c).status, 'no'); r = await says(c, { price: 700 }); assert.equal(at(r, c).status, 'quoted'); r = await use('note_van_reply', { van, mover: c, answer: 'no_offer', mail_date: soon(0) }); assert.equal(at(r, c).price, undefined);
+  assert.deepEqual(ops.bundle(van).quotes.map((q) => [q.mover_id, q.cents, q.note]), [[b, 59050, ''], [a, 61000, '']]); assert.equal(ops.bundle(van).status, 'asking', 'a noted price chooses nothing'); assert.ok(ops.briefs().every((x) => x.status === 'bundled'), 'nobody in the van hears of it yet');
+  ops.chooseQuote(ops.bundle(van).quotes[0].id); assert.match((await says(b)).error, /no longer waits/); assert.equal((await use('show_van_requests')).vans.length, 0);
+});
+test('a van number that comes back does not take the answers of the old van, and customers have no such tools', async () => {
+  clear(); const { van, movers } = askedVan(2); run('UPDATE messages SET created=? WHERE bundle_id=?', `${soon(-1)}T12:00:00.000Z`, van); assert.equal((await use('note_van_reply', { van, mover: movers[0], answer: 'no_offer', mail_date: soon(-1) })).van, van);
+  ops.dissolve(van); clear(); const next = askedVan(2); assert.equal(next.van, van, 'the number is used again'); assert.match((await use('note_van_reply', { van, mover: next.movers[0], answer: 'price', price: 500, day: soon(11), mail_date: soon(-4) })).error, /something else/);
+  saveSettings({ operator: false }); for (const [n, a] of [['show_van_requests', {}], ['note_van_reply', { van, mover: next.movers[0], answer: 'no_offer', mail_date: soon(0) }]]) assert.match((await use(n, a)).error, /Only the owner/); saveSettings({ operator: true });
 });

@@ -63,7 +63,7 @@ export function bundle(id) {
   const quotes = all('SELECT q.*, m.name, m.licensed, m.insured AS mover_insured FROM quotes q JOIN movers m ON m.id=q.mover_id WHERE bundle_id=? ORDER BY cents', id)
     .map((q) => ({ ...q, shares: split(q.cents, members) }));
   return { id: b.id, status: b.status, quote_id: b.quote_id, created: b.created, ...b.data, cur: currency(b.data.stops[0].area), members, quotes,
-    messages: all('SELECT id,mover_id,kind,status FROM messages WHERE bundle_id=?', id), movers: nearbyMovers(b.data) };
+    messages: all('SELECT id,mover_id,kind,status,answer FROM messages WHERE bundle_id=?', id), movers: nearbyMovers(b.data) };
 }
 export const bundles = () => all('SELECT * FROM bundles ORDER BY created DESC').map((b) => ({ id: b.id, status: b.status, created: b.created, ...JSON.parse(b.data) }));
 
@@ -166,6 +166,30 @@ export function addQuote(id, { mover_id, euros, day, insured, note }) {
   run('INSERT INTO quotes (bundle_id,mover_id,cents,day,insured,note,created) VALUES (?,?,?,?,?,seal(?),?)', id, mover_id, cents, day, insured ? 1 : 0, clip(note, 300), now());
   if (b.status === 'planned') run("UPDATE bundles SET status='asking' WHERE id=?", id);
   log('you', 'quote_added', id);
+}
+
+// ---- answers an agent of the owner finds in their mailbox
+/** The vans movers have been asked about, with who really got the request, when, and what came back. */
+export const replies = () => bundles().filter((b) => b.status === 'asking').map((b) => {
+  const sent = all("SELECT x.mover_id, x.subject, x.created, x.auto, x.answer, m.name, m.email, m.website FROM messages x JOIN movers m ON m.id=x.mover_id WHERE x.bundle_id=? AND x.kind='request' AND x.status='sent' ORDER BY x.id", b.id), last = (n) => one('SELECT cents,day,insured FROM quotes WHERE bundle_id=? AND mover_id=? ORDER BY id DESC LIMIT 1', b.id, n);
+  return { id: b.id, stops: b.stops, volume: b.volume, people: b.members.length, date_from: b.date_from, date_to: b.date_to, cur: currency(b.stops[0].area), subjects: [...new Set(sent.map((x) => x.subject))],
+    movers: sent.map((x) => { const q = last(x.mover_id); return { id: x.mover_id, name: x.name, email: x.email || '', website: x.website || '', asked_on: askedOn(x), status: q ? 'quoted' : x.answer === 'no' ? 'no' : 'asked', ...(q ? { cents: q.cents, day: q.day, insured: !!q.insured } : {}) }; }) };
+}).filter((b) => b.movers.length);
+/** Sent by hand, only the day it was written is known. It cannot have gone out before. */
+const askedOn = (m) => (/^\d{4}-/.test(m.auto || '') ? m.auto : m.created).slice(0, 10);
+/** What one mail says. The newest one counts, so it replaces what was noted for this mover. A van number can come back after a van was dissolved, so a mail from before the request is about something else. */
+export function noteReply({ van, mover, answer, price, day, insured, mail_date }) {
+  const b = one('SELECT id FROM bundles WHERE id=?', Number(van) || 0) && row(Number(van)); if (!b) throw new AppError('no_van', 404); if (b.status !== 'asking') throw new AppError('van_closed', 409);
+  const m = one("SELECT * FROM messages WHERE bundle_id=? AND mover_id=? AND kind='request' AND status='sent' ORDER BY id DESC LIMIT 1", b.id, Number(mover) || 0); if (!m) throw new AppError('not_asked', 409);
+  // A day of leeway each way, because the server and the mailbox may be in different time zones.
+  const near = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10); if (!isDate(mail_date) || mail_date < near(askedOn(m), -1) || mail_date > near(localDay(), 1)) throw new AppError('old_mail', 409);
+  const cents = Math.round(Number(price) * 100), yes = answer === 'price'; if (!yes && answer !== 'no_offer') throw new AppError('bad_request');
+  if (yes && !(cents > 0 && cents < 1e14)) throw new AppError('van_price'); if (yes && (!isDate(day) || day < b.data.date_from || day > b.data.date_to || day < localDay())) throw new AppError('van_day');
+  tx(() => {
+    run('DELETE FROM quotes WHERE bundle_id=? AND mover_id=?', b.id, m.mover_id); run('UPDATE messages SET answer=? WHERE id=?', yes ? null : 'no', m.id);
+    if (yes) { run('INSERT INTO quotes (bundle_id,mover_id,cents,day,insured,note,created) VALUES (?,?,?,?,?,seal(?),?)', b.id, m.mover_id, cents, day, insured === true ? 1 : 0, '', now()); log('agent', 'quote_added', b.id); }
+  });
+  return replies().find((x) => x.id === b.id);
 }
 
 /** Offers every load its share of one quote. Nobody is committed until they accept. */

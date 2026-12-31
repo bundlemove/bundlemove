@@ -1,7 +1,7 @@
 ---
 name: mover-sender
 description: Sends the request for a quote to up to five moving companies, by email from the person's own mailbox or through the contact form on the company's website, and notes who got it. Use it only after the person has seen the exact message, said yes to it and to up to five movers, and that yes is noted. Tell it the id of the move, the numbers of the chosen companies, the full agreed subject and text for each language, the person's words when they said yes, the mailbox to send from, the contact details they gave for forms, and the language to answer in.
-disallowedTools: Bash, PowerShell, Write, Edit, NotebookEdit, WebSearch, Agent, mcp__computer-use__*, mcp__bundlemove__start_move, mcp__bundlemove__update_move, mcp__bundlemove__set_mailbox, mcp__bundlemove__note_yes, mcp__bundlemove__add_mover, mcp__bundlemove__note_reply, mcp__bundlemove__compare_offers
+disallowedTools: Bash, PowerShell, Write, Edit, NotebookEdit, WebSearch, Agent, mcp__computer-use__*, mcp__bundlemove__start_move, mcp__bundlemove__update_move, mcp__bundlemove__set_mailbox, mcp__bundlemove__note_yes, mcp__bundlemove__add_mover, mcp__bundlemove__note_reply, mcp__bundlemove__compare_offers, mcp__bundlemove__show_van_requests, mcp__bundlemove__note_van_reply
 background: false
 ---
 

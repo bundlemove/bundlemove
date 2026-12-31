@@ -82,6 +82,11 @@ test('a stranger on the website and one with the app share a van the owner arran
     // From the owner's dashboard: bundle, ask, enter the price, offer.
     const mover = await boss.api('POST', '/movers', { name: 'Beispiel Umzüge', area: '10115', email: 'mover@example.com' }), b = await boss.api('POST', '/bundles', { ids: [id, m.id] }); fine(b);
     const ask = await boss.api('POST', `/bundles/${b.id}/ask`, { movers: [mover.id] }); fine(ask);
+    // The owner's agent, at home, notes the price on the server. Neither a customer nor a stranger can.
+    assert.deepEqual((await boss.api('GET', '/replies')).vans, [], 'a draft has not been sent'); for (const x of (await boss.api('GET', '/messages')).list) for (const status of ['approved', 'sent']) fine(await boss.api('PUT', `/messages/${x.id}`, { status }));
+    const agent = (name, args) => JSON.parse(spawnSync(process.execPath, [path.join(ROOT, 'bin/bundlemove.mjs'), 'mcp'], { env: { ...process.env, BUNDLEMOVE_HOME: boss.home }, encoding: 'utf8', input: `${JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } })}\n` }).stdout).result;
+    const waits = JSON.parse(agent('show_van_requests', {}).content[0].text).vans[0]; assert.equal(waits.movers[0].email, 'mover@example.com'); const noted = agent('note_van_reply', { van: waits.van, mover: mover.id, answer: 'price', price: 660, day: soon(22), mail_date: soon(0) }); assert.ok(!noted.isError, noted.content[0].text);
+    assert.match(agent('note_van_reply', { van: waits.van, mover: mover.id, answer: 'price', price: 660, day: soon(60), mail_date: soon(0) }).content[0].text, /one of the days/); assert.equal((await boss.api('GET', `/bundles/${b.id}`)).quotes[0].cents, 66000); assert.equal((await app.api('GET', '/replies')).status, 403); assert.equal((await fetch(`${s.base}/hub/v1/owner/replies`)).status, 404);
     const q = await boss.api('POST', `/bundles/${b.id}/quotes`, { mover_id: mover.id, euros: 640, day: soon(22), insured: true }); fine(q);
     const offer = await boss.api('POST', `/quotes/${q.quotes[0].id}/choose`); fine(offer);
 
