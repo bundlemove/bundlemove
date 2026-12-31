@@ -21,7 +21,8 @@ export const coarse = (area) => { const a = String(area || ''); if (isDigits(a))
 
 /** "10437", "Lyon", "75011 Paris", "Springfield, IL", "Tunis, Tunisia". `country` is what was chosen next to it, `home` where the person lives. */
 export function findArea(text, { country = '', home = '' } = {}) {
-  let s = String(text || '').trim(), cc = countries[country] ? country : '';
+  // Cut short and with single spaces: the patterns below would take seconds for an address of 40,000 spaces.
+  let s = ['string', 'number'].includes(typeof text) ? String(text).slice(0, 200).replace(/\s+/g, ' ').trim() : '', cc = countries[country] ? country : '';
   if (!s) return '';
   if (isArea(s) && (!isDigits(s) || !cc || cc === 'DE')) return s;
   const parts = s.split(/\s*[,،]\s*|\s+\((?=[^)]*\)$)/).map((x) => x.replace(/\)$/, '')); let state = '';

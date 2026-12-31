@@ -4,14 +4,14 @@
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { ensureHome } from './core.mjs';
-import { key, seal, unseal } from './seal.mjs';
+import { key, seal, unseal, mask } from './seal.mjs';
 
 let db;
 export function open() {
   if (db) return db;
   key();
   db = new DatabaseSync(path.join(ensureHome(), 'bundlemove.db'));
-  db.function('seal', (v) => seal(v));
+  db.function('seal', (v) => seal(v)); db.function('mask', (v) => mask(v));
   db.exec(`
     PRAGMA busy_timeout=4000; PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON;
     CREATE TABLE IF NOT EXISTS moves (id TEXT PRIMARY KEY, status TEXT NOT NULL, via TEXT, hub TEXT, secret TEXT, data TEXT NOT NULL, offer TEXT, created TEXT NOT NULL);
@@ -24,8 +24,11 @@ export function open() {
     CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, at TEXT NOT NULL, actor TEXT NOT NULL, kind TEXT NOT NULL, ref TEXT);
   `);
   // Columns added after 0.1.0's first tables, for data folders that already exist.
-  for (const [table, col] of [['moves', 'sent'], ['moves', 'notice_early'], ['moves', 'notice_ack'], ['moves', 'handed'], ['briefs', 'notice_early'], ['briefs', 'notice_seen'], ['briefs', 'on_map'], ['briefs', 'alerted'], ['briefs', 'hold'], ['moves', 'yes'], ['asks', 'yes'], ['messages', 'auto']])
+  for (const [table, col] of [['moves', 'sent'], ['moves', 'notice_early'], ['moves', 'notice_ack'], ['moves', 'handed'], ['briefs', 'notice_early'], ['briefs', 'notice_seen'], ['briefs', 'on_map'], ['briefs', 'alerted'], ['briefs', 'hold'], ['moves', 'yes'], ['asks', 'yes'], ['moves', 'said'], ['messages', 'auto']])
     if (!db.prepare(`PRAGMA table_info(${table})`).all().some((c) => c.name === col)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} TEXT`);
+  // Up to 0.1.2 these were readable in the file.
+  for (const [table, col, as, old] of [['asks', 'source_id', 'mask', "NOT LIKE 'm:%'"], ['movers', 'source_id', 'mask', "NOT LIKE 'm:%'"], ['moves', 'hub', 'seal', "NOT LIKE 'enc1:%'"]])
+    if (db.prepare(`SELECT 1 FROM ${table} WHERE ${col} ${old} LIMIT 1`).get()) db.exec(`UPDATE OR IGNORE ${table} SET ${col}=${as}(${col}) WHERE ${col} ${old}`);
   return db;
 }
 const clear = (row) => { if (row) for (const k of Object.keys(row)) row[k] = unseal(row[k]); return row; };

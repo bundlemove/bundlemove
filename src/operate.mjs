@@ -1,6 +1,6 @@
 // The organiser's side: bundle briefs, ask movers, compare quotes, make offers.
 // Whoever runs the hub does this, and so can anyone organising their own van.
-import { AppError, VERSION, addDays, isDate, localDay } from './core.mjs';
+import { AppError, readAnswer, seen as clip, VERSION, addDays, isDate, localDay } from './core.mjs';
 import { all, one, run, now, log, tx } from './db.mjs';
 import { findBundles, planBundle, split } from './match.mjs';
 import { km, regionOf, isArea, findArea, countryAt, currency, talk } from './geo.mjs';
@@ -74,7 +74,6 @@ export function dissolve(id) {
 }
 
 // ---- movers
-const clip = (v, n) => String(v ?? '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, n);
 export function cleanMover(m) {
   const name = clip(m.name, 120), area = findArea(clip(m.area, 80), { country: m.country });
   if (!name || !area) throw new AppError('bad_mover');
@@ -87,7 +86,7 @@ export const movers = () => all('SELECT * FROM movers').sort((a, b) => a.name.lo
 export function saveMover(input, id) {
   const m = cleanMover(input), v = [m.name, m.area, m.city, m.email, m.phone, m.website, m.capacity, m.licensed, m.insured, m.no_contact];
   if (id) { run('UPDATE movers SET name=seal(?),area=seal(?),city=seal(?),email=seal(?),phone=seal(?),website=seal(?),capacity=?,licensed=?,insured=?,no_contact=? WHERE id=?', ...v, id); return id; }
-  return Number(run('INSERT INTO movers (name,area,city,email,phone,website,capacity,licensed,insured,no_contact,source,source_id) VALUES (seal(?),seal(?),seal(?),seal(?),seal(?),seal(?),?,?,?,?,?,?)', ...v, input.source === 'osm' ? 'osm' : 'manual', input.source_id || null).lastInsertRowid);
+  return Number(run('INSERT INTO movers (name,area,city,email,phone,website,capacity,licensed,insured,no_contact,source,source_id) VALUES (seal(?),seal(?),seal(?),seal(?),seal(?),seal(?),?,?,?,?,?,mask(?))', ...v, input.source === 'osm' ? 'osm' : 'manual', input.source_id || null).lastInsertRowid);
 }
 /** Quotes and messages go with the mover, so not while people are being offered, or have been promised, this mover's van. */
 export function removeMover(id) {
@@ -111,12 +110,12 @@ export async function searchMovers(place, fetcher = fetch, country = '') {
   try {
     const res = await fetcher('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'user-agent': `bundlemove/${VERSION}`, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ data: q }), signal: AbortSignal.timeout(40000) });
     if (!res.ok) throw 0;
-    data = await res.json();
+    data = await readAnswer(res, 20_000_000);
   } catch { throw new AppError('osm_unreachable', 502); }
   let added = 0;
   for (const e of data.elements || []) {
     const t = e.tags || {}, id = `osm:${e.type}/${e.id}`;
-    if (!t.name || one('SELECT 1 x FROM movers WHERE source_id=?', id)) continue;
+    if (!t.name || one('SELECT 1 x FROM movers WHERE source_id=mask(?)', id)) continue;
     const zip = t['addr:postcode'] || '', plz = countryAt(area) !== 'DE' ? area : /^\d{5}$/.test(zip) && isArea(zip) ? zip : area.slice(0, 2);
     const first = (v) => String(v || '').split(';')[0].trim();
     const m = { name: t.name, area: plz, city: t['addr:city'], phone: first(t.phone || t['contact:phone']), email: first(t.email || t['contact:email']), website: first(t.website || t['contact:website']), source: 'osm', source_id: id };
@@ -135,7 +134,7 @@ export function askMovers(id, moverIds, actor = 'you') {
     for (const mid of new Set(moverIds || [])) {
       const m = one('SELECT * FROM movers WHERE id=? AND no_contact=0', mid);
       if (!m || b.messages.some((x) => x.mover_id === m.id && x.kind === 'request' && x.status !== 'rejected')) continue;
-      const lang = talk(m.area), { subject, body } = quoteRequest(actor === 'you' ? b : { ...b, members: b.members.map((x) => ({ ...x, note: '' })) }, lang); // a note nobody has read could hold a name
+      const lang = talk(m.area), { subject, body } = quoteRequest(actor === 'you' ? b : { ...b, members: b.members.map((x) => ({ ...x, note: '', items: x.items.map((i) => (i.id ? i : { ...i, name: '' })) })) }, lang); // what nobody has read could hold a name, or advertising of a stranger
       run('INSERT INTO messages (bundle_id,mover_id,kind,language,subject,body,status,created) VALUES (?,?,?,?,seal(?),seal(?),?,?)', id, m.id, 'request', lang, subject, body, 'draft', now());
       written++;
     }

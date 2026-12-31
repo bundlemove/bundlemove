@@ -13,6 +13,9 @@ const html = (s, ...v) => raw(s.reduce((a, x, i) => a + x + (i < v.length ? put(
 const hashToken = /^#token=([\w-]+)$/.exec(location.hash)?.[1];
 // Kept for this address only, so a link your agent gives you opens without the key in it.
 if (hashToken) { localStorage.setItem('token', hashToken); history.replaceState(null, '', location.pathname); }
+// The start command opens the page with a code that works once and is exchanged for the key here.
+const code = /^#once=([\w-]+)$/.exec(location.hash)?.[1];
+if (code) { history.replaceState(null, '', location.pathname); try { const r = await fetch('/api/open', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) }); if (r.ok) localStorage.setItem('token', (await r.json()).token); } catch { /* then the page says how to open it */ } }
 const token = localStorage.getItem('token') || '';
 let unlocked = false;
 
@@ -151,7 +154,9 @@ function bindData() {
   $('#in').onclick = () => $('#file').click();
   $('#file').onchange = (e) => busy($('#in'), async () => {
     let data; try { data = JSON.parse(await e.target.files[0].text()); } catch { throw new Error('bad_file'); } finally { e.target.value = ''; }
-    const { added } = await api('POST', '/import', Object(data)); await go(); toast(added ? t('data_in', { n: added }) : t('data_same'));
+    const other = [...new Set((Array.isArray(data?.moves) ? data.moves : []).map((m) => (m?.via === 'hub' && typeof m.hub === 'string' ? m.hub : '')).filter((h) => h && h !== conf.hub_url))];
+    const services = other.filter((h) => confirm(t('data_hub', { hub: h })));
+    const { added } = await api('POST', '/import', { ...Object(data), services }); await go(); toast(added ? t('data_in', { n: added }) : t('data_same'));
   });
   if ($('#wipe')) $('#wipe').onclick = (e) => { if (confirm(t('data_sure'))) busy(e.target, async () => { if (await erase('/moves')) { localStorage.removeItem('notified'); await go(); toast(t('deleted')); } }); };
 }

@@ -12,13 +12,15 @@ process.emitWarning = (w, ...a) => (String(w).includes('SQLite') ? undefined : w
 const [cmd = 'start', ...args] = process.argv.slice(2);
 const self = fileURLToPath(import.meta.url);
 const flag = (n) => args.includes(`--${n}`);
-const { home } = await import('../src/core.mjs');
+const { home, newSecret, sameSecret } = await import('../src/core.mjs');
 
 const openBrowser = (url) => {
-  const [bin, a] = process.platform === 'win32' ? ['rundll32', ['url.dll,FileProtocolHandler', url]] : process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
+  const [bin, a] = process.platform === 'win32' ? [path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'rundll32.exe'), ['url.dll,FileProtocolHandler', url]] : process.platform === 'darwin' ? ['/usr/bin/open', [url]] : ['xdg-open', [url]];
   spawn(bin, a, { stdio: 'ignore', detached: true }).on('error', () => {}).unref();
 };
 const link = (port, token) => `http://127.0.0.1:${port}/${cmd === 'demo' && !flag('owner') ? '' : `#token=${token}`}`;
+/** What the browser is opened with: a code that works once instead of the key. */
+const once = (url, code) => url.replace(/#token=.+$/, `#once=${code}`);
 async function start(port) {
   const { key, keyIsBare } = await import('../src/seal.mjs');
   try { key(); } catch (e) {
@@ -26,14 +28,20 @@ async function start(port) {
     console.error(e.code === 'bad_key' ? 'BUNDLEMOVE_KEY must be 64 hexadecimal characters.' : `The data in ${home()} is encrypted, and its key is not available here.\nIt opens only for the user account and computer it was created on. Nothing was changed.`); process.exit(1);
   }
   if (keyIsBare()) console.log('\n  Note: this system offers no key store, so the key lies next to the data. Turn on disk encryption, or set BUNDLEMOVE_KEY.');
-  const { createServer, listen, dashboardToken } = await import('../src/server.mjs');
+  const { createServer, listen, dashboardToken, proof, onceCode } = await import('../src/server.mjs');
   const { purge } = await import('../src/operate.mjs');
   purge(); setInterval(() => purge(), 864e5).unref();
   try { await listen(createServer({ open: cmd === 'demo' }), port); } catch (e) {
     if (e.code !== 'EADDRINUSE') throw e;
     // Already running? Then just open it again.
-    const mine = await fetch(`http://127.0.0.1:${port}/api/catalog`, { headers: { authorization: `Bearer ${dashboardToken()}` } }).then((r) => r.ok, () => false);
-    if (mine) { const url = link(port, dashboardToken()); console.log(`\n  Bundlemove is already running.\n\n  Open:  ${url}\n`); if (!flag('no-open')) openBrowser(url); return; }
+    // It has to show that it knows the key before it gets it: any program can listen on this port.
+    const nonce = newSecret(), key = dashboardToken(), at = `http://127.0.0.1:${port}`, wait = () => AbortSignal.timeout(5000);
+    const mine = await fetch(`${at}/api/hello?n=${nonce}`, { signal: wait() }).then(async (r) => r.ok && sameSecret((await r.json()).proof, proof(key, nonce)), () => false).catch(() => false);
+    if (mine) {
+      const url = link(port, key); console.log(`\n  Bundlemove is already running.\n\n  Open:  ${url}\n`);
+      if (!flag('no-open')) openBrowser(once(url, await fetch(`${at}/api/code`, { method: 'POST', headers: { authorization: `Bearer ${key}` }, signal: wait() }).then(async (r) => (await r.json()).code)));
+      return;
+    }
     console.error(`Port ${port} is in use. Bundlemove may already be running. To use another one: PORT=${port + 1}`); process.exit(1);
   }
   const { refreshAll } = await import('../src/moves.mjs');
@@ -41,7 +49,7 @@ async function start(port) {
   if (cmd !== 'demo') { (await import('../src/alert.mjs')).ring(); (await import('../src/bundler.mjs')).start(); } // what came in while it could not be sent
   const url = link(port, dashboardToken());
   console.log(`\n  Bundlemove is running on this computer.\n\n  Open:  ${url}\n  Stop:  Ctrl+C\n`);
-  if (!flag('no-open')) openBrowser(url);
+  if (!flag('no-open')) openBrowser(once(url, onceCode()));
 }
 
 const port = Number(process.env.PORT) || (cmd === 'demo' ? 5253 : 5252);

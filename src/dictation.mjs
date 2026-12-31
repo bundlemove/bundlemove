@@ -116,7 +116,7 @@ function dates(t, today, us) {
 }
 
 export function understand(input, { today = localDay() } = {}) {
-  const { text, found } = extractPrivate(String(input ?? '').slice(0, 5000));
+  const { text, found } = extractPrivate(String(input ?? '').slice(0, 5000).replace(/\S{80,}/g, (x) => x.slice(0, 80)));
   const move = { from: {}, to: {}, items: [], special: [], services: [] };
   const priv = {};
   if (found.name) priv.name = found.name[0];

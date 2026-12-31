@@ -11,18 +11,23 @@ export const SPECIAL = ['over80', 'piano', 'sbs_fridge', 'glass'];
 export const SERVICES = ['pack', 'unpack', 'dismantle', 'reassemble', 'storage', 'disposal'];
 export const LANGUAGES = ['de', 'en', 'ar', 'es', 'fr'];
 export const MAX_WINDOW_DAYS = 14;
+/** So far ahead a move can be planned. Without a limit, a request for the year 9999 would never be deleted. */
+export const MAX_AHEAD_DAYS = 366;
 
 const pick = (v, list, fallback) => (list.includes(v) ? v : fallback);
-const int = (v, max) => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n > 0 ? Math.min(n, max) : 0; };
-const text = (v, max) => scrub(String(v ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max)).trim();
+const plain = (v) => (['string', 'number'].includes(typeof v) ? v : ''), dict = (v) => (v && typeof v === 'object' ? v : {}), many = (v) => (Array.isArray(v) ? v : []);
+const int = (v, max) => { const n = Math.floor(Number(plain(v))); return Number.isFinite(n) && n > 0 ? Math.min(n, max) : 0; };
+// Cleaned before it is cut to length: half an email address would not be recognised.
+const text = (v, max) => scrub(String(plain(v)).slice(0, max * 4).replace(/[\u0000-\u001f\u007f]+/g, ' ')).trim().slice(0, max).trim();
 
-function cleanEnd(e = {}) {
+function cleanEnd(input) {
+  const e = dict(input);
   // `country` only helps to read what was typed; the area itself says which country it is in.
   const area = coarse(findArea(e.area, { country: e.country }));
   return {
     area,
     region: area ? regionOf(area).name : '',
-    floor: e.floor === null || e.floor === undefined || e.floor === '' ? null : Math.max(-1, Math.min(6, Math.trunc(Number(e.floor)) || 0)),
+    floor: e.floor === null || e.floor === undefined || e.floor === '' ? null : Math.max(-1, Math.min(6, Math.trunc(Number(plain(e.floor))) || 0)),
     building: pick(e.building, BUILDINGS, ''),
     lift: pick(e.lift, LIFTS, 'unknown'),
     carry_m: int(e.carry_m, 200),
@@ -30,7 +35,8 @@ function cleanEnd(e = {}) {
   };
 }
 
-function cleanItem(i = {}) {
+function cleanItem(input) {
+  const i = dict(input);
   const known = itemById.get(i.id);
   const qty = int(i.qty ?? 1, 99);
   if (!qty) return null;
@@ -41,7 +47,8 @@ function cleanItem(i = {}) {
   return { name, qty, w: dims[0], d: dims[1], h: dims[2] };
 }
 
-export function cleanMove(m = {}) {
+export function cleanMove(input) {
+  const m = dict(input);
   const from = isDate(m.date_from) ? m.date_from : '';
   let to = isDate(m.date_to) ? m.date_to : from;
   if (from && to < from) to = from;
@@ -59,8 +66,8 @@ export function cleanMove(m = {}) {
     date_from: from, date_to: to, slot: pick(m.slot, SLOTS, 'any'),
     items: [...merged.values()],
     boxes: int(m.boxes, 200), small: int(m.small, 200),
-    special: SPECIAL.filter((s) => m.special?.includes?.(s)),
-    services: SERVICES.filter((s) => m.services?.includes?.(s)),
+    special: SPECIAL.filter((s) => many(m.special).includes(s)),
+    services: SERVICES.filter((s) => many(m.services).includes(s)),
     note: text(m.note, 500),
     language: pick(m.language, LANGUAGES, 'en'),
   };
@@ -103,6 +110,7 @@ export function missing(m, today = localDay()) {
   if (!m.date_from) out.push('date');
   else if (m.date_from < today) out.push('date_past');
   else if (daysBetween(m.date_from, m.date_to) > MAX_WINDOW_DAYS) out.push('date_long');
+  else if (daysBetween(today, m.date_from) > MAX_AHEAD_DAYS) out.push('date_far');
   if (!m.items.length && !m.boxes && !m.small) out.push('items');
   for (const end of ['from', 'to']) {
     if (m[end].floor === null) out.push(`${end}.floor`);
@@ -120,6 +128,6 @@ export function toBrief(id, move) {
 export function readBrief(b) {
   if (!b || typeof b !== 'object' || b.v !== 1 || !MOVE_ID.test(b.id || '')) throw new AppError('bad_brief');
   const m = cleanMove(b);
-  if (missing(m).some((k) => ['from.area', 'to.area', 'no_road', 'date', 'date_past', 'date_long', 'items'].includes(k))) throw new AppError('incomplete');
+  if (missing(m).some((k) => ['from.area', 'to.area', 'no_road', 'date', 'date_past', 'date_long', 'date_far', 'items'].includes(k))) throw new AppError('incomplete');
   return toBrief(b.id, m);
 }

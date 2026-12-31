@@ -1,6 +1,6 @@
 // Your own moves. Reads and writes the anonymous part only; the private part is
 // joined in server.mjs, for the dashboard, and nowhere else.
-import { AppError, newMoveId, newSecret, sha256, localDay, MOVE_ID } from './core.mjs';
+import { AppError, isDate, seen, newMoveId, newSecret, sha256, localDay, MOVE_ID } from './core.mjs';
 import { all, one, run, now, log, tx } from './db.mjs';
 import { cleanMove, missing, estimate, toBrief } from './move.mjs';
 import { settings, hubUrl } from './settings.mjs';
@@ -46,22 +46,32 @@ export async function send(id, { via, consent } = {}) {
     await hub.callHub(base, 'POST', '/briefs', { body });
   } else if (via === 'self') hub.receive(body, 'local');
   else throw new AppError('bad_request');
-  run("UPDATE moves SET status='open', via=?, hub=?, sent=? WHERE id=?", via, base, now(), id);
+  run("UPDATE moves SET status='open', via=?, hub=seal(?), sent=? WHERE id=?", via, base, now(), id);
   log('you', `sent_${via}`, id);
   return getMove(id);
 }
 async function talk(r, method, suffix, body, local) {
   return r.via === 'hub' ? hub.callHub(r.hub, method, `/briefs/${r.id}${suffix}`, { secret: r.secret, body }) : local();
 }
+const AGREED = ['accepted', 'confirmed', 'done'];
 const STATES = ['open', 'bundled', 'offered', 'accepted', 'confirmed', 'done'];
+const web = (v) => (/^https?:\/\/[^\s"<>]+$/i.test(v) ? v : ''), mail = (v) => (/^[^\s@,;?&<>"]+@[^\s@,;?&<>"]+\.[^\s@,;?&<>"]+$/.test(v) ? v : '');
 const text = (v, n = 200) => (typeof v === 'string' ? v.slice(0, n) : '');
 function cleanOffer(o) {
-  if (!o || !Number.isInteger(o.cents) || !/^\d{4}-\d{2}-\d{2}$/.test(o.day)) return null;
-  return { cents: o.cents, cur: /^[A-Z]{3}$/.test(o.cur) ? o.cur : 'EUR', day: o.day, mover: text(o.mover), city: text(o.city), insured: o.insured === true, licensed: o.licensed === true, loads: Number(o.loads) || 1, note: text(o.note, 300), ...(o.contact ? { contact: { email: text(o.contact.email), phone: text(o.contact.phone), website: text(o.contact.website, 300) } } : {}) };
+  if (!o || !Number.isInteger(o.cents) || !isDate(o.day)) return null;
+  return { cents: o.cents, cur: /^[A-Z]{3}$/.test(o.cur) ? o.cur : 'EUR', day: o.day, mover: seen(text(o.mover), 80), city: seen(text(o.city), 80), insured: o.insured === true, licensed: o.licensed === true, loads: Number(o.loads) || 1, note: seen(text(o.note, 300), 300), ...(o.contact ? { contact: { email: mail(text(o.contact.email)), phone: seen(text(o.contact.phone), 60), website: web(text(o.contact.website, 300)) } } : {}) };
 }
-function store(id, p) {
-  if (!STATES.includes(p.status)) throw new AppError('hub_unreachable', 502);
-  run('UPDATE moves SET status=?, offer=seal(?), notice_early=? WHERE id=?', p.status, p.offer ? JSON.stringify(cleanOffer(p.offer)) : null, p.notice === true ? 'yes' : null, id);
+/** What an offer is about. The contact comes later and does not count. */
+const gist = (o) => (o ? JSON.stringify([o.cents, o.cur, o.day, o.mover]) : '');
+/** A service cannot say yes for the person: "accepted" and "confirmed" count only for the offer they agreed to here. Otherwise it stays an offer. */
+function store(id, answer) {
+  if (!STATES.includes(answer?.status)) throw new AppError('hub_unreachable', 502);
+  const p = { ...answer }, r = row(id), offer = p.offer ? cleanOffer(p.offer) : null;
+  if (AGREED.includes(p.status)) {
+    const known = r.offer ? cleanOffer(JSON.parse(r.offer)) : null, yes = AGREED.includes(r.status) ? gist(known) : r.said;
+    if (!yes || (offer && gist(offer) !== yes)) p.status = offer ? 'offered' : 'open';
+  }
+  run('UPDATE moves SET status=?, offer=seal(?), notice_early=? WHERE id=?', p.status, offer ? JSON.stringify(offer) : null, p.notice === true ? 'yes' : null, id);
   // Once there was an offer, a later "nothing found" is news again.
   if (!['open', 'bundled'].includes(p.status)) run('UPDATE moves SET notice_ack=NULL WHERE id=?', id);
 }
@@ -79,6 +89,7 @@ export async function refresh(id) {
 }
 export async function answer(id, accept) {
   const r = row(id); if (r.via === 'own') throw new AppError('wrong_step', 409);
+  run('UPDATE moves SET said=seal(?) WHERE id=?', accept && r.offer ? gist(cleanOffer(JSON.parse(r.offer))) : null, id);
   store(id, await talk(r, 'POST', '/answer', { accept }, () => hub.answer(id, r.secret, accept)));
   log('you', accept ? 'offer_accepted' : 'offer_declined', id);
   return getMove(id);
@@ -104,7 +115,7 @@ export async function reopen(id) {
   const r = row(id);
   const mine = r.via === 'own' && r.status === 'confirmed'; if (!mine && !['open', 'bundled'].includes(r.status)) throw new AppError('wrong_step', 409);
   if (!mine) try { await talk(r, 'DELETE', '', undefined, () => hub.withdraw(id, r.secret)); } catch (e) { if (!['not_found', 'hub_not_found'].includes(e.code)) throw e; }
-  run("UPDATE moves SET status='draft', via=NULL, offer=NULL, sent=NULL, notice_early=NULL, notice_ack=NULL, handed=NULL WHERE id=?", id);
+  run("UPDATE moves SET status='draft', via=NULL, offer=NULL, sent=NULL, notice_early=NULL, notice_ack=NULL, handed=NULL, said=NULL WHERE id=?", id);
   log('you', 'move_reopened', id);
   return getMove(id);
 }
@@ -128,17 +139,19 @@ export const exportEvents = () => all(`SELECT at,actor,kind,ref FROM events WHER
 export function forgetEvents() { run(`DELETE FROM events WHERE ${OWN}`); all('PRAGMA wal_checkpoint(TRUNCATE)'); }
 const time = (v) => (Number.isNaN(Date.parse(v)) ? null : new Date(v).toISOString());
 /** Reads moves from such a file. What is already here stays as it is. Returns the numbers that were added. */
-export function importMoves(list) {
-  const added = [];
+/** `services` are the ones the person confirmed. A file from somebody else could name any computer, and this app would ask it every hour. */
+export function importMoves(list, services = []) {
+  const added = [], trusted = [settings().hub_url, ...(Array.isArray(services) ? services : [])];
   tx(() => {
     for (const x of list) {
       if (!MOVE_ID.test(x?.id) || one('SELECT 1 x FROM moves WHERE id=?', x.id)) continue;
       let base = ''; try { base = x.via === 'hub' ? hubUrl(x.hub) : ''; } catch { /* then it comes back as a draft */ }
+      if (!trusted.includes(base)) base = '';
       const known = /^[\w-]{43}$/.test(x.secret), offer = cleanOffer(x.offer);
       // Only the service still knows a request that is under way. A search of one's own starts again as a draft.
       const booked = x.via === 'own' && x.status === 'confirmed' && !!offer?.contact;
       const status = x.status === 'done' || booked || (base && known && STATES.includes(x.status)) ? x.status : 'draft', sent = status !== 'draft';
-      run('INSERT INTO moves (id,status,via,hub,secret,data,offer,created,sent,notice_ack,handed) VALUES (?,?,?,?,seal(?),seal(?),seal(?),?,?,?,?)', x.id, status, sent ? (base ? 'hub' : x.via === 'own' ? 'own' : 'self') : null, sent ? base : null, known ? x.secret : newSecret(),
+      run('INSERT INTO moves (id,status,via,hub,secret,data,offer,created,sent,notice_ack,handed) VALUES (?,?,?,seal(?),seal(?),seal(?),seal(?),?,?,?,?)', x.id, status, sent ? (base ? 'hub' : x.via === 'own' ? 'own' : 'self') : null, sent ? base : null, known ? x.secret : newSecret(),
         JSON.stringify(cleanMove(x.move)), sent && offer ? JSON.stringify(offer) : null, time(x.created) || now(), sent ? time(x.sent) || now() : null, sent ? time(x.notice_ack) : null, sent ? time(x.handed) : null);
       log('you', 'move_created', x.id); added.push(x.id);
     }

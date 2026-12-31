@@ -10,14 +10,14 @@ Name, Telefonnummer, E-Mail-Adresse, Straßen, vollständige Postleitzahlen und 
 
 ## Wie die Daten geschützt sind
 
-- **Verschlüsselt gespeichert.** Persönliche Angaben, Transporte, Anfragen, Angebote und Kontaktdaten der Transporteure sind mit AES-256-GCM verschlüsselt. Lesbar bleiben Zufallsnummern, Status, Zeitpunkte und Beträge.
+- **Verschlüsselt gespeichert.** Persönliche Angaben, Transporte, Anfragen, Angebote und Kontaktdaten der Transporteure sind mit AES-256-GCM verschlüsselt. Lesbar bleiben Zufallsnummern, Status, Zeitpunkte, Beträge und die Entfernung zu einem Transporteur in Kilometern.
 - **Der Schlüssel bleibt bei Ihrem Computer.** Ihn schützt der Windows-Datenschutz (DPAPI), der macOS-Schlüsselbund oder der Secret Service unter Linux. Eine Kopie des Ordners, etwa aus einer Datensicherung oder von einer gestohlenen Festplatte, lässt sich anderswo nicht lesen. Fehlt so ein Dienst, weist die App beim Start darauf hin. Der Schlüssel liegt dann neben den Daten.
 - **Nicht im Cloud-Ordner.** Die Daten liegen getrennt vom Programm, weil der Desktop oft nach OneDrive oder iCloud kopiert wird.
 - **Verschlüsselt gesendet.** Anfragen gehen nur über HTTPS hinaus.
 
 Die Verschlüsselung hilft nicht gegen jemanden, der Ihren entsperrten Computer unter Ihrem Konto benutzt. Auf einem neuen Computer lassen sich die alten Daten nicht öffnen, außer Sie haben sie vorher als Datei gespeichert.
 
-Unter **Ihre Daten** auf der Seite Heute speichern Sie alle Transporte in einer Datei, als Sicherung oder für einen anderen Computer, und laden sie dort wieder. In der Datei stehen Namen, Adressen und die Schlüssel zu abgeschickten Anfragen, und sie ist nicht verschlüsselt. Bewahren Sie sie sicher auf und löschen Sie sie, wenn Sie sie nicht mehr brauchen.
+Unter **Ihre Daten** auf der Seite Heute speichern Sie alle Transporte in einer Datei, als Sicherung oder für einen anderen Computer, und laden sie dort wieder. Nennt die Datei einen anderen Dienst als Ihren, fragt die App Sie, bevor sie ihn anspricht. In der Datei stehen Namen, Adressen und die Schlüssel zu abgeschickten Anfragen, und sie ist nicht verschlüsselt. Bewahren Sie sie sicher auf und löschen Sie sie, wenn Sie sie nicht mehr brauchen.
 
 ## Was der Dienst und Transporteure erhalten
 

@@ -18,7 +18,7 @@ A service, called a hub in the code, is the same app on a server. It collects an
    }
    ```
 
-   The dashboard also refuses requests under a public host name, so it stays closed if the proxy is set up wrongly. The proxy must set `X-Forwarded-For`; Caddy does.
+   The dashboard also refuses requests under a public host name, so it stays closed if the proxy is set up wrongly. The proxy must set `X-Forwarded-For`; Caddy does. The limits against floods count by it: 60 calls a minute and 20 new requests an hour for one connection. A service keeps 5,000 requests at most.
 5. Turn off or shorten the proxy's access log. Otherwise it keeps the IP addresses the app avoids storing.
 6. Senders run `npm run service https://hub.example.com` once. To make your service the default for everyone, set `hub_url` in `src/settings.mjs`.
 

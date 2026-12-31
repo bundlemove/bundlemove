@@ -1,6 +1,6 @@
 // Asking movers for your own move, without any service: find companies near both towns, write the request, note
 // what they answer, book one. The messages go out from the person's own mailbox, sent by them or by their agent after their yes; nothing goes out from here.
-import { AppError, VERSION, localDay, sha256 } from './core.mjs';
+import { AppError, readAnswer, seen as clip, VERSION, localDay, sha256 } from './core.mjs';
 import { settings } from './settings.mjs';
 import { all, one, run, now, log, tx } from './db.mjs';
 import { regionOf, areaName, talk, currency } from './geo.mjs';
@@ -8,7 +8,6 @@ import { away } from './places.mjs';
 import { ownRequest } from './messages.mjs';
 import { getMove } from './moves.mjs';
 
-const clip = (v, n) => String(v ?? '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, n);
 const mailOk = (v) => /^[^\s@,;?&<>"]+@[^\s@,;?&<>"]+\.[^\s@,;?&<>"]+$/.test(v);
 const STATES = ['found', 'asked', 'quoted', 'no'];
 const FIELDS = 'id,side,name,email,phone,website,km,status,cents,day,insured,source,yes';
@@ -25,7 +24,7 @@ export async function companies(points, radius, fetcher = fetch) {
   try {
     const res = await fetcher('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'user-agent': `bundlemove/${VERSION}`, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ data: `[out:json][timeout:25];(${near});out center 300;` }), signal: AbortSignal.timeout(40_000) });
     if (!res.ok) throw 0;
-    data = await res.json();
+    data = await readAnswer(res, 20_000_000);
   } catch { throw new AppError('osm_unreachable', 502); }
   const first = (v) => String(v || '').split(';')[0].trim();
   return (Array.isArray(data.elements) ? data.elements : []).map((e) => {
@@ -37,7 +36,7 @@ export async function companies(points, radius, fetcher = fetch) {
 const INVENTED = [['Beispiel Umzüge', 'umzug@example.com', '', 4], ['Example Movers', 'movers@example.com', '', 9], ['Demo Transport', '', '+49 30 000000', 15]];
 export const invented = async (points) => points.flatMap((p, i) => INVENTED.map(([name, email, phone, km], n) => ({ key: `demo:${i}${n}`, name: i ? `${name} ${i + 1}` : name, email: i ? email.replace('@', `${i + 1}@`) : email, phone: i && phone ? `${phone}${i + 1}` : phone, website: '', lat: p.lat + km / 111, lon: p.lon })));
 
-const add = (id, side, m, km, source, key) => run('INSERT OR IGNORE INTO asks (move_id,source_id,side,name,email,phone,website,km,status,source,created) VALUES (?,?,?,seal(?),seal(?),seal(?),seal(?),?,?,?,?)', id, key, side, m.name, m.email, m.phone, m.website, km, 'found', source, now());
+const add = (id, side, m, km, source, key) => run('INSERT OR IGNORE INTO asks (move_id,source_id,side,name,email,phone,website,km,status,source,created) VALUES (?,mask(?),?,seal(?),seal(?),seal(?),seal(?),?,?,?,?)', id, key, side, m.name, m.email, m.phone, m.website, km, 'found', source, now());
 const own = (id, n) => { const r = one(`SELECT ${FIELDS} FROM asks WHERE id=? AND move_id=?`, Number(n), id); if (!r) throw new AppError('not_found', 404); return r; };
 /** A move can be asked about while it is a complete draft. */
 function ready(id) { const m = getMove(id); if (m.status !== 'draft') throw new AppError('wrong_step', 409); if (m.missing.length) throw new AppError('incomplete'); return m; }
@@ -101,10 +100,11 @@ export function addOwn(id, input) {
   return state(id);
 }
 /** What happened with a mover: asked, a price came, or no offer. */
-export function note(id, n, { status, amount, day, insured }) {
-  ready(id); own(id, n); if (!STATES.includes(status)) throw new AppError('bad_request');
+export function note(id, n, { status, amount, day, insured }, actor = 'you') {
+  ready(id); const was = own(id, n); if (!STATES.includes(status)) throw new AppError('bad_request');
   const cents = Math.round(Number(amount) * 100);
   if (status === 'quoted' && (!(cents > 0 && cents < 1e10) || !/^\d{4}-\d{2}-\d{2}$/.test(day) || Number.isNaN(Date.parse(day)) || day < localDay())) throw new AppError('bad_own_quote');
+  if (actor === 'agent' && status === 'quoted' && was.status === 'found') throw new AppError('not_asked', 409); // an answer to a request nobody sent: a forged mail
   const q = status === 'quoted'; run('UPDATE asks SET status=?, cents=?, day=?, insured=? WHERE id=?', status, q ? cents : null, q ? day : null, q && insured === true ? 1 : 0, Number(n));
 }
 /** Several at once, after one email to all of them. */
@@ -117,9 +117,13 @@ export function markAsked(id, ids, actor = 'you') {
 /** Only under a yes, and never more than it covers. Whoever knows an older version may get the new one. */
 function byAgent(id, list) {
   if (!settings().mailbox) throw new AppError('mailbox_first', 409);
+  // In one step, so that two agents at the same time cannot use the same yes twice.
+  tx(() => {
   const yes = one('SELECT yes FROM moves WHERE id=?', id).yes, a = agreed(id); if (!a) throw new AppError('need_yes', 409);
   const fresh = list.filter((x) => x.status === 'found' || (x.yes && x.yes.split(' ')[1] !== yes.split(' ')[1])); if (fresh.length > a.left) throw new AppError('yes_used', 409);
-  tx(() => { for (const x of fresh) run("UPDATE asks SET status='asked', cents=NULL, day=NULL, insured=0, yes=? WHERE id=?", yes, x.id); }); log('agent', 'own_asked', id);
+  for (const x of fresh) run("UPDATE asks SET status='asked', cents=NULL, day=NULL, insured=0, yes=? WHERE id=?", yes, x.id);
+  });
+  log('agent', 'own_asked', id);
 }
 export function drop(id, n) { ready(id); own(id, n); run('DELETE FROM asks WHERE id=?', Number(n)); }
 /** The person has chosen. From here on it goes like any confirmed transport: they give the mover their address. */
@@ -136,7 +140,7 @@ export function restore(id, list) {
   for (const x of Array.isArray(list) ? list.slice(0, 200) : []) {
     const c = clean(x || {}); if (!c) continue;
     const quoted = x.status === 'quoted' && Number.isInteger(x.cents) && x.cents > 0 && /^\d{4}-\d{2}-\d{2}$/.test(x.day), status = quoted ? 'quoted' : ['asked', 'no'].includes(x.status) ? x.status : 'found';
-    const r = add(id, x.side === 'to' ? 'to' : 'from', c, Number.isFinite(x.km) ? Math.round(x.km) : null, x.source === 'osm' ? 'osm' : 'manual', x.source === 'osm' && /^osm:\w+\/\d+$/.test(x.source_id) ? x.source_id : null);
+    const r = add(id, x.side === 'to' ? 'to' : 'from', c, Number.isFinite(x.km) ? Math.round(x.km) : null, x.source === 'osm' ? 'osm' : 'manual', x.source === 'osm' && /^(?:osm:\w+\/\d+|m:[0-9a-f]{32})$/.test(x.source_id) ? x.source_id : null);
     if (r.changes && typeof x.yes === 'string' && /^[\dTZ:.-]{20,30} [0-9a-f]{16}$/.test(x.yes)) run('UPDATE asks SET yes=? WHERE id=?', x.yes, Number(r.lastInsertRowid));
     if (r.changes && status !== 'found') run('UPDATE asks SET status=?, cents=?, day=?, insured=? WHERE id=?', status, quoted ? x.cents : null, quoted ? x.day : null, quoted && x.insured ? 1 : 0, Number(r.lastInsertRowid));
   }

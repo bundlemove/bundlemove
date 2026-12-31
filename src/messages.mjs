@@ -63,6 +63,8 @@ const T = {
     yes: (v) => [`تأكيد النقل المشترك رقم ${v.id} يوم ${v.day}`, `مرحبًا،\n\nوافق جميع العملاء على عرضكم بقيمة ${v.sum} ليوم ${v.day}:\n\n${v.list}\n\nسيتواصلون معكم مباشرة مع ذكر الرقم، ويعطونكم العنوان ورقم الهاتف. نرجو استخدام هذه البيانات لهذا النقل فقط ثم حذفها، ما لم يُلزمكم القانون بالاحتفاظ بها.\n\nمع أطيب التحيات`],
     hand: (v) => [`النقل ${v.id} يوم ${v.day}`, `مرحبًا،\n\nقبلت عرضكم بقيمة ${v.sum} للنقل ${v.id}.\n\nالاستلام: ${v.a}\n\nالتسليم: ${v.b}\n\n${v.what}\n\nالاسم: ${v.name}\nالهاتف: ${v.phone}\n\nنرجو تأكيد اليوم والساعة.\n\nمع أطيب التحيات\n${v.name}`] },
 };
+/** For a thing that was typed in and that nobody has read yet. */
+const OTHER = { de: 'weiteres Möbelstück', en: 'other piece of furniture', es: 'otro mueble', fr: 'autre meuble', ar: 'قطعة أثاث أخرى' };
 const known = (l) => (T[l] ? l : 'en');
 const mail = ([subject, body]) => ({ subject, body });
 /** Units people use at the pick-up: cubic feet, miles and feet in the USA, miles in Britain, metres elsewhere. */
@@ -75,7 +77,7 @@ const walk = (n, l, area) => (habits(area).ft ? `${whole(n * 3.28084, l)} ${UNIT
 export function describe(b, lang) {
   const l = known(lang), t = T[l], sep = l === 'ar' ? '، ' : ', ';
   const place = (e) => [placeText(e.area, l), e.floor === null ? '' : t.floor(e.floor, ['US', 'CA'].includes(countryAt(e.area))), t.building[e.building], t.lift[e.lift], e.carry_m ? t.carry(walk(e.carry_m, l, e.area)) : '', e.parking ? t.parking : ''].filter(Boolean).join(sep);
-  const things = [...b.items.map((i) => `${i.qty}x ${i.id ? thing(i.id, l) : i.name + (i.w && i.d && i.h ? ` (${i.w}x${i.d}x${i.h} cm)` : '')}`), b.boxes ? `${b.boxes} ${t.boxes}` : '', b.small ? `${b.small} ${t.small}` : ''].filter(Boolean);
+  const things = [...b.items.map((i) => `${i.qty}x ${i.id ? thing(i.id, l) : (i.name || OTHER[l]) + (i.w && i.d && i.h ? ` (${i.w}x${i.d}x${i.h} cm)` : '')}`), b.boxes ? `${b.boxes} ${t.boxes}` : '', b.small ? `${b.small} ${t.small}` : ''].filter(Boolean);
   const extra = [...b.special.map((s) => t.special[s]), ...b.services.map((s) => t.services[s]), b.stops ? t.stops(b.stops) : '', t.slot[b.slot]].filter(Boolean);
   return { from: place(b.from), to: place(b.to), things: things.join(sep), extra: extra.join(sep) };
 }

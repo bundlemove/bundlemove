@@ -2,6 +2,22 @@
 
 ## Next
 
+Security. Please update, above all if you run a service:
+
+- A single request with a very long place name could stop a service for several seconds. Text is now cut before it is read, broken input is refused, and a request has to arrive within 20 seconds
+- On Windows, a program called `powershell.exe` in the folder Bundlemove was started from could be run in place of the real one and get the key. System programs are now started by their full path
+- The limits for new requests count a whole IPv6 connection, not each of its addresses. A service keeps 5,000 requests at most, and invented ones for one route no longer push out the others
+- Phone numbers, emails, streets and names are recognised in many more ways of writing, such as Arabic digits, "(at)" and small letters
+- "Accepted" and "confirmed" from a service count only for the offer you agreed to in the app. Links that are no web address are dropped, endless answers are cut off
+- A file you load can no longer name a service your app then asks: you confirm it first
+- A move can be planned up to a year ahead. A request for the year 9999 would never have been deleted
+- Your agent cannot note a refusal as your yes, nor a price from a mover nobody asked
+- The start command gives its key only to Bundlemove itself, and opens the browser with a code that works once
+- Automatic emails to movers leave out what strangers typed as the name of a thing
+- OpenStreetMap numbers of movers and the address of the service are no longer readable in the stored files
+
+Everything else:
+
 - The website opens in the visitor's own country everywhere: 213 maps instead of 159, Thailand is no longer taken for Vietnam nor Kosovo for Serbia, a district counts as its city, and a country without a map or price figures shows none instead of another country's
 - After a yes to the browser's question about the location, the website names the district as well, such as "Kreuzberg, Berlin", in 103 countries. The town guessed from the address no longer appears first. Near a border it takes the right side, and far from any town it speaks of the country
 - One yes is enough: your agent shows you the message once, you agree to it and to up to 5 movers, and it sends it by itself. Without a connected mailbox and that yes, Bundlemove gives it no mover's address (`set_mailbox`, `note_yes`)

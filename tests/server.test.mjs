@@ -137,7 +137,7 @@ test('own data: saved to a file, wiped, loaded again, and the request is still u
     const file = await me.api('GET', '/export'), saved = file.moves.find((x) => x.id === m.id);
     assert.equal(saved.private.from_street, 'Geheimgasse 7'); assert.equal(saved.move.boxes, 5); assert.ok(file.events.every((e) => e.kind !== 'brief_received'));
     // A second computer, with a key of its own, takes over and can withdraw the request.
-    assert.equal((await other.api('POST', '/import', file)).added, file.moves.length); assert.equal((await other.api('POST', '/import', file)).added, 0, 'nothing twice');
+    assert.equal((await other.api('POST', '/import', { ...file, services: [hub.base] })).added, file.moves.length); assert.equal((await other.api('POST', '/import', file)).added, 0, 'nothing twice');
     const there = await other.api('GET', `/moves/${m.id}?refresh=1`); assert.equal(there.status, 'open'); assert.equal(there.private.name, 'Zora Zitrone');
     // One of them is confirmed by now and stays until the person says "only here". The rest is withdrawn all the same.
     assert.equal((await other.api('DELETE', '/moves')).error, 'already_confirmed'); assert.deepEqual((await other.api('GET', '/moves')).list.map((x) => x.status), ['confirmed']);

@@ -66,10 +66,10 @@ const near = (a, b) => { const k = a < b ? `${a} ${b}` : `${b} ${a}`; if (!known
 const close = (a, b) => near(a.from.area, b.from.area) && near(a.to.area, b.to.area);
 /** The fullest van out of loads that all fit together, with at most RULES.most of them. Counts in tenths of a cubic metre, rounded up, so it is never too full. */
 function fill(loads, van) {
-  const room = Math.floor(van * 10), best = Array.from({ length: RULES.most + 1 }, () => new Array(room + 1).fill(null)); best[0][0] = [];
-  loads.forEach((b, i) => { const v = Math.max(1, Math.ceil(b.volume_m3 * 10 - 1e-9)); for (let n = RULES.most; n > 0; n--) for (let m = room; m >= v; m--) if (!best[n][m] && best[n - 1][m - v]) best[n][m] = [...best[n - 1][m - v], i]; });
+  const room = Math.floor(van * 10), best = Array.from({ length: RULES.most + 1 }, () => new Array(room + 1).fill(null)); best[0][0] = { i: -1 };
+  loads.forEach((b, i) => { const v = Math.max(1, Math.ceil(b.volume_m3 * 10 - 1e-9)); for (let n = RULES.most; n > 0; n--) for (let m = room; m >= v; m--) if (!best[n][m] && best[n - 1][m - v]) best[n][m] = { i, before: best[n - 1][m - v] }; });
   // Of equally full vans the one with fewer people: fewer doors to stop at.
-  for (let m = room; m > 0; m--) for (let n = 2; n <= RULES.most; n++) if (best[n][m]) return best[n][m].map((i) => loads[i]);
+  for (let m = room; m > 0; m--) for (let n = 2; n <= RULES.most; n++) if (best[n][m]) { const out = []; for (let x = best[n][m]; x.i >= 0; x = x.before) out.unshift(loads[x.i]); return out; }
   return [];
 }
 /** Places a driver has to go to. Addresses close together count as one. */
@@ -96,9 +96,15 @@ function judge(p, van, today) {
   return { ...p, close: !!p.close, full: round(full), people: p.members.length, areas: areas(p.stops), ready: full >= RULES.full ? 'full' : soon ? 'date' : '', asks_on: addDays(p.date_from, -RULES.lead_days) };
 }
 
+/** At most so many requests at once, or the sums take too long. Every route gets its turn, so that a hundred invented requests for one route cannot push out everybody else. */
+function fair(list, most) {
+  if (list.length <= most) return list;
+  const turn = new Map(), at = (b) => { const k = `${b.from.area} ${b.to.area}`, n = turn.get(k) || 0; turn.set(k, n + 1); return n; };
+  return list.map((b, i) => [at(b), i, b]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, most).sort((a, b) => a[1] - b[1]).map((x) => x[2]);
+}
 /** Vans from the open requests: first loads that start and end close together, then those that share a longer trip. The same requests always give the same vans. */
 export function findBundles(briefs, van = 20, today = localDay()) {
-  const all = briefs.filter((b) => b.volume_m3 > 0 && b.volume_m3 <= van).sort((a, b) => a.date_from.localeCompare(b.date_from) || a.id.localeCompare(b.id)).slice(0, 150);
+  const some = briefs.filter((b) => b.volume_m3 > 0 && b.volume_m3 <= van).sort((a, b) => a.date_from.localeCompare(b.date_from) || a.id.localeCompare(b.id)), all = fair(some, 150);
   let [first, rest] = closeBundles(all, van);
   // A van that is not full yet also takes loads on its way. Otherwise the space stays empty and those people wait for nothing.
   first = first.map((p) => {

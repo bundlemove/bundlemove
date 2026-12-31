@@ -33,6 +33,15 @@ export const sha256 = (s) => crypto.createHash('sha256').update(String(s)).diges
 export function sameSecret(a, b) {
   return crypto.timingSafeEqual(Buffer.from(sha256(a), 'hex'), Buffer.from(sha256(b), 'hex'));
 }
+/** Reads JSON from another computer, but never more than it could honestly send. Endless answers would fill the memory. */
+export async function readAnswer(res, max = 2_000_000) {
+  if (!res.body?.getReader) return res.json();
+  const parts = []; let n = 0;
+  for await (const c of res.body) { n += c.length; if (n > max) throw new AppError('too_large', 502); parts.push(c); }
+  return JSON.parse(Buffer.concat(parts).toString('utf8'));
+}
+/** Text of strangers in one line, without characters nobody sees or that turn the direction of writing. */
+export const seen = (v, n) => String(v ?? '').replace(/[\u0000-\u001f\u007f\u200b\u200e\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]+/g, ' ').trim().slice(0, n);
 export const round = (n, d = 2) => Math.round(n * 10 ** d) / 10 ** d;
 export const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s;
 export const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

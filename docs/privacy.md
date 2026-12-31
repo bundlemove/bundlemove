@@ -10,14 +10,14 @@ Your name, phone number, email address, streets, full postal codes and cities ar
 
 ## How it is protected
 
-- **Stored encrypted.** Personal details, moves, requests, offers and movers' contact details are encrypted with AES-256-GCM. What stays readable are random numbers, stages, times and amounts.
+- **Stored encrypted.** Personal details, moves, requests, offers and movers' contact details are encrypted with AES-256-GCM. What stays readable are random numbers, stages, times, amounts and how many kilometres away a mover is.
 - **The key stays with your computer.** Windows data protection, the macOS keychain or the Linux secret service guards it. A copy of the folder, from a backup or a stolen disk, cannot be read elsewhere. If a system has none of these, the app says so when it starts, and the key then lies next to the data.
 - **Not in a cloud folder.** The data is kept apart from the program, because the desktop is often copied to OneDrive or iCloud.
 - **Sent encrypted.** Requests go out over HTTPS only.
 
 Encryption does not help against someone who uses your unlocked computer under your account. And if you move to a new computer, the old data cannot be opened there, unless you saved it as a file first.
 
-**Your data** on the Today page saves all your moves as a file, for a backup or another computer, and loads such a file again. The file holds names, addresses and the keys to requests you have sent, and it is not encrypted. Keep it somewhere safe and delete it when you no longer need it.
+**Your data** on the Today page saves all your moves as a file, for a backup or another computer, and loads such a file again. If the file names a service other than yours, the app asks you before it contacts it. The file holds names, addresses and the keys to requests you have sent, and it is not encrypted. Keep it somewhere safe and delete it when you no longer need it.
 
 ## What the service and movers receive
 

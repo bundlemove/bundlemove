@@ -2,7 +2,7 @@
 // asks for them over HTTPS with a key made here. The server knows only the key's hash (BUNDLEMOVE_OWNER).
 import fs from 'node:fs';
 import path from 'node:path';
-import { AppError, ensureHome, home, newSecret, sha256 } from './core.mjs';
+import { AppError, readAnswer, ensureHome, home, newSecret, sha256 } from './core.mjs';
 import { hubUrl, saveSettings } from './settings.mjs';
 import { seal, unseal } from './seal.mjs';
 
@@ -24,7 +24,7 @@ export async function ask({ url, key }, method, route, { body, lang = 'en' } = {
     res = await fetch(`${url}/hub/v1/owner${route}`, { method, redirect: 'error', signal: AbortSignal.timeout(50_000),
       headers: { authorization: `Bearer ${key}`, 'accept-language': lang, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
   } catch { throw new AppError('hub_unreachable', 502); }
-  const data = await res.json().catch(() => null);
+  const data = await readAnswer(res, 50_000_000).catch(() => null);
   if (res.ok && data) return data;
   throw new AppError(/^[a-z_]{3,30}$/.test(data?.error) ? data.error : 'hub_unreachable', data?.error ? res.status : 502);
 }

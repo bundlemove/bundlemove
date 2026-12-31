@@ -30,6 +30,13 @@ export function dashboardToken() {
   return t;
 }
 
+/** Shows that this server knows the key, without telling it. The start command asks before it sends the key: another program could hold the port. */
+export const proof = (key, nonce) => crypto.createHmac('sha256', key).update(`hello ${nonce}`).digest('hex');
+// The browser is opened with a code that works once. Other users of a computer can often read command lines, so the key itself must not stand there.
+const codes = new Map(), CODE_MS = 600_000;
+export function onceCode() { const c = crypto.randomBytes(24).toString('base64url'); for (const [k, t] of codes) if (t < Date.now()) codes.delete(k); codes.set(c, Date.now() + CODE_MS); return c; }
+const redeem = (c) => { const until = codes.get(c); codes.delete(c); return !!until && until >= Date.now(); };
+
 async function readJson(req, max = 200_000) {
   const parts = []; let n = 0;
   for await (const c of req) { n += c.length; if (n > max) throw new AppError('too_large', 413); parts.push(c); }
@@ -115,7 +122,7 @@ const routes = [
   ['GET', '/export', () => ({ app: 'bundlemove', version: 1, exported: new Date().toISOString(), moves: moves.exportMoves().map((m) => ({ ...m, private: readPrivate(m.id), movers: asks.saved(m.id) })), events: moves.exportEvents() })],
   ['POST', '/import', (_, b) => {
     if (b.app !== 'bundlemove' || !Array.isArray(b.moves)) throw new AppError('bad_file');
-    const added = moves.importMoves(b.moves);
+    const added = moves.importMoves(b.moves, b.services);
     for (const m of b.moves) if (added.includes(m?.id)) { putPrivate(m.id, m.private || {}); asks.restore(m.id, m.movers); }
     return { added: added.length };
   }],
@@ -187,19 +194,25 @@ function find(table, method, pathname) {
 let seen = new Map();
 const sweep = setInterval(() => { seen = new Map(); }, 60_000); sweep.unref();
 const sender = (req) => { const peer = req.socket.remoteAddress || ''; return settings().public_host ? String(req.headers['x-forwarded-for'] || peer).split(',').at(-1).trim() : peer; };
+/** One connection has billions of IPv6 addresses. They share their first four groups, so those count. */
+const line = (ip) => { if (!ip.includes(':') || ip.includes('.')) return ip; const [a, b] = ip.toLowerCase().split('::').map((x) => (x ? x.split(':') : [])); return (b ? [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill('0'), ...b] : a).slice(0, 4).map((x) => x.replace(/^0+(?=.)/, '')).join(':'); };
+/** So many different senders are remembered. More at once is an attack, and then new ones wait a minute. */
+const MOST_SENDERS = 50_000;
 function limited(req) {
-  const who = sender(req), n = (seen.get(who) || 0) + 1; seen.set(who, n);
+  const who = line(sender(req)); if (!seen.has(who) && seen.size >= MOST_SENDERS) return true;
+  const n = (seen.get(who) || 0) + 1; seen.set(who, n);
   return n > 60;
 }
 // New requests per address and hour, so that nobody can fill the list. Also in memory only.
 let posts = new Map();
 const hourly = setInterval(() => { posts = new Map(); }, 3_600_000); hourly.unref();
-function flood(req) { const who = sender(req), n = (posts.get(who) || 0) + 1; posts.set(who, n); return n > 20; }
+function flood(req) { const who = line(sender(req)); if (!posts.has(who) && posts.size >= MOST_SENDERS) return true; const n = (posts.get(who) || 0) + 1; posts.set(who, n); return n > 20; }
 
 /** `hubOnly` is the service on its own: no dashboard, under no name. `open` drops the key for the customer's side of the demo. The owner's side needs it there too. The host and origin checks stay. */
 export function createServer({ hubOnly = false, token = hubOnly ? '' : dashboardToken(), open = false } = {}) {
   demo = open;
-  return http.createServer(async (req, res) => {
+  // A request has to arrive completely within 20 seconds. Otherwise a few computers could hold every connection open.
+  return http.createServer({ headersTimeout: 10_000, requestTimeout: 20_000, connectionsCheckingInterval: 5_000 }, async (req, res) => {
     const reply = (status, body) => { res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }); res.end(JSON.stringify(body)); };
     try {
       const hostname = String(req.headers.host || '').replace(/:\d+$/, '').toLowerCase();
@@ -230,8 +243,11 @@ export function createServer({ hubOnly = false, token = hubOnly ? '' : dashboard
       if (req.headers.origin && req.headers.origin !== `http://${req.headers.host}`) throw new AppError('not_allowed', 403);
 
       if (url.pathname.startsWith('/api/')) {
+        if (req.method === 'GET' && url.pathname === '/api/hello' && /^[\w-]{20,64}$/.test(url.searchParams.get('n') || '') && token) return reply(200, { proof: proof(token, url.searchParams.get('n')) });
+        if (req.method === 'POST' && url.pathname === '/api/open') { if (!redeem(String((await readJson(req, 1000)).code))) throw new AppError('locked', 401); return reply(200, { token }); }
         const keyed = !!bearer && sameSecret(bearer, token), owner = keyed && settings().operator;
         if (!open && !keyed) throw new AppError('locked', 401);
+        if (req.method === 'POST' && url.pathname === '/api/code') { if (!keyed) throw new AppError('locked', 401); return reply(200, { code: onceCode() }); }
         if (OWNER_ONLY.test(url.pathname.slice(4)) && !owner) throw new AppError('operator_off', 403);
         const hit = find(routes, req.method, url.pathname.slice(4)), far = OWNER_ONLY.test(url.pathname.slice(4)) && remote();
         if (!hit) throw new AppError('not_found', 404);

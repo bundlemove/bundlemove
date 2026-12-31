@@ -10,12 +10,14 @@ import { AppError, ensureHome, sha256 } from './core.mjs';
 
 const MARK = 'enc1:';
 const call = (bin, args, input) => { const r = spawnSync(bin, args, { input, encoding: 'utf8', windowsHide: true, timeout: 30_000 }); return r.status === 0 ? r.stdout.trim() : ''; };
-const dpapi = (fn, b64) => call('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', `$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.Security; [Convert]::ToBase64String([Security.Cryptography.ProtectedData]::${fn}([Convert]::FromBase64String([Console]::In.ReadLine()),$null,'CurrentUser'))`], `${b64}\n`);
+// Full paths on Windows and macOS. Windows would otherwise look in the current folder first, and a program of the same name there would get the key.
+const POWERSHELL = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe'), SECURITY = '/usr/bin/security';
+const dpapi = (fn, b64) => call(POWERSHELL, ['-NoProfile', '-NonInteractive', '-Command', `$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.Security; [Convert]::ToBase64String([Security.Cryptography.ProtectedData]::${fn}([Convert]::FromBase64String([Console]::In.ReadLine()),$null,'CurrentUser'))`], `${b64}\n`);
 
 /** Each store keeps a key and gives it back. Keys travel through stdin, never as an argument other programs could see. */
 const STORES = {
   dpapi: { on: 'win32', put: (_, k) => dpapi('Protect', k), get: (_, v) => dpapi('Unprotect', v) },
-  keychain: { on: 'darwin', put: (id, k) => { call('security', ['-i'], `add-generic-password -s Bundlemove -a ${id} -w ${k}\n`); return 'stored'; }, get: (id) => call('security', ['find-generic-password', '-s', 'Bundlemove', '-a', id, '-w']) },
+  keychain: { on: 'darwin', put: (id, k) => { call(SECURITY, ['-i'], `add-generic-password -s Bundlemove -a ${id} -w ${k}\n`); return 'stored'; }, get: (id) => call(SECURITY, ['find-generic-password', '-s', 'Bundlemove', '-a', id, '-w']) },
   secrets: { on: 'linux', put: (id, k) => { call('secret-tool', ['store', '--label=Bundlemove', 'app', 'bundlemove', 'folder', id], k); return 'stored'; }, get: (id) => call('secret-tool', ['lookup', 'app', 'bundlemove', 'folder', id]) },
   // Where there is no such service, on a server for example. `keyIsBare` lets the start command say so.
   file: { put: (_, k) => k, get: (_, v) => v },
@@ -68,11 +70,13 @@ export function seal(text) {
   const body = Buffer.concat([c.update(String(text), 'utf8'), c.final()]);
   return MARK + Buffer.concat([iv, c.getAuthTag(), body]).toString('base64');
 }
+/** For finding an entry again without storing what it is. An OpenStreetMap number would lead to a place on the map. */
+export const mask = (text) => (text === null || text === undefined || /^m:[0-9a-f]{32}$/.test(text) ? text ?? null : `m:${crypto.createHmac('sha256', key()).update(`mask ${text}`).digest('hex').slice(0, 32)}`);
 export function unseal(value) {
   if (typeof value !== 'string' || !value.startsWith(MARK)) return value;
   const b = Buffer.from(value.slice(MARK.length), 'base64');
   try {
-    const d = crypto.createDecipheriv('aes-256-gcm', key(), b.subarray(0, 12)); d.setAuthTag(b.subarray(12, 28));
+    const d = crypto.createDecipheriv('aes-256-gcm', key(), b.subarray(0, 12), { authTagLength: 16 }); d.setAuthTag(b.subarray(12, 28));
     return Buffer.concat([d.update(b.subarray(28)), d.final()]).toString('utf8');
   } catch (e) { throw e instanceof AppError ? e : new AppError('no_key'); }
 }

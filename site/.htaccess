@@ -20,6 +20,11 @@ RewriteRule ^$ llms.txt [T=text/markdown,L]
 </IfModule>
 <IfModule mod_headers.c>
 Header set X-Content-Type-Options nosniff
+# Only for the website itself: other addresses can lie in folders below this one.
+# Browsers that were here once never use an unencrypted connection again. Of the device, a page may ask for the location, nothing else.
+SetEnvIfNoCase Host ^(www\.)?bundlemove\.com$ MAIN_SITE
+Header set Strict-Transport-Security "max-age=31536000" env=MAIN_SITE
+Header set Permissions-Policy "geolocation=(self), camera=(), microphone=(), payment=(), usb=()" env=MAIN_SITE
 Header set X-Frame-Options SAMEORIGIN
 Header set Referrer-Policy strict-origin-when-cross-origin
 <FilesMatch "\.html$">
