@@ -34,6 +34,18 @@ test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no
     await p.run("(()=>{const s=document.querySelector('#land');s.value='FR';s.dispatchEvent(new Event('change'))})()"); await p.until("!document.documentElement.dataset.town"); assert.match(await text(p, 'h1'), /Nur ein paar Möbel/); assert.equal(await p.run("document.querySelector('#city').hidden"), true); assert.deepEqual(p.errors, []);
 
     p = await visit('/', 'Europe/Berlin', { country: 'DE', at: BERLIN }); await town(p, 'Berlin'); assert.match(await text(p, 'h1'), /Small move in Berlin\?/); assert.match(await text(p, '#city'), /from €21/);
+    // The address says Berlin, the person is in Cologne. After a no the guess stays, after a yes the device decides, without a click.
+    const allow = (setting) => p.cdp('Browser.setPermission', { permission: { name: 'geolocation' }, setting, origin: base });
+    await allow('denied'); p = await visit('/de/', 'Europe/Berlin', { country: 'DE', at: BERLIN }); await town(p, 'Berlin'); await new Promise((r) => setTimeout(r, 400)); assert.equal(await p.run('document.documentElement.dataset.town'), 'Berlin'); assert.equal(await p.run("document.querySelectorAll('.ticker button').length"), 0, 'no button');
+    await allow('granted'); await p.cdp('Emulation.setGeolocationOverride', { latitude: COLOGNE[0], longitude: COLOGNE[1], accuracy: 50 });
+    await p.run("document.querySelector('[data-ck=yes]').click()"); await p.goto(base + '/de/'); await town(p, 'Cologne'); assert.match(await text(p, 'h1'), /in Köln\?/); await p.until("document.querySelector('#c-from').value==='Köln'");
+    assert.doesNotMatch(await p.run('JSON.stringify(localStorage)'), /50\.9|6\.95|Cologne/, 'the place is not kept');
+    // A town typed into the calculator counts too, and the calculator keeps the rest of what was entered.
+    await p.run("(()=>{const e=document.querySelector('#c-to');e.value='Hamburg';e.dispatchEvent(new Event('input',{bubbles:true}))})()"); await p.run("(()=>{const e=document.querySelector('#c-from');e.focus();e.value='Bonn';e.dispatchEvent(new Event('input',{bubbles:true}))})()"); await p.until("document.querySelector('#c-from-list button')"); await p.run("document.querySelector('#c-from').blur()");
+    await town(p, 'Bonn'); assert.match(await text(p, 'h1'), /in Bonn\?/); assert.deepEqual(await p.run("[document.querySelector('#c-from').value,document.querySelector('#c-to').value]"), ['Bonn', 'Hamburg']);
+    // Another country below the map forgets the town.
+    await p.run("(()=>{const s=document.querySelector('#land');s.value='FR';s.dispatchEvent(new Event('change'))})()"); await p.until("!document.documentElement.dataset.town"); assert.doesNotMatch(await p.run('JSON.stringify(localStorage)'), /Bonn/); assert.deepEqual(p.errors, []); await p.run('localStorage.clear()'); await allow('denied');
+
     // An American address with a German clock: Germany, and no American town.
     p = await visit('/de/', 'Europe/Berlin', { country: 'US', at: [37.4, -122.1] }); await p.until("document.querySelector('#land').value==='DE'"); await new Promise((r) => setTimeout(r, 500)); assert.equal(await p.run('document.documentElement.dataset.town'), ''); assert.match(await text(p, 'h1'), /Nur ein paar Möbel/);
     // Another country and right to left; then a phone.

@@ -30,11 +30,11 @@ The source is in `site/`, the builder is `scripts/build-site.mjs`. `npm run site
 
 The start page itself changes: headline, map, moving list, calculator, prices and the fee for a parking zone are those of the visitor's town. `site/visitor.js` finds it in this order:
 
-1. The country they chose below the map before, if they allowed the page to remember it.
+1. The country or town they gave before, if they allowed the page to remember it.
 2. The country of the computer's time zone. The browser works that out alone.
 3. The town `country.php` finds for the IP address, on our own server. It counts only if its country is the one of the time zone. The nearest of the 3,000 largest towns of the country is taken.
 
-The town is a guess and often a neighbouring one, sometimes one far away: it can be the place where the internet provider connects its customers. The page shows no line about it and no field to change it. Another country can be chosen below the map. Without a town the page keeps its general text.
+The town is a guess and often a neighbouring one, sometimes one far away: it can be the place where the internet provider connects its customers. The page shows no line about it. When it opens, the page asks the device for its location, and the browser asks the person first; there is no button for it. After a yes the device decides, after a no the order above. The coordinates never leave the page. A start town entered in the calculator counts as well. Another country can be chosen below the map. Without a town the page keeps its general text.
 
 `robots.txt` keeps crawlers from `country.php`. Google would otherwise read the page for the town of its own computers. So search engines know the general start page only. For searches with a town in them there are the city pages.
 

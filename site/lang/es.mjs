@@ -157,7 +157,7 @@ Nuestro proveedor de alojamiento ({{host}}) trata su dirección IP para mostrarl
 
 Su respuesta en la ventana «Cookies y ajustes» se guarda con la fecha en su dispositivo a través del navegador. Es necesario para no volver a preguntarle en cada página (§ 25, apdo. 2 de la ley alemana TDDDG).
 
-Solo si usted permite «Funciones» o «Visualización», el navegador recuerda además, doce meses como máximo, el país del mapa, las marcas y el día de la mudanza de la lista de tareas, los ajustes de visualización y si ha cerrado el aviso sobre otro idioma. La base jurídica es su consentimiento (§ 25, apdo. 1 de la TDDDG). Estos datos se quedan en su dispositivo y no se nos envían. Puede retirar su consentimiento en «Ajustes de cookies», al final de cada página. Entonces se borran los datos.
+Solo si usted permite «Funciones» o «Visualización», el navegador recuerda además, doce meses como máximo, el país y la localidad que ha elegido, las marcas y el día de la mudanza de la lista de tareas, los ajustes de visualización y si ha cerrado el aviso sobre otro idioma. La base jurídica es su consentimiento (§ 25, apdo. 1 de la TDDDG). Estos datos se quedan en su dispositivo y no se nos envían. Puede retirar su consentimiento en «Ajustes de cookies», al final de cada página. Entonces se borran los datos.
 
 ## Estadísticas con Google Analytics
 
@@ -171,7 +171,7 @@ La base jurídica es su consentimiento (§ 25, apdo. 1 de la TDDDG y art. 6, apd
 
 El mapa y la calculadora empiezan con el país al que pertenece la zona horaria de su ordenador. Su navegador lo averigua por sí mismo. Para mostrar su ciudad en la página de inicio, nuestro servidor compara su dirección IP con una tabla del proveedor DB-IP. La tabla está en nuestro servidor y DB-IP no recibe ninguna información. El resultado es una estimación: país y ciudad, nunca su domicilio. No guardamos la dirección IP para este fin ni la transmitimos a ningún servicio de localización. La base jurídica es el art. 6, apdo. 1, letra f) del RGPD. Nuestro interés es mostrarle el mapa y los precios de su ciudad.
 
-Puede elegir otro país debajo del mapa.
+Puede elegir otro país debajo del mapa. Al abrir la página de inicio o la calculadora, su navegador le pregunta si puede compartir la ubicación. El sitio busca con ella, en su navegador, la localidad más cercana y no nos envía las coordenadas. El fabricante del navegador decide cómo se determina la ubicación y puede recibir datos. Si no lo permite, se mantiene la estimación según la dirección IP. La base jurídica es su consentimiento. Puede retirarlo en los ajustes del navegador. La localidad de salida que escriba en la calculadora también decide qué ciudad muestra la página.
 
 ## Calculadora de mudanza
 
@@ -203,7 +203,7 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   ck_always: "Siempre activo",
   ck_unused: "No se usa",
   ck_details: "Qué se guarda",
-  ck_cats: [["Necesarias","Guarda solo lo que ha decidido en esta ventana.","bundlemove-consent: su elección y la fecha, doce meses"],["Funciones","Recuerda el país del mapa, las marcas y el día de la mudanza de la lista de tareas y si ha cerrado el aviso sobre otro idioma.","bundlemove-settings: country, ticks, day, offer, doce meses como máximo"],["Visualización","Recuerda lo que ha elegido en el menú de accesibilidad para aplicarlo en todas las páginas.","bundlemove-settings: look, doce meses como máximo"],["Estadísticas","Cuenta con Google Analytics qué páginas se leen y en qué enlaces se hace clic. Para ello se envían datos a Google, también a Estados Unidos.","_ga, _ga_C3PJCKLXF4: identificador aleatorio y momento de la visita, doce meses como máximo. Destinatario: Google"],["Publicidad","Este sitio web no muestra publicidad ni cede datos a redes publicitarias."]],
+  ck_cats: [["Necesarias","Guarda solo lo que ha decidido en esta ventana.","bundlemove-consent: su elección y la fecha, doce meses"],["Funciones","Recuerda el país y la localidad que ha elegido, las marcas y el día de la mudanza de la lista de tareas y si ha cerrado el aviso sobre otro idioma.","bundlemove-settings: country, town, ticks, day, offer, doce meses como máximo"],["Visualización","Recuerda lo que ha elegido en el menú de accesibilidad para aplicarlo en todas las páginas.","bundlemove-settings: look, doce meses como máximo"],["Estadísticas","Cuenta con Google Analytics qué páginas se leen y en qué enlaces se hace clic. Para ello se envían datos a Google, también a Estados Unidos.","_ga, _ga_C3PJCKLXF4: identificador aleatorio y momento de la visita, doce meses como máximo. Destinatario: Google"],["Publicidad","Este sitio web no muestra publicidad ni cede datos a redes publicitarias."]],
   a_prof: "Perfiles listos",
   a_profs: ["Baja visión","Dislexia","Concentración","Epilepsia","Uso con teclado"],
   a_text: "Texto y lectura",
