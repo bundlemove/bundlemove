@@ -12,7 +12,8 @@ menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menu.open = 
 if ($('#scene')) import('./map.js');
 
 if ($('.calc')) import('./calc.js');
-if ($('#town')) import('./city.js');
+if ($('#mine')) import('./mine.js');
+if ($('#town-words')) import('./city.js');
 
 // ---- checklist: the reader's own dates, next to the headings, as a list and for the calendar
 function days({ noon, notice, deadlines, stages, calendar }) {

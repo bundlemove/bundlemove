@@ -35,7 +35,7 @@ Whoever runs the service can get an email about each new request. It holds the p
 
 The service also notes when your app picked up the message that no van was found.
 
-The service stores no IP addresses. To limit floods, it counts requests per address in memory for one minute.
+The service stores no IP addresses. To limit floods, it counts calls per address in memory, for one hour at most.
 
 ## When a mover learns who you are
 

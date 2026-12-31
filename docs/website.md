@@ -14,7 +14,7 @@ The source is in `site/`, the builder is `scripts/build-site.mjs`. `npm run site
 | `site/map.js`, `site/trips.js` | The animated map and the moving list, and the trips simulated for each country |
 | `site/calc.js`, `site/estimate.js` | The calculator, and the price formula. A test compares it with the app |
 | `site/visitor.js` | The visitor's country and town |
-| `site/city.js` | The start page for that town: headings, prices from there, parking zone, "change town" |
+| `site/city.js` | The start page for that town: headings, prices from there, parking zone |
 | `site/consent.js` | What the browser may remember, by category |
 | `site/stats.js` | The Google tag (`tag` in `site/config.mjs`), loaded only after a yes to statistics |
 | `site/ease.js`, `site/early.js` | The accessibility menu |
@@ -30,11 +30,11 @@ The source is in `site/`, the builder is `scripts/build-site.mjs`. `npm run site
 
 The start page itself changes: headline, map, moving list, calculator, prices and the fee for a parking zone are those of the visitor's town. `site/visitor.js` finds it in this order:
 
-1. The town and country they chose here before, if they allowed the page to remember it.
+1. The country they chose below the map before, if they allowed the page to remember it.
 2. The country of the computer's time zone. The browser works that out alone.
 3. The town `country.php` finds for the IP address, on our own server. It counts only if its country is the one of the time zone. The nearest of the 3,000 largest towns of the country is taken.
 
-The town is a guess and often a neighbouring one, sometimes one far away: it can be the place where the internet provider connects its customers. The page says so and has a button to change it. "Use my location" asks the browser, and the answer stays in the browser. Without a town the page keeps its general text.
+The town is a guess and often a neighbouring one, sometimes one far away: it can be the place where the internet provider connects its customers. The page shows no line about it and no field to change it. Another country can be chosen below the map. Without a town the page keeps its general text.
 
 `robots.txt` keeps crawlers from `country.php`. Google would otherwise read the page for the town of its own computers. So search engines know the general start page only. For searches with a town in them there are the city pages.
 
@@ -73,7 +73,7 @@ The dashboard has the same languages (`web/i18n.js`, `web/lang/`). Messages to m
 
 ## What the browser may remember
 
-Without a yes, only the answer to the question is stored, with its date. Visitors choose by category: functions (country and town of the start page, ticks and moving day of the checklist, closed language offer), display (accessibility menu) and statistics (Google Analytics). After twelve months we ask again. Functions and display are in `localStorage` and are never sent. Use `remember` and `recall` from `consent.js` for anything new, give it a category there, and add it to `ck_cats` and the privacy notice in every language.
+Without a yes, only the answer to the question is stored, with its date. Visitors choose by category: functions (country on the map, ticks and moving day of the checklist, closed language offer), display (accessibility menu) and statistics (Google Analytics). After twelve months we ask again. Functions and display are in `localStorage` and are never sent. Use `remember` and `recall` from `consent.js` for anything new, give it a category there, and add it to `ck_cats` and the privacy notice in every language.
 
 The Google tag must not be pasted into the pages. German law asks for a yes before it loads (section 25 TDDDG), and the content security policy blocks inline scripts. `stats.js` loads it after a yes, with advertising refused; a no later deletes the `_ga` cookies and reloads the page. The policy allows Google's addresses for statistics only. The tag exists only in a build for the address in `site/config.mjs`, so `npm run site:view` and copies of this repository send nothing. A tag for advertising, or any new tag in the Tag Manager, first needs its own category, a line in `ck_cats` and in the privacy notice in every language. Google's own check of the tag may report it as missing, because it does not answer the question.
 
@@ -87,7 +87,7 @@ The Google tag must not be pasted into the pages. German law asks for a yes befo
 
 ## Real requests on the map
 
-Set `hub` in `site/config.mjs` to the address of the running service. The page then reads `/hub/v1/map`. It lists only people who ticked the box for it, with region (Germany) or town (elsewhere, from 50,000 people), whole cubic metres, the number of possible days and the stage. They carry the sign "Real", and their status is never animated.
+Set `hub` in `site/config.mjs` to the address of the running service. The calculator then gets a request form (`site/request.js`), and each sender gets a page for their request (`site/mine.js`). Its address holds the secret behind the `#`, so it has no statistics and nothing is stored in the browser. Texts written as `[[before||after]]` switch over, and the terms of use appear. To try it all on this computer: `HUB=http://127.0.0.1:5252 npm run site`. The page then reads `/hub/v1/map`. It lists only people who ticked the box for it, with region (Germany) or town (elsewhere, from 50,000 people), whole cubic metres, the number of possible days and the stage. They carry the sign "Real", and their status is never animated.
 
 ## Before it goes online
 

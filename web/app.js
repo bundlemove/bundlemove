@@ -105,7 +105,7 @@ const dot = (i) => html`<svg class="dot" viewBox="0 0 12 12" aria-hidden="true">
 const SIDE = { new: 'customer', move: 'customer', send: 'customer', requests: 'owner', bundles: 'owner', bundle: 'owner', movers: 'owner', outbox: 'owner' };
 let view = 'customer'; try { view = localStorage.getItem('view') === 'owner' ? 'owner' : 'customer'; } catch { /* private mode */ }
 const setView = (v) => { view = v; try { localStorage.setItem('view', v); } catch { /* private mode */ } };
-const OWNER_NEEDS = ['deadline', 'bundles', 'approve', 'mail', 'quotes'];
+const OWNER_NEEDS = ['deadline', 'bundles', 'approve', 'mail', 'quotes', 'service_down'];
 function frame(active, n = {}) {
   document.documentElement.lang = getLang(); document.documentElement.dir = getLang() === 'ar' ? 'rtl' : 'ltr'; $('#skip').textContent = t('skip');
   const owner = view === 'owner';
@@ -119,7 +119,7 @@ const head = (h, p, right) => html`<div class="head"><div><h1>${h}</h1>${p ? htm
 
 // ---- today
 const needText = (x) => { const v = { route: x.move && route(x.move.move), n: x.count, km: dist(x.saved || 0), id: x.id }; return t(x.count === 1 && TEXT[`n_${x.kind}1`] ? `n_${x.kind}1` : `n_${x.kind}`, v); };
-const needLink = (x) => ({ finish: `#move/${x.id}`, send: `#send/${x.id}`, offer: `#move/${x.id}`, handover: `#move/${x.id}`, notfound: `#move/${x.id}`, past: `#move/${x.id}`, deadline: '#requests/soon', bundles: '#bundles', approve: '#outbox', mail: '#outbox', quotes: `#bundle/${x.id}` }[x.kind]);
+const needLink = (x) => ({ finish: `#move/${x.id}`, send: `#send/${x.id}`, offer: `#move/${x.id}`, handover: `#move/${x.id}`, notfound: `#move/${x.id}`, past: `#move/${x.id}`, deadline: '#requests/soon', bundles: '#bundles', approve: '#outbox', mail: '#outbox', quotes: `#bundle/${x.id}`, service_down: '#today' }[x.kind]);
 async function today() {
   const o = await api('GET', '/overview'), owner = view === 'owner';
   o.needs = o.needs.filter((x) => OWNER_NEEDS.includes(x.kind) === owner);
@@ -314,7 +314,7 @@ async function sendPage(id) {
     <div class="half"><section class="card keep"><h2>${t('keep_h')}</h2><p class="soft small gap">${t('keep_p')}</p><dl class="kv gap"><dt>${t('p_name')}</dt><dd>${p.name || empty}</dd><dt>${t('p_phone')}</dt><dd>${p.phone ? html`<bdi dir="ltr">${p.phone}</bdi>` : empty}</dd><dt>${t('p_email')}</dt><dd>${p.email || empty}</dd><dt>${t('p_from')}</dt><dd>${addr('from')}</dd><dt>${t('p_to')}</dt><dd>${addr('to')}</dd></dl></section>
     <section class="card goes"><h2>${t('goes_h')}</h2><p class="soft small gap">${t('goes_p')}</p><div class="gap">${briefList(m.brief)}</div></section></div>
     <section class="card"><label class="check"><input type="checkbox" id="c1"><span>${t('c_share')}</span></label><label class="check"><input type="checkbox" id="c2"><span>${t('c_broker')}</span></label>${conf.hub_url ? html`<label class="check"><input type="checkbox" id="c3"><span>${t('c_map')}</span></label>` : ''}
-    ${daysTo(m.move.date_from) < 14 ? html`<p class="note warn gap">${t('wt_short')}</p>` : ''}${conf.hub_url || conf.demo || conf.operator ? '' : html`<p class="note gap">${t('send_nohub')}</p>`}<div class="row gap">${conf.hub_url ? html`<button class="btn main" data-via="hub">${t('send_hub')}</button>` : ''}${conf.operator || conf.demo ? html`<button class="btn ${conf.hub_url ? '' : 'main'}" data-via="self">${t(conf.demo && !conf.hub_url ? 'send_hub' : 'send_self')}</button>` : ''}</div></section>`);
+    ${daysTo(m.move.date_from) < 14 ? html`<p class="note warn gap">${t('wt_short')}</p>` : ''}${conf.hub_url || conf.pool ? '' : html`<p class="note gap">${t('send_nohub')}</p>`}<div class="row gap">${conf.hub_url ? html`<button class="btn main" data-via="hub">${t('send_hub')}</button>` : ''}${conf.pool ? html`<button class="btn ${conf.hub_url ? '' : 'main'}" data-via="self">${t(conf.demo && !conf.hub_url ? 'send_hub' : 'send_self')}</button>` : ''}</div></section>`);
   on('[data-via]', 'click', (_, b) => busy(b, async () => {
     await api('POST', `/moves/${id}/send`, { via: b.dataset.via, consent: { share: $('#c1').checked, broker: $('#c2').checked, map: !!$('#c3')?.checked } });
     toast(t('sent')); location.hash = `#move/${id}`;

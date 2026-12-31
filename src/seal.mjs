@@ -31,6 +31,16 @@ export function key() {
     if (!/^[0-9a-f]{64}$/i.test(process.env.BUNDLEMOVE_KEY)) throw new AppError('bad_key');
     return (cached = Buffer.from(process.env.BUNDLEMOVE_KEY, 'hex'));
   }
+  // A file kept apart from the data, on a server. Made at the first start, never when there is data already.
+  if (process.env.BUNDLEMOVE_KEY_FILE) {
+    const f = path.resolve(process.env.BUNDLEMOVE_KEY_FILE);
+    if (!fs.existsSync(f)) {
+      if (fs.readdirSync(ensureHome()).some((x) => x.endsWith('.db'))) throw new AppError('no_key');
+      try { fs.mkdirSync(path.dirname(f), { recursive: true, mode: 0o700 }); fs.writeFileSync(f, crypto.randomBytes(32).toString('hex'), { flag: 'wx', mode: 0o600 }); } catch (e) { if (e.code !== 'EEXIST') throw e; } // another process was first
+    }
+    const v = fs.readFileSync(f, 'utf8').trim(); if (!/^[0-9a-f]{64}$/i.test(v)) throw new AppError('bad_key');
+    return (cached = Buffer.from(v, 'hex'));
+  }
   const dir = ensureHome(), file = path.join(dir, 'key'), id = sha256(path.resolve(dir)).slice(0, 32);
   const read = () => {
     const [, name, value] = /^(\w+):(.*)$/s.exec(fs.readFileSync(file, 'utf8').trim()) || [];

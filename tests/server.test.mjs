@@ -107,7 +107,9 @@ test('the public map shows only who agreed, and only a rough picture', async () 
   assert.equal(r.headers.get('access-control-allow-origin'), '*');
   assert.deepEqual(requests, [{ from: { country: 'DE', town: 'Dresden', at: [51.05, 13.74] }, to: { country: 'DE', town: 'München', at: [48.14, 11.58] }, m3: 2, days: 5, stage: 'open', van: null }]);
   for (const c of ['010', 'sofa', soon(10), ...ids]) assert.ok(!text.includes(c), c);
-  assert.equal((await fetch(`${hub.base}/hub/v1/briefs/${ids[0]}`)).headers.get('access-control-allow-origin'), null);
+  // The form on the website may ask for a request as well, but only the sender's secret opens it. The dashboard and the owner's part stay closed to websites.
+  const shut = await fetch(`${hub.base}/hub/v1/briefs/${ids[0]}`); assert.equal(shut.status, 404); assert.equal(shut.headers.get('access-control-allow-origin'), '*');
+  for (const p of ['/api/overview', '/api/requests', '/hub/v1/owner/requests']) assert.equal((await fetch(hub.base + p)).headers.get('access-control-allow-origin'), null, p);
   assert.equal((await fetch(`${me.base}/hub/v1/map`)).status, 404, 'closed on a computer that is not a hub');
   for (const id of ids) await me.api('DELETE', `/moves/${id}`);
   assert.deepEqual((await (await map()).json()).requests, []);

@@ -15,10 +15,10 @@ export const text = {
   h1: '¿Mudanza pequeña? Comparta la furgoneta.',
   lead: 'Bundlemove reúne en un solo vehículo varias mudanzas pequeñas con una ruta parecida. Usted paga solo su parte del viaje.',
   cta: 'Calcular precio', cta2: 'App en GitHub',
-  map_label: 'Mapa', map_alt: 'Mapa animado: varias mudanzas pequeñas comparten una furgoneta', pause: 'Detener la animación', play: 'Iniciar la animación',
+  map_label: 'Mapa', map_alt: 'Mapa animado: varias mudanzas pequeñas comparten una furgoneta',
   s_find: '{n} mudanzas pequeñas, una ruta parecida', s_bundle: 'Una furgoneta para las {n}', s_drive: 'En la furgoneta: {m} de {cap}', s_saved: '{km} menos de recorrido', s_done: 'Todos los muebles han llegado',
   board_h: 'Mudanzas que encajan entre sí',
-  board_ex: 'El mapa y la lista muestran cómo Bundlemove reúne mudanzas pequeñas en una furgoneta. Los viajes son simulados. Las solicitudes reales llegarán cuando el servicio se ponga en marcha.',
+  board_ex: 'El mapa y la lista muestran cómo Bundlemove reúne mudanzas pequeñas en una furgoneta. Los viajes son simulados. [[Las solicitudes reales llegarán cuando el servicio se ponga en marcha.||Las solicitudes reales solo aparecen aquí si sus remitentes lo aceptan.]]',
   board_mix: 'Las solicitudes marcadas como «Real» son de personas que han aceptado que se muestren. Todos los demás viajes son simulados.',
   
   th_route: 'Ruta', th_what: 'Qué', th_m3: 'Volumen', th_days: 'Días posibles', th_state: 'Estado',
@@ -30,8 +30,32 @@ export const text = {
     ['Acepte su parte o rechácela', 'Un transportista da un precio por toda la furgoneta. Bundlemove lo reparte según el volumen y la distancia. Usted envía su dirección solo cuando todos han aceptado.', 'offer'],
   ],
   how_note: 'Si 14 días antes de la fecha no se ha encontrado furgoneta, la app le avisa. Así le queda tiempo para buscar otra solución.',
+  rq_open: "Solicitar este transporte",
+  rq_h: "Enviar la solicitud",
+  rq_p: "Las localidades, los muebles y las cajas vienen de la calculadora. No le pedimos nombre, teléfono, correo ni dirección.",
+  rq_share: "Bundlemove puede transmitir estos datos a empresas de mudanzas para que me hagan una oferta. Puedo retirar este permiso borrando la solicitud.",
+  rq_rules: "Se aplican las [condiciones de uso](page:terms). Qué ocurre con sus datos se explica en la [política de privacidad](page:privacy).",
+  rq_wait: "Enviando …",
+  rq_slow: "Demasiadas solicitudes en poco tiempo. Inténtelo de nuevo más tarde.",
+  rq_mine: "Su solicitud",
+  rq_mine_d: "Estado de su solicitud en Bundlemove, ofertas y borrado.",
+  rq_none: "Abra el enlace que guardó al enviar la solicitud. Solo ese enlace la muestra. Sin él, tampoco nosotros podemos darle acceso, porque no conocemos su nombre.",
+  rq_gone: "Esta solicitud no existe o ya no existe. Las solicitudes se borran 30 días después del último día posible.",
+  rq_new: "Calcular otro transporte",
+  rq_save_h: "Guarde este enlace",
+  rq_save_p: "No conocemos su correo y no podemos escribirle. Solo verá una oferta si vuelve a abrir esta página. Quien tenga el enlace puede responder y borrar la solicitud.",
+  rq_what: "Lo que ha solicitado",
+  rq_copy: "Copiar el enlace",
+  rq_self: "Enviarme el enlace por correo",
+  rq_del: "Borrar la solicitud",
+  rq_del_sure: "¿Borrar esta solicitud? No se puede deshacer.",
+  rq_deleted: "La solicitud se ha borrado.",
+  rq_to_mover: "Envíe ahora a la empresa su nombre, su teléfono y las dos direcciones. Bundlemove no ve este mensaje.",
+  terms: "Condiciones de uso",
+  terms_b: "## Qué hace Bundlemove\n\nBundlemove pone en contacto a personas con pocos muebles y empresas de mudanzas. Buscamos mudanzas con una ruta parecida, pedimos un precio a las empresas y lo repartimos. Bundlemove no es una empresa de mudanzas y no transporta nada. Lo gestiona {{firm}}; los datos están en el [aviso legal](page:imprint).\n\n## Solicitud y oferta\n\nLa solicitud es gratuita y no le compromete a nada. Puede borrarla hasta que acepte una oferta. No podemos prometer que se encuentre una furgoneta.\n\nLa oferta indica la empresa, el día y su parte del precio. Cuando todos los participantes han aceptado, el viaje queda confirmado. El contrato de transporte lo firma usted con la empresa, que también responde del transporte.\n\n## Qué puede solicitar\n\nIndique solo cosas suyas o que le hayan encargado trasladar. Los datos deben ser ciertos. Borramos las solicitudes inventadas y las de mercancías prohibidas o peligrosas. Lo decide una persona, no un programa. Si no está de acuerdo con un borrado, escriba a {{email}}.\n\n## Sus derechos\n\nSus derechos legales como consumidor no cambian. Cómo tratamos los datos se explica en la [política de privacidad](page:privacy).",
+  privacy_rq: "## Solicitudes de transporte\n\nCuando envía una solicitud desde el sitio web o la aplicación, nuestro servicio guarda un número aleatorio, los dos lugares, los pisos, los ascensores, los días posibles, la lista de muebles, lo especial y el idioma. En Alemania, los lugares son las tres primeras cifras del código postal; en otros países, la localidad o la siguiente ciudad de al menos 50.000 habitantes. No incluye su nombre, teléfono, correo ni dirección. Los datos están cifrados en un servidor de nuestro proveedor de alojamiento.\n\nTransmitimos estos datos a empresas de mudanzas para que puedan hacer una oferta. Un correo con los mismos datos nos avisa de las solicitudes nuevas. Una solicitud solo aparece en el mapa si usted lo ha aceptado.\n\nLa base jurídica es su consentimiento (art. 6, apdo. 1, letra a) del RGPD). Lo retira borrando la solicitud. Si ya ha aceptado una oferta, escríbanos para ello. En los demás casos borramos las solicitudes 30 días después del último día posible.\n\nPara evitar abusos, el servicio cuenta las consultas por dirección IP, durante una hora como máximo y solo en la memoria de trabajo. La base jurídica es el art. 6, apdo. 1, letra f) del RGPD.\n\n",
   how_soon: 'El servicio que reúne las solicitudes todavía no está en marcha. Ya puede introducir su transporte y ver el precio orientativo, pero aún no puede enviarlo.',
-  calc_h: '¿Cuánto costará su transporte?', calc_p: 'Elija país, localidades y muebles. La calculadora muestra el volumen y un precio orientativo en la moneda local. Lo que introduce no sale de su navegador.',
+  calc_h: '¿Cuánto costará su transporte?', calc_p: 'Elija país, localidades y muebles. La calculadora muestra el volumen y un precio orientativo en la moneda local. [[Lo que introduce no sale de su navegador.||Lo que introduce solo sale de su navegador cuando envía una solicitud.]]',
   c_from: 'Desde', c_to: 'Hasta', c_boxes: 'Cajas de mudanza', c_vol: 'Volumen', c_km: 'Distancia', c_share: 'Su parte en una furgoneta compartida', c_own: 'Furgoneta solo para usted, desde unos', c_none: 'Elija al menos un mueble o una caja.', c_large: 'A partir de unos {v} suele convenir más una furgoneta solo para usted.', c_note: 'Estimación según volumen y distancia, no es una oferta. Las escaleras, el montaje y la reserva de aparcamiento se pagan aparte.', c_country: 'País',
   c_town: 'Localidad',
   c_rough: 'Cálculo aproximado, no es una oferta ni un precio de mercado comprobado: precios orientativos alemanes adaptados al nivel de precios local con datos del Banco Mundial de {y}. Las escaleras y el montaje se pagan aparte.',
@@ -147,15 +171,13 @@ La base jurídica es su consentimiento (§ 25, apdo. 1 de la TDDDG y art. 6, apd
 
 El mapa y la calculadora empiezan con el país al que pertenece la zona horaria de su ordenador. Su navegador lo averigua por sí mismo. Para mostrar su ciudad en la página de inicio, nuestro servidor compara su dirección IP con una tabla del proveedor DB-IP. La tabla está en nuestro servidor y DB-IP no recibe ninguna información. El resultado es una estimación: país y ciudad, nunca su domicilio. No guardamos la dirección IP para este fin ni la transmitimos a ningún servicio de localización. La base jurídica es el art. 6, apdo. 1, letra f) del RGPD. Nuestro interés es mostrarle el mapa y los precios de su ciudad.
 
-Si pulsa «Usar mi ubicación», su navegador le pide permiso primero. Para ello puede usar el servicio de localización de su fabricante. La ubicación se queda en su navegador y nosotros no la recibimos. La base jurídica es su consentimiento, art. 6, apdo. 1, letra a) del RGPD.
-
-También puede elegir el país y la ciudad usted mismo.
+Puede elegir otro país debajo del mapa.
 
 ## Calculadora de mudanza
 
-La calculadora carga de nuestro servidor la lista de localidades del país elegido. Funciona en su navegador y no transmite nada más de lo que introduce.
+La calculadora carga de nuestro servidor la lista de localidades del país elegido. [[Funciona en su navegador y no transmite nada más de lo que introduce.||Funciona en su navegador. Lo que introduce solo nos llega cuando envía una solicitud.]]
 
-## Si nos escribe
+{{requests}}## Si nos escribe
 
 Usamos su correo electrónico solo para responder a su consulta. La base jurídica es el art. 6, apdo. 1, letra b) o f) del RGPD. Lo borramos cuando todo está resuelto y ninguna ley nos obliga a conservarlo.
 
@@ -181,7 +203,7 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   ck_always: "Siempre activo",
   ck_unused: "No se usa",
   ck_details: "Qué se guarda",
-  ck_cats: [["Necesarias","Guarda solo lo que ha decidido en esta ventana.","bundlemove-consent: su elección y la fecha, doce meses"],["Funciones","Recuerda el país y la ciudad de la página de inicio, las marcas y el día de la mudanza de la lista de tareas y si ha cerrado el aviso sobre otro idioma.","bundlemove-settings: country, town, ticks, day, offer, doce meses como máximo"],["Visualización","Recuerda lo que ha elegido en el menú de accesibilidad para aplicarlo en todas las páginas.","bundlemove-settings: look, doce meses como máximo"],["Estadísticas","Cuenta con Google Analytics qué páginas se leen y en qué enlaces se hace clic. Para ello se envían datos a Google, también a Estados Unidos.","_ga, _ga_C3PJCKLXF4: identificador aleatorio y momento de la visita, doce meses como máximo. Destinatario: Google"],["Publicidad","Este sitio web no muestra publicidad ni cede datos a redes publicitarias."]],
+  ck_cats: [["Necesarias","Guarda solo lo que ha decidido en esta ventana.","bundlemove-consent: su elección y la fecha, doce meses"],["Funciones","Recuerda el país del mapa, las marcas y el día de la mudanza de la lista de tareas y si ha cerrado el aviso sobre otro idioma.","bundlemove-settings: country, ticks, day, offer, doce meses como máximo"],["Visualización","Recuerda lo que ha elegido en el menú de accesibilidad para aplicarlo en todas las páginas.","bundlemove-settings: look, doce meses como máximo"],["Estadísticas","Cuenta con Google Analytics qué páginas se leen y en qué enlaces se hace clic. Para ello se envían datos a Google, también a Estados Unidos.","_ga, _ga_C3PJCKLXF4: identificador aleatorio y momento de la visita, doce meses como máximo. Destinatario: Google"],["Publicidad","Este sitio web no muestra publicidad ni cede datos a redes publicitarias."]],
   a_prof: "Perfiles listos",
   a_profs: ["Baja visión","Dislexia","Concentración","Epilepsia","Uso con teclado"],
   a_text: "Texto y lectura",
@@ -197,16 +219,6 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   t_h: "Mudanza en {town}: precios y aparcamiento",
   t_h_all: "Mudanza en {town}: precios",
   t_p: "Valores orientativos de su parte en una furgoneta compartida, calculados con la fórmula de precios de Bundlemove.",
-  t_here: "Su ciudad: {town}",
-  t_none: "Puede ver esta página para su propia ciudad.",
-  t_change: "Cambiar ciudad",
-  t_pick: "Elegir ciudad",
-  t_field: "Localidad en {land}",
-  t_go: "Usar esta ciudad",
-  t_gps: "Usar mi ubicación",
-  t_guess: "Estimada a partir de su dirección de internet. Puede ser una ciudad vecina.",
-  t_miss: "No conocemos esta localidad. Tome la siguiente más grande. El país se cambia debajo del mapa.",
-  t_nogps: "No se pudo determinar la ubicación. Escriba la localidad, por favor.",
   t_park: "Reservar aparcamiento (Halteverbot) en {town}",
   t_other: "No hemos comprobado la tasa de {town}. Es competente la autoridad de tráfico (Straßenverkehrsbehörde).",
   // Pages for single cities (site/cities.json) and the page on how it works.
@@ -215,7 +227,7 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   how_desc: "Cómo compartir una furgoneta: introduzca muebles y días, compruebe qué se comparte y acepte su parte. Con las reglas sobre ruta, precio y datos.",
   how_h1: "Cómo compartir una furgoneta con Bundlemove",
   how_link: "Ver las reglas sobre ruta, precio y datos",
-  how_more: "## ¿Cuándo encajan dos mudanzas?\n\nLa app comprueba tres cosas:\n\n- **Días:** Al menos un día les va bien a todos. Puede indicar un periodo de hasta 14 días. Cuantos más días sean posibles, más fácil es que alguien encaje.\n- **Espacio:** Todos los muebles caben a la vez en la furgoneta. Bundlemove calcula con 20 m³ y como máximo seis mudanzas por viaje.\n- **Ruta:** Cada mudanza que se suma ahorra al menos el 35 por ciento de los kilómetros que necesitaría por su cuenta.\n\n## ¿Cómo se reparte el precio?\n\nEl transportista da un precio por todo el viaje. Bundlemove lo reparte según lo que costaría aproximadamente cada mudanza por separado. Quien lleva más muebles o va más lejos paga más.\n\nUn ejemplo: por separado, tres mudanzas costarían 300, 200 y 100 euros. El transportista pide 420 euros por el viaje conjunto. Entonces pagan 210, 140 y 70 euros.\n\n## ¿Qué saben los demás de usted?\n\nSu nombre, teléfono, correo y dirección se quedan en su ordenador. Los transportistas solo ven la región, el piso, los días y la lista de muebles. Usted envía su dirección cuando todos han aceptado. Los detalles están en la [información de privacidad](page:privacy).\n\n## ¿Qué pasa si no encaja nadie?\n\nSi 14 días antes de la fecha no se ha encontrado furgoneta, la app le avisa. Entonces todavía puede pedir una [carga compartida](guide:beiladung) a una empresa de mudanzas.\n\n## ¿Qué funciona hoy?\n\nEl servicio que reúne las solicitudes aún no existe. Ya puede [calcular su precio](page:calc), probar la app en su ordenador y consultar [lo que cobra su ciudad](page:cities).",
+  how_more: "## ¿Cuándo encajan dos mudanzas?\n\nLa app comprueba tres cosas:\n\n- **Días:** Al menos un día les va bien a todos. Puede indicar un periodo de hasta 14 días. Cuantos más días sean posibles, más fácil es que alguien encaje.\n- **Espacio:** Todos los muebles caben a la vez en la furgoneta. Bundlemove calcula con 20 m³ y como máximo seis mudanzas por viaje.\n- **Ruta:** Cada mudanza que se suma ahorra al menos el 35 por ciento de los kilómetros que necesitaría por su cuenta.\n\n## ¿Cómo se reparte el precio?\n\nEl transportista da un precio por todo el viaje. Bundlemove lo reparte según lo que costaría aproximadamente cada mudanza por separado. Quien lleva más muebles o va más lejos paga más.\n\nUn ejemplo: por separado, tres mudanzas costarían 300, 200 y 100 euros. El transportista pide 420 euros por el viaje conjunto. Entonces pagan 210, 140 y 70 euros.\n\n## ¿Qué saben los demás de usted?\n\nSu nombre, teléfono, correo y dirección se quedan en su ordenador. Los transportistas solo ven la región, el piso, los días y la lista de muebles. Usted envía su dirección cuando todos han aceptado. Los detalles están en la [información de privacidad](page:privacy).\n\n## ¿Qué pasa si no encaja nadie?\n\nSi 14 días antes de la fecha no se ha encontrado furgoneta, la app le avisa. Entonces todavía puede pedir una [carga compartida](guide:beiladung) a una empresa de mudanzas.\n\n## ¿Qué funciona hoy?\n\n[[El servicio que reúne las solicitudes aún no existe. Ya puede||Puede enviar su solicitud directamente en la calculadora, también desde el móvil. Además puede]] [calcular su precio](page:calc), probar la app en su ordenador y consultar [lo que cobra su ciudad](page:cities).",
   ci_title: "Mudanza en ciudades alemanas: tasas de aparcamiento y precios",
   ci_desc: "Cuánto cuesta la zona de prohibido parar para una mudanza en {n} ciudades alemanas, cuándo solicitarla y qué cuesta retirar muebles viejos. Con fuentes.",
   ci_h1: "Mudanzas pequeñas en ciudades alemanas: tasas y plazos",
@@ -250,7 +262,7 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   cy_lez_h: "¿Hay zona de bajas emisiones en {c}?",
   cy_lez: ["Sí. En la zona (Umweltzone), una furgoneta alquilada también necesita el distintivo verde. Pregunte por él al alquilar.","No, actualmente no. Para pasar por otras ciudades, la furgoneta puede necesitar igualmente el distintivo verde."],
   cy_share_h: "¿Cómo compartir una furgoneta desde {c}?",
-  cy_share: "Pregunte a dos o tres empresas de mudanzas en {c} por una Beiladung, la palabra alemana para la carga compartida, e indique varios días posibles. Nuestro propio servicio aún no ha empezado. [Qué poner en la solicitud](guide:beiladung)\n\n[Cómo funciona Bundlemove](page:how)",
+  cy_share: "Pregunte a dos o tres empresas de mudanzas en {c} por una Beiladung, la palabra alemana para la carga compartida, e indique varios días posibles. [[Nuestro propio servicio aún no ha empezado.||También puede solicitarnos el transporte en la [calculadora](page:calc).]] [Qué poner en la solicitud](guide:beiladung)\n\n[Cómo funciona Bundlemove](page:how)",
   cy_via_h: "¿Quién cabe en la misma furgoneta desde {c}?",
   cy_via: "Una segunda carga compensa si queda de camino. Estas ciudades grandes están a 13 km de la ruta como máximo.",
   cy_near: "Otras ciudades cerca de {c}",
@@ -274,7 +286,7 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   ro_park: "La furgoneta necesita sitio en ambas direcciones. Cada ciudad autoriza su propia zona, así que hay que presentar dos solicitudes.",
   ro_lez: ["Recogida de muebles viejos","Zona de bajas emisiones","sí","no"],
   ro_share_h: "¿Cómo encontrar una carga compartida de {a} a {b}?",
-  ro_share: "Pregunte a empresas de mudanzas en ambas ciudades. Una empresa de {b} que descarga en {a} quizá volvería vacía. Indique varios días posibles. Bundlemove quiere reunir esos viajes, pero el servicio aún no ha empezado. [Qué poner en la solicitud](guide:beiladung)",
+  ro_share: "Pregunte a empresas de mudanzas en ambas ciudades. Una empresa de {b} que descarga en {a} quizá volvería vacía. Indique varios días posibles. [[Bundlemove quiere reunir esos viajes, pero el servicio aún no ha empezado.||Bundlemove reúne esos viajes: envíe su solicitud en la [calculadora](page:calc).]] [Qué poner en la solicitud](guide:beiladung)",
   ro_more: "Otras rutas",
   ro_home: "Rutas entre ciudades alemanas",
   ro_src: "Distancia y duración: © colaboradores de OpenStreetMap, ruta de OSRM",
@@ -285,7 +297,6 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   t_more: "Todo sobre la mudanza en {town}",
   g_alts: ["Una furgoneta con muebles de varios clientes va de casa en casa","Un sofá, una lámpara y una furgoneta medio cargada","Una furgoneta con muebles ante una barrera de aduana","Una furgoneta con sitio para una lavadora y cajas","Tres columnas comparan una furgoneta, un sofá y cajas","Una casa, una furgoneta y una calculadora","Una lista con marcas junto a cajas de mudanza","Dos señales de prohibido parar guardan sitio para una furgoneta","Una lavadora sobre una carretilla","Un frigorífico de pie junto a una furgoneta","Una casa y un formulario firmado","Tres presupuestos uno junto a otro"],
   t_link: "Cómo solicitar una zona de Halteverbot",
-  hero_status: "El servicio todavía no está en marcha. Ya puede calcular el precio y probar la aplicación, pero aún no enviar solicitudes.",
   days_m: "{n} días posibles",
   c_next: '**¿Y ahora?** Mientras nuestro servicio no esté en marcha, pida una carga compartida a dos o tres empresas de mudanzas. Indique el volumen, las dos localidades, los pisos y varios días posibles. [Cómo se llama en su país y qué preguntar](guide:teilen)',
   try_h: "Probar la aplicación",
@@ -302,7 +313,7 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
 - **Responsabilidad:** Cuánto paga la empresa por los daños depende del país. [Las normas en seis países](guide:teilen)
 - **Aduana:** Si el transporte cruza una frontera aduanera, necesita documentos. [La aduana al mudarse al extranjero](guide:zoll)`,
   pro_h: "Para empresas de mudanzas",
-  pro_b: "Bundlemove quiere reunir en una sola solicitud cargas pequeñas con una ruta parecida. Usted ve las regiones, los pisos, las fechas, la lista de muebles y el volumen, y da un precio por todo. El contrato lo firma directamente con los clientes. Ellos mismos le envían su nombre y dirección después de aceptar.\n\nEl servicio todavía no está en marcha. Respondemos a sus preguntas en {{email}}.",
+  pro_b: "Bundlemove quiere reunir en una sola solicitud cargas pequeñas con una ruta parecida. Usted ve las regiones, los pisos, las fechas, la lista de muebles y el volumen, y da un precio por todo. El contrato lo firma directamente con los clientes. Ellos mismos le envían su nombre y dirección después de aceptar.\n\n[[El servicio todavía no está en marcha. Respondemos a sus preguntas en||¿Quiere recibir solicitudes? Escriba a]] {{email}}.",
   who_h: "Quién está detrás de Bundlemove",
   who_b: "Bundlemove es un proyecto de {{firm}}, de Monastir, Túnez. El código fuente es abierto. El [archivo src/move.mjs]({{gh}}/blob/main/src/move.mjs) muestra qué datos salen de su ordenador. Todavía no ha habido una revisión independiente.\n\nRespondemos a sus preguntas en {{email}}. Los datos completos de la empresa están en el [aviso legal](page:imprint).",
   ck_open: 'Ajustes de cookies',
@@ -312,7 +323,7 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   a_reset: 'Restablecer',
   about: "Sobre Bundlemove y contacto",
   about_d: "Quién gestiona Bundlemove, cómo comprobamos los precios y datos de las guías, cómo avisar de un error y cómo escribirnos por correo electrónico.",
-  about_b: "## ¿Quién gestiona Bundlemove?\n\nBundlemove es un proyecto de {{firm}}, de Monastir, Túnez. Los datos completos de la empresa están en el [aviso legal](page:imprint). El código de la aplicación es abierto y cualquiera puede leerlo en [GitHub]({{gh}}).\n\n## ¿Para quién es Bundlemove?\n\nBundlemove es para quien traslada pocos muebles y no necesita una furgoneta entera. La aplicación calcula el volumen y el precio, y agrupa mudanzas con una ruta parecida. No es una empresa de mudanzas. El servicio que pone en contacto a clientes y empresas todavía no ha empezado.\n\n## ¿De dónde salen nuestros precios y datos?\n\n- **Guías:** al final de cada guía están las fuentes y al principio, el día de la última comprobación.\n- **Precios en Alemania:** comparamos nuestros precios orientativos con los que han publicado empresas y portales.\n- **Precios en otros países:** son cálculos aproximados con los niveles de precios del Banco Mundial. Los marcamos como aproximados.\n- **Presupuestos:** solo una empresa de mudanzas puede darle un precio vinculante.\n\n## ¿Ha encontrado un error?\n\nEscriba a {{email}} e indique la página y una fuente. Lo comprobamos y corregimos la página. También puede avisarnos en [GitHub]({{gh}}/issues).\n\n## ¿Cómo puede contactar con nosotros?\n\nEnvíe un correo a {{email}}. Por favor, no nos mande su dirección ni su lista de muebles. No podemos organizar mudanzas por correo.",
+  about_b: "## ¿Quién gestiona Bundlemove?\n\nBundlemove es un proyecto de {{firm}}, de Monastir, Túnez. Los datos completos de la empresa están en el [aviso legal](page:imprint). El código de la aplicación es abierto y cualquiera puede leerlo en [GitHub]({{gh}}).\n\n## ¿Para quién es Bundlemove?\n\nBundlemove es para quien traslada pocos muebles y no necesita una furgoneta entera. La aplicación calcula el volumen y el precio, y agrupa mudanzas con una ruta parecida. No es una empresa de mudanzas. [[El servicio que pone en contacto a clientes y empresas todavía no ha empezado.||Ponemos en contacto a clientes y empresas de mudanzas.]]\n\n## ¿De dónde salen nuestros precios y datos?\n\n- **Guías:** al final de cada guía están las fuentes y al principio, el día de la última comprobación.\n- **Precios en Alemania:** comparamos nuestros precios orientativos con los que han publicado empresas y portales.\n- **Precios en otros países:** son cálculos aproximados con los niveles de precios del Banco Mundial. Los marcamos como aproximados.\n- **Presupuestos:** solo una empresa de mudanzas puede darle un precio vinculante.\n\n## ¿Ha encontrado un error?\n\nEscriba a {{email}} e indique la página y una fuente. Lo comprobamos y corregimos la página. También puede avisarnos en [GitHub]({{gh}}/issues).\n\n## ¿Cómo puede contactar con nosotros?\n\nEnvíe un correo a {{email}}. Por favor, no nos mande su dirección ni su lista de muebles. No podemos organizar mudanzas por correo.",
   access: 'Declaración de accesibilidad',
   i_rep: 'Representada por',
   i_reg: 'Registro mercantil de Túnez (RNE)',
@@ -1087,6 +1098,6 @@ De Umzug-365 y Umzugsportal.de no encontramos nada sobre conciliación en las p�
 
 ## ¿Qué hace Bundlemove de otra manera?
 
-Bundlemove es nuestro, por eso no está en la tabla. No es una web para mudanzas completas, sino una aplicación gratuita para pocos muebles que viajan en una furgoneta compartida. Todavía no hay un servicio público con empresas de mudanzas. Puede planificar su mudanza y estimar el precio, pero aún no puede contratar una empresa. Para pocos muebles, lea también sobre la [Beiladung](guide:beiladung).
+Bundlemove es nuestro, por eso no está en la tabla. No es una web para mudanzas completas, sino una aplicación gratuita para pocos muebles que viajan en una furgoneta compartida. [[Todavía no hay un servicio público con empresas de mudanzas. Puede planificar su mudanza y estimar el precio, pero aún no puede contratar una empresa.||Usted envía una solicitud sin nombre ni dirección y Bundlemove pregunta a las empresas de mudanzas.]] Para pocos muebles, lea también sobre la [Beiladung](guide:beiladung).
 ` },
 };

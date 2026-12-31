@@ -1498,7 +1498,7 @@ Zu Umzug-365 und Umzugsportal.de haben wir auf den gelesenen Seiten nichts zur S
 
 ## Was macht Bundlemove anders?
 
-Bundlemove gehört uns, deshalb steht es nicht in der Tabelle. Es ist kein Portal für ganze Umzüge, sondern eine kostenlose App für wenige Möbel, die in einem geteilten Transporter mitfahren. Ein öffentlicher Dienst mit Umzugsfirmen läuft noch nicht. Sie können Ihren Umzug planen und den Preis schätzen, aber noch keine Firma darüber buchen. Für wenige Möbel lesen Sie auch [Beiladung](guide:beiladung).
+Bundlemove gehört uns, deshalb steht es nicht in der Tabelle. Es ist kein Portal für ganze Umzüge, sondern eine kostenlose App für wenige Möbel, die in einem geteilten Transporter mitfahren. [[Ein öffentlicher Dienst mit Umzugsfirmen läuft noch nicht. Sie können Ihren Umzug planen und den Preis schätzen, aber noch keine Firma darüber buchen.||Sie schicken eine Anfrage ohne Namen und Adresse ab, und Bundlemove fragt bei Umzugsfirmen nach.]] Für wenige Möbel lesen Sie auch [Beiladung](guide:beiladung).
 ` },
   en: { slug: "compare-moving-companies-germany", title: "Compare moving companies in Germany: 8 websites", short: "German moving websites compared", desc: "CHECK24, ImmoScout24, Movinga and five more: who gets your data, how many quotes you receive and who your contract is with when you move in Germany.",
     answer: "German moving websites differ mainly in one way. On CHECK24 you see prices at once and write to movers yourself. On others, up to five, six or seven movers contact you. Your contract is with the moving company. Only with Movinga is it with Movinga itself.",
@@ -1563,6 +1563,6 @@ For Umzug-365 and Umzugsportal.de we found nothing about dispute resolution on t
 
 ## What does Bundlemove do differently?
 
-Bundlemove is ours, so it is not in the table. It is not a website for whole moves, but a free app for a few pieces of furniture that ride along in a shared van. There is no public service with movers yet. You can plan your move and estimate the price, but you can't book a mover with it yet. For a few pieces, also read about [Beiladung](guide:beiladung).
+Bundlemove is ours, so it is not in the table. It is not a website for whole moves, but a free app for a few pieces of furniture that ride along in a shared van. [[There is no public service with movers yet. You can plan your move and estimate the price, but you can't book a mover with it yet.||You send a request without your name or address, and Bundlemove asks moving companies.]] For a few pieces, also read about [Beiladung](guide:beiladung).
 ` } },
 ];

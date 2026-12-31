@@ -13,7 +13,7 @@ const say = (k, v = {}) => t[k].replace(/\{(\w+)\}/g, (_, x) => v[x]);
 const w = await world;
 /** Volumes and distances in the units people use in the country on the map. */
 const inUnits = () => writer(lang, pick.value, w, unit);
-const svg = $('#map svg'), live = svg.querySelector('.live'), buttons = [$('#play')], line = $('#say'), pick = $('#land'), body = $('#board'), note = $('#board-note');
+const svg = $('#map svg'), live = svg.querySelector('.live'), line = $('#say'), pick = $('#land'), body = $('#board'), note = $('#board-note');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('a-motion');
 const ROWS = 7;
 
@@ -97,7 +97,6 @@ function tick(now) {
   if (playing && seen) { clock += dt; if (clock > shot.end + 2400) setUp((turn + 1) % scene.vans.length); else frame(); }
   requestAnimationFrame(tick);
 }
-function label() { for (const b of buttons) { b.textContent = playing ? t.pause : t.play; b.hidden = false; } }
 
 function show(map) {
   const mine = real.map((r) => ({ ...r, a: spot(map, r.from), b: spot(map, r.to) })).filter((r) => r.a && r.b && [r.from.country, r.to.country].includes(map.code)).slice(0, 20), n = mine.length, play = invent(map, samples, lang, home && spot(map, home));
@@ -128,13 +127,12 @@ async function ask() {
   if (real.length) choose(pick.value);
 }
 
-const run = (on) => { playing = on; if (on && clock >= shot.end) setUp(turn); label(); };
-for (const b of buttons) b.onclick = () => run(!playing);
+const run = (on) => { playing = on; if (on && clock >= shot.end) setUp(turn); };
 document.addEventListener('still', (e) => run(!e.detail));
 const names = new Intl.DisplayNames(lang, { type: 'region' });
 pick.replaceChildren(...w.maps.map((c) => [c, names.of(c)]).sort((a, b) => a[1].localeCompare(b[1], lang)).map(([c, n]) => new Option(n, c, c === own, c === own)));
 pick.onchange = () => settleOn(pick.value);
-label(); show(MAP);
+show(MAP);
 /** The map follows the country and the town the page shows. */
 function follow({ cc, town }) { if (!w.maps.includes(cc)) return; const was = home, before = pick.value; home = town && { at: town.at, town: nameOf(town, lang) }; if (cc === before && !home && !was) return; pick.value = cc; choose(cc); }
 document.addEventListener('town', (e) => follow(e.detail)); if (here()) follow(here());

@@ -1,5 +1,11 @@
 # Changelog
 
+## Next
+
+- A service can run on a web hosting plan with Node.js (`bin/service.mjs`), and its owner sees the requests on their own computer
+- With a service, the website takes requests itself: a form under the calculator and a page that shows offers, without installing anything
+- The start page no longer shows the town line, the notice about the launch and the pause button
+
 ## 0.1.1, 30 December 2026
 
 - One file for Claude desktop: download `bundlemove.mcpb` from the [release](https://github.com/bundlemove/bundlemove/releases/latest) and open it

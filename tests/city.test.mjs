@@ -19,7 +19,7 @@ test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no
     let f = path.join(OUT, q.url.split('?')[0]); if (f.endsWith(path.sep)) f += 'index.html'; if (!fs.existsSync(f)) return r.writeHead(404).end();
     setTimeout(() => r.writeHead(200, { 'content-type': TYPES[path.extname(f).slice(1)] || 'application/octet-stream' }).end(fs.readFileSync(f)), f.endsWith('.woff2') ? late : 0);
   }); await new Promise((r) => server.listen(0, '127.0.0.1', r)); const base = `http://127.0.0.1:${server.address().port}`;
-  const visit = async (url, zone, says, size = [1300, 900]) => { answer = says; const p = await chrome.page(); await p.size(...size, 1); await p.cdp('Emulation.setTimezoneOverride', { timezoneId: zone }); await p.goto(base + url); await p.until("document.querySelector('#town')?.hidden===false"); return p; };
+  const visit = async (url, zone, says, size = [1300, 900]) => { answer = says; const p = await chrome.page(); await p.size(...size, 1); await p.cdp('Emulation.setTimezoneOverride', { timezoneId: zone }); await p.goto(base + url); await p.until("document.documentElement.dataset.town!==undefined"); return p; };
   const text = (p, s) => p.run(`document.querySelector(${JSON.stringify(s)}).innerText`), town = (p, n) => p.until(`document.documentElement.dataset.town===${JSON.stringify(n)}&&document.querySelector('#city-in').children.length`);
   const names = (p) => p.run("[...document.querySelectorAll('#board tr')].map((r)=>r.querySelector('th').innerText.replaceAll('\\n',' '))");
   try {
@@ -29,12 +29,7 @@ test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no
     await p.until("document.querySelector('#c-from').value==='Köln'"); await p.until("document.querySelector('.place.home text')?.textContent==='Köln'");
     const list = await names(p); assert.equal(list.length, 7); assert.ok(list.filter((x) => x.includes('Köln')).length > 3, list.join('; ')); // the others share a van that passes through
     const part = await text(p, '#city'); assert.match(part, /Umzug in Köln/); assert.match(part, /Köln nach Berlin/); assert.match(part, /36\s€ für den ersten Tag/); assert.equal(await p.run("document.querySelector('#city .btn').getAttribute('href')"), '/de/umzug/koeln/');
-    assert.match(await text(p, '#board-note'), /simuliert/); assert.match(await text(p, '#town-how'), /Geschätzt/); assert.equal(await p.run('document.documentElement.scrollWidth<=innerWidth'), true);
-    // Another town by hand, and then the exact place.
-    await p.run("document.querySelector('#town-open').click()"); await p.run("(()=>{const i=document.querySelector('#town-in');i.value='Entenhausen';document.querySelector('#town-form').requestSubmit()})()"); await p.until("document.querySelector('#town-hint').textContent"); assert.equal(await p.run('document.documentElement.dataset.town'), 'Cologne');
-    await p.run("(()=>{document.querySelector('#town-in').value='wuppertal';document.querySelector('#town-form').requestSubmit()})()"); await town(p, 'Wuppertal'); assert.match(await text(p, 'h1'), /in Wuppertal\?/); assert.equal(await p.run("document.querySelector('#city .btn')"), null); assert.match(await text(p, '#city'), /nicht geprüft/); await p.until("document.querySelector('#c-from').value==='Wuppertal'");
-    await p.cdp('Browser.grantPermissions', { origin: base, permissions: ['geolocation'] }).catch(() => {}); await p.cdp('Emulation.setGeolocationOverride', { latitude: 50.9, longitude: 7.05, accuracy: 30 });
-    await p.run("document.querySelector('#town-open').click()"); await p.run("document.querySelector('#town-gps').click()"); await town(p, 'Cologne'); assert.equal(await text(p, '#town-how'), '');
+    assert.match(await text(p, '#board-note'), /simuliert/); assert.equal(await p.run("document.querySelectorAll('#town,#play,.status').length"), 0, 'no line about the town, no notice and no pause button'); assert.equal(await p.run('document.documentElement.scrollWidth<=innerWidth'), true);
     // A country chosen below the map brings the general page of that country back.
     await p.run("(()=>{const s=document.querySelector('#land');s.value='FR';s.dispatchEvent(new Event('change'))})()"); await p.until("!document.documentElement.dataset.town"); assert.match(await text(p, 'h1'), /Nur ein paar Möbel/); assert.equal(await p.run("document.querySelector('#city').hidden"), true); assert.deepEqual(p.errors, []);
 

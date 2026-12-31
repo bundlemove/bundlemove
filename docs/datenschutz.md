@@ -35,7 +35,7 @@ Außerdem vermerkt der Dienst, wann Ihre App die Nachricht abgeholt hat, dass ke
 
 Wenn Sie das zusätzliche Häkchen setzen, zeigt die Karte auf der Website Ihre Anfrage allen Besuchern: die zwei Regionen in Deutschland oder die zwei Städte in anderen Ländern, ganze Kubikmeter, wie viele Tage passen und ob ein Transporter gefunden ist. Außerhalb Deutschlands erscheinen nur Städte ab 50.000 Einwohnern. Ohne Häkchen erscheint sie dort nicht. Löschen Sie den Transport, verschwindet sie wieder.
 
-Der Dienst speichert keine IP-Adressen. Gegen Massenanfragen zählt er eine Minute lang im Arbeitsspeicher mit, wie oft eine Adresse anfragt.
+Der Dienst speichert keine IP-Adressen. Gegen Massenanfragen zählt er im Arbeitsspeicher mit, wie oft eine Adresse anfragt, höchstens eine Stunde lang.
 
 ## Wann ein Transporteur erfährt, wer Sie sind
 

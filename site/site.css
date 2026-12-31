@@ -46,14 +46,10 @@ svg.gh{width:1.35em;height:1.35em;fill:currentColor;flex:none}.btn:has(.gh){disp
 .hero{background:var(--deep);color:#fff;overflow:clip}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 4rem;align-items:center;padding-block:1.5rem 2.5rem}
 .hero .lead{color:#e7dcf4;margin:1.2rem 0 1.8rem}
-.town{margin:0 0 1.6rem;max-width:32rem}.town p{margin:0}.town>p:first-child{font-size:1.15rem;font-weight:600}.town .tiny{color:#d9cbea;margin-top:.15rem}
 /* The town arrives a moment after the page. Its place is kept free, so that nothing moves: data-hold is the longer text, drawn invisibly. */
-.hold{display:grid}.hold>span,.hold::after{grid-area:1/1}.hold::after{content:attr(data-hold);visibility:hidden}.js .town[hidden]{display:block!important;visibility:hidden}#town-how:not(.on){visibility:hidden}
-.town :is(#town-open,#town-gps){background:none;border:0;padding:.35rem .2rem;color:#fff;font:inherit;font-size:1rem;text-decoration:underline;cursor:pointer}#town-open{margin-inline-start:.5rem}
-#town-form{margin-top:.6rem}#town-form label{display:block;font-size:1rem}#town-form div{display:flex;flex-wrap:wrap;gap:.6rem;margin:.25rem 0}#town-form input{flex:1 1 12rem;min-width:0}#town-hint:empty{display:none}
+.hold{display:grid}.hold>span,.hold::after{grid-area:1/1}.hold::after{content:attr(data-hold);visibility:hidden}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin:1rem 0}.facts div{border-inline-start:4px solid var(--coral);padding-inline-start:.9rem}.facts dt{color:var(--soft);font-size:1rem}.facts dd{margin:0;font-weight:600}
 .acts{display:flex;flex-wrap:wrap;gap:.8rem}
-.status{border-inline-start:4px solid var(--amber);padding-inline-start:.9rem;margin-top:1.4rem;max-width:36rem;color:#fff}
 .map svg{direction:ltr;display:block;width:100%;height:min(37rem,62vh);overflow:visible}
 .land{fill:var(--land);stroke:#8b5cbc;stroke-width:1.5;stroke-linejoin:round}
 .dots circle{fill:#a67fd0}
@@ -65,7 +61,6 @@ svg.gh{width:1.35em;height:1.35em;fill:currentColor;flex:none}.btn:has(.gh){disp
 .place text{font:700 27px Sign,Plex,sans-serif;fill:#fff;paint-order:stroke;stroke:var(--deep);stroke-width:7px;stroke-linejoin:round}
 .ticker{display:flex;flex-wrap:wrap;gap:.3rem 2rem;align-items:center;margin-top:1rem}
 .ticker p{width:100%;font:700 1.35rem/1.2 Sign,Plex,sans-serif;color:var(--amber);margin:0;flex:1 0 100%;min-width:0;min-height:1.7rem}
-.ticker button{justify-self:start;background:none;border:0;padding:.4rem 0;color:#fff;font:inherit;font-size:1rem;text-decoration:underline;cursor:pointer}
 .ticker label{min-width:0;font-size:1rem;display:flex;gap:.6rem;align-items:center}
 select{font:inherit;line-height:1.6;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.5rem .6rem;max-width:100%;min-width:0}
 .pick input{font:inherit;line-height:1.6;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.5rem .6rem}.ends select{width:100%}
@@ -212,7 +207,6 @@ footer button{background:none;border:0;padding:0;color:#fff;font:inherit;cursor:
   .map svg{height:auto;max-height:70vh}.place text{font-size:36px}
   .calc-out{border-radius:0 0 13px 13px}.p-calc .ease-go{inset-block-end:8.5rem}
   .p-calc .calc-out{position:sticky;bottom:0;padding:.8rem 1.6rem;box-shadow:0 -1px 0 var(--rule)}.p-calc .calc dl{margin:.4rem 0 0}.p-calc .calc-out .tiny,.p-calc .calc dl div:nth-child(n+2){display:none}.ends{grid-template-columns:minmax(0,1fr)}
-  .ticker button{text-align:start}
 }
 @media (max-width:48rem){.offer{font-size:1rem;flex-wrap:nowrap;justify-content:space-between;line-height:1.3}
   .scroll{overflow:visible}.scroll :is(table,tbody,tr,th,td){display:block}.scroll table{background:none}.scroll thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.scroll tbody tr{background:var(--card);border:1px solid var(--rule);border-radius:8px;margin-bottom:.8rem;overflow:hidden}.scroll tbody :is(th,td){border:0;padding:.4rem .9rem}.scroll tbody th{background:var(--deep);color:#fff}.scroll td::before{content:attr(data-h) ": ";color:var(--soft)}}
@@ -226,3 +220,8 @@ footer button{background:none;border:0;padding:0;color:#fff;font:inherit;cursor:
   .check .prose{max-width:none;columns:2;column-gap:10mm}.check .prose h2{font-size:12pt;margin:0 0 .5mm;break-after:avoid}.when{margin:0;break-after:avoid;color:#000}.check .ticks{margin:0 0 2.5mm}.check .ticks li{break-inside:avoid}.check .ticks label{padding:.55mm 0;gap:2mm;line-height:1.2}.ticks input{width:3.5mm;height:3.5mm}
   a{text-decoration:none}
 }
+
+.rq{background:var(--card);border:1px solid var(--rule);border-radius:14px;margin-top:1.2rem;padding:1.6rem}.rq h3{margin-top:0;font-size:1.5rem}.rq h3:focus{outline:none}.rq .ends{margin-top:1rem}.rq .ends input{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.5rem .7rem;color-scheme:light dark}
+.rq .tick{display:flex;gap:.8rem;align-items:flex-start;margin-top:1rem;font-weight:400;max-width:46rem}.rq .tick input{flex:none;width:1.4rem;height:1.4rem;margin:.15rem 0 0;accent-color:var(--coral)}.rq .btn{margin-top:.6rem}.calc-out .btn{margin-top:1.2rem;width:100%}
+.rq-card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1.6rem;margin-top:1.2rem;max-width:52rem}.rq-card h2{margin-top:0;font-size:1.5rem}.rq-price{font:700 2.6rem/1.1 Sign,Plex,sans-serif}.rq-card .btn.line:hover{color:var(--link)}.rq-card .acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+.rq-steps{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:1rem 0}.rq-steps li{border:1px solid var(--rule);border-radius:99px;padding:.3rem .9rem;color:var(--soft)}.rq-steps .on{border-color:var(--coral);color:var(--ink)}.rq-steps [aria-current]{background:var(--coral);color:#1b1230;font-weight:600}

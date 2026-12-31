@@ -22,6 +22,28 @@ A service, called a hub in the code, is the same app on a server. It collects an
 5. Turn off or shorten the proxy's access log. Otherwise it keeps the IP addresses the app avoids storing.
 6. Senders run `npm run service https://hub.example.com` once. To make your service the default for everyone, set `hub_url` in `src/settings.mjs`.
 
+## On a web hosting plan with Node.js
+
+A plan that runs Node.js apps is enough; you need no server of your own. The start file is `bin/service.mjs`. It answers only `/hub/v1/` and has no dashboard. It takes its settings from the environment:
+
+| Variable | Meaning |
+| --- | --- |
+| `BUNDLEMOVE_HOST` | The public host name, for example `hub.example.com` |
+| `BUNDLEMOVE_HOME` | Folder for the encrypted data, outside the website's folder |
+| `BUNDLEMOVE_KEY_FILE` | File for the key, outside the website's folder and the data folder. The first start makes it. Keep a copy: without it, the data is lost for good. |
+| `BUNDLEMOVE_OWNER` | The line the next step prints |
+| `PORT` | Usually set by the hosting company |
+
+On your own computer, run this once and give the service the line it prints:
+
+```sh
+node bin/bundlemove.mjs owner --service=https://hub.example.com
+```
+
+Your dashboard then shows the requests on the server under **Owner**. The key for it is made on your computer and stays there, encrypted. The server knows only its hash. `node bin/bundlemove.mjs alert …` also sets up the emails on the server; your mailbox password goes there over HTTPS and is stored encrypted. `owner --off` disconnects this computer.
+
+## Check it
+
 Check it from outside: `curl https://hub.example.com/hub/v1/briefs/BM-AAAA-AAAA` should answer `{"error":"not_found"}`, and `https://hub.example.com/api/moves` should answer 404.
 
 ## The owner's side
@@ -73,9 +95,10 @@ All bodies are JSON. The sender's app makes a secret and sends only its SHA-256 
 | `GET /hub/v1/briefs/:id` | Status, offer, and `notice: true` once no van was found in time |
 | `POST /hub/v1/briefs/:id/answer` with `{accept}` | Accept or decline |
 | `DELETE /hub/v1/briefs/:id` | Withdraw |
+| `…/hub/v1/owner/…` | The owner's pages, only with the owner's key |
 | `GET /hub/v1/map` | For the map on the website: requests whose sender agreed to it, with region (Germany) or town (elsewhere, from 50,000 people), whole cubic metres, number of days and stage |
 
-Fields outside the allowlist in `readBrief` (`src/move.mjs`) never get stored. Each address may make 60 calls a minute.
+Fields outside the allowlist in `readBrief` (`src/move.mjs`) never get stored. Each address may make 60 calls a minute and hand in 20 requests an hour. Any website may call the public part, so a form on your own site works. The owner's part answers no website.
 
 ## Before you open it to the public
 

@@ -7,13 +7,13 @@ import { prices, VOLUMES, pieces, PIECES, world as routes } from '../docs/conten
 import { catalog, pricing } from '../src/core.mjs';
 import { cleanMove, estimate, volume } from '../src/move.mjs';
 import { countries, zones, towns, label, PRICE_YEAR, PLACE_LANGS } from '../src/places.mjs';
-import { findArea, areaName, regionOf, areaOf } from '../src/geo.mjs';
+import { findArea, areaName, regionOf, areaOf, coarse } from '../src/geo.mjs';
 import { invent, opening } from '../site/trips.js';
 import { checklistPdf } from './pdf.mjs';
 import { estimate as quote, tripKm, start, writer, townOf, nameOf } from '../site/estimate.js';
 import { CHECKED } from '../site/guides.mjs';
 import { INDEXNOW } from './indexnow.mjs';
-import { L, LANG, texts, guides, faq, city, item, room, country } from '../site/langs.mjs';
+import { L, LANG, texts, guides, faq, city, item, room, country, app as inApp, HUB } from '../site/langs.mjs';
 import { ROUTES, endsOf, pair } from '../site/routes.mjs';
 import { cities, euro, fee, apply, signs, bulkyShort, bulkyLong, smooth } from '../site/cities.mjs';
 import { site } from '../site/config.mjs';
@@ -23,7 +23,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g,
 const REPO = process.env.REPO || /github\.com\/([\w-]+\/[\w.-]+?)\.git/.exec(read('package.json'))[1];
 const [owner, name] = REPO.split('/'), GH = `https://github.com/${REPO}`;
 const SITE = (process.env.SITE || (process.env.REPO ? `https://${owner.toLowerCase()}.github.io/${name}/` : site.url)).replace(/\/?$/, '/');
-const BASE = new URL(SITE).pathname, HUB = process.env.HUB ?? site.hub, TAG = process.env.TAG ?? (SITE === site.url ? site.tag : '');
+const BASE = new URL(SITE).pathname, TAG = process.env.TAG ?? (SITE === site.url ? site.tag : '');
 /** What the law wants to see before the website goes online. */
 const open = Object.entries(site.legal).filter(([k, v]) => !v && (k !== 'eu_representative' || HUB)).map(([k]) => k);
 if (process.argv.includes('--publish') && open.length) { console.error(`The website needs a complete imprint before it goes online. Missing in "legal" in site/config.mjs: ${open.join(', ')}`); process.exit(1); }
@@ -34,9 +34,11 @@ const clocks = { ...zones }; for (const [z, cc] of Object.entries(zones)) clocks
 // ---- what the calculator and the map read: countries, prices, and one file of towns per country
 const maps = fs.readdirSync(path.join(ROOT, 'site/maps')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, 2).toUpperCase());
 const WORLD = { year: PRICE_YEAR, pricing, maps, countries: Object.fromEntries(Object.entries(countries).map(([cc, { cur, fx, level, land, eu, mi, ft }]) => [cc, { cur, fx, level, land, eu, mi, ft }])), zones: clocks };
-const PLACES = {};
+const PLACES = {}, AREAS = {};
 for (const p of towns()) {
   const list = (PLACES[p.cc] ??= []); if (list.length >= 3000) continue; // the largest 3,000 of a country are enough to choose from
+  // What a request says instead of the town, in the same order (toBrief in src/move.mjs does it the same way).
+  if (HUB) (AREAS[p.cc] ??= []).push(coarse(areaOf(p)));
   // Germany is priced by postal region, in the app as well.
   const at = p.cc === 'DE' ? regionOf(areaOf(p)) : p, own = p.own.split('|'), more = Object.fromEntries(PLACE_LANGS.map((l) => [l, label(p, l)]).filter(([l, n]) => l !== 'en' && n !== (own[1] || p.name)));
   const names = Object.keys(more).length ? more : 0, real = at === p ? 0 : [+p.lat.toFixed(3), +p.lon.toFixed(3)];
@@ -62,7 +64,7 @@ if (!process.env.OUT) for (const [l, f] of [['en', 'README.md'], ['de', 'README.
 }
 
 // ---- addresses
-const url = Object.fromEntries(['home', 'guides', 'calc', 'imprint', 'privacy', 'access', 'about', 'how', 'cities'].map((k) => [k, Object.fromEntries(L.map((l) => [l, LANG[l][k]]))]));
+const url = Object.fromEntries(['home', 'guides', 'calc', 'imprint', 'privacy', 'access', 'about', 'how', 'cities', 'terms', 'mine'].map((k) => [k, Object.fromEntries(L.map((l) => [l, LANG[l][k]]))]));
 for (const g of guides) url[g.id] = Object.fromEntries(L.map((l) => [l, `${LANG[l].guides}${g[l].slug}/`]));
 const to = (id, l) => BASE + url[id][l];
 /** The German cities with a page of their own, largest first: their town in places/de.json and their address in every language. */
@@ -83,7 +85,7 @@ const inline = (l, s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 const lost = (l) => `<mark>${esc(texts[l].missing)}</mark>`;
 function fill(l, s) {
   const far = prices.flatMap((p) => p.cells.slice(0, 2));
-  return s.replace(/\{\{prices\}\}/g, priceTable(l)).replace(/\{\{pieces\}\}/g, pieceTable(l)).replace(/\{\{volumes\}\}/g, volumeTable(l)).replace(/\{\{world\}\}/g, () => worldTable(l)).replace(/\{\{year\}\}/g, PRICE_YEAR).replace(/\{\{checked\}\}/g, day(l)).replace(/\{\{gh\}\}/g, GH).replace(/\{\{firm\}\}/g, `${site.legal.name} ${site.legal.form}`)
+  return s.replace('{{requests}}', () => (HUB ? texts[l].privacy_rq : '')).replace(/\{\{prices\}\}/g, priceTable(l)).replace(/\{\{pieces\}\}/g, pieceTable(l)).replace(/\{\{volumes\}\}/g, volumeTable(l)).replace(/\{\{world\}\}/g, () => worldTable(l)).replace(/\{\{year\}\}/g, PRICE_YEAR).replace(/\{\{checked\}\}/g, day(l)).replace(/\{\{gh\}\}/g, GH).replace(/\{\{firm\}\}/g, `${site.legal.name} ${site.legal.form}`)
     .replace(/\{\{range\}\}/g, l === 'de' ? `${Math.min(...far.map((c) => c.low))} bis ${Math.max(...far.map((c) => c.high))} Euro` : l === 'en' ? `€${Math.min(...far.map((c) => c.low))} to €${Math.max(...far.map((c) => c.high))}` : eur(l, { low: Math.min(...far.map((c) => c.low)), high: Math.max(...far.map((c) => c.high)) }));
 }
 const company = (l, whole) => { const g = site.legal; return [`<bdi>${esc(g.name)}${g.form ? ` ${esc(g.form)}` : whole ? ` ${lost(l)}` : ''}</bdi>`, `<bdi>${esc(g.street)}</bdi>`, `<bdi>${esc(g.city)}</bdi>`, country(l, g.country)].join('<br>'); };
@@ -151,20 +153,21 @@ const ORG = { '@type': 'Organization', '@id': `${SITE}#org`, name: 'Bundlemove',
 // Google's addresses for statistics only, none for advertising. stats.js uses them after a yes.
 const GA = TAG ? ' https://*.google-analytics.com https://*.googletagmanager.com' : '';
 const csp = `default-src 'self'; img-src 'self' data:${GA}; style-src 'self'; script-src 'self'${TAG ? ' https://www.googletagmanager.com' : ''}; connect-src 'self'${HUB ? ` ${new URL(HUB).origin}` : ''}${GA}${TAG ? ' https://*.analytics.google.com' : ''}; base-uri 'none'; form-action 'none'`;
+const strict = `default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'${HUB ? ` ${new URL(HUB).origin}` : ''}; base-uri 'none'; form-action 'none'`; // where a request is shown: nothing of Google
 const size = (f) => { const b = fs.readFileSync(path.join(ROOT, 'docs/images', f)); return `width="${b.readUInt32BE(16)}" height="${b.readUInt32BE(20)}"`; };
 const pic = (lang, n, alt) => { const l = fs.existsSync(path.join(ROOT, 'docs/images', `${n}-${lang}-light.png`)) ? lang : 'en'; return `<picture><source media="(prefers-color-scheme:dark)" srcset="${BASE}images/${n}-${l}-dark.png"><img src="${BASE}images/${n}-${l}-light.png" alt="${esc(alt)}" ${size(`${n}-${l}-light.png`)} loading="lazy" decoding="async"></picture>`; };
 const social = (l) => (fs.existsSync(path.join(ROOT, 'docs/images', `social-${l}.png`)) ? `social-${l}.png` : 'social-en.png');
 const pages = [];
 /** The fonts of the first screen, asked for at once. One that still comes late is not used on that page (font-display: optional), so no text moves. */
 const FONTS = (l) => (l === 'ar' ? ['ibm-plex-sans-arabic-arabic-700', 'ibm-plex-sans-arabic-arabic-400', 'ibm-plex-sans-arabic-arabic-600'] : ['barlow-semi-condensed-latin-700', 'barlow-latin-400', 'barlow-latin-600']);
-function page(l, id, { title, desc, body, ld = [], crumbs = [], type = 'website', noindex = false, file, image = `images/${social(l)}` }) {
+function page(l, id, { title, desc, body, ld = [], crumbs = [], type = 'website', noindex = false, quiet = false, file, image = `images/${social(l)}` }) {
   const t = (k) => texts[l][k], self = file ? null : SITE + url[id][l];
   const trail = [[t('home'), SITE + url.home[l]], ...crumbs];
   const graph = [ORG, { '@type': 'WebSite', '@id': `${SITE}#site`, url: SITE, name: 'Bundlemove', inLanguage: L, publisher: { '@id': `${SITE}#org` } }, ...(crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: trail.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) }] : []), ...ld];
   const html = `<!doctype html>
-<html lang="${l}" dir="${LANG[l].dir || 'ltr'}" data-base="${BASE}" data-langs="${L.join(' ')}" data-hub="${esc(HUB)}"${TAG ? ` data-tag="${esc(TAG)}"` : ''} data-country="${LANG[l].land}">
+<html lang="${l}" dir="${LANG[l].dir || 'ltr'}" data-base="${BASE}" data-langs="${L.join(' ')}" data-hub="${esc(HUB)}"${TAG && !quiet ? ` data-tag="${esc(TAG)}"` : ''} data-country="${LANG[l].land}">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="content-security-policy" content="${csp}">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${quiet ? '<meta name="referrer" content="no-referrer">' : ''}<meta http-equiv="content-security-policy" content="${quiet ? strict : csp}">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><link rel="canonical" href="${self}">${L.map((x) => `<link rel="alternate" hreflang="${x}" href="${SITE}${url[id][x]}">`).join('')}<link rel="alternate" hreflang="x-default" href="${SITE}${url[id].en}">`}
 <link rel="icon" href="${BASE}favicon.ico" sizes="48x48 96x96"><link rel="icon" href="${BASE}icon.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="${BASE}icon.png"><link rel="alternate" type="application/rss+xml" title="Bundlemove ${t('nav_guides')}" href="${BASE}${LANG[l].home}feed.xml">
@@ -180,7 +183,7 @@ ${L.filter((x) => x !== l).map((x) => `<div class="offer" data-offer="${x}" lang
 <footer><div class="in foot"><div><a class="brand" href="${to('home', l)}"><img src="${BASE}logo.svg" alt="" width="44" height="33">Bundlemove</a><p>${t('f_about')}</p></div>
 <nav aria-label="${t('f_prod')}"><h2>${t('f_prod')}</h2><ul><li><a href="${to('how', l)}">${t('nav_how')}</a></li><li><a href="${to('cities', l)}">${t('cy_home')}</a></li><li><a href="${to('calc', l)}">${t('nav_price')}</a></li><li><a href="${to('home', l)}#try">${t('try_h')}</a></li><li><a href="${to('home', l)}#movers">${t('pro_h')}</a></li><li><a href="${GH}">${t('source')}</a></li></ul></nav>
 <nav aria-label="${t('f_guides')}"><h2>${t('f_guides')}</h2><ul>${guides.map((g) => `<li><a href="${to(g.id, l)}">${esc(g[l].short)}</a></li>`).join('')}</ul></nav>
-<nav aria-label="${t('f_legal')}"><h2>${t('f_legal')}</h2><ul><li><a href="${to('about', l)}">${t('about')}</a></li><li><a href="${to('imprint', l)}">${t('imprint')}</a></li><li><a href="${to('privacy', l)}">${t('privacy')}</a></li><li><a href="${to('access', l)}">${t('access')}</a></li><li><button type="button" id="ck-open" hidden>${t('ck_open')}</button></li><li><a href="mailto:${site.legal.email}">${site.legal.email}</a></li></ul><p class="tiny">${t('map_src')} <a href="https://db-ip.com" rel="noopener">IP Geolocation by DB-IP</a></p></nav></div></footer>
+<nav aria-label="${t('f_legal')}"><h2>${t('f_legal')}</h2><ul><li><a href="${to('about', l)}">${t('about')}</a></li><li><a href="${to('imprint', l)}">${t('imprint')}</a></li><li><a href="${to('privacy', l)}">${t('privacy')}</a></li><li><a href="${to('access', l)}">${t('access')}</a></li>${HUB ? `<li><a href="${to('terms', l)}">${t('terms')}</a></li><li><a href="${to('mine', l)}">${t('rq_mine')}</a></li>` : ''}<li><button type="button" id="ck-open" hidden>${t('ck_open')}</button></li><li><a href="mailto:${site.legal.email}">${site.legal.email}</a></li></ul><p class="tiny">${t('map_src')} <a href="https://db-ip.com" rel="noopener">IP Geolocation by DB-IP</a></p></nav></div></footer>
 ${tools(l, id)}
 </body></html>`;
   const f = file || `${url[id][l]}index.html`;
@@ -277,13 +280,13 @@ function howPage(l) {
   const t = (k) => texts[l][k];
   page(l, 'how', { title: t('how_title'), desc: t('how_desc'), crumbs: [[t('nav_how'), SITE + url.how[l]]], ld: [{ '@type': 'HowTo', name: t('how_h1'), inLanguage: l, step: t('how').map(([name, text, i], k) => ({ '@type': 'HowToStep', position: k + 1, name, text, image: `${SITE}images/${i}-${fs.existsSync(path.join(ROOT, 'docs/images', `${i}-${l}-light.png`)) ? l : 'en'}-light.png` })) }], body: `<div class="in head"><h1>${t('how_h1')}</h1><p class="lead">${t('lead')}</p></div><section class="in"><ol class="steps">${t('how').map(([h, p, i]) => `<li><div><h2>${h}</h2><p>${p}</p></div>${pic(l, i, h)}</li>`).join('')}</ol></section><div class="in prose">${md(l, t('how_more'))}</div>` });
 }
-/** The town at the top of the first page and the words for site/city.js. Hidden without JavaScript. */
-function townBox(l) {
-  const t = (k) => texts[l][k], { head, park, pages: own } = parkRows(l), words = { more: t('t_more'), pages: own, h1: t('t_h1'), board: t('t_board'), calc: t('t_calc'), city: t('t_h'), prices: t('t_h_all'), here: t('t_here'), none: t('t_none'), change: t('t_change'), pick: t('t_pick'), field: t('t_field'), miss: t('t_miss'), nogps: t('t_nogps'), park_h: t('t_park'), park_other: t('t_other'), park_link: t('t_link'), park_to: to('halteverbot', l), park_head: head, park, route: LANG[l].route, trip: LANG[l].trip, within: LANG[l].within, rough: t('c_rough'), note: t('c_note'), unit: { m3: LANG[l].m3, ft3: LANG[l].ft3, km: LANG[l].km, mi: LANG[l].mi, upto: LANG[l].upto } };
-  return `<div class="town" id="town" hidden><p class="hold" data-hold="${esc(`${t('t_none')} ${t('t_pick')}`)}"><span><span id="town-now" role="status"></span> <button type="button" id="town-open" aria-expanded="false" aria-controls="town-form"></button></span></p><p class="tiny" id="town-how">${t('t_guess')}</p><form id="town-form" hidden><label for="town-in" id="town-label"></label><div><input id="town-in" list="town-list" autocomplete="off" required><datalist id="town-list"></datalist><button class="btn small">${t('t_go')}</button></div><button type="button" id="town-gps">${t('t_gps')}</button><p id="town-hint" role="status"></p></form></div><script type="application/json" id="town-words">${json(words)}</script>`;
+/** The words for site/city.js, which fits the first page to the town of the visitor. */
+function townWords(l) {
+  const t = (k) => texts[l][k], { head, park, pages: own } = parkRows(l), words = { more: t('t_more'), pages: own, h1: t('t_h1'), board: t('t_board'), calc: t('t_calc'), city: t('t_h'), prices: t('t_h_all'), park_h: t('t_park'), park_other: t('t_other'), park_link: t('t_link'), park_to: to('halteverbot', l), park_head: head, park, route: LANG[l].route, trip: LANG[l].trip, within: LANG[l].within, rough: t('c_rough'), note: t('c_note'), unit: { m3: LANG[l].m3, ft3: LANG[l].ft3, km: LANG[l].km, mi: LANG[l].mi, upto: LANG[l].upto } };
+  return `<script type="application/json" id="town-words">${json(words)}</script>`;
 }
 const COMMON = ['sofa3', 'bed', 'mattress', 'wardrobe_l', 'desk', 'drawers', 'washer', 'bicycle'];
-const step = (l, i, n) => `<li><span>${esc(i.name || item(l, i))}</span><span class="qty"><button type="button" data-d="-1" aria-label="${texts[l].less}: ${esc(i.name || item(l, i))}">−</button><output data-m3="${i.m3}" aria-live="off">${n}</output><button type="button" data-d="1" aria-label="${texts[l].more}: ${esc(i.name || item(l, i))}">+</button></span></li>`;
+const step = (l, i, n) => `<li><span>${esc(i.name || item(l, i))}</span><span class="qty"><button type="button" data-d="-1" aria-label="${texts[l].less}: ${esc(i.name || item(l, i))}">−</button><output data-id="${i.id}" data-m3="${i.m3}" aria-live="off">${n}</output><button type="button" data-d="1" aria-label="${texts[l].more}: ${esc(i.name || item(l, i))}">+</button></span></li>`;
 function calc(l, all) {
   const t = (k) => texts[l][k], cc = LANG[l].land, rooms = Object.keys(catalog.rooms).filter((r) => catalog.items.some((i) => i.room === r));
   // The page already shows a finished example: a sofa and six boxes between two large towns of its country.
@@ -293,8 +296,24 @@ function calc(l, all) {
   const list = (items) => `<ul class="items">${items.map((i) => step(l, i, i.id === 'sofa3' ? 1 : 0)).join('')}</ul>`;
   return `<div class="calc" data-say="${esc(JSON.stringify(words))}"><div class="calc-in"><div class="ends">${end('from', a)}${end('to', b)}</div>
 ${all ? rooms.map((r) => `<fieldset><legend>${esc(room(l, r))}</legend>${list(catalog.items.filter((i) => i.room === r))}</fieldset>`).join('') : list(COMMON.map((id) => catalog.items.find((i) => i.id === id)))}
-<ul class="items boxes">${step(l, { name: t('c_boxes'), m3: catalog.box_m3 }, 6)}</ul></div>
-<div class="calc-out"><div class="stick" aria-live="polite"><p class="big"><span>${t('c_share')}</span><strong data-o="share">${f.range(e)}</strong></p><dl><div><dt>${t('c_vol')}</dt><dd data-o="vol">${f.space(m3)}</dd></div><div><dt>${t('c_km')}</dt><dd data-o="km">${f.way(tripKm(a, b, pricing))}</dd></div><div><dt>${t('c_own')}</dt><dd data-o="own">${f.cash(e.own, e.cur)}</dd></div></dl><p class="hint" data-o="hint"></p><p class="over" hidden>${inline(l, t('c_customs'))}</p><p class="tiny" data-o="note">${e.rough ? put(t('c_rough'), { y: PRICE_YEAR }) : t('c_note')}</p>${all ? '' : `<a href="${to('calc', l)}">${t('c_all')}</a>`}</div></div></div>`;
+<ul class="items boxes">${step(l, { id: 'boxes', name: t('c_boxes'), m3: catalog.box_m3 }, 6)}</ul></div>
+<div class="calc-out"><div class="stick" aria-live="polite"><p class="big"><span>${t('c_share')}</span><strong data-o="share">${f.range(e)}</strong></p><dl><div><dt>${t('c_vol')}</dt><dd data-o="vol">${f.space(m3)}</dd></div><div><dt>${t('c_km')}</dt><dd data-o="km">${f.way(tripKm(a, b, pricing))}</dd></div><div><dt>${t('c_own')}</dt><dd data-o="own">${f.cash(e.own, e.cur)}</dd></div></dl><p class="hint" data-o="hint"></p><p class="over" hidden>${inline(l, t('c_customs'))}</p><p class="tiny" data-o="note">${e.rough ? put(t('c_rough'), { y: PRICE_YEAR }) : t('c_note')}</p>${all ? '' : `<a href="${to('calc', l)}">${t('c_all')}</a>`}${HUB ? `<button type="button" class="btn" id="rq-open" aria-controls="rq" aria-expanded="false" hidden>${t('rq_open')}</button>` : ''}</div></div></div>${HUB ? ask(l) : ''}`;
+}
+const LIFTS = ['unknown', 'none', 'small', 'medium', 'large'], FLOORS = ['fl_b', 'fl_0', 'fl_us', 'fl_n', 'fl_6', 'fl_us6'], ERRORS = ['generic', 'consent', 'incomplete', 'hub_unreachable', 'no_offer', 'already_confirmed'];
+/** The request form under the calculator (site/request.js). Hidden until the button is pressed. */
+function ask(l) {
+  const t = (k) => texts[l][k], a = (k) => esc(inApp(l, k)), say = { wait: t('rq_wait'), e_slow_down: t('rq_slow'), e_town: t('c_choose'), e_items: t('c_none'), e_date_past: inApp(l, 'miss_date_past'), e_date_long: inApp(l, 'miss_date_long'), ...Object.fromEntries([...FLOORS, ...ERRORS.slice(0, 4).map((k) => `e_${k}`)].map((k) => [k, inApp(l, k)])) };
+  const end = (k) => `<fieldset><legend>${t(`c_${k}`)}: <bdi data-town-of="${k}"></bdi></legend><label for="rq-${k}-floor">${a('floor')}</label><select id="rq-${k}-floor" name="${k}_floor"></select><label for="rq-${k}-lift">${a('lift')}</label><select id="rq-${k}-lift" name="${k}_lift">${LIFTS.map((x) => `<option value="${x}">${a(`lift_${x}`)}</option>`).join('')}</select></fieldset>`;
+  const tick = (k, text) => `<label class="tick"><input type="checkbox" name="${k}"><span>${text}</span></label>`;
+  return `<form class="rq" id="rq" novalidate hidden data-mine="${to('mine', l)}" data-say="${esc(JSON.stringify(say))}"><h3 tabindex="-1">${t('rq_h')}</h3><p>${t('rq_p')}</p><div class="ends">${end('from')}${end('to')}</div>
+<div class="ends">${['date_from', 'date_to'].map((k) => `<div><label for="rq-${k}">${a(k)}</label><input type="date" id="rq-${k}" name="${k}"></div>`).join('')}</div><p class="tiny">${a('when_hint')}</p>
+${tick('share', t('rq_share'))}${tick('broker', a('c_broker'))}${tick('map', a('c_map'))}<p class="tiny">${inline(l, t('rq_rules'))}</p><p class="note" id="rq-err" role="alert" tabindex="-1" hidden></p><button type="submit" class="btn">${t('rq_h')}</button></form>`;
+}
+/** The page a sender sees their request on (site/mine.js). */
+function minePage(l) {
+  const t = (k) => texts[l][k], from = ['st_open', 'st_bundled', 'st_offered', 'st_accepted', 'st_confirmed', 'st_done', 'ex_open', 'ex_bundled', 'ex_accepted', 'offer_h', 'offer_by', 'offer_loads', 'offer_solo', 'insured_y', 'insured_n', 'accept', 'decline', 'accept_sure', 'decline_sure', 'hand_h', 'nf_h', 'nf_kept', 'wt_p', 'wt_short', 'wt_cal', 'cal_title', 'refresh', 'past_h', 'copied', ...LIFTS.map((x) => `lift_${x}`), ...FLOORS, ...ERRORS.map((k) => `e_${k}`)];
+  const say = { ...Object.fromEntries(from.map((k) => [k, inApp(l, k)])), ...Object.fromEntries(['none', 'gone', 'new', 'save_h', 'save_p', 'copy', 'self', 'del', 'del_sure', 'deleted', 'to_mover'].map((k) => [k, t(`rq_${k}`)])), e_slow_down: t('rq_slow'), what_h: t('rq_what'), to: t('to'), upto: LANG[l].upto, box: LANG[l].box };
+  page(l, 'mine', { title: `${t('rq_mine')} | Bundlemove`, desc: t('rq_mine_d'), noindex: true, quiet: true, body: `<div class="in head"><h1>${t('rq_mine')}</h1></div><div class="in"><p id="mine-say-it" role="status"></p><div id="mine" data-calc="${to('calc', l)}"><p>${t('rq_none')}</p></div></div><script type="application/json" id="mine-say">${json({ say, locale: LANG[l].locale, items: Object.fromEntries(catalog.items.map((i) => [i.id, item(l, i)])) })}</script>` });
 }
 
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
@@ -302,11 +321,12 @@ fs.cpSync(path.join(ROOT, 'docs/images'), path.join(OUT, 'images'), { recursive:
 for (const d of ['maps', 'fonts']) fs.cpSync(path.join(ROOT, 'site', d), path.join(OUT, d), { recursive: true });
 // The table with towns is too large for the repository. Where it is missing, the website knows the country only.
 const CITY = path.join(ROOT, 'site/ip-city'); fs.cpSync(fs.existsSync(CITY) && !process.env.NO_CITY ? CITY : path.join(ROOT, 'site/ip'), path.join(OUT, 'ip'), { recursive: true });
-for (const f of ['site.css', 'page.js', 'map.js', 'early.js', 'consent.js', 'stats.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'city.js', 'calc.js', 'dates.js', 'country.php', '.htaccess']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
+for (const f of ['site.css', 'page.js', 'map.js', 'early.js', 'consent.js', 'stats.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'city.js', 'calc.js', 'dates.js', ...(HUB ? ['request.js', 'mine.js'] : []), 'country.php', '.htaccess']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
 fs.copyFileSync(path.join(ROOT, 'web/logo.svg'), path.join(OUT, 'logo.svg'));
 for (const f of ['favicon.ico', 'icon.png']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
 fs.writeFileSync(path.join(OUT, 'world.json'), JSON.stringify(WORLD)); fs.mkdirSync(path.join(OUT, 'places'));
 for (const [cc, list] of Object.entries(PLACES)) fs.writeFileSync(path.join(OUT, 'places', `${cc.toLowerCase()}.json`), JSON.stringify(list));
+if (HUB) { fs.mkdirSync(path.join(OUT, 'areas')); for (const [cc, list] of Object.entries(AREAS)) fs.writeFileSync(path.join(OUT, 'areas', `${cc.toLowerCase()}.json`), JSON.stringify(list)); }
 /** Browsers keep scripts, styles and data for a week. A new address after every change keeps old and new files apart. */
 const kept = fs.readdirSync(OUT, { recursive: true }).filter((f) => /\.(js|css|json)$/.test(f)).sort();
 const VERSION = kept.reduce((h, f) => h.update(fs.readFileSync(path.join(OUT, f))), createHash('sha256')).digest('hex').slice(0, 10);
@@ -316,12 +336,12 @@ const TALK = { en: ['London', 'Leeds'], de: ['Berlin', 'München'], es: ['Madrid
 const talk = (l) => { const [a, b] = TALK[l].map((n) => ({ area: findArea(n, { country: LANG[l].land }) })), e = estimate(cleanMove({ from: a, to: b, items: [{ id: 'sofa3', qty: 1 }], boxes: 6 })), f = writer(l, LANG[l].land, WORLD, LANG[l]); return { v: f.space(e.volume), km: f.way(e.km), price: f.range(e) }; };
 
 for (const l of L) {
-  const t = (k) => texts[l][k], map = mapOf(l), scene = invent(map, samples(l), l), keys = ['s_find', 's_bundle', 's_drive', 's_saved', 's_done', 'board_ex', 'board_mix', 'days', 'days_m', 'real', 'st_open', 'st_bundled', 'st_confirmed', 'st_moving', 'st_done', 'to', 'pause', 'play', 'th_what', 'th_m3', 'th_days', 'th_state'];
+  const t = (k) => texts[l][k], map = mapOf(l), scene = invent(map, samples(l), l), keys = ['s_find', 's_bundle', 's_drive', 's_saved', 's_done', 'board_ex', 'board_mix', 'days', 'days_m', 'real', 'st_open', 'st_bundled', 'st_confirmed', 'st_moving', 'st_done', 'to', 'th_what', 'th_m3', 'th_days', 'th_state'];
   const app = { '@type': 'SoftwareApplication', name: 'Bundlemove', description: t('desc'), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows, macOS, Linux', inLanguage: L, url: SITE + url.home[l], downloadUrl: GH, license: 'https://www.gnu.org/licenses/agpl-3.0.html', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, image: `${SITE}images/${social(l)}`, publisher: { '@id': `${SITE}#org` } };
   page(l, 'home', { title: put(t('title'), { min: eur(l, { low: LOCAL.low, high: LOCAL.low }) }), desc: t('desc'), ld: [app, faqLd(l, faq[l])], body: `
-<section class="hero"><div class="in"><div class="say"><h1 class="hold" data-hold="${esc(t('t_h1').replace('{town}', 'Hannover'))}"><span data-town="h1">${esc(t('h1'))}</span></h1><p class="lead">${t('lead')}</p>${townBox(l)}<p class="acts"><a class="btn" href="#price">${t('cta')}</a><a class="btn line" href="${GH}">${MARK}${t('cta2')}</a></p>${HUB ? '' : `<p class="status">${t('hero_status')}</p>`}</div>
+<section class="hero"><div class="in"><div class="say"><h1 class="hold" data-hold="${esc(t('t_h1').replace('{town}', 'Hannover'))}"><span data-town="h1">${esc(t('h1'))}</span></h1><p class="lead">${t('lead')}</p>${townWords(l)}<p class="acts"><a class="btn" href="#price">${t('cta')}</a><a class="btn line" href="${GH}">${MARK}${t('cta2')}</a></p></div>
 <div class="map" id="map"><svg viewBox="-20 -20 ${map.w + 40} ${map.h + 40}" role="img" aria-label="${esc(t('map_alt'))}"><path class="land" d="${map.d}"/><g class="dots">${map.cities.map((c) => `<circle cx="${c.x}" cy="${c.y}" r="3"/>`).join('')}</g><g class="live"></g></svg>
-<div class="ticker"><p id="say">${t('s_find').replace('{n}', new Set(scene.vans[0].stops.map((s) => s.load)).size)}</p><button type="button" id="play" hidden></button><label><span>${t('map_label')}</span><select id="land"><option value="${LANG[l].land}">${esc(country(l, LANG[l].land))}</option></select></label></div></div></div></section>
+<div class="ticker"><p id="say">${t('s_find').replace('{n}', new Set(scene.vans[0].stops.map((s) => s.load)).size)}</p><label><span>${t('map_label')}</span><select id="land"><option value="${LANG[l].land}">${esc(country(l, LANG[l].land))}</option></select></label></div></div></div></section>
 <section class="board in"><h2 data-town="board">${t('board_h')}</h2><p id="board-note">${t('board_ex')}</p><table><thead><tr>${['th_route', 'th_what', 'th_m3', 'th_days', 'th_state'].map((k) => `<th scope="col">${t(k)}</th>`).join('')}</tr></thead><tbody id="board">${opening(scene, 7).map(([r, stage]) => boardRow(l, r, stage, t)).join('')}</tbody></table></section>
 <script type="application/json" id="scene">${json({ samples: samples(l), map: { ...map, d: undefined }, unit: { m3: LANG[l].m3, ft3: LANG[l].ft3, km: LANG[l].km, mi: LANG[l].mi }, t: Object.fromEntries(keys.map((k) => [k, t(k)])) })}</script>
 <section class="in" id="city" hidden><h2 data-town="city"></h2><p class="sub">${t('t_p')}</p><div class="prose wide" id="city-in"></div></section>
@@ -361,6 +381,7 @@ for (const l of L) {
   }
   page(l, 'about', { title: t('about').length <= 48 ? `${t('about')} | Bundlemove` : t('about'), desc: t('about_d'), crumbs: [[t('about'), SITE + url.about[l]]], ld: [{ '@type': 'AboutPage', name: t('about'), url: SITE + url.about[l], inLanguage: l, mainEntity: { '@id': `${SITE}#org` } }], body: `<div class="in head"><h1>${t('about')}</h1></div><div class="in prose">${md(l, t('about_b'))}</div>` });
   for (const k of ['imprint', 'privacy', 'access']) page(l, k, { title: `${t(k)} | Bundlemove`, desc: `${t(k)}: Bundlemove`, noindex: true, body: `<div class="in head"><h1>${t(k)}</h1></div><div class="in prose">${md(l, t(`${k}_b`))}</div>` });
+  if (HUB) { page(l, 'terms', { title: `${t('terms')} | Bundlemove`, desc: `${t('terms')}: Bundlemove`, noindex: true, body: `<div class="in head"><h1>${t('terms')}</h1></div><div class="in prose">${md(l, t('terms_b'))}</div>` }); minePage(l); }
 }
 // An error page in every language; the .htaccess of each folder names its own.
 for (const l of L) {

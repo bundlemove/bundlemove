@@ -1,5 +1,5 @@
 // Where the visitor is. The country: what they chose here before, else the one of the computer's time zone, else the one of
-// the IP address. The town: what they chose here before, else a guess from the IP address. country.php looks addresses up on
+// the IP address. The town: a guess from the IP address. country.php looks addresses up on
 // our own server; nobody else is asked. The time zone comes first because it is set where people live: an address can be
 // registered in another country. robots.txt keeps crawlers from country.php, so they read the page without a town.
 import { recall, remember } from './consent.js';
@@ -10,7 +10,7 @@ export const get = (f) => fetch(`${base}${f}${f.endsWith('.json') ? new URL(impo
 export const world = get('world.json');
 const files = {};
 /** The towns of a country, largest first. */
-export const places = (cc) => (files[cc] ??= get(`places/${cc.toLowerCase()}.json`).then((l) => l.map((t) => ({ ...townOf(t), cc }))));
+export const places = (cc) => (files[cc] ??= get(`places/${cc.toLowerCase()}.json`).then((l) => l.map((t, i) => ({ ...townOf(t), cc, i }))));
 
 /** The town at a point. Parts of a large city that the list holds as places of their own count as the city. */
 export function townAt(list, lat, lon) {
@@ -19,11 +19,11 @@ export function townAt(list, lat, lon) {
   return (d > 1 && i > 1000 && list.slice(0, 20).find((t) => km(t) < 14)) || list[i];
 }
 let now = null;
-/** { cc, town, how }: how is "guess", "kept" or "chosen". */
+/** { cc, town, how }: how is "guess" or "chosen". */
 export const here = () => now;
 export function settle(cc, town, how) { now = { cc, town, how }; document.dispatchEvent(new CustomEvent('town', { detail: now })); }
-/** The visitor chooses, on the map or in the field for the town. */
-export function choose(cc, town = null) { remember('country', cc); remember('town', town?.n || null); settle(cc, town, 'chosen'); }
+/** The visitor chooses another country below the map. */
+export function choose(cc) { remember('country', cc); settle(cc, null, 'chosen'); }
 
 const server = get('country.php').catch(() => ({}));
 export const visitor = (async () => {
@@ -32,8 +32,6 @@ export const visitor = (async () => {
 })();
 (async () => {
   const cc = await visitor; if (now) return; settle(cc, null, 'guess');
-  const mine = now, kept = recall('town'), list = await places(cc).catch(() => []);
-  let town = kept && list.find((t) => t.n === kept); const how = town ? 'kept' : 'guess';
-  if (!town) { const { country, at } = await server; if (country === cc && at) town = townAt(list, ...at); }
-  if (town && now === mine) settle(cc, town, how);
+  const mine = now, { country, at } = await server; if (country !== cc || !at) return;
+  const town = townAt(await places(cc).catch(() => []), ...at); if (town && now === mine) settle(cc, town, 'guess');
 })();

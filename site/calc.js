@@ -49,6 +49,7 @@ for (const k of ['from', 'to']) ends[k].land.onchange = async () => {
 calc.addEventListener('input', () => { touched = true; });
 calc.addEventListener('click', (ev) => { const b = ev.target.closest('[data-d]'); if (!b) return; const o = b.parentElement.querySelector('output'); o.textContent = Math.min(99, Math.max(0, +o.textContent + +b.dataset.d)); show(); });
 await begin(own);
+if (document.documentElement.dataset.hub) (await import('./request.js')).form(ends, () => { const n = [...calc.querySelectorAll('output')].map((o) => [o.dataset.id, +o.textContent]).filter((x) => x[1]); return { items: n.filter(([id]) => id !== 'boxes').map(([id, qty]) => ({ id, qty })), boxes: n.find(([id]) => id === 'boxes')?.[1] || 0 }; });
 /** Follows the town the page shows, until somebody fills in the calculator. A town chosen at the top always counts. */
 const follow = ({ cc, town, how }) => { if (how === 'chosen' || !touched) begin(cc, town).catch(() => {}); };
 document.addEventListener('town', (e) => follow(e.detail)); if (here()) follow(here());

@@ -37,9 +37,9 @@ export function progress(id, secret) {
   const row = authed(id, secret);
   const offer = row.offer ? JSON.parse(row.offer) : null;
   if (offer && row.status !== 'confirmed') delete offer.contact;
-  const told = !!notice({ status: row.status, date_from: JSON.parse(row.data).date_from, sent: row.created, early: row.notice_early })?.due;
+  const n = notice({ status: row.status, date_from: JSON.parse(row.data).date_from, sent: row.created, early: row.notice_early }), told = !!n?.due;
   if (told && !row.notice_seen) run('UPDATE briefs SET notice_seen=? WHERE id=?', now(), id);
-  return { id, status: row.status, offer, notice: told };
+  return { id, status: row.status, offer, notice: told, by: n?.day || null, short: !!n?.short, brief: JSON.parse(row.data) };
 }
 export function answer(id, secret, accept) { authed(id, secret); answerOffer(id, accept === true); return progress(id, secret); }
 export function withdraw(id, secret) {

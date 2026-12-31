@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { cleanMove, estimate as inApp } from '../src/move.mjs';
-import { findArea, areaOfCity } from '../src/geo.mjs';
+import { findArea, areaOfCity, coarse } from '../src/geo.mjs';
 import { countries } from '../src/places.mjs';
 import { estimate, townOf, start, writer, drivable } from '../site/estimate.js';
 import { invent, saved } from '../site/trips.js';
@@ -67,7 +67,7 @@ test('the consent window switches nothing on by itself, and the accessibility me
   }
 });
 test('the Google tag waits for a yes to statistics, and refuses advertising', () => {
-  for (const { f, s } of pages) { assert.match(s, /<html [^>]*data-tag="GTM-/, f); assert.doesNotMatch(s.replace(/<html [^>]+>/, ''), /GTM-|gtag\(/, f); assert.doesNotMatch(one(s, /content-security-policy" content="([^"]+)"/), /unsafe|doubleclick|google\.com\/ads/, f); }
+  for (const { f, s } of pages) { if (/class="p-mine"/.test(s)) { assert.doesNotMatch(s, /google/, f); continue; } assert.match(s, /<html [^>]*data-tag="GTM-/, f); assert.doesNotMatch(s.replace(/<html [^>]+>/, ''), /GTM-|gtag\(/, f); assert.doesNotMatch(one(s, /content-security-policy" content="([^"]+)"/), /unsafe|doubleclick|google\.com\/ads/, f); }
   const files = fs.readdirSync(OUT).filter((f) => f.endsWith('.js')), js = (f) => fs.readFileSync(path.join(OUT, f), 'utf8');
   assert.deepEqual(files.filter((f) => /googletagmanager|dataLayer/.test(js(f))), ['stats.js']); assert.deepEqual(files.filter((f) => /import\('\.\/stats\.js|from '\.\/stats\.js/.test(js(f))), ['consent.js']);
   assert.match(js('consent.js'), /if \(said\?\.stats\) \{ if \(TAG && !counting\)[^\n]*stats\.js/); assert.match(js('stats.js'), /ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'/);
@@ -139,8 +139,17 @@ test('every route page names the road, the prices of the app and the facts of bo
   for (const [k, r] of Object.entries(roads)) { const [a, b] = [r.line[0], r.line.at(-1)], crow = Math.hypot((a[0] - b[0]) * 111.2, (a[1] - b[1]) * 111.2 * Math.cos((a[0] * Math.PI) / 180)); assert.ok(r.km > crow && r.km < crow * 1.7, `${k} ${r.km} ${crow}`); }
 });
 test('the website does not go online without an imprint', async () => {
-  const { site } = await import('../site/config.mjs'), full = Object.entries(site.legal).every(([k, v]) => v || (k === 'eu_representative' && !site.hub));
+  const { site } = await import('../site/config.mjs'), full = Object.entries(site.legal).every(([k, v]) => v || (k === 'eu_representative' && !(process.env.HUB ?? site.hub)));
   assert.equal(build('--publish').status, full ? 0 : 1);
+});
+test('with a service the website has the form, the terms and the status page, and no word that it is still to come', () => {
+  const out = path.join(tmp(), 'live'), env = { ...process.env, OUT: out, SITE: '', REPO: '', HUB: 'https://service.example.com' }, script = path.join(ROOT, 'scripts/build-site.mjs'), run = spawnSync(process.execPath, [script], { env, encoding: 'utf8' }); assert.equal(run.status, 0, run.stderr);
+  const all = fs.readdirSync(out, { recursive: true }).map((f) => String(f).replaceAll('\\', '/')).filter((f) => f.endsWith('.html')).map((f) => ({ f, s: fs.readFileSync(path.join(out, f), 'utf8') }));
+  for (const { f, s } of [...all, ...pages]) assert.doesNotMatch(s, /\[\[[^\]]|\|\||\{\{/, f);
+  for (const { f, s } of all) assert.doesNotMatch(s, /not started yet|no public service|noch nicht gestartet|noch keinen öffentlichen|no está en marcha|no ha empezado|pas encore (lancé|commencé)|لم تنطلق|لم تبدأ/, f);
+  for (const l of L) { const page = (k) => all.find((p) => p.f === `${LANG[l][k]}index.html`).s; for (const k of ['home', 'calc']) assert.match(page(k), /id="rq-open"[\s\S]*id="rq"/); assert.match(page('mine'), /noindex/); assert.match(page('mine'), /name="referrer" content="no-referrer"/); assert.doesNotMatch(page('mine'), /google/); assert.match(page('privacy'), /50[.,\s]000|50 ألف/); assert.match(page('terms'), /Alden Peak/); }
+  // What a request says instead of the town: a postal region or a town that is on the list of the app.
+  for (const cc of ['de', 'fr', 'us']) { const areas = JSON.parse(fs.readFileSync(path.join(out, 'areas', `${cc}.json`), 'utf8')), towns = JSON.parse(fs.readFileSync(path.join(out, 'places', `${cc}.json`), 'utf8')); assert.equal(areas.length, towns.length); for (const a of areas) assert.equal(coarse(a), a); }
 });
 const KNOWN = [['8.8.8.8', 'US'], ['141.84.44.56', 'DE'], ['139.141.103.49', 'KW'], ['2a01:468:1000:9::4', 'AT'], ['2001:4ca0:4f06:1:141:84:44:56', 'DE'], ['127.0.0.1', null], ['10.0.0.1', null], ['::1', null], ['0.0.0.0', null], ['255.255.255.255', null], ['nonsense', null], ['', null]];
 test('an IP address gives the right country, and private ones give none', async () => {

@@ -48,7 +48,14 @@ const port = Number(process.env.PORT) || (cmd === 'demo' ? 5253 : 5252);
 if (cmd === 'start') await start(port);
 else if (cmd === 'owner') {
   // --host=hub.example.com opens the service to other people's apps under that name.
-  const host = args.find((a) => a.startsWith('--host='))?.slice(7);
+  const host = args.find((a) => a.startsWith('--host='))?.slice(7), far = args.find((a) => a.startsWith('--service='))?.slice(10);
+  // --service=https://hub.example.com shows the requests of a service that runs on another computer.
+  if (far !== undefined || flag('off')) {
+    const { connect, disconnect } = await import('../src/remote.mjs');
+    if (!far) { disconnect(); if (!flag('off')) console.log('The owner\'s side shows the requests on this computer again.'); }
+    else try { console.log(`\n  This computer now shows the requests of ${far}. Give the service this setting:\n\n  BUNDLEMOVE_OWNER=${connect(far)}\n\n  It is not a password. The key itself stays encrypted on this computer.`); process.exit(0); }
+    catch (e) { console.error(e.code === 'bad_hub' ? 'That address does not work. It has to start with https://' : 'That did not work.'); process.exit(1); }
+  }
   const s = (await import('../src/settings.mjs')).saveSettings({ operator: !flag('off'), ...(host === undefined ? {} : { public_host: host, accept_briefs: !!host }) });
   if (host && s.public_host !== host.toLowerCase()) { console.error('That is not a host name. Example: --host=hub.example.com'); process.exit(1); }
   if (flag('off')) console.log('The owner\'s side is off.'); else await start(port);
@@ -62,21 +69,22 @@ else if (cmd === 'demo') {
   try { const { hub_url } = saveSettings({ hub_url: args[0] || '' }); console.log(hub_url ? `Requests now go to ${hub_url}` : 'No service connected. Requests stay on this computer.'); }
   catch { console.error('That address does not work. It has to start with https://'); process.exitCode = 1; }
 } else if (cmd === 'alert') {
-  const alert = await import('../src/alert.mjs'), { posted } = await import('../src/messages.mjs'), opt = (n) => args.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
+  const alert = await import('../src/alert.mjs'), { remote, ask } = await import('../src/remote.mjs'), far = remote(), { posted } = await import('../src/messages.mjs'), opt = (n) => args.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
   const lang = opt('lang') || 'en', [user, host] = args.filter((a) => !a.startsWith('--'));
   const WHY = { bad_email: 'That is not an email address.', bad_mailbox: 'Name the mail server too, for example smtp.example.com, and enter the password.', mail_password: 'The mail server did not accept the address or password.', mail_unreachable: 'The mail server cannot be reached over an encrypted connection (port 465).', mail_refused: 'The mail server refused the email.' };
   try {
-    if (flag('off')) { alert.forgetMailbox(); console.log('No more emails about new moves. The stored password is deleted.'); }
+    if (flag('off')) { if (far) await ask(far, 'DELETE', '/alert'); else alert.forgetMailbox(); console.log('No more emails about new moves. The stored password is deleted.'); }
     else if (flag('show')) { const m = posted([alert.example()], lang); console.log(`${m.subject}\n\n${m.body}`); }
-    else if (!user) { const b = alert.mailbox(); console.log(b ? `New moves are reported to ${b.to}.` : 'Emails about new moves are off. Turn them on with your address and mail server:\n  node bin/bundlemove.mjs alert you@example.com smtp.example.com'); }
+    else if (!user) { const b = far ? await ask(far, 'GET', '/alert') : alert.mailbox(); console.log(b?.to ? `New moves are reported to ${b.to}.` : 'Emails about new moves are off. Turn them on with your address and mail server:\n  node bin/bundlemove.mjs alert you@example.com smtp.example.com'); }
     else {
       const { keyIsBare, key } = await import('../src/seal.mjs'); key();
-      if (keyIsBare()) { console.error('This computer has no key store, so the password would lie next to the data. Set BUNDLEMOVE_KEY first, see docs/hub.md.'); process.exit(1); }
+      if (!far && keyIsBare()) { console.error('This computer has no key store, so the password would lie next to the data. Set BUNDLEMOVE_KEY first, see docs/hub.md.'); process.exit(1); }
       if (!process.stdin.isTTY) { console.error('Run this in a terminal window, so that the password stays hidden.'); process.exit(1); }
       const pass = await (await import('../scripts/seo/key.mjs')).askHidden(`Password of ${user} (nothing is shown): `);
       const box = alert.check({ user, host, pass, to: opt('to'), lang });
-      await alert.send(box, posted([alert.example()], lang)); // stored only once it works
-      alert.saveMailbox(box); console.log(`It works. An example is on its way to ${box.to}. From now on every new move is reported there.`);
+      // Stored only once it works. A service elsewhere sends the emails itself, so it gets the password, over HTTPS, and keeps it encrypted.
+      if (far) await ask(far, 'PUT', '/alert', { body: box }); else { await alert.send(box, posted([alert.example()], lang)); alert.saveMailbox(box); }
+      console.log(`It works. An example is on its way to ${box.to}. From now on every new move is reported there.`);
     }
   } catch (e) { console.error(WHY[e.code] || (e.code === 'stopped' ? 'Stopped.' : 'That did not work.'), 'Nothing was stored.'); process.exitCode = 1; }
 } else if (cmd === 'mcp') (await import('../src/mcp.mjs')).serve();
@@ -107,7 +115,8 @@ Then say: "I need to move a sofa and six boxes from Berlin to Munich in mid-Janu
   console.log(`bundlemove start     open the dashboard (default)
 bundlemove demo      try it out; nothing leaves this computer
 bundlemove owner     your side, if you run the service (--off hides it again,
-                     --host=hub.example.com takes requests from others)
+                     --host=hub.example.com takes requests from others,
+                     --service=https://hub.example.com shows those of a server)
 bundlemove alert     an email to you for every new move, if you run the service
 bundlemove service   choose where requests go: service https://hub.example.com
 bundlemove connect   how to connect Claude, Cursor or Codex

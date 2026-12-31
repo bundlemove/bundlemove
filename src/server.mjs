@@ -4,17 +4,18 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { AppError, ROOT, catalog, ensureHome, sameSecret, localDay } from './core.mjs';
+import { AppError, ROOT, catalog, ensureHome, sameSecret, sha256, localDay } from './core.mjs';
 import { settings } from './settings.mjs';
 import { all, one } from './db.mjs';
 import { readPrivate, putPrivate, forgetPrivate } from './vault.mjs';
-import { handover } from './messages.mjs';
 import { suggest, countries, zones, PRICE_YEAR } from './places.mjs';
 import { regionOf, countryAt, areaName, talk } from './geo.mjs';
 import * as moves from './moves.mjs';
 import * as ops from './operate.mjs';
 import * as hub from './hub.mjs';
-import { ring } from './alert.mjs';
+import { ring, check, send as mail, saveMailbox, forgetMailbox, mailbox, example } from './alert.mjs';
+import { handover, posted } from './messages.mjs';
+import { remote, ask } from './remote.mjs';
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml' };
 const CSP = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
@@ -50,11 +51,12 @@ function named(v, lang) {
 }
 /** Someone who typed only a German postal code still gets the town in the address. */
 const withTown = (p) => { const o = { ...p }; for (const s of ['from', 'to']) if (/^\d{5}$/.test(o[`${s}_plz`] || '') && o[`${s}_city`] === '') o[`${s}_city`] = regionOf(o[`${s}_plz`])?.name || ''; return o; };
+const tongue = (req) => /^[a-z]{2}/.exec(req.headers['accept-language'] || '')?.[0] || 'en';
 let demo = false;
 /** What the page may know. The owner's side is not even mentioned to anyone else. */
-const publicSettings = (owner) => { const { hub_url, van_m3 } = settings(); return { hub_url, van_m3, demo, operator: owner }; };
+const publicSettings = (owner) => { const { hub_url, van_m3 } = settings(); return { hub_url, van_m3, demo, operator: owner, pool: demo || (owner && !remote()) }; };
 
-function overview(owner) {
+async function overview(owner, lang) {
   const mine = moves.listMoves(), needs = [];
   for (const m of mine) {
     if (m.status === 'draft') needs.push({ kind: m.missing.length ? 'finish' : 'send', id: m.id, count: m.missing.length, move: m });
@@ -64,26 +66,34 @@ function overview(owner) {
     else if (m.notice?.due && !m.notice.acked) needs.push({ kind: 'notfound', id: m.id, move: m });
     if (m.status === 'confirmed' && !m.past && !m.handed) needs.push({ kind: 'handover', id: m.id, move: m });
   }
-  if (owner) {
-    const drafts = one("SELECT count(*) n FROM messages WHERE status='draft'").n, ready = one("SELECT count(*) n FROM messages WHERE status='approved'").n;
-    const sug = ops.suggestions();
-    const soon = ops.requests().filter((r) => r.notice.soon && !r.expired).length;
-    if (soon) needs.push({ kind: 'deadline', count: soon });
-    if (sug.length) needs.push({ kind: 'bundles', count: sug.length, saved: sug.reduce((a, b) => a + b.saved_km, 0) });
-    if (drafts) needs.push({ kind: 'approve', count: drafts });
-    if (ready) needs.push({ kind: 'mail', count: ready });
-    for (const b of ops.bundles().filter((x) => x.status === 'asking')) { const q = one('SELECT count(*) n FROM quotes WHERE bundle_id=?', b.id).n; if (q) needs.push({ kind: 'quotes', id: b.id, count: q }); }
-  }
-  const pool = owner ? ops.briefs() : [];
-  return { needs, moves: mine, pool: { open: pool.filter((b) => b.status === 'open').length, total: pool.length },
-    saved_km: !owner ? 0 : ops.bundles().filter((b) => ['confirmed', 'done'].includes(b.status)).reduce((a, b) => a + b.saved_km, 0),
-    events: all('SELECT * FROM events ORDER BY id DESC LIMIT 60').map((e) => ({ ...e, owner: !(moves.CUSTOMER_EVENTS.includes(e.kind) && ['you', 'agent'].includes(e.actor)) })).filter((e) => owner || !e.owner) };
+  const far = owner && remote();
+  // A service that cannot be reached right now must not hide the person's own moves.
+  const its = far ? await ask(far, 'GET', '/overview', { lang }).catch(() => ({ needs: [{ kind: 'service_down' }], pool: { open: 0, total: 0 }, saved_km: 0, events: [] })) : owner ? ownerPart() : { needs: [], pool: { open: 0, total: 0 }, saved_km: 0, events: [] };
+  const events = all('SELECT * FROM events ORDER BY id DESC LIMIT 60').map(whose).filter((e) => !e.owner);
+  return { needs: [...needs, ...its.needs], moves: mine, pool: its.pool, saved_km: its.saved_km, events: [...events, ...its.events].sort((a, b) => b.at.localeCompare(a.at)) };
+}
+const whose = (e) => ({ ...e, owner: !(moves.CUSTOMER_EVENTS.includes(e.kind) && ['you', 'agent'].includes(e.actor)) });
+/** What the owner sees on the first page, about everyone's requests. */
+function ownerPart() {
+  const needs = [];
+  const drafts = one("SELECT count(*) n FROM messages WHERE status='draft'").n, ready = one("SELECT count(*) n FROM messages WHERE status='approved'").n;
+  const sug = ops.suggestions();
+  const soon = ops.requests().filter((r) => r.notice.soon && !r.expired).length;
+  if (soon) needs.push({ kind: 'deadline', count: soon });
+  if (sug.length) needs.push({ kind: 'bundles', count: sug.length, saved: sug.reduce((a, b) => a + b.saved_km, 0) });
+  if (drafts) needs.push({ kind: 'approve', count: drafts });
+  if (ready) needs.push({ kind: 'mail', count: ready });
+  for (const b of ops.bundles().filter((x) => x.status === 'asking')) { const q = one('SELECT count(*) n FROM quotes WHERE bundle_id=?', b.id).n; if (q) needs.push({ kind: 'quotes', id: b.id, count: q }); }
+  const pool = ops.briefs();
+  return { needs, pool: { open: pool.filter((b) => b.status === 'open').length, total: pool.length },
+    saved_km: ops.bundles().filter((b) => ['confirmed', 'done'].includes(b.status)).reduce((a, b) => a + b.saved_km, 0),
+    events: all('SELECT * FROM events ORDER BY id DESC LIMIT 60').map(whose).filter((e) => e.owner) };
 }
 
 /** Everyone's requests. Answered only to the owner: the switch set with `npm run owner`, and the key of this computer. */
 const OWNER_ONLY = /^\/(requests|bundles|quotes|movers|messages)(\/|$)/;
 const routes = [
-  ['GET', '/overview', (_, __, ___, owner) => overview(owner)],
+  ['GET', '/overview', (_, __, ___, owner, lang) => overview(owner, lang)],
   ['GET', '/catalog', () => ({ rooms: catalog.rooms, items: catalog.items.map(({ syn, ...i }) => i), box_m3: catalog.box_m3, small_m3: catalog.small_m3, today: localDay(), countries, zones, price_year: PRICE_YEAR })],
   ['GET', '/places', (_, __, q) => suggest(q.get('q')?.slice(0, 80), { country: q.get('country') || '', lang: q.get('lang') || 'en' })],
   ['GET', '/settings', (_, __, ___, owner) => publicSettings(owner)],
@@ -107,7 +117,7 @@ const routes = [
   ['GET', '/moves/:id', async ([id], _, q) => full(q.get('refresh') ? await moves.refresh(id) : moves.getMove(id))],
   ['PUT', '/moves/:id', ([id], b) => { const m = b.move ? moves.updateMove(id, b.move) : moves.getMove(id); if (b.private) putPrivate(id, withTown(b.private)); return full(m); }],
   ['DELETE', '/moves/:id', async ([id], _, q) => { await moves.remove(id, { hereOnly: q.get('here') === '1' }); forgetPrivate(id); return { ok: true }; }],
-  ['POST', '/moves/:id/send', async ([id], b, _, owner) => { if (b.via === 'self' && !owner && !demo) throw new AppError('no_hub', 409); return full(await moves.send(id, b)); }],
+  ['POST', '/moves/:id/send', async ([id], b, _, owner) => { if (b.via === 'self' && !publicSettings(owner).pool) throw new AppError('no_hub', 409); return full(await moves.send(id, b)); }],
   ['POST', '/moves/:id/answer', async ([id], b) => full(await moves.answer(id, b.accept === true))],
   ['POST', '/moves/:id/keep', ([id]) => full(moves.keepLooking(id))],
   ['POST', '/moves/:id/handed', ([id]) => full(moves.handedOver(id))],
@@ -138,6 +148,15 @@ const hubRoutes = [
   ['POST', '/briefs/:id/answer', ([id], b, _, s) => hub.answer(id, s, b.accept === true)],
   ['DELETE', '/briefs/:id', ([id], _, __, s) => hub.withdraw(id, s)],
 ];
+/** What the owner's own computer may ask a service for: the owner's pages and the email about new moves, nothing else. */
+const farRoutes = [
+  ['GET', '/overview', () => ownerPart()],
+  ['GET', '/alert', () => ({ to: mailbox()?.to || '' })],
+  // Stored only once an example has gone out.
+  ['PUT', '/alert', async (_, b) => { const box = check(b); await mail(box, posted([example()], box.lang)); saveMailbox(box); return { to: box.to }; }],
+  ['DELETE', '/alert', () => { forgetMailbox(); return { to: '' }; }],
+  ...routes.filter(([, p]) => OWNER_ONLY.test(p)),
+];
 function find(table, method, pathname) {
   const parts = pathname.split('/');
   for (const [m, pattern, fn] of table) {
@@ -152,15 +171,18 @@ function find(table, method, pathname) {
 // Requests per address and minute, in memory only and forgotten every minute.
 let seen = new Map();
 const sweep = setInterval(() => { seen = new Map(); }, 60_000); sweep.unref();
+const sender = (req) => { const peer = req.socket.remoteAddress || ''; return settings().public_host ? String(req.headers['x-forwarded-for'] || peer).split(',').at(-1).trim() : peer; };
 function limited(req) {
-  const peer = req.socket.remoteAddress || '';
-  const who = settings().public_host ? String(req.headers['x-forwarded-for'] || peer).split(',').at(-1).trim() : peer;
-  const n = (seen.get(who) || 0) + 1; seen.set(who, n);
+  const who = sender(req), n = (seen.get(who) || 0) + 1; seen.set(who, n);
   return n > 60;
 }
+// New requests per address and hour, so that nobody can fill the list. Also in memory only.
+let posts = new Map();
+const hourly = setInterval(() => { posts = new Map(); }, 3_600_000); hourly.unref();
+function flood(req) { const who = sender(req), n = (posts.get(who) || 0) + 1; posts.set(who, n); return n > 20; }
 
-/** `open` drops the key for the customer's side of the demo. The owner's side needs it there too. The host and origin checks stay. */
-export function createServer({ token = dashboardToken(), open = false } = {}) {
+/** `hubOnly` is the service on its own: no dashboard, under no name. `open` drops the key for the customer's side of the demo. The owner's side needs it there too. The host and origin checks stay. */
+export function createServer({ hubOnly = false, token = hubOnly ? '' : dashboardToken(), open = false } = {}) {
   demo = open;
   return http.createServer(async (req, res) => {
     const reply = (status, body) => { res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }); res.end(JSON.stringify(body)); };
@@ -173,28 +195,36 @@ export function createServer({ token = dashboardToken(), open = false } = {}) {
       if (url.pathname.startsWith('/hub/v1/')) {
         const s = settings();
         if (!s.accept_briefs || !(local || (s.public_host && hostname === s.public_host))) throw new AppError('not_found', 404);
+        const far = /^\/hub\/v1\/owner(\/.+)$/.exec(url.pathname)?.[1], hash = process.env.BUNDLEMOVE_OWNER || '';
+        if (far && s.operator && /^[0-9a-f]{64}$/.test(hash) && bearer && sameSecret(hash, sha256(bearer))) {
+          const hit = find(farRoutes, req.method, far); if (!hit) throw new AppError('not_found', 404);
+          return reply(200, named(await hit[0](hit[1], ['POST', 'PUT'].includes(req.method) ? await readJson(req) : {}, url.searchParams, true, tongue(req)), tongue(req)));
+        }
+        // Everything below is open to any website: it needs no cookie, and what is private needs the sender's secret.
+        if (!far) for (const [k, v] of [['origin', '*'], ['methods', 'GET, POST, DELETE'], ['headers', 'authorization, content-type'], ['max-age', '86400']]) res.setHeader(k === 'max-age' ? 'access-control-max-age' : `access-control-allow-${k}`, v);
         if (limited(req)) throw new AppError('slow_down', 429);
+        if (req.method === 'OPTIONS' && !far) return res.writeHead(204).end();
         const hit = find(hubRoutes, req.method, url.pathname.slice(7));
         if (!hit) throw new AppError('not_found', 404);
         const body = req.method === 'POST' ? await readJson(req, 50_000) : {};
-        // The map is public on purpose; the website shows it from another address.
-        if (url.pathname === '/hub/v1/map') res.setHeader('access-control-allow-origin', '*');
-        return reply(200, hit[0](hit[1], body, null, bearer));
+        if (url.pathname === '/hub/v1/briefs' && flood(req)) throw new AppError('slow_down', 429);
+        return reply(200, named(hit[0](hit[1], body, null, bearer), tongue(req)));
       }
       // Everything else is for the person at this computer. A foreign host name means DNS rebinding.
-      if (!local) throw new AppError('not_found', 404);
+      if (!local || hubOnly) throw new AppError('not_found', 404);
       if (req.headers.origin && req.headers.origin !== `http://${req.headers.host}`) throw new AppError('not_allowed', 403);
 
       if (url.pathname.startsWith('/api/')) {
         const keyed = !!bearer && sameSecret(bearer, token), owner = keyed && settings().operator;
         if (!open && !keyed) throw new AppError('locked', 401);
         if (OWNER_ONLY.test(url.pathname.slice(4)) && !owner) throw new AppError('operator_off', 403);
-        const hit = find(routes, req.method, url.pathname.slice(4));
+        const hit = find(routes, req.method, url.pathname.slice(4)), far = OWNER_ONLY.test(url.pathname.slice(4)) && remote();
         if (!hit) throw new AppError('not_found', 404);
         const body = ['POST', 'PUT'].includes(req.method) ? await readJson(req, url.pathname === '/api/import' ? 5_000_000 : undefined) : {};
-        const data = await hit[0](hit[1], body, url.searchParams, owner);
+        if (far) return reply(200, await ask(far, req.method, url.pathname.slice(4) + url.search, { body: ['POST', 'PUT'].includes(req.method) ? body : undefined, lang: tongue(req) }));
+        const data = await hit[0](hit[1], body, url.searchParams, owner, tongue(req));
         // A copy for another day keeps the names as they are stored; what is shown gets them in the reader's language.
-        return reply(200, url.pathname === '/api/export' ? data : named(data, /^[a-z]{2}/.exec(req.headers['accept-language'] || '')?.[0] || 'en'));
+        return reply(200, url.pathname === '/api/export' ? data : named(data, tongue(req)));
       }
       if (req.method !== 'GET') throw new AppError('not_found', 404);
       const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);

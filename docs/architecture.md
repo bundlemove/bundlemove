@@ -33,6 +33,8 @@ flowchart LR
 | `src/hub.mjs` | Receiving requests, and calling a hub |
 | `src/operate.mjs` | Bundles, movers, requests, quotes |
 | `src/alert.mjs` | Emails the owner of a service when a move is posted, once `bundlemove alert` was run |
+| `src/remote.mjs` | Lets the owner of a service on another computer see its requests at home, with a key of their own |
+| `bin/service.mjs` | The service alone, for a server or a web hosting plan: no dashboard, settings from the environment |
 | `src/messages.mjs` | All emails, in the five languages; the mover's country decides which |
 | `src/server.mjs` | The dashboard's API and the hub's public API |
 | `src/mcp.mjs` | Tools for your agent |
