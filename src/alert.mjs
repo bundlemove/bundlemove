@@ -51,7 +51,8 @@ export function send(box, mail, wait = 20_000) {
   return new Promise((ok, bad) => {
     const sock = here ? net.connect(box.port, box.host) : tls.connect({ port: box.port, host: box.host, servername: box.host, minVersion: 'TLSv1.2' });
     let at = 0, text = '', over = false;
-    const end = (e) => { if (over) return; over = true; clearTimeout(clock); if (e) { sock.destroy(); bad(e); } else { sock.end('QUIT\r\n'); ok(); } };
+    const end = (e) => { if (over) return; over = true; if (e?.code === 'mail_unreachable' && at === steps.length - 1) e.late = true; // the text is out, only the receipt is missing
+      clearTimeout(clock); if (e) { sock.destroy(); bad(e); } else { sock.end('QUIT\r\n'); ok(); } };
     const clock = setTimeout(() => end(new AppError('mail_unreachable', 502)), wait);
     sock.setEncoding('utf8');
     sock.on('error', () => end(new AppError('mail_unreachable', 502))).on('close', () => end(new AppError('mail_unreachable', 502)));
@@ -61,7 +62,7 @@ export function send(box, mail, wait = 20_000) {
       const m = /^(?:\d{3}-.*\r?\n)*(\d{3})(?: .*)?\r?\n$/.exec(text); if (!m || over) return;
       text = '';
       // The server's own words are never passed on: they could repeat what was sent.
-      if (Number(m[1]) !== steps[at][1]) return end(new AppError(at === 3 || at === 4 ? 'mail_password' : 'mail_refused', 502));
+      if (Number(m[1]) !== steps[at][1]) return end(Object.assign(new AppError(at === 3 || at === 4 ? 'mail_password' : 'mail_refused', 502), at === 6 ? { about: Number(m[1]) >= 550 ? 'gone' : 'later' } : {}));
       if (++at === steps.length) return end();
       sock.write(`${steps[at][0]}\r\n`);
     });

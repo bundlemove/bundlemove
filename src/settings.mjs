@@ -8,6 +8,7 @@ export const DEFAULTS = {
   operator: false,         // the owner's side; only `npm run owner` switches it on
   accept_briefs: false,    // lets other people's apps send briefs to this one
   public_host: '',         // host name of this hub behind its HTTPS proxy
+  auto_ask: false,         // asks movers by itself, see bundler.mjs; only the owner's page switches it on
   van_m3: 20,
 };
 const file = () => path.join(ensureHome(), 'settings.json');
@@ -24,7 +25,7 @@ export function hubUrl(value) {
 export function saveSettings(patch) {
   const s = settings();
   if ('hub_url' in patch) s.hub_url = hubUrl(patch.hub_url);
-  for (const k of ['operator', 'accept_briefs']) if (k in patch) s[k] = patch[k] === true;
+  for (const k of ['operator', 'accept_briefs', 'auto_ask']) if (k in patch) s[k] = patch[k] === true;
   if ('public_host' in patch) s.public_host = /^[a-z0-9.-]*$/i.test(patch.public_host || '') ? (patch.public_host || '').toLowerCase() : s.public_host;
   if ('van_m3' in patch) s.van_m3 = Math.min(100, Math.max(3, Number(patch.van_m3) || DEFAULTS.van_m3));
   fs.writeFileSync(file(), JSON.stringify(s, null, 2));

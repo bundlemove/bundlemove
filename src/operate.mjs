@@ -13,7 +13,14 @@ export const brief = (id) => parse(one('SELECT * FROM briefs WHERE id=?', id));
 export const briefs = () => all('SELECT * FROM briefs ORDER BY created DESC').map((r) => ({ id: r.id, source: r.source, status: r.status, created: r.created, ...JSON.parse(r.data), offer: r.offer ? JSON.parse(r.offer) : null }));
 const openBriefs = () => briefs().filter((b) => b.status === 'open' && b.date_to >= localDay());
 
-export function suggestions() { return findBundles(openBriefs(), settings().van_m3); }
+let last = { key: '', list: [] };
+/** Vans that are filling up. Worked out again only when a request has changed, because three pages ask for it. */
+export function suggestions() {
+  const { van_m3: van, auto_ask } = settings(), held = new Set(auto_ask ? all('SELECT id FROM briefs WHERE hold IS NOT NULL').map((r) => r.id) : []), open = openBriefs(), key = JSON.stringify([localDay(), van, [...held], open]);
+  // Whoever was in a van that fell apart is not asked about by itself again. The same movers would get the same request twice.
+  if (key !== last.key) last = { key, list: [...findBundles(open.filter((b) => !held.has(b.id)), van), ...findBundles(open.filter((b) => held.has(b.id)), van).map((p) => ({ ...p, by_hand: true }))] };
+  return last.list;
+}
 
 /** Every request with its stage and its 14-day deadline, the most pressing first. */
 export function requests(today = localDay()) {
@@ -35,7 +42,7 @@ export function tellNow(id) {
   if (!b.notice_early) { run('UPDATE briefs SET notice_early=?, notice_seen=NULL WHERE id=?', now(), id); log('you', 'notice_given', id); }
 }
 
-export function createBundle(ids) {
+export function createBundle(ids, actor = 'you') {
   const uniq = [...new Set(Array.isArray(ids) ? ids : [])];
   const members = uniq.map((id) => briefs().find((b) => b.id === id && b.status === 'open'));
   if (!members.length || members.some((b) => !b)) throw new AppError('brief_taken', 409);
@@ -44,7 +51,7 @@ export function createBundle(ids) {
   return tx(() => {
     const { lastInsertRowid } = run('INSERT INTO bundles (status,data,created) VALUES (?,seal(?),?)', 'planned', JSON.stringify(plan), now());
     for (const id of uniq) run("UPDATE briefs SET status='bundled' WHERE id=?", id);
-    log('you', 'bundle_created', lastInsertRowid);
+    log(actor, 'bundle_created', lastInsertRowid);
     return Number(lastInsertRowid);
   });
 }
@@ -63,7 +70,7 @@ export const bundles = () => all('SELECT * FROM bundles ORDER BY created DESC').
 export function dissolve(id) {
   const b = row(id);
   if (['confirmed', 'done'].includes(b.status)) throw new AppError('already_confirmed', 409);
-  tx(() => { for (const m of b.data.members) run("UPDATE briefs SET status='open', offer=NULL WHERE id=?", m); run('DELETE FROM bundles WHERE id=?', id); log('you', 'bundle_dissolved', id); });
+  tx(() => { for (const m of b.data.members) run("UPDATE briefs SET status='open', offer=NULL, hold=? WHERE id=?", now(), m); run('DELETE FROM bundles WHERE id=?', id); log('you', 'bundle_dissolved', id); });
 }
 
 // ---- movers
@@ -88,7 +95,7 @@ export function removeMover(id) {
   run('DELETE FROM movers WHERE id=?', id);
 }
 
-function nearbyMovers(b) {
+export function nearbyMovers(b) {
   const points = b.stops.map((s) => s.area);
   return movers().filter((m) => !m.no_contact && (!m.capacity || m.capacity >= b.peak))
     .map((m) => ({ ...m, km: Math.round(Math.min(...points.map((p) => km(m.area, p)))) }))
@@ -120,7 +127,7 @@ export async function searchMovers(place, fetcher = fetch, country = '') {
 }
 
 // ---- asking, quotes, offers
-export function askMovers(id, moverIds) {
+export function askMovers(id, moverIds, actor = 'you') {
   const b = bundle(id);
   if (!['planned', 'asking'].includes(b.status)) throw new AppError('wrong_step', 409);
   let written = 0;
@@ -128,11 +135,11 @@ export function askMovers(id, moverIds) {
     for (const mid of new Set(moverIds || [])) {
       const m = one('SELECT * FROM movers WHERE id=? AND no_contact=0', mid);
       if (!m || b.messages.some((x) => x.mover_id === m.id && x.kind === 'request' && x.status !== 'rejected')) continue;
-      const lang = talk(m.area), { subject, body } = quoteRequest(b, lang);
+      const lang = talk(m.area), { subject, body } = quoteRequest(actor === 'you' ? b : { ...b, members: b.members.map((x) => ({ ...x, note: '' })) }, lang); // a note nobody has read could hold a name
       run('INSERT INTO messages (bundle_id,mover_id,kind,language,subject,body,status,created) VALUES (?,?,?,?,seal(?),seal(?),?,?)', id, m.id, 'request', lang, subject, body, 'draft', now());
       written++;
     }
-    if (written) { run("UPDATE bundles SET status='asking' WHERE id=?", id); log('you', 'requests_written', id); }
+    if (written) { run("UPDATE bundles SET status='asking' WHERE id=?", id); log(actor, 'requests_written', id); }
   });
   return written;
 }
@@ -147,7 +154,7 @@ export function moveMessage(id, { status, subject, body }) {
   }
   if (status) {
     if (!STEPS[m.status].includes(status)) throw new AppError('wrong_step', 409);
-    run('UPDATE messages SET status=? WHERE id=?', status, id);
+    run('UPDATE messages SET status=?, auto=NULL WHERE id=?', status, id); // from here on it is the owner's, not the bundler's
     log('you', `message_${status}`, m.bundle_id);
   }
 }
@@ -185,7 +192,7 @@ export function answerOffer(id, accept) {
   tx(() => {
     log('mover', accept ? 'offer_accepted' : 'offer_declined', id);
     if (!accept) {
-      for (const m of found.members) run("UPDATE briefs SET status='open', offer=NULL WHERE id=?", m);
+      for (const m of found.members) run("UPDATE briefs SET status='open', offer=NULL, hold=? WHERE id=?", now(), m);
       run("UPDATE bundles SET status='declined' WHERE id=?", found.id);
       return;
     }

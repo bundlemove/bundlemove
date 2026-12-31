@@ -1,0 +1,105 @@
+// Many small moves into one full van, and asking movers by itself: off by default, never twice, never with a name.
+import { aMove, soon, post } from './setup.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { cleanMove, toBrief } from '../src/move.mjs';
+import { findBundles, planBundle, peakLoad, RULES } from '../src/match.mjs';
+import { newMoveId } from '../src/core.mjs';
+import { km } from '../src/geo.mjs';
+import { all, one, run } from '../src/db.mjs';
+import { saveSettings, settings } from '../src/settings.mjs';
+import { saveMailbox, forgetMailbox, check } from '../src/alert.mjs';
+import { receive } from '../src/hub.mjs';
+import { asked } from '../src/messages.mjs';
+import * as ops from '../src/operate.mjs';
+import * as bundler from '../src/bundler.mjs';
+
+/** Only what the matcher reads. */
+const load = (from, to, m3, a = 30, b = 36) => ({ id: newMoveId(), from: { area: from, region: from }, to: { area: to, region: to }, volume_m3: m3, date_from: soon(a), date_to: soon(b) });
+const real = (o) => toBrief(newMoveId(), cleanMove(aMove(o)));
+
+test('ten people with 2 cubic metres each fill one van', () => {
+  const ten = Array.from({ length: 10 }, (_, i) => load(['506', '510', '503'][i % 3], ['104', '101', '130'][i % 3], 2)), [s, ...rest] = findBundles(ten);
+  assert.equal(rest.length, 0); assert.equal(s.people, 10); assert.equal(s.volume, 20); assert.equal(s.full, 1); assert.equal(s.ready, 'full'); assert.ok(s.close); assert.equal(s.areas, 2); assert.ok(peakLoad(s.stops) <= 20);
+  assert.deepEqual(findBundles([...ten].reverse()), findBundles(ten), 'the same moves give the same van, in whatever order they came');
+});
+test('a move that starts too far away stays out of a close van, and days that do not overlap never mix', () => {
+  assert.ok(km('506', '441') > RULES.near_km);
+  const near = Array.from({ length: 9 }, () => load('506', '104', 2)), far = load('441', '104', 2), [s] = findBundles([...near, far]);
+  assert.ok(s.close && !s.members.includes(far.id)); assert.equal(s.people, 9);
+  const early = [load('506', '104', 2, 30, 32), load('506', '104', 2, 30, 32)], late = [load('506', '104', 2, 33, 35), load('506', '104', 2, 33, 35)], vans = findBundles([...early, ...late]);
+  assert.equal(vans.length, 2); for (const v of vans) assert.ok([early, late].some((g) => g.every((x) => v.members.includes(x.id))));
+});
+test('a van holds at most twelve people and is never too full, also with odd sizes', () => {
+  for (const [n, m3] of [[30, 0.4], [30, 3.37], [25, 6.66], [12, 10.01]]) {
+    const list = Array.from({ length: n }, () => load('506', '104', m3)), vans = findBundles(list), used = vans.flatMap((v) => v.members);
+    assert.equal(new Set(used).size, used.length, 'nobody is in two vans'); for (const v of vans) { assert.ok(v.people <= RULES.most); assert.ok(peakLoad(v.stops) <= 20); }
+  }
+});
+test('a half-full van waits, and goes 21 days before its first day', () => {
+  const two = [load('506', '104', 3, 30, 36), load('506', '104', 3, 30, 36)];
+  assert.equal(findBundles(two)[0].ready, ''); assert.equal(findBundles(two)[0].asks_on, soon(9)); assert.equal(findBundles(two, 20, soon(8))[0].ready, ''); assert.equal(findBundles(two, 20, soon(9))[0].ready, 'date');
+  assert.deepEqual(findBundles(two.slice(0, 1), 20, soon(9)), [], 'one person alone is no bucket');
+});
+test('150 moves are sorted in a few seconds', () => {
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, towns = ['506', '104', '200', '803', '601', '701', '040', '401', '901', '281'];
+  const list = Array.from({ length: 150 }, () => { const d = Math.floor(r() * 30) + 3; return load(towns[Math.floor(r() * 10)], towns[Math.floor(r() * 10)], 0.3 + Math.round(r() * 50) / 10, d, d + 8); }), t = performance.now();
+  const vans = findBundles(list); assert.ok(performance.now() - t < 20_000, `${performance.now() - t} ms`); assert.ok(vans.length > 5); for (const v of vans) assert.ok(planBundle(list.filter((x) => v.members.includes(x.id))) || !v.close);
+});
+
+const mover = (n, o = {}) => ops.saveMover({ name: `Muster ${n}`, area: '50667', city: 'Köln', email: `anfrage${n}@example.com`, licensed: 1, insured: 1, ...o });
+const post4 = (day = 30) => Array.from({ length: 4 }, () => { const b = real({ from: { area: '50667', floor: 1, lift: 'none' }, to: { area: '10437', floor: 1, lift: 'none' }, items: [{ id: 'sofa3', qty: 2 }], boxes: 14, date_from: soon(day), date_to: soon(day + 4), note: 'Wasserbett' }); receive({ brief: b, key: 'a'.repeat(64) }); return b.id; });
+const clear = () => { run('DELETE FROM bundles'); run('DELETE FROM briefs'); run('DELETE FROM movers'); };
+const to = (m) => m.say.filter((x) => x.startsWith('RCPT TO')).map((x) => x.slice(9, -1));
+const text = (mail) => Buffer.from(mail.split('\r\n\r\n')[1], 'base64').toString();
+
+test('nothing goes out until the owner has a mailbox and presses the switch', async () => {
+  const m = await post(); clear(); saveSettings({ operator: true, accept_briefs: true });
+  try {
+    mover(1); post4(10); assert.equal(settings().auto_ask, false); assert.equal(await bundler.work(), 0);
+    assert.throws(() => bundler.turn(true), /no_mailbox/); assert.equal(settings().auto_ask, false);
+    saveMailbox(check({ user: 'owner@example.com', host: `127.0.0.1:${m.port}`, pass: 'geheim-77' })); assert.equal(await bundler.work(), 0); assert.equal(m.say.length, 0); assert.equal(ops.bundles().length, 0);
+    bundler.turn(true); saveSettings({ operator: false }); assert.equal(await bundler.work(), 0, 'not on a computer without the owner\'s side');
+  } finally { m.stop(); saveSettings({ operator: true, auto_ask: false }); forgetMailbox(); }
+});
+test('a ready van goes to at most ten movers, once each, and the owner is told', async () => {
+  const m = await post(); clear(); saveMailbox(check({ user: 'owner@example.com', host: `127.0.0.1:${m.port}`, pass: 'x', lang: 'de' }));
+  try {
+    for (let i = 1; i <= 12; i++) mover(i); mover(13, { no_contact: 1 }); mover(14, { email: '' }); mover(15, { email: 'ANFRAGE1@example.com' }); mover(16, { area: '80331', city: 'München' });
+    const ids = post4(10); bundler.turn(true); assert.equal(await bundler.work(), 10);
+    const got = to(m), asks = got.filter((x) => x !== 'owner@example.com'); assert.equal(asks.length, 10); assert.equal(new Set(asks.map((x) => x.toLowerCase())).size, 10); assert.ok(!asks.some((x) => /anfrage(13|14|16)@/.test(x))); assert.equal(got.at(-1), 'owner@example.com');
+    const mails = m.got.map(text); for (const x of mails.slice(0, 10)) { assert.match(x, /m³/); assert.ok(!/50667|10437|Wasserbett|geheim|undefined|NaN/.test(x)); }
+    assert.match(mails[10], /10 Transporteure/); assert.ok(!/anfrage\d/.test(mails[10]));
+    assert.equal(await bundler.work(), 0); assert.equal(m.got.length, 11, 'nobody is asked twice'); assert.equal(ops.bundles()[0].status, 'asking');
+    // The van falls apart. The same people are not sent round again without the owner.
+    ops.dissolve(ops.bundles()[0].id); assert.equal(await bundler.work(), 0); assert.equal(m.got.length, 11); const [v] = bundler.vans(); assert.ok(v.by_hand && ids.every((x) => v.members.includes(x)));
+  } finally { m.stop(); bundler.turn(false); forgetMailbox(); }
+});
+test('a van that is not ready stays open', async () => {
+  const m = await post(); clear(); saveMailbox(check({ user: 'owner@example.com', host: `127.0.0.1:${m.port}`, pass: 'x' }));
+  try { mover(1); post4(40); run('DELETE FROM briefs WHERE id NOT IN (SELECT id FROM briefs LIMIT 2)'); bundler.turn(true); assert.equal(bundler.vans()[0].ready, ''); assert.equal(await bundler.work(), 0); assert.equal(m.say.length, 0); assert.equal(await bundler.work({ today: soon(1) }), 0); }
+  finally { m.stop(); bundler.turn(false); forgetMailbox(); }
+});
+test('a failed mail server loses nothing, a wrong address is dropped, and switching off stops the rest', async () => {
+  const m = await post({ refuse: 'MAIL FROM' }); clear(); saveMailbox(check({ user: 'owner@example.com', host: `127.0.0.1:${m.port}`, pass: 'x' }));
+  try {
+    for (let i = 1; i <= 3; i++) mover(i); post4(10); bundler.turn(true);
+    await assert.rejects(bundler.work(), /mail_refused/); assert.equal(all("SELECT id FROM messages WHERE auto='waiting' AND status='approved'").length, 3);
+    m.state.refuse = 'RCPT TO:<anfrage2@'; m.state.code = 451; assert.equal(await bundler.work(), 2, 'one that has to wait does not hold up the others'); assert.equal(all("SELECT id FROM messages WHERE auto='waiting'").length, 1);
+    m.state.code = 550; assert.equal(await bundler.work(), 0); assert.equal(all("SELECT id FROM messages WHERE status='sent'").length, 2); assert.equal(all("SELECT id FROM messages WHERE status='rejected'").length, 1);
+    // Off in the middle: what has not gone becomes a draft again.
+    clear(); m.state.refuse = ''; for (let i = 1; i <= 3; i++) mover(i); post4(10); let n = 0;
+    assert.equal(await bundler.work({ post: async () => { if (++n === 1) bundler.turn(false); } }), 1); assert.equal(all("SELECT id FROM messages WHERE status='draft' AND auto IS NULL").length, 2); assert.equal(one("SELECT count(*) n FROM messages WHERE status='sent'").n, 1);
+    // The receipt got lost: the mover may have the email, so nobody writes again.
+    clear(); mover(1); post4(10); bundler.turn(true); const late = Object.assign(new Error('x'), { late: true }); assert.equal(await bundler.work({ post: async () => { throw late; } }), 0); assert.equal(one("SELECT count(*) n FROM messages WHERE status='sent'").n, 1);
+  } finally { m.stop(); bundler.turn(false); forgetMailbox(); }
+});
+test('not more than fifty emails leave in one day', async () => {
+  clear(); saveMailbox(check({ user: 'owner@example.com', host: '127.0.0.1:2525', pass: 'x' })); let n = 0;
+  try { for (let i = 1; i <= 10; i++) mover(i); for (let v = 0; v < 6; v++) post4(6 + v * 2); saveSettings({ auto_ask: true }); await bundler.work({ post: async (b) => { if (b.to !== 'owner@example.com') n++; } }); assert.ok(ops.bundles().length >= 6); assert.equal(n, bundler.MOST_A_DAY); }
+  finally { bundler.turn(false); forgetMailbox(); }
+});
+test('the notice to the owner reads well in every language', () => {
+  clear(); post4(10); const v = findBundles(ops.briefs())[0], b = { ...v, id: 7 };
+  for (const l of ['en', 'de', 'es', 'fr', 'ar']) for (const n of [1, 4]) { const m = asked(b, n, l), s = m.subject + m.body; assert.ok(!/undefined|NaN|null|\{|Wasserbett/.test(s), s); assert.match(s, /7/); }
+});

@@ -14,6 +14,8 @@ import { createMove, updateMove, getMove, listMoves } from './moves.mjs';
 import { putPrivate as deposit } from './vault.mjs';
 import { settings } from './settings.mjs';
 import { bundles, suggestions } from './operate.mjs';
+import { vans, state as automatic } from './bundler.mjs';
+import { remote, ask as service } from './remote.mjs';
 import * as asks from './asks.mjs';
 
 const DASH = 'http://127.0.0.1:5252';
@@ -115,10 +117,14 @@ export const TOOLS = [
   { name: 'whats_next', description: 'What needs the person now, across their moves and, if they organise vans, their bundles.', readOnly: true, inputSchema: { type: 'object', properties: {} },
     run: () => { const op = settings().operator; return { moves: listMoves().filter((m) => m.status !== 'done').map((m) => { const v = view(m); return { id: v.id, route: `${m.move.from.region || '?'} to ${m.move.to.region || '?'}`, status: v.status, still_to_ask: v.still_to_ask, next: v.next }; }),
       ...(op ? { possible_bundles: suggestions().map(trim), bundles: bundles().filter((b) => b.status !== 'done').map((b) => ({ id: b.id, status: b.status, ...trim(b) })) } : {}), dashboard: `${DASH} ${OPEN}` }; } },
+  { name: 'show_buckets', owner: true, readOnly: true, description: 'For the owner of a service: vans that are filling up with other people\'s moves, how full each one is, when movers are asked, and whether that happens by itself. The moves are anonymous.', inputSchema: { type: 'object', properties: {} },
+    run: async () => { if (!settings().operator) throw new AppError('operator_off'); const far = remote(), d = far ? await service(far, 'GET', '/bundles') : { suggestions: vans(), auto: automatic(), bundles: bundles() };
+      return { automatic: d.auto.on ? 'on: movers are asked by email as soon as a van is ready' : 'off: the owner asks movers in the dashboard', buckets: d.suggestions.map((b) => ({ ...trim(b), people: b.people, full_percent: Math.round(b.full * 100), stop_areas: b.areas, close_together: b.close, ready: { full: 'yes, full enough', date: 'yes, time is short' }[b.ready] || `not yet, takes in moves until ${b.asks_on}`, volume_of_van_m3: d.van_m3 || settings().van_m3, movers_by_email: b.movers, ...(b.by_hand ? { waits_for_owner: 'this van fell apart before, so movers are not asked automatically' } : {}) })),
+        under_way: d.bundles.filter((b) => !['done', 'declined'].includes(b.status)).map((b) => ({ bundle: b.id, status: b.status, ...trim(b) })), dashboard: `${DASH}/#bundles` }; } },
 ];
 const trim = (b) => ({ loads: b.members.length, volume_m3: b.volume, km: b.km, saved_km: b.saved_km, from: b.date_from, to: b.date_to, stops: b.stops.map((s) => `${s.type === 'pickup' ? 'load' : 'unload'} ${s.region}`) });
 
-const WRONG = { already_sent: 'This move was already sent and can no longer be changed.', not_found: 'No move with that id, or no mover with that number.', incomplete: 'The move is not complete yet. show_moves lists the open questions.', wrong_step: 'A mover has already been chosen for this move, or it went to a service. The dashboard shows it.',
+const WRONG = { operator_off: 'Only the owner of a service has buckets. This Bundlemove is a customer\'s.', already_sent: 'This move was already sent and can no longer be changed.', not_found: 'No move with that id, or no mover with that number.', incomplete: 'The move is not complete yet. show_moves lists the open questions.', wrong_step: 'A mover has already been chosen for this move, or it went to a service. The dashboard shows it.',
   bad_own_quote: 'Not noted. A price needs an amount and the day they would drive, as YYYY-MM-DD and not in the past. If the mover named no day, ask.', osm_unreachable: 'OpenStreetMap does not answer at the moment. Try again in a minute, or add a company with add_mover.', need_contact: 'Not added. It needs a name and an email address, a website or a phone number.', bad_email: 'Not added. That is not an email address.' };
 const VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 /** Answers at once, except for a tool that has to ask OpenStreetMap: then a promise comes back. */
@@ -129,7 +135,7 @@ export function handle(msg) {
     case 'initialize': return ok({ protocolVersion: VERSIONS.includes(msg.params?.protocolVersion) ? msg.params.protocolVersion : VERSIONS[0], capabilities: { tools: {} }, serverInfo: { name: 'bundlemove', version: VERSION },
       instructions: 'Bundlemove finds shared vans for small furniture transports, in every country and across borders where a van can drive. Let the person describe their move freely, call start_move with their words, then ask only the open questions, briefly and in their language. Prices are estimates. When a move is complete, offer to ask movers nearby for a quote: find_movers has the companies, the message and the steps. Send it with your own mail or browser tools, and only after the person has seen companies and message and said yes. Later, look for the answers in their mailbox and note them with note_reply. Never accept an offer; the person does that in the dashboard.' });
     case 'ping': return ok({});
-    case 'tools/list': return ok({ tools: TOOLS.map(({ run, readOnly, open, ...t }) => ({ ...t, annotations: { readOnlyHint: !!readOnly, destructiveHint: false, openWorldHint: !!open } })) });
+    case 'tools/list': return ok({ tools: TOOLS.filter((t) => !t.owner || settings().operator).map(({ run, readOnly, open, owner, ...t }) => ({ ...t, annotations: { readOnlyHint: !!readOnly, destructiveHint: false, openWorldHint: !!open } })) });
     case 'tools/call': {
       const tool = TOOLS.find((t) => t.name === msg.params?.name);
       if (!tool) return { jsonrpc: '2.0', id: msg.id, error: { code: -32602, message: 'Unknown tool' } };

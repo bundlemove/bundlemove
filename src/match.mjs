@@ -1,11 +1,18 @@
 // Finds loads that fit in one van. Plain arithmetic, no AI: same dates, enough
 // space, and a shared trip that is clearly shorter than separate ones.
-import { hop, tripKm } from './geo.mjs';
+import { hop, km, tripKm } from './geo.mjs';
 import { weight } from './move.mjs';
-import { round } from './core.mjs';
+import { round, addDays, localDay } from './core.mjs';
 
-const MIN_SAVING = 0.35;  // each load must save this share of its own trip
-const MAX_LOADS = 6;
+/** What makes a good van. The owner can change it here; docs/agents.md explains it. */
+export const RULES = {
+  near_km: 25,       // pick-ups this close to each other, and deliveries too, are one stop area for a mover
+  most: 12,          // people in a van whose loads start and end close together
+  most_apart: 6,     // people in a van that has to drive around for them
+  min_saving: 0.35,  // apart from each other, each load must save this share of its own trip
+  full: 0.8,         // from here on movers are asked
+  lead_days: 21,     // or this many days before the first possible day, with two people or more
+};
 
 export function routeKm(stops) {
   let d = 0;
@@ -53,31 +60,83 @@ export function planBundle(briefs, van = 20) {
   return briefs.length ? plan(briefs, stops, km, from, to) : null;
 }
 
-export function findBundles(briefs, van = 20) {
-  let pool = briefs.filter((b) => b.volume_m3 > 0 && b.volume_m3 <= van).slice(0, 150);
+// ---- loads that start and end close together
+const known = new Map();
+const near = (a, b) => { const k = a < b ? `${a} ${b}` : `${b} ${a}`; if (!known.has(k)) { if (known.size > 50_000) known.clear(); known.set(k, a === b || km(a, b) <= RULES.near_km); } return known.get(k); };
+const close = (a, b) => near(a.from.area, b.from.area) && near(a.to.area, b.to.area);
+/** The fullest van out of loads that all fit together, with at most RULES.most of them. Counts in tenths of a cubic metre, rounded up, so it is never too full. */
+function fill(loads, van) {
+  const room = Math.floor(van * 10), best = Array.from({ length: RULES.most + 1 }, () => new Array(room + 1).fill(null)); best[0][0] = [];
+  loads.forEach((b, i) => { const v = Math.max(1, Math.ceil(b.volume_m3 * 10 - 1e-9)); for (let n = RULES.most; n > 0; n--) for (let m = room; m >= v; m--) if (!best[n][m] && best[n - 1][m - v]) best[n][m] = [...best[n - 1][m - v], i]; });
+  // Of equally full vans the one with fewer people: fewer doors to stop at.
+  for (let m = room; m > 0; m--) for (let n = 2; n <= RULES.most; n++) if (best[n][m]) return best[n][m].map((i) => loads[i]);
+  return [];
+}
+/** Places a driver has to go to. Addresses close together count as one. */
+const areas = (stops) => { const c = []; for (const s of stops) if (!c.some((a) => near(a, s.area))) c.push(s.area); return c.length; };
+function closeBundles(pool, van) {
+  const out = [], seen = new Map(); let rest = pool;
+  while (rest.length > 1) {
+    let best = null;
+    for (const seed of rest) for (const day of new Set(rest.map((b) => b.date_from).filter((d) => d >= seed.date_from && d <= seed.date_to))) {
+      const group = [seed];
+      for (const c of rest) if (c !== seed && c.date_from <= day && c.date_to >= day && group.every((g) => close(g, c))) group.push(c);
+      if (group.length < 2) continue;
+      const key = group.map((b) => b.id).sort().join(); if (!seen.has(key)) { const m = fill([...group].sort((a, b) => a.id.localeCompare(b.id)), van), p = m.length > 1 && planBundle(m, van); seen.set(key, p && p.saved_km > 0 ? { p, members: m, m3: Math.round(p.volume), areas: areas(p.stops) } : null); }
+      const x = seen.get(key); if (x && (!best || x.m3 > best.m3 || (x.m3 === best.m3 && (x.areas < best.areas || (x.areas === best.areas && x.p.km < best.p.km))))) best = x;
+    }
+    if (!best) break;
+    out.push({ ...best.p, close: true }); rest = rest.filter((b) => !best.members.includes(b));
+  }
+  return [out, rest];
+}
+/** What the owner needs to know about a van that is filling up. */
+function judge(p, van, today) {
+  const full = p.peak / van, soon = addDays(p.date_from, -RULES.lead_days) <= today;
+  return { ...p, close: !!p.close, full: round(full), people: p.members.length, areas: areas(p.stops), ready: full >= RULES.full ? 'full' : soon ? 'date' : '', asks_on: addDays(p.date_from, -RULES.lead_days) };
+}
+
+/** Vans from the open requests: first loads that start and end close together, then those that share a longer trip. The same requests always give the same vans. */
+export function findBundles(briefs, van = 20, today = localDay()) {
+  const all = briefs.filter((b) => b.volume_m3 > 0 && b.volume_m3 <= van).sort((a, b) => a.date_from.localeCompare(b.date_from) || a.id.localeCompare(b.id)).slice(0, 150);
+  let [first, rest] = closeBundles(all, van);
+  // A van that is not full yet also takes loads on its way. Otherwise the space stays empty and those people wait for nothing.
+  first = first.map((p) => {
+    if (p.peak >= RULES.full * van) return p;
+    const members = p.members.map((id) => all.find((b) => b.id === id)), g = grow({ members, stops: p.stops, km: p.km, from: p.date_from, to: p.date_to }, rest, van);
+    if (g.members.length === members.length) return p;
+    rest = rest.filter((b) => !g.members.includes(b)); return done(g);
+  });
+  return [...first, ...apart(rest, van)].map((p) => judge(p, van, today));
+}
+/** Takes in one more load after the other, the one that saves most first, as long as each is worth the detour. */
+function grow(g, pool, van) {
+  while (g.members.length < RULES.most_apart) {
+    let step = null;
+    for (const c of pool) {
+      if (g.members.includes(c)) continue;
+      const from = g.from > c.date_from ? g.from : c.date_from, to = g.to < c.date_to ? g.to : c.date_to;
+      if (from > to) continue;
+      const r = insert(g.stops, c, van);
+      if (!r) continue;
+      const saved = solo(c) - (r.km - g.km);
+      if (saved < RULES.min_saving * solo(c)) continue;
+      if (!step || saved > step.saved) step = { saved, members: [...g.members, c], stops: r.stops, km: r.km, from, to };
+    }
+    if (!step) break;
+    g = step;
+  }
+  return g;
+}
+const done = (g) => plan(g.members, g.stops, g.km, g.from, g.to);
+function apart(pool, van) {
   const out = [];
   while (pool.length > 1) {
     let best = null;
     for (const seed of pool) {
-      const first = insert([], seed, van);
-      let g = { members: [seed], ...first, from: seed.date_from, to: seed.date_to };
-      for (;;) {
-        let step = null;
-        if (g.members.length < MAX_LOADS) for (const c of pool) {
-          if (g.members.includes(c)) continue;
-          const from = g.from > c.date_from ? g.from : c.date_from, to = g.to < c.date_to ? g.to : c.date_to;
-          if (from > to) continue;
-          const r = insert(g.stops, c, van);
-          if (!r) continue;
-          const saved = solo(c) - (r.km - g.km);
-          if (saved < MIN_SAVING * solo(c)) continue;
-          if (!step || saved > step.saved) step = { saved, members: [...g.members, c], stops: r.stops, km: r.km, from, to };
-        }
-        if (!step) break;
-        g = step;
-      }
+      const g = grow({ members: [seed], ...insert([], seed, van), from: seed.date_from, to: seed.date_to }, pool, van);
       if (g.members.length < 2) continue;
-      const p = plan(g.members, g.stops, g.km, g.from, g.to);
+      const p = done(g);
       if (!best || p.saved_km > best.p.saved_km) best = { p, members: g.members };
     }
     if (!best) break;

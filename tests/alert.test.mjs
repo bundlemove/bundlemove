@@ -1,8 +1,7 @@
 // The owner's email about a new move: what it holds, when it goes out, and what happens if it cannot.
-import { ROOT, instance, aMove, tmp, rawDisk } from './setup.mjs';
+import { ROOT, instance, aMove, tmp, rawDisk, post } from './setup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import net from 'node:net';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { check, example, letter, send } from '../src/alert.mjs';
@@ -10,27 +9,6 @@ import { posted } from '../src/messages.mjs';
 import { toBrief } from '../src/move.mjs';
 import { newMoveId } from '../src/core.mjs';
 
-/** A small mail server on this computer. `refuse` names the command it says no to. */
-async function post({ refuse = '' } = {}) {
-  const got = [], say = [], state = { refuse };
-  const server = net.createServer((s) => {
-    let data = false, text = '', login = 0; s.setEncoding('utf8'); s.on('error', () => {}); s.write('220 here\r\n');
-    s.on('data', (d) => {
-      text += d;
-      if (data) { if (text.endsWith('\r\n.\r\n')) { got.push(text.slice(0, -5)); text = ''; data = false; s.write('250 ok\r\n'); } return; }
-      if (!text.endsWith('\r\n')) return;
-      const line = text.trim(); text = ''; say.push(line);
-      if (state.refuse && (line.startsWith(state.refuse) || (state.refuse === 'password' && login === 2))) return void s.write('535 no\r\n');
-      if (login === 1) { login = 2; return void s.write('334 more\r\n'); }
-      if (login === 2) { login = 0; return void s.write('235 in\r\n'); }
-      if (line === 'AUTH LOGIN') { login = 1; return void s.write('334 user\r\n'); }
-      if (line === 'DATA') { data = true; return void s.write('354 go\r\n'); }
-      s.write(line.startsWith('EHLO') ? '250-here\r\n250 AUTH LOGIN\r\n' : '250 ok\r\n'); if (line === 'QUIT') s.end();
-    });
-  });
-  await new Promise((r) => { server.listen(0, '127.0.0.1', r); });
-  return { got, say, state, port: server.address().port, stop: () => server.close() };
-}
 const body = (mail) => Buffer.from(mail.split('\r\n\r\n')[1], 'base64').toString();
 /** Returns as soon as it is there. The limit is long because a busy test computer took 9 seconds for one email. */
 const until = async (f, ms = 60_000) => { for (const end = Date.now() + ms; Date.now() < end;) { if (f()) return true; await new Promise((r) => { setTimeout(r, 50); }); } return false; };

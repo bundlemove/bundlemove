@@ -38,7 +38,7 @@ async function start(port) {
   }
   const { refreshAll } = await import('../src/moves.mjs');
   refreshAll(); setInterval(refreshAll, 36e5).unref();
-  if (cmd !== 'demo') (await import('../src/alert.mjs')).ring(); // what came in while it could not be sent
+  if (cmd !== 'demo') { (await import('../src/alert.mjs')).ring(); (await import('../src/bundler.mjs')).start(); } // what came in while it could not be sent
   const url = link(port, dashboardToken());
   console.log(`\n  Bundlemove is running on this computer.\n\n  Open:  ${url}\n  Stop:  Ctrl+C\n`);
   if (!flag('no-open')) openBrowser(url);

@@ -17,13 +17,15 @@ To practise with invented movers, use `node bin/bundlemove.mjs mcp --demo`; send
 
 Without the MCP tools, start the dashboard with `npm start`. `npm run demo` is for trying things out.
 
+How the agents work together, and a template for a new one, is in `docs/agents.md`. Only the owner of a service has buckets of other people's moves: `show_buckets`, in Claude Code through the agent `mover-bundler`.
+
 ## If you change the code
 
 - Node.js 22.13 or newer, no dependencies, no build step. Run `npm test` before you finish.
 - Personal details belong in `src/vault.mjs` only. `src/hub.mjs` and `src/mcp.mjs` must never read them. `tests/privacy.test.mjs` checks this; do not loosen it.
 - Everything stored is encrypted. Write contents with `seal(?)` in the SQL (`src/db.mjs`); a new column with contents belongs in `tests/seal.test.mjs`.
 - `toBrief` in `src/move.mjs` decides what leaves the computer. A new field there needs a reason, a line in `docs/privacy.md` and `docs/datenschutz.md`, and a place in the preview in `web/app.js`.
-- Other people's requests belong to the owner's side only. New API paths for them go into `OWNER_ONLY` in `src/server.mjs`, and nothing in the app may switch that side on.
+- Other people's requests belong to the owner's side only. New API paths for them go into `OWNER_ONLY` in `src/server.mjs`, and nothing in the app may switch that side on. No MCP tool may switch on automatic asking (`auto_ask`) either.
 - Countries, currencies, units and towns come from `src/places.mjs` and `reference/countries.json`; never write one into a text or a condition. Germany alone has postal regions and checked prices. Other prices are always marked as rough.
 - Every text the person sees exists in English and German, in `web/i18n.js` or `src/messages.mjs`, and in Arabic, Spanish and French, in `web/lang/` and `site/lang/`. German uses "Sie". `node scripts/check-lang.mjs` names what is missing.
 - The page has a strict content security policy: no inline styles or scripts in `web/`.

@@ -33,6 +33,8 @@ If you tick the extra box, the map on the website shows your request to everyone
 
 Whoever runs the service can get an email about each new request. It holds the points above without your note, and it can stay in their mailbox after you withdraw the request.
 
+To ask movers, the service sends them the loads of one van by email. Whoever runs it can do that by hand or let it happen by itself once the van is full enough. The email lists the rough areas, floors, dates and things, and no name. Your note is included only when a person sends it. Sent by itself, it goes to ten movers at most. It stays in their mailboxes and in the "sent" folder of the service after you withdraw the request.
+
 The service also notes when your app picked up the message that no van was found.
 
 The service stores no IP addresses. To limit floods, it counts calls per address in memory, for one hour at most.

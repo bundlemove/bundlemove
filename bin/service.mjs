@@ -19,4 +19,5 @@ const { createServer, listen } = await import('../src/server.mjs'), { purge } = 
 purge(); setInterval(() => purge(), 864e5).unref();
 await listen(createServer({ hubOnly: true }), Number(process.env.PORT) || 5252);
 ring(); // what came in while it could not be reported
+(await import('../src/bundler.mjs')).start();
 console.log(`Bundlemove takes requests for ${host}.`);

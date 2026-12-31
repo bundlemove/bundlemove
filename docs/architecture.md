@@ -35,6 +35,7 @@ flowchart LR
 | `src/hub.mjs` | Receiving requests, and calling a hub |
 | `src/operate.mjs` | Bundles, movers, requests, quotes |
 | `src/alert.mjs` | Emails the owner of a service when a move is posted, once `bundlemove alert` was run |
+| `src/bundler.mjs` | Asks movers by itself once a van is ready, if the owner switched that on |
 | `src/remote.mjs` | Lets the owner of a service on another computer see its requests at home, with a key of their own |
 | `bin/service.mjs` | The service alone, for a server or a web hosting plan: no dashboard, settings from the environment |
 | `src/messages.mjs` | All emails, in the five languages; the mover's country decides which |
@@ -55,15 +56,19 @@ flowchart LR
 
 `.claude/agents/` holds one agent for each part of asking movers. The conversation with the person stays in charge: an agent cannot ask the person anything, so every yes is given there.
 
+What each one hands to the next, the rules for full vans and a template for further agents are in [the team of agents](agents.md).
+
 | Agent | What it does | What it cannot do |
 | --- | --- | --- |
 | `mover-finder` | Reads the list of companies and their websites, completes addresses, picks three to five | Write to anybody, or note answers |
 | `mover-sender` | Sends the agreed message to the agreed companies, by email or contact form, and notes who got it | Add companies, change the text, solve captchas, tick consent, note answers |
+| `mover-reader` | Finds the answers in the mailbox and notes prices and refusals | Browse, add companies, note who was asked |
+| `mover-bundler` | Tells the owner of a service how full each van is and which one needs a look | Anything but look |
 
-Whoever searches through the pages and mails of strangers gets no tool to send with. The sender opens only the websites of agreed companies. Its limits beyond its tools are instructions, not a lock, so leave the question your app asks before it sends switched on. A website or a mail that tries to give orders then finds nobody who should carry them out. `tests/agent.test.mjs` checks this.
+The finder reads the pages of strangers and gets no tool to send with. The reader needs the person's mail tool, which can often send as well, so there the rule never to send is an instruction and not a lock. The sender opens only the websites of agreed companies. Its limits beyond its tools are instructions too. So leave the question your app asks before it sends switched on. `tests/agent.test.mjs` checks this.
 
 ## How loads are matched
 
-Each load is a pick-up and a drop-off. Starting from every load, the matcher adds whichever other load saves the most kilometres, as long as the days overlap, the van is never overfull and the detour stays reasonable. Distances are straight lines between towns, or postal areas in Germany, times 1.18, so they are approximate. A quote is split in proportion to what each load would have been estimated at alone, to the cent.
+Each load is a pick-up and a drop-off. Loads that start within 25 km of each other and end within 25 km of each other come first: the matcher picks the fullest van it can make of them, with up to 12 people. Space that is left, and all other loads, go the other way: starting from every load, it adds whichever other load saves the most kilometres, as long as the days overlap, the van is never overfull and the detour stays reasonable, up to 6 people. The values are in `RULES` in `src/match.mjs`. Distances are straight lines between towns, or postal areas in Germany, times 1.18, so they are approximate. A quote is split in proportion to what each load would have been estimated at alone, to the cent.
 
 Prices come from `reference/pricing.json`, fitted to the guide ranges Bundlemove published for Germany. In other countries the result is multiplied by the price level against Germany and the exchange rate, both from the World Bank (`reference/countries.json`), given a wider range and marked as rough. Where the figures are missing or contradict each other, there is no price. `scripts/build-places.mjs` makes these files from GeoNames, World Bank and Natural Earth data. Volumes in `reference/catalog.json` are typical values from German removal lists.

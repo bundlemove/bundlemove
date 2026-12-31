@@ -3,6 +3,10 @@
 ## Next
 
 - The website opens in the visitor's own country everywhere: 213 maps instead of 159, Thailand is no longer taken for Vietnam nor Kosovo for Serbia, a district counts as its city, and a country without a map or price figures shows none instead of another country's
+- Vans get fuller: up to 12 people whose loads start and end close together share one, the fullest van first. Ten people with 2 m³ each now fill one van instead of two
+- The owner of a service sees how full each van is, how many places it stops at and when movers are asked. A switch, off by default, asks up to ten movers by email as soon as a van is ready
+- `mover-bundler`, an agent for that owner, explains the vans with the new tool `show_buckets`
+- [The team of agents](docs/agents.md): who does what, what they hand over, and a template for more
 - Claude Code gets an agent, `mover-finder`, that looks at the companies' websites, completes their addresses and picks the best few to ask
 - A second one, `mover-sender`, sends the agreed message by email or contact form and notes who got it. It leaves captchas and consent to the person
 - `add_mover` completes a listed company when an address is found for it, and can add one at either end of the trip

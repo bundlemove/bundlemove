@@ -85,6 +85,21 @@ It asks for the mailbox password without showing it, sends an example, and store
 
 Several moves within a minute come in one email. If the mail server cannot be reached, the service tries again every five minutes. The email holds the number, the two regions or towns, floors, dates, furniture, volume, guide price and deadline. The sender's note is left out. A copy stays in your mailbox even if the request is withdrawn, so delete the email then. Your mail provider processes the email for you: add it to your record of processing and your privacy notice.
 
+## Asking movers by itself
+
+On the page **Bundles** you see each van that is filling up: route, days, people, volume, how full it is and when movers are asked. A van is ready at 80% of its volume, or 21 days before its first possible day with two people or more.
+
+Without the switch, you bundle the loads and approve each request yourself. With it, the service does this: it bundles the loads as soon as a van is ready and emails the request from the same mailbox to at most ten movers from your list within 120 km of the route, licensed and insured ones first. You get an email each time.
+
+- It is off until you press **Switch on**. Switched off, what has not gone out becomes a draft again.
+- Each mover gets one email per van, and the service sends at most 50 a day. Movers marked "do not contact" get none.
+- It asks only movers in your list that have an email address. Look for them on the page **Movers** first.
+- If somebody declines or you undo a bundle, its loads wait for you and are not sent round again by themselves.
+- The senders' notes are left out, because nobody has read them first. They are in the dashboard; pass on what the mover has to know.
+- Answers come to your mailbox. Enter the prices in the dashboard and choose one there.
+
+The email asks for a quote and nothing else. If a mover does not want such emails, mark it "do not contact".
+
 ## The protocol
 
 All bodies are JSON. The sender's app makes a secret and sends only its SHA-256 hash as `key`. Later calls carry the secret as `Authorization: Bearer <secret>`.

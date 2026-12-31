@@ -31,6 +31,8 @@ Die App zeigt Ihnen diese Liste vor dem Abschicken und bittet um Ihre Einwilligu
 
 Wer den Dienst betreibt, kann sich jede neue Anfrage per E-Mail melden lassen. Die E-Mail enthält die Angaben oben ohne Ihren Hinweis und kann im Postfach bleiben, auch wenn Sie die Anfrage zurückziehen.
 
+Um Transporteure anzufragen, schickt der Dienst ihnen die Ladungen einer Fahrt per E-Mail. Der Betreiber kann das von Hand tun oder automatisch geschehen lassen, sobald der Transporter voll genug ist. In der E-Mail stehen die ungefähren Gegenden, Stockwerke, Termine und die Dinge, aber kein Name. Ihr Hinweis steht nur darin, wenn ein Mensch sie verschickt. Bis zu zehn Transporteure können sie automatisch bekommen. Sie bleibt in deren Postfächern und im Ordner „Gesendet“ des Dienstes, auch wenn Sie die Anfrage zurückziehen.
+
 Außerdem vermerkt der Dienst, wann Ihre App die Nachricht abgeholt hat, dass kein Transporter gefunden wurde.
 
 Wenn Sie das zusätzliche Häkchen setzen, zeigt die Karte auf der Website Ihre Anfrage allen Besuchern: die zwei Regionen in Deutschland oder die zwei Städte in anderen Ländern, ganze Kubikmeter, wie viele Tage passen und ob ein Transporter gefunden ist. Außerhalb Deutschlands erscheinen nur Städte ab 50.000 Einwohnern. Ohne Häkchen erscheint sie dort nicht. Löschen Sie den Transport, verschwindet sie wieder.

@@ -20,7 +20,7 @@ export const manifest = () => ({
   repository: { type: 'git', url: `${repo}.git` }, homepage: pkg.homepage, documentation: `${repo}#readme`, support: `${repo}/issues`,
   icon: 'icon.png',
   server: { type: 'node', entry_point: 'bin/bundlemove.mjs', mcp_config: { command: 'node', args: ['${__dirname}/bin/bundlemove.mjs', 'mcp'] } },
-  tools: TOOLS.map((t) => ({ name: t.name, description: t.description.split(/(?<=\.) /)[0] })),
+  tools: TOOLS.filter((t) => !t.owner).map((t) => ({ name: t.name, description: t.description.split(/(?<=\.) /)[0] })),
   keywords: ['moving', 'furniture transport', 'part load', 'backloading', 'groupage', 'Beiladung', 'privacy'], license: pkg.license,
   compatibility: { platforms: ['darwin', 'win32', 'linux'], runtimes: { node: '>=22.13.0' } },
 });

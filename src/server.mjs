@@ -17,6 +17,7 @@ import * as hub from './hub.mjs';
 import { ring, check, send as mail, saveMailbox, forgetMailbox, mailbox, example } from './alert.mjs';
 import { handover, posted } from './messages.mjs';
 import { remote, ask } from './remote.mjs';
+import * as bundler from './bundler.mjs';
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml' };
 const CSP = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
@@ -77,8 +78,8 @@ const whose = (e) => ({ ...e, owner: !(moves.CUSTOMER_EVENTS.includes(e.kind) &&
 /** What the owner sees on the first page, about everyone's requests. */
 function ownerPart() {
   const needs = [];
-  const drafts = one("SELECT count(*) n FROM messages WHERE status='draft'").n, ready = one("SELECT count(*) n FROM messages WHERE status='approved'").n;
-  const sug = ops.suggestions();
+  const drafts = one("SELECT count(*) n FROM messages WHERE status='draft'").n, ready = one("SELECT count(*) n FROM messages WHERE status='approved' AND auto IS NULL").n;
+  const sug = bundler.state().on ? bundler.vans().filter((p) => p.by_hand || (p.ready && !p.movers)) : ops.suggestions(); // the others go out by themselves
   const soon = ops.requests().filter((r) => r.notice.soon && !r.expired).length;
   if (soon) needs.push({ kind: 'deadline', count: soon });
   if (sug.length) needs.push({ kind: 'bundles', count: sug.length, saved: sug.reduce((a, b) => a + b.saved_km, 0) });
@@ -92,7 +93,7 @@ function ownerPart() {
 }
 
 /** Everyone's requests. Answered only to the owner: the switch set with `npm run owner`, and the key of this computer. */
-const OWNER_ONLY = /^\/(requests|bundles|quotes|movers|messages)(\/|$)/;
+const OWNER_ONLY = /^\/(requests|bundles|bundler|quotes|movers|messages)(\/|$)/;
 const routes = [
   ['GET', '/overview', (_, __, ___, owner, lang) => overview(owner, lang)],
   ['GET', '/catalog', () => ({ rooms: catalog.rooms, items: catalog.items.map(({ syn, ...i }) => i), box_m3: catalog.box_m3, small_m3: catalog.small_m3, today: localDay(), countries, zones, price_year: PRICE_YEAR })],
@@ -134,8 +135,9 @@ const routes = [
   ['POST', '/moves/:id/movers/:n/book', ([id, n]) => { asks.book(id, n); return full(moves.getMove(id)); }],
   ['GET', '/requests', () => { return { requests: ops.requests(), van_m3: settings().van_m3 }; }],
   ['POST', '/requests/:id/tell', ([id]) => { ops.tellNow(id); return { ok: true }; }],
-  ['GET', '/bundles', () => { return { bundles: ops.bundles(), suggestions: ops.suggestions(), briefs: ops.briefs(), van_m3: settings().van_m3 }; }],
+  ['GET', '/bundles', () => { return { bundles: ops.bundles(), suggestions: bundler.vans(), auto: bundler.state(), briefs: ops.briefs(), van_m3: settings().van_m3 }; }],
   ['POST', '/bundles', (_, b) => { return ops.bundle(ops.createBundle(b.ids)); }],
+  ['PUT', '/bundler', (_, b) => { const s = bundler.turn(b.on === true); bundler.wake(); return s; }],
   ['GET', '/bundles/:id', ([id]) => { return { ...ops.bundle(id), van_m3: settings().van_m3 }; }],
   ['DELETE', '/bundles/:id', ([id]) => { ops.dissolve(id); return { ok: true }; }],
   ['POST', '/bundles/:id/ask', ([id], b) => { return { written: ops.askMovers(id, b.movers) }; }],
@@ -152,7 +154,7 @@ const routes = [
 ];
 const hubRoutes = [
   ['GET', '/map', () => hub.publicMap()],
-  ['POST', '/briefs', (_, b) => { const r = hub.receive(b); ring(); return r; }],
+  ['POST', '/briefs', (_, b) => { const r = hub.receive(b); ring(); bundler.wake(); return r; }],
   ['GET', '/briefs/:id', ([id], _, __, s) => hub.progress(id, s)],
   ['POST', '/briefs/:id/answer', ([id], b, _, s) => hub.answer(id, s, b.accept === true)],
   ['DELETE', '/briefs/:id', ([id], _, __, s) => hub.withdraw(id, s)],

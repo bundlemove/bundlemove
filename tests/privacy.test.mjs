@@ -8,6 +8,7 @@ import { cleanMove, toBrief, readBrief } from '../src/move.mjs';
 import { newMoveId } from '../src/core.mjs';
 import { handle } from '../src/mcp.mjs';
 import { closeDb } from '../src/db.mjs';
+import { saveSettings } from '../src/settings.mjs';
 import { closeVault } from '../src/vault.mjs';
 
 const src = (f) => fs.readFileSync(path.join(ROOT, 'src', f), 'utf8');
@@ -46,6 +47,10 @@ test('what the agent hears goes to the vault and is not repeated back', () => {
 test('the agent has no tool to send, accept or approve', () => {
   const names = handle({ jsonrpc: '2.0', id: 1, method: 'tools/list' }).result.tools.map((t) => t.name);
   assert.deepEqual(names, ['start_move', 'update_move', 'show_moves', 'estimate_price', 'find_movers', 'add_mover', 'mark_asked', 'note_reply', 'whats_next']);
+  // The owner of a service gets one more, and it only looks.
+  saveSettings({ operator: true }); const own = handle({ jsonrpc: '2.0', id: 1, method: 'tools/list' }).result.tools.map((t) => t.name); saveSettings({ operator: false }); assert.deepEqual(own, [...names, 'show_buckets']);
   assert.ok(!/import[^;]*\b(send|answer|chooseQuote|moveMessage|book)\b[^;]*from/.test(src('mcp.mjs')));
   assert.ok(!/asks\.(book|drop)\b|\bfetch\(|readPrivate/.test(src('mcp.mjs')), 'choosing a mover and sending stay out of here');
+  assert.match(src('mcp.mjs'), /import \{ vans, state as automatic \} from '\.\/bundler\.mjs'/, 'an agent sees the buckets but cannot switch automatic asking on or start it');
+  assert.ok(!/readPrivate|vault/.test(src('bundler.mjs')));
 });
