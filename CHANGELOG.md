@@ -1,6 +1,6 @@
 # Changelog
 
-## Next
+## 0.1.3, 31 December 2026
 
 - Your agent can ask movers for you: it finds companies near both towns, shows you the message, sends it from the mailbox you connected or through a contact form after your yes, and notes the prices they answer (`find_movers`, `add_mover`, `mark_asked`, `note_reply`)
 - A description that names a town again for its floor, or a day without a month ("flexible until the 25th"), is understood
