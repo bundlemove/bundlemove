@@ -1,5 +1,9 @@
 # Changelog
 
+## Next
+
+- The title of the start page speaks to people in their own city
+
 ## 0.1.2, 31 December 2026
 
 - Ask movers yourself, without a service: the app finds moving companies near both towns in OpenStreetMap and writes the request, you send it from your own mailbox, note the prices and choose one

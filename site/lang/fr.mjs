@@ -7,7 +7,7 @@ export const CITIES = {
 };
 
 export const text = {
-  title: 'Petit déménagement groupé : partager un fourgon | Bundlemove',
+  title: 'Petit déménagement groupé dans votre ville | Bundlemove',
   desc: 'Quelques meubles à transporter ? Partagez le fourgon avec d’autres sur le même trajet. Calculez le prix dans votre pays, l’appli est gratuite.',
   skip: "Aller au contenu",
   nav_how: "Comment ça marche",

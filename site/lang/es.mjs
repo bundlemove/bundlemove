@@ -9,7 +9,7 @@ export const CITIES = {
 };
 
 export const text = {
-  title: 'Mudanzas pequeñas: comparta la furgoneta | Bundlemove',
+  title: 'Mudanzas pequeñas en su ciudad: comparta furgoneta | Bundlemove',
   desc: '¿Solo unos pocos muebles? Comparta la furgoneta con otras personas en la misma ruta. Calcule el precio en su país y use la app gratis. Su dirección es solo suya.',
   skip: 'Ir al contenido', nav_how: 'Cómo funciona', nav_price: 'Calcular precio', nav_guides: 'Guías',
   h1: '¿Mudanza pequeña? Comparta la furgoneta.',

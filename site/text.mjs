@@ -1,6 +1,6 @@
 // Every text on the landing page, the calculator and the footer pages: [German, English].
 export const T = {
-  title: ['Beiladung: Möbeltransport teilen ab etwa {min} | Bundlemove', 'Small moves: share a moving van and split the cost | Bundlemove'],
+  title: ['Beiladung in Ihrer Stadt ab etwa {min} | Bundlemove', 'Small moves in your city: share the van | Bundlemove'],
   desc: ['Nur ein paar Möbel? Teilen Sie sich den Transporter mit anderen auf derselben Strecke. Preis für Ihr Land berechnen, App kostenlos nutzen, Adresse bleibt bei Ihnen.', 'Moving a few things? Share the van with others on the same route. Work out a price for your country, use the free app and keep your address to yourself.'],
   skip: ['Zum Inhalt', 'Skip to content'], nav_how: ['So geht es', 'How it works'], nav_price: ['Preis berechnen', 'Get a price'], nav_guides: ['Ratgeber', 'Guides'],
   h1: ['Nur ein paar Möbel? Teilen Sie sich den Transporter.', 'Moving a few things? Share the van.'],
