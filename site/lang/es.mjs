@@ -9,11 +9,11 @@ export const CITIES = {
 };
 
 export const text = {
-  title: 'Mudanzas pequeñas en su ciudad: comparta furgoneta | Bundlemove',
-  desc: '¿Solo unos pocos muebles? Comparta la furgoneta con otras personas en la misma ruta. Calcule el precio en su país y use la app gratis. Su dirección es solo suya.',
+  title: "Mudanza: presupuestos de empresas cercanas, gratis | Bundlemove",
+  desc: "¿Mudanza pequeña? Bundlemove busca empresas de mudanzas cercanas y redacta la solicitud. Trato directo y presupuestos para comparar, gratis y sin compromiso.",
   skip: 'Ir al contenido', nav_how: 'Cómo funciona', nav_price: 'Calcular precio', nav_guides: 'Guías',
-  h1: '¿Mudanza pequeña? Comparta la furgoneta.',
-  lead: 'Bundlemove reúne en un solo vehículo varias mudanzas pequeñas con una ruta parecida. Usted paga solo su parte del viaje.',
+  h1: "¿Mudanza pequeña? Presupuestos directos de empresas cercanas.",
+  lead: "Bundlemove busca empresas de mudanzas cercanas y redacta la solicitud por usted. Usted la envía, habla directamente con las empresas y decide. La aplicación es gratuita y la solicitud no le compromete a nada.",
   cta: 'Calcular precio', cta2: 'App en GitHub',
   map_label: 'Mapa', map_alt: 'Mapa animado: varias mudanzas pequeñas comparten una furgoneta',
   s_find: '{n} mudanzas pequeñas, una ruta parecida', s_bundle: 'Una furgoneta para las {n}', s_drive: 'En la furgoneta: {m} de {cap}', s_saved: '{km} menos de recorrido', s_done: 'Todos los muebles han llegado',
@@ -23,6 +23,9 @@ export const text = {
   
   th_route: 'Ruta', th_what: 'Qué', th_m3: 'Volumen', th_days: 'Días posibles', th_state: 'Estado',
   days: '{n} días', real: 'Real', st_open: 'busca con quién compartir', st_bundled: 'comparte furgoneta', st_confirmed: 'furgoneta encontrada', st_moving: 'en camino', st_done: 'ha llegado', to: 'a',
+  of_h: "Pida presupuesto directamente a empresas de mudanzas cercanas",
+  of: [["Trato directo","La solicitud sale de su propio correo y llega a las empresas. Las respuestas le llegan directamente a usted."],["Compare presupuestos","Anote los precios en la aplicación. Verá todos los presupuestos de un vistazo y elegirá una empresa."],["Negocie mejor","Con dos o tres presupuestos en la mano, puede pedir un precio mejor. La conversación la lleva usted."],["Gratis y sin compromiso","La aplicación no cuesta nada y una solicitud no le obliga a nada. La mudanza la paga directamente a la empresa que contrate."]],
+  of_note: "Para esto necesita la aplicación gratuita en su ordenador. Las empresas proceden de OpenStreetMap y no las hemos comprobado. Mire el seguro y las opiniones antes de aceptar.",
   how_h: 'Cómo funciona Bundlemove',
   how: [
     ['Describa su transporte', 'Indique qué hay que llevar, adónde y qué días le convienen. Verá enseguida cuánto espacio ocupa y cuánto cuesta aproximadamente.', 'check'],
@@ -213,7 +216,7 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   a_bigger: "Texto más grande",
   a_tiles: ["Resaltar títulos","Resaltar enlaces","Letra para dislexia","Espacio entre letras","Interlineado","Texto en negrita","Centrar texto","Oscuro","Claro","Alto contraste","Colores intensos","Colores suaves","Escala de grises","Línea de lectura","Ventana de lectura","Cursor grande","Detener el movimiento","Ocultar imágenes","Resaltar el foco","Leer en voz alta"],
   // The start page for the visitor's town, see site/city.js.
-  t_h1: "¿Mudanza pequeña en {town}? Comparta la furgoneta.",
+  t_h1: "¿Mudanza pequeña en {town}? Presupuestos directos de empresas.",
   t_board: "Mudanzas desde y hacia {town} que encajan entre sí",
   t_calc: "¿Cuánto costará su transporte desde {town}?",
   t_h: "Mudanza en {town}: precios y aparcamiento",

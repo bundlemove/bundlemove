@@ -7,14 +7,14 @@ export const CITIES = {
 };
 
 export const text = {
-  title: 'Petit déménagement groupé dans votre ville | Bundlemove',
-  desc: 'Quelques meubles à transporter ? Partagez le fourgon avec d’autres sur le même trajet. Calculez le prix dans votre pays, l’appli est gratuite.',
+  title: "Déménagement : devis de déménageurs proches, gratuit | Bundlemove",
+  desc: "Petit déménagement ? Bundlemove trouve des déménageurs près de chez vous et rédige la demande. Contact direct, devis à comparer, gratuit et sans engagement.",
   skip: "Aller au contenu",
   nav_how: "Comment ça marche",
   nav_price: "Calculer le prix",
   nav_guides: "Guides",
-  h1: 'Un petit déménagement ? Partagez le fourgon.',
-  lead: "Bundlemove réunit dans un seul fourgon les petits déménagements qui suivent un trajet proche. Vous ne payez que votre part du trajet.",
+  h1: "Petit déménagement ? Des devis en direct des déménageurs proches.",
+  lead: "Bundlemove trouve des déménageurs près de chez vous et rédige la demande. Vous l’envoyez, parlez directement avec les entreprises et décidez vous-même. L’application est gratuite et la demande ne vous engage à rien.",
   cta: "Calculer le prix",
   cta2: "L’appli sur GitHub",
   map_label: "Carte",
@@ -41,6 +41,9 @@ export const text = {
   st_moving: "en route",
   st_done: "arrivé",
   to: "vers",
+  of_h: "Demander un devis directement aux déménageurs proches",
+  of: [["Contact direct","La demande part de votre propre messagerie. Les réponses arrivent directement chez vous."],["Comparer les devis","Notez les prix dans l’application. Vous voyez tous les devis d’un coup d’œil et choisissez une entreprise."],["Mieux négocier","Avec deux ou trois devis en main, vous pouvez demander un meilleur prix. C’est vous qui menez la discussion."],["Gratuit et sans engagement","L’application ne coûte rien et une demande ne vous engage à rien. Vous payez le déménagement directement à l’entreprise choisie."]],
+  of_note: "Il vous faut pour cela l’application gratuite sur votre ordinateur. Les entreprises viennent d’OpenStreetMap et nous ne les avons pas vérifiées. Regardez l’assurance et les avis avant d’accepter.",
   how_h: "Comment fonctionne Bundlemove",
   how: [["Décrivez votre transport","Indiquez ce qui doit aller où et quels jours vous conviennent. Vous voyez aussitôt la place nécessaire et le prix approximatif.","check"],["Vérifiez ce qui est partagé","À gauche, ce qui reste sur votre ordinateur : nom, téléphone et adresse. À droite, ce que voient les transporteurs : région, étage, dates et liste des meubles.","privacy"],["Acceptez votre part ou refusez","Un transporteur donne un prix pour tout le fourgon. Bundlemove le répartit selon le volume et la distance. Vous n’envoyez votre adresse que lorsque tout le monde a accepté.","offer"]],
   how_note: "Si aucun fourgon n’est trouvé 14 jours avant la date prévue, l’appli vous prévient. Il vous reste alors du temps pour une autre solution.",
@@ -203,7 +206,7 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   a_bigger: "Agrandir le texte",
   a_tiles: ["Titres en évidence","Liens en évidence","Police pour dyslexie","Espacement des lettres","Interligne","Texte en gras","Centrer le texte","Sombre","Clair","Contraste élevé","Couleurs vives","Couleurs pâles","Niveaux de gris","Ligne de lecture","Fenêtre de lecture","Grand curseur","Arrêter le mouvement","Masquer les images","Focus en évidence","Lire à voix haute"],
   // The start page for the visitor's town, see site/city.js.
-  t_h1: "Petit déménagement à {town} ? Partagez le fourgon.",
+  t_h1: "Petit déménagement à {town} ? Des devis en direct des déménageurs.",
   t_board: "Des déménagements depuis {town} qui vont ensemble",
   t_calc: "Combien coûtera votre transport depuis {town} ?",
   t_h: "Déménager à {town} : prix et stationnement",

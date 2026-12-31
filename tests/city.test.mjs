@@ -31,7 +31,7 @@ test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no
     const part = await text(p, '#city'); assert.match(part, /Umzug in Köln/); assert.match(part, /Köln nach Berlin/); assert.match(part, /36\s€ für den ersten Tag/); assert.equal(await p.run("document.querySelector('#city .btn').getAttribute('href')"), '/de/umzug/koeln/');
     assert.match(await text(p, '#board-note'), /simuliert/); assert.equal(await p.run("document.querySelectorAll('#town,#play,.status').length"), 0, 'no line about the town, no notice and no pause button'); assert.equal(await p.run('document.documentElement.scrollWidth<=innerWidth'), true);
     // A country chosen below the map brings the general page of that country back.
-    await p.run("(()=>{const s=document.querySelector('#land');s.value='FR';s.dispatchEvent(new Event('change'))})()"); await p.until("!document.documentElement.dataset.town"); assert.match(await text(p, 'h1'), /Nur ein paar Möbel/); assert.equal(await p.run("document.querySelector('#city').hidden"), true); assert.deepEqual(p.errors, []);
+    await p.run("(()=>{const s=document.querySelector('#land');s.value='FR';s.dispatchEvent(new Event('change'))})()"); await p.until("!document.documentElement.dataset.town"); assert.match(await text(p, 'h1'), /Kleiner Umzug\?/); assert.equal(await p.run("document.querySelector('#city').hidden"), true); assert.deepEqual(p.errors, []);
 
     p = await visit('/', 'Europe/Berlin', { country: 'DE', at: BERLIN }); await town(p, 'Berlin'); assert.match(await text(p, 'h1'), /Small move in Berlin\?/); assert.match(await text(p, '#city'), /from €21/);
     // The address says Berlin, the person is in Cologne. After a no the guess stays, after a yes the device decides, without a click.
@@ -47,7 +47,7 @@ test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no
     await p.run("(()=>{const s=document.querySelector('#land');s.value='FR';s.dispatchEvent(new Event('change'))})()"); await p.until("!document.documentElement.dataset.town"); assert.doesNotMatch(await p.run('JSON.stringify(localStorage)'), /Bonn/); assert.deepEqual(p.errors, []); await p.run('localStorage.clear()'); await allow('denied');
 
     // An American address with a German clock: Germany, and no American town.
-    p = await visit('/de/', 'Europe/Berlin', { country: 'US', at: [37.4, -122.1] }); await p.until("document.querySelector('#land').value==='DE'"); await new Promise((r) => setTimeout(r, 500)); assert.equal(await p.run('document.documentElement.dataset.town'), ''); assert.match(await text(p, 'h1'), /Nur ein paar Möbel/);
+    p = await visit('/de/', 'Europe/Berlin', { country: 'US', at: [37.4, -122.1] }); await p.until("document.querySelector('#land').value==='DE'"); await new Promise((r) => setTimeout(r, 500)); assert.equal(await p.run('document.documentElement.dataset.town'), ''); assert.match(await text(p, 'h1'), /Kleiner Umzug\?/);
     // Another country and right to left; then a phone.
     p = await visit('/ar/', 'Africa/Tunis', { country: 'TN', at: TUNIS }, [375, 800]); await town(p, 'Tunis'); assert.match(await text(p, 'h1'), /تونس/); assert.doesNotMatch(await text(p, '#city'), /Halteverbot|موقف/); assert.equal(await p.run('document.documentElement.scrollWidth<=innerWidth'), true, 'nothing sticks out on a phone');
     p = await visit('/fr/', 'Europe/Paris', { country: 'FR', at: [48.0, 0.197] }); await town(p, 'Le Mans'); assert.match(await text(p, 'h1'), /déménagement au Mans/); assert.deepEqual(p.errors, []);
@@ -56,6 +56,6 @@ test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no
     p = await visit('/de/', 'Europe/Berlin', { country: 'DE', at: BERLIN }, [412, 823]); await town(p, 'Berlin'); await new Promise((r) => setTimeout(r, 700));
     const moved = await p.run("new Promise((r)=>{let s=0;new PerformanceObserver((l)=>{for(const e of l.getEntries())s+=e.value}).observe({type:'layout-shift',buffered:true});setTimeout(()=>r(s),300)})"); assert.ok(moved < 0.1, `moved ${moved}`); late = 0;
     // Crawlers may not ask for the town and read the general page.
-    p = await visit('/de/', 'Europe/Berlin', null); await new Promise((r) => setTimeout(r, 500)); assert.match(await text(p, 'h1'), /Nur ein paar Möbel/);
+    p = await visit('/de/', 'Europe/Berlin', null); await new Promise((r) => setTimeout(r, 500)); assert.match(await text(p, 'h1'), /Kleiner Umzug\?/);
   } finally { server.close(); server.closeAllConnections(); await chrome.close(); }
 });

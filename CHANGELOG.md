@@ -2,7 +2,7 @@
 
 ## Next
 
-- The title of the start page speaks to people in their own city
+- The start page leads with asking moving companies near you for quotes: title, description, headline and a section of its own
 
 ## 0.1.2, 31 December 2026
 
