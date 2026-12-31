@@ -119,7 +119,7 @@ export async function remove(id, { hereOnly = false } = {}) {
 }
 
 // ---- the person's own data: take it along, bring it back, wipe it
-export const CUSTOMER_EVENTS = ['move_created', 'move_updated', 'move_deleted', 'move_reopened', 'sent_hub', 'sent_self', 'offer_accepted', 'offer_declined', 'own_found', 'own_asked', 'own_booked'];
+export const CUSTOMER_EVENTS = ['move_created', 'move_updated', 'move_deleted', 'move_reopened', 'sent_hub', 'sent_self', 'offer_accepted', 'offer_declined', 'own_found', 'own_yes', 'own_asked', 'own_booked'];
 const OWN = `actor IN ('you','agent') AND kind IN (${CUSTOMER_EVENTS.map((k) => `'${k}'`)})`;
 /** Everything stored about the person's moves, except the private part, which server.mjs adds. The secret goes along: without it another computer could not follow a request. */
 export const exportMoves = () => all('SELECT * FROM moves ORDER BY created').map((r) => ({ ...r, data: undefined, move: JSON.parse(r.data), offer: r.offer ? JSON.parse(r.offer) : null }));

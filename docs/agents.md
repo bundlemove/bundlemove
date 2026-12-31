@@ -34,8 +34,11 @@ flowchart LR
 | Finder | Orchestrator | numbers of the three to five best movers, with a reason each |
 | Orchestrator | Sender | id, those numbers, the agreed subject and text, the words of the yes, the mailbox, contact details for forms if the person gave them |
 | Sender | Orchestrator | how many got it, and what the person has to finish |
+| Orchestrator | The person | how many movers got it, not which |
 | Orchestrator | Reader | id, mailbox, language |
 | Reader | Orchestrator | prices and refusals it noted, and answers that need a person |
+
+The yes covers one message and at most five movers. Bundlemove enforces what it can: without a mailbox and a noted yes, `find_movers` gives out no company, and `mark_asked` refuses the sixth. If the move changes, the yes is void. The person sees a number, and then the offers. Who received the request is listed in the dashboard under "Your data", because that is their right.
 
 ## Many people, one van
 

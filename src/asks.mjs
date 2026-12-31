@@ -1,6 +1,7 @@
 // Asking movers for your own move, without any service: find companies near both towns, write the request, note
 // what they answer, book one. The messages go out from the person's own mailbox, sent by them or by their agent after their yes; nothing goes out from here.
-import { AppError, VERSION, localDay } from './core.mjs';
+import { AppError, VERSION, localDay, sha256 } from './core.mjs';
+import { settings } from './settings.mjs';
 import { all, one, run, now, log, tx } from './db.mjs';
 import { regionOf, areaName, talk, currency } from './geo.mjs';
 import { away } from './places.mjs';
@@ -10,7 +11,7 @@ import { getMove } from './moves.mjs';
 const clip = (v, n) => String(v ?? '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, n);
 const mailOk = (v) => /^[^\s@,;?&<>"]+@[^\s@,;?&<>"]+\.[^\s@,;?&<>"]+$/.test(v);
 const STATES = ['found', 'asked', 'quoted', 'no'];
-const FIELDS = 'id,side,name,email,phone,website,km,status,cents,day,insured,source';
+const FIELDS = 'id,side,name,email,phone,website,km,status,cents,day,insured,source,yes';
 
 /** Name and ways to reach a mover. Without one of them nobody can ask. */
 function clean(m) {
@@ -62,14 +63,33 @@ export const waiting = (id) => one("SELECT count(*) n FROM asks WHERE move_id=? 
 /** How many movers are at which stage. */
 export const tally = (id) => Object.fromEntries(all('SELECT status, count(*) n FROM asks WHERE move_id=? GROUP BY status', id).map((r) => [r.status, r.n]));
 
+// ---- the one yes: the person agrees once to one message and to at most MOST movers. Their agent then sends it.
+export const MOST = 5;
+/** Changes as soon as the message does, so an old yes never covers a new text. */
+const print = (m) => sha256(['from', 'to'].map((s) => { const { subject, body } = ownRequest(m.brief, talk(m.move[s].area)); return subject + body; }).join('\n')).slice(0, 16);
+/** What the person agreed to: { at, left }, or null. */
+export function agreed(id) {
+  const m = getMove(id), yes = one('SELECT yes FROM moves WHERE id=?', id)?.yes; if (!yes || m.missing.length || yes.split(' ')[1] !== print(m)) return null;
+  return { at: yes.split(' ')[0], left: Math.max(0, MOST - one('SELECT count(*) n FROM asks WHERE move_id=? AND yes=?', id, yes).n) };
+}
+/** Notes the yes. Without a connected mailbox there is nothing to say yes to, because nothing could be sent. */
+export function agree(id) {
+  const m = ready(id); if (!settings().mailbox) throw new AppError('mailbox_first', 409);
+  run('UPDATE moves SET yes=? WHERE id=?', `${now()} ${print(m)}`, id); log('you', 'own_yes', id); return agreed(id);
+}
+/** How far the person's agent has come: sent to so many, so many have answered. */
+export const progress = (id) => { const r = one("SELECT count(*) sent, sum(status IN ('quoted','no')) answered, sum(status='quoted') offers FROM asks WHERE move_id=? AND yes IS NOT NULL AND status<>'found'", id); return { sent: r.sent, answered: r.answered || 0, offers: r.offers || 0 }; };
+/** Who has received a request, for the person who wants to know. */
+export const recipients = () => all("SELECT move_id,name,email,phone,website,status FROM asks WHERE status IN ('asked','quoted','no') ORDER BY move_id, id");
+
 /** Everything the page needs. `mails` holds the request in every language it may go out in, `mine` in the reader's. */
 export function state(id, tongue = 'en') {
   const m = getMove(id), lang = { from: talk(m.move.from.area), to: talk(m.move.to.area) }, rank = { quoted: 0, asked: 1, found: 2, no: 3 };
   if (m.missing.length) throw new AppError('incomplete');
-  const movers = all(`SELECT ${FIELDS} FROM asks WHERE move_id=?`, id).map((a) => ({ ...a, insured: !!a.insured, lang: lang[a.side], town: areaName(m.move[a.side].area, tongue) }))
+  const mark = print(m), movers = all(`SELECT ${FIELDS} FROM asks WHERE move_id=?`, id).map((a) => ({ ...a, insured: !!a.insured, by_agent: !!a.yes, old: !!a.yes && a.yes.split(' ')[1] !== mark, yes: undefined, lang: lang[a.side], town: areaName(m.move[a.side].area, tongue) }))
     .sort((a, b) => rank[a.status] - rank[b.status] || (a.cents ?? 0) - (b.cents ?? 0) || !!b.email - !!a.email || (a.km ?? 0) - (b.km ?? 0) || a.id - b.id);
   const mails = Object.fromEntries([...new Set([lang.from, lang.to, 'en', tongue])].map((l) => [l, ownRequest(m.brief, l)]));
-  return { id, status: m.status, move: m.move, estimate: m.estimate, cur: currency(m.move.from.area), movers, mails };
+  return { id, status: m.status, move: m.move, estimate: m.estimate, cur: currency(m.move.from.area), movers, mails, mailbox: settings().mailbox, agreed: agreed(id), most: MOST };
 }
 /** Somebody the person knows themselves, or found. The same name again completes the entry that is there. */
 export function addOwn(id, input) {
@@ -90,8 +110,16 @@ export function note(id, n, { status, amount, day, insured }) {
 /** Several at once, after one email to all of them. */
 export function markAsked(id, ids, actor = 'you') {
   ready(id); const list = [...new Set(Array.isArray(ids) ? ids.map(Number) : [])].slice(0, 50).map((n) => own(id, n)); if (!list.length) throw new AppError('bad_request');
+  if (actor === 'agent') return byAgent(id, list);
   tx(() => { for (const a of list) if (['found', 'no'].includes(a.status)) run("UPDATE asks SET status='asked' WHERE id=?", a.id); });
   log(actor, 'own_asked', id);
+}
+/** Only under a yes, and never more than it covers. Whoever knows an older version may get the new one. */
+function byAgent(id, list) {
+  if (!settings().mailbox) throw new AppError('mailbox_first', 409);
+  const yes = one('SELECT yes FROM moves WHERE id=?', id).yes, a = agreed(id); if (!a) throw new AppError('need_yes', 409);
+  const fresh = list.filter((x) => x.status === 'found' || (x.yes && x.yes.split(' ')[1] !== yes.split(' ')[1])); if (fresh.length > a.left) throw new AppError('yes_used', 409);
+  tx(() => { for (const x of fresh) run("UPDATE asks SET status='asked', cents=NULL, day=NULL, insured=0, yes=? WHERE id=?", yes, x.id); }); log('agent', 'own_asked', id);
 }
 export function drop(id, n) { ready(id); own(id, n); run('DELETE FROM asks WHERE id=?', Number(n)); }
 /** The person has chosen. From here on it goes like any confirmed transport: they give the mover their address. */
@@ -103,12 +131,13 @@ export function book(id, n) {
 }
 
 /** For the file with the person's own data, and back from it. */
-export const saved = (id) => all('SELECT side,name,email,phone,website,km,status,cents,day,insured,source,source_id FROM asks WHERE move_id=? ORDER BY id', id);
+export const saved = (id) => all('SELECT side,name,email,phone,website,km,status,cents,day,insured,source,source_id,yes FROM asks WHERE move_id=? ORDER BY id', id);
 export function restore(id, list) {
   for (const x of Array.isArray(list) ? list.slice(0, 200) : []) {
     const c = clean(x || {}); if (!c) continue;
     const quoted = x.status === 'quoted' && Number.isInteger(x.cents) && x.cents > 0 && /^\d{4}-\d{2}-\d{2}$/.test(x.day), status = quoted ? 'quoted' : ['asked', 'no'].includes(x.status) ? x.status : 'found';
     const r = add(id, x.side === 'to' ? 'to' : 'from', c, Number.isFinite(x.km) ? Math.round(x.km) : null, x.source === 'osm' ? 'osm' : 'manual', x.source === 'osm' && /^osm:\w+\/\d+$/.test(x.source_id) ? x.source_id : null);
+    if (r.changes && typeof x.yes === 'string' && /^[\dTZ:.-]{20,30} [0-9a-f]{16}$/.test(x.yes)) run('UPDATE asks SET yes=? WHERE id=?', x.yes, Number(r.lastInsertRowid));
     if (r.changes && status !== 'found') run('UPDATE asks SET status=?, cents=?, day=?, insured=? WHERE id=?', status, quoted ? x.cents : null, quoted ? x.day : null, quoted && x.insured ? 1 : 0, Number(r.lastInsertRowid));
   }
 }

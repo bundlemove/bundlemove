@@ -2,7 +2,7 @@
 import { instance, aMove, onDisk, soon, tmp, ROOT } from './setup.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { launch } from '../scripts/chrome.mjs';
@@ -168,6 +168,20 @@ test('without a service: ask movers, note a price, choose one', { skip: !chrome 
     assert.equal(await p.run('document.documentElement.scrollWidth<=innerWidth'), true, 'fits a phone');
     await p.run("(()=>{const f=document.querySelector('[data-quote]');f.amount.value='150';f.requestSubmit()})()"); await p.until("document.querySelector('[data-book]')"); await p.run("document.querySelector('[data-book]').click()"); await p.until("document.querySelector('#priv')&&document.querySelector('#unbook')");
     assert.equal((await me.api('GET', `/moves/${m.id}`)).status, 'confirmed'); assert.deepEqual(p.errors.filter((e) => !/Failed to load resource/.test(e)), []);
+  } finally { await me.stop(); }
+});
+
+test('what an agent has sent shows as a number, and a mover appears with its offer', { skip: !chrome && 'no Chrome', timeout: 90_000 }, async () => {
+  const me = await instance(5475);
+  try {
+    const p = await chrome.page(), m = await me.api('POST', '/moves', { move: aMove() }), url = `/moves/${m.id}/movers`, page = () => p.run("document.querySelector('main').innerText"), look = async (s) => { await p.run('location.reload()'); await p.until(s); };
+    for (const n of [1, 2, 3]) await me.api('POST', url, { name: `Example Movers ${n}`, email: `movers${n}@example.com` });
+    const agent = (list) => { const r = spawnSync(process.execPath, ['--input-type=module', '-e', `const {handle}=await import('./src/mcp.mjs');for(const [name,args] of ${JSON.stringify(list)}){const r=(await handle({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:{id:'${m.id}',...args}}})).result;if(r.isError)throw new Error(r.content[0].text)}`], { cwd: ROOT, env: { ...process.env, BUNDLEMOVE_HOME: me.home }, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); };
+    await p.goto(`${me.base}/#token=${me.token}`); await p.until("document.querySelector('#lang')"); await p.run(tongue('en')); await p.run(`location.hash='#ask/${m.id}'`); await p.until("document.querySelector('.alert')"); assert.match(await page(), /Connect your mailbox first[\s\S]*Settings, Connectors/);
+    const [a, b] = (await me.api('GET', url)).movers.map((x) => x.id); agent([['set_mailbox', { kind: 'gmail' }]]); await look("document.querySelector('#hand')"); assert.match(await page(), /connected: Gmail/); assert.doesNotMatch(await page(), /Example Movers/);
+    agent([['note_yes', { words: 'yes' }], ['mark_asked', { movers: [a, b] }]]); await look("document.querySelector('main').innerText.includes('Movers asked: 2. Answers: 0.')"); assert.doesNotMatch(await page(), /Example Movers/);
+    agent([['note_reply', { mover: a, answer: 'price', price: 240, day: soon(11) }], ['note_reply', { mover: b, answer: 'no_offer' }]]); await look("document.querySelector('[data-book]')"); const s = await page(); assert.match(s, /Answers: 2/); assert.equal(s.match(/Example Movers/g).length, 1, 'the one with the offer, not the one without');
+    await p.run("location.hash='#today'"); await p.until("document.querySelector('#who')"); await p.run("document.querySelector('#who summary').click()"); await p.until("document.querySelectorAll('#who li').length===2"); assert.deepEqual(p.errors.filter((e) => !/Failed to load resource/.test(e)), []);
   } finally { await me.stop(); }
 });
 

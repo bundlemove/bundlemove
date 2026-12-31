@@ -61,7 +61,10 @@ const publicSettings = (owner) => { const { hub_url, van_m3 } = settings(); retu
 async function overview(owner, lang) {
   const mine = moves.listMoves(), needs = [];
   for (const m of mine) {
-    if (m.status === 'draft') needs.push({ kind: m.missing.length ? 'finish' : asks.waiting(m.id) ? 'replies' : 'send', id: m.id, count: m.missing.length || asks.waiting(m.id), move: m });
+    if (m.status === 'draft') {
+      const by = asks.progress(m.id), n = asks.waiting(m.id); // what an agent has sent is counted, not listed
+      needs.push(!m.missing.length && by.sent ? { kind: by.offers ? 'offers' : 'sent', id: m.id, count: by.offers || by.sent, answered: by.answered, move: m } : { kind: m.missing.length ? 'finish' : n ? 'replies' : 'send', id: m.id, count: m.missing.length || n, move: m });
+    }
     if (m.status === 'offered') needs.push({ kind: 'offer', id: m.id, move: m });
     const waiting = ['open', 'bundled'].includes(m.status);
     if (waiting && m.past) needs.push({ kind: 'past', id: m.id, move: m });
@@ -133,6 +136,7 @@ const routes = [
   ['PUT', '/moves/:id/movers/:n', ([id, n], b, _, __, lang) => { asks.note(id, n, b); return asks.state(id, lang); }],
   ['DELETE', '/moves/:id/movers/:n', ([id, n], _, __, ___, lang) => { asks.drop(id, n); return asks.state(id, lang); }],
   ['POST', '/moves/:id/movers/:n/book', ([id, n]) => { asks.book(id, n); return full(moves.getMove(id)); }],
+  ['GET', '/recipients', () => asks.recipients()],
   ['GET', '/requests', () => { return { requests: ops.requests(), van_m3: settings().van_m3 }; }],
   ['POST', '/requests/:id/tell', ([id]) => { ops.tellNow(id); return { ok: true }; }],
   ['GET', '/bundles', () => { return { bundles: ops.bundles(), suggestions: bundler.vans(), auto: bundler.state(), briefs: ops.briefs(), van_m3: settings().van_m3 }; }],

@@ -17,23 +17,42 @@ const raw = async (name, args) => (await handle({ jsonrpc: '2.0', id: 1, method:
 const call = async (name, args) => { const r = await raw(name, args); assert.ok(!r.isError, r.content[0].text); return JSON.parse(r.content[0].text); };
 const fails = async (name, args, why) => { const r = await raw(name, args); assert.equal(r.isError, true, name); assert.match(r.content[0].text, why); };
 
+/** The person's mailbox is connected, and they said yes to the message. */
+const yes = async (id) => { await call('set_mailbox', { kind: 'gmail' }); await call('note_yes', { id, words: 'Ja, schick es ab' }); };
+
+test('no address leaves before there is a mailbox and a yes, and the yes covers one message and five movers', async () => {
+  const m = moves.createMove(aMove()), n = { id: m.id }; await asks.find(m.id, asks.invented); const ids = asks.state(m.id).movers.map((x) => x.id), hidden = (s) => { assert.equal(s.movers, undefined); assert.equal(s.how_to_ask, undefined); assert.ok(!/example\.com|Beispiel|000000/.test(JSON.stringify(s))); };
+  let s = await call('find_movers', n); hidden(s); assert.equal(s.messages, undefined); assert.match(s.connect_first[0], /Connect your mailbox first\. .*Settings, Connectors/);
+  await fails('note_yes', { ...n, words: 'ja' }, /Connect your mailbox/); await fails('mark_asked', { ...n, movers: [ids[0]] }, /Connect your mailbox/); await fails('set_mailbox', { kind: 'someone@example.com' }, /bad_request/); assert.match((await call('show_moves', {})).moves[0].next, /mailbox has to be connected/);
+  assert.equal((await call('set_mailbox', { kind: 'gmail' })).mailbox, 'gmail');
+  s = await call('find_movers', n); hidden(s); assert.ok(s.messages.de.subject.includes(m.id)); assert.match(s.ask_for_a_yes[0], /We send this to up to 5 movers near you/); assert.equal(Object.values(s.movers_nearby).reduce((a, b) => a + b), 6);
+  await fails('note_yes', { ...n, words: ' ' }, /Missing: words/); await fails('mark_asked', { ...n, movers: [ids[0]] }, /no yes from the person/); assert.equal(asks.waiting(m.id), 0);
+  assert.equal((await call('note_yes', { ...n, words: 'Ja' })).may_still_ask, 5); s = await call('find_movers', n); assert.equal(s.movers.length, 6); assert.ok(s.movers[0].email); assert.equal(s.agreed.may_still_ask, 5);
+  await fails('mark_asked', { ...n, movers: ids }, /up to 5 movers/); assert.equal(asks.waiting(m.id), 0, 'nothing is half noted');
+  assert.deepEqual([(await call('mark_asked', { ...n, movers: ids.slice(0, 3) })).may_still_ask, (await call('mark_asked', { ...n, movers: ids.slice(0, 5) })).may_still_ask], [2, 0]); await fails('mark_asked', { ...n, movers: [ids[5]] }, /up to 5 movers/);
+  // The move changes: the old yes is void, and those who know the old version are marked.
+  await call('update_move', { ...n, changes: { boxes: 30 } }); s = await call('find_movers', n); assert.ok(s.ask_for_a_yes); assert.equal(s.movers.length, 5); assert.ok(s.movers.every((x) => /older version/.test(x.knows))); await fails('mark_asked', { ...n, movers: [ids[0]] }, /no yes/);
+  await yes(m.id); assert.equal((await call('mark_asked', { ...n, movers: ids.slice(0, 2) })).may_still_ask, 3); s = await call('find_movers', n); assert.equal(s.movers.filter((x) => x.knows).length, 3);
+  await call('set_mailbox', { kind: 'none' }); s = await call('find_movers', n); assert.ok(s.connect_first && s.movers.every((x) => x.status === 'asked'), 'who was asked stays readable');
+  assert.deepEqual(asks.recipients().map((x) => x.move_id), Array(5).fill(m.id)); const kept = asks.saved(m.id); assert.equal(kept.filter((x) => x.yes).length, 5); await moves.remove(m.id);
+});
 test('from a complete move to noted prices, and the choice stays with the person', async () => {
   const m = moves.createMove(aMove()); putPrivate(m.id, { name: 'Zora Zitrone', phone: '01701234567', from_street: 'Geheimgasse 7' });
-  assert.match((await call('show_moves', {})).moves[0].next, /find_movers/);
+  assert.match((await call('show_moves', {})).moves[0].next, /find_movers/); await yes(m.id); assert.match((await call('show_moves', {})).moves[0].next, /has agreed/);
   const s = await call('find_movers', { id: m.id }); assert.equal(s.movers.length, 6);
-  assert.deepEqual([...new Set(s.movers.map((x) => x.ask_by))].sort(), ['email', 'phone']); assert.ok(s.messages.de.subject.includes(m.id)); assert.match(s.how_to_ask[0], /send nothing/); assert.match(s.how_to_ask[1], /clear yes/);
+  assert.deepEqual([...new Set(s.movers.map((x) => x.ask_by))].sort(), ['email', 'phone']); assert.ok(s.messages.de.subject.includes(m.id)); assert.match(s.how_to_ask[0], /send nothing/); assert.match(s.how_to_ask[1], /has said yes/);
   for (const w of ['Zitrone', '01701234567', 'Geheimgasse', '10437', '80331']) assert.ok(!JSON.stringify(s).includes(w), w);
   assert.equal((await call('find_movers', { id: m.id })).added, undefined, 'the second look only reads the list'); assert.equal((await call('find_movers', { id: m.id, search_again: true })).added, 0);
-  const [a, b] = s.movers; const sent = await call('mark_asked', { id: m.id, movers: [a.mover, b.mover] }); assert.equal(sent.asked.length, 2); assert.ok(sent.next[0].includes(m.id));
-  assert.match((await call('whats_next', {})).moves[0].next, /2 movers have been asked/); assert.ok((await call('find_movers', { id: m.id })).how_to_read_answers);
-  let r = await call('note_reply', { id: m.id, mover: a.mover, answer: 'price', price: 280, day: soon(11), insured: true }); assert.deepEqual(r.no_answer_yet, [b.name]);
+  const [a, b] = s.movers; const sent = await call('mark_asked', { id: m.id, movers: [a.mover, b.mover] }); assert.equal(sent.sent_to, 2); assert.ok(!JSON.stringify(sent).includes(a.name)); assert.ok(sent.next[0].includes(m.id));
+  assert.match((await call('whats_next', {})).moves[0].next, /Sent to 2 movers, 0 have answered/); assert.ok((await call('find_movers', { id: m.id })).how_to_read_answers);
+  let r = await call('note_reply', { id: m.id, mover: a.mover, answer: 'price', price: 280, day: soon(11), insured: true }); assert.equal(r.no_answer_yet, 1);
   r = await call('note_reply', { id: m.id, mover: b.mover, answer: 'price', price: 245.5, day: soon(12) }); assert.deepEqual(r.prices.map((x) => [x.price, x.currency, x.insured]), [[245.5, 'EUR', false], [280, 'EUR', true]]);
   assert.match((await call('show_moves', {})).moves[0].next, /Only the person chooses/); assert.equal(moves.getMove(m.id).status, 'draft', 'a noted price accepts nothing');
   assert.ok(exportEvents().some((e) => e.actor === 'agent' && e.kind === 'own_asked'), 'the log says that it was the agent');
   asks.book(m.id, a.mover); await fails('mark_asked', { id: m.id, movers: [b.mover] }, /already been chosen/);
 });
 test('a mover with only a website is asked there, and mistakes are explained', async () => {
-  const m = moves.createMove(aMove()), n = { id: m.id };
+  const m = moves.createMove(aMove()), n = { id: m.id }; await yes(m.id);
   const s = await call('add_mover', { ...n, name: 'Muster Umzüge', website: 'www.example.com/kontakt' }); assert.deepEqual([s.movers[0].ask_by, s.movers[0].website], ['website', 'https://www.example.com/kontakt']); assert.match(s.how_to_ask.join(' '), /contact form/); assert.match(s.how_to_ask.join(' '), /captcha/);
   const mover = s.movers[0].mover;
   await fails('add_mover', { ...n, name: 'Nur Name' }, /email address, a website or a phone/); await fails('add_mover', { ...n, name: 'X', email: 'kaputt' }, /not an email/);
@@ -43,7 +62,7 @@ test('a mover with only a website is asked there, and mistakes are explained', a
   assert.deepEqual((await call('note_reply', { ...n, mover, answer: 'no_offer' })).prices, []);
 });
 test('a looked up address completes the entry, and one more company can be at the other end', async () => {
-  const m = moves.createMove(aMove()), n = { id: m.id };
+  const m = moves.createMove(aMove()), n = { id: m.id }; await yes(m.id);
   const first = await call('add_mover', { ...n, name: 'Muster Umzüge', website: 'https://www.example.com' }), again = await call('add_mover', { ...n, name: 'muster umzüge', email: 'post@example.com', website: 'https://www.example.com/kontakt' });
   assert.deepEqual(again.movers.map((x) => [x.mover, x.ask_by, x.email, x.website]), [[first.movers[0].mover, 'email', 'post@example.com', 'https://www.example.com']]);
   assert.equal((await call('add_mover', { ...n, name: 'Muster Umzüge', email: 'zweites@example.com' })).movers.length, 2, 'another address is another office');
@@ -51,16 +70,19 @@ test('a looked up address completes the entry, and one more company can be at th
   await call('mark_asked', { ...n, movers: [again.movers[0].mover] }); assert.equal((await call('add_mover', { ...n, name: 'Muster Umzüge', email: 'post@example.com', phone: '040 000' })).movers.find((x) => x.mover === again.movers[0].mover).phone, undefined, 'an asked company stays as it was');
 });
 test('the agents for Claude Code know only tools that exist, and nobody has more than the job needs', () => {
-  const dir = path.join(ROOT, '.claude/agents'), files = fs.readdirSync(dir); assert.ok(files.includes('mover-finder.md'));
+  const dir = path.join(ROOT, '.claude/agents'), files = fs.readdirSync(dir), fields = fs.readFileSync(path.join(ROOT, 'src/mcp.mjs'), 'utf8'); assert.ok(files.includes('mover-finder.md'));
   for (const f of files) {
     const s = fs.readFileSync(path.join(dir, f), 'utf8'), head = /^---\n([\s\S]+?)\n---\n/.exec(s.replaceAll('\r', ''))[1], get = (k) => new RegExp(`^${k}: (.+)$`, 'm').exec(head)?.[1];
     assert.equal(get('name'), f.replace('.md', '')); assert.ok(get('description').length > 60); assert.doesNotMatch(s, /[–—]/);
     for (const t of `${get('tools') || ''}, ${get('disallowedTools') || ''}`.split(', ')) if (t.startsWith('mcp__bundlemove__')) assert.ok(TOOLS.some((x) => t === `mcp__bundlemove__${x.name}`), t);
-    for (const [, t] of s.matchAll(/`([a-z]+_[a-z]+)`/g)) assert.ok(TOOLS.some((x) => x.name === t), t);
+    for (const [, t] of s.matchAll(/`([a-z]+(?:_[a-z]+)+)`/g)) assert.ok(TOOLS.some((x) => x.name === t) || fields.includes(`${t}:`), t);
   }
   // The sender needs the mail tool of whoever uses it, so it is told what it does not get.
-  const held = /^disallowedTools: (.+)$/m.exec(fs.readFileSync(path.join(dir, 'mover-sender.md'), 'utf8'))[1].split(', '); for (const t of ['Bash', 'PowerShell', 'Write', 'Agent', 'mcp__bundlemove__note_reply', 'mcp__bundlemove__add_mover']) assert.ok(held.includes(t), t);
-  assert.doesNotMatch(/^tools: (.+)$/m.exec(fs.readFileSync(path.join(dir, 'mover-finder.md'), 'utf8'))[1], /mark_asked|note_reply|mail|Bash|Write/i);
+  const held = /^disallowedTools: (.+)$/m.exec(fs.readFileSync(path.join(dir, 'mover-sender.md'), 'utf8'))[1].split(', '); for (const t of ['Bash', 'PowerShell', 'Write', 'Agent', 'mcp__bundlemove__note_yes', 'mcp__bundlemove__set_mailbox', 'mcp__bundlemove__note_reply', 'mcp__bundlemove__add_mover']) assert.ok(held.includes(t), t);
+  // So does the reader. It meets the mails of strangers, so it can neither browse nor note who was asked or agreed.
+  const kept = /^disallowedTools: (.+)$/m.exec(fs.readFileSync(path.join(dir, 'mover-reader.md'), 'utf8'))[1].split(', '); for (const t of ['Bash', 'PowerShell', 'Write', 'WebFetch', 'Agent', 'mcp__claude-in-chrome__*', 'mcp__bundlemove__mark_asked', 'mcp__bundlemove__note_yes', 'mcp__bundlemove__add_mover']) assert.ok(kept.includes(t), t);
+  assert.equal(/^tools: (.+)$/m.exec(fs.readFileSync(path.join(dir, 'mover-bundler.md'), 'utf8'))[1], 'mcp__bundlemove__show_buckets');
+  assert.doesNotMatch(/^tools: (.+)$/m.exec(fs.readFileSync(path.join(dir, 'mover-finder.md'), 'utf8'))[1], /mark_asked|note_reply|note_yes|mail|Bash|Write/i);
 });
 test('works over the wire as an agent starts it, in the demo', async () => {
   const child = spawn(process.execPath, [path.join(ROOT, 'bin/bundlemove.mjs'), 'mcp', '--demo'], { env: { ...process.env, BUNDLEMOVE_DEMO: '', BUNDLEMOVE_DEMO_HOME: tmp() }, stdio: ['pipe', 'pipe', 'inherit'] });
@@ -70,7 +92,7 @@ test('works over the wire as an agent starts it, in the demo', async () => {
     const use = async (name, args) => JSON.parse((await say('tools/call', { name, arguments: args })).content[0].text);
     assert.match((await say('initialize', { protocolVersion: '2025-06-18' })).instructions, /find_movers/); assert.equal((await say('tools/list')).tools.find((t) => t.name === 'find_movers').annotations.openWorldHint, true);
     const m = await use('start_move', { said: 'Ein Sofa und sechs Kartons von Berlin nach München' });
-    const done = await use('update_move', { id: m.id, changes: { from: { floor: 3, lift: 'none' }, to: { floor: 1, lift: 'none' }, date_from: soon(20), date_to: soon(24) } }); assert.deepEqual(done.still_to_ask, []); assert.match(done.next, /find_movers/);
+    const done = await use('update_move', { id: m.id, changes: { from: { floor: 3, lift: 'none' }, to: { floor: 1, lift: 'none' }, date_from: soon(20), date_to: soon(24) } }); assert.deepEqual(done.still_to_ask, []); assert.match(done.next, /find_movers/); assert.ok((await use('find_movers', { id: m.id })).connect_first); await use('set_mailbox', { kind: 'other' }); assert.ok((await use('find_movers', { id: m.id })).ask_for_a_yes); await use('note_yes', { id: m.id, words: 'Ja' });
     const s = await use('find_movers', { id: m.id }); assert.ok(s.movers.every((x) => !x.email || x.email.endsWith('@example.com')));
     await use('mark_asked', { id: m.id, movers: [s.movers[0].mover] }); assert.equal((await use('note_reply', { id: m.id, mover: s.movers[0].mover, answer: 'price', price: 210, day: soon(21) })).prices[0].price, 210);
   } finally { child.kill(); }

@@ -118,8 +118,8 @@ const show = (h, bind) => { main.innerHTML = put(h); bind?.(); };
 const head = (h, p, right) => html`<div class="head"><div><h1>${h}</h1>${p ? html`<p>${p}</p>` : ''}</div>${right || ''}</div>`;
 
 // ---- today
-const needText = (x) => { const v = { route: x.move && route(x.move.move), n: x.count, km: dist(x.saved || 0), id: x.id }; return t(x.count === 1 && TEXT[`n_${x.kind}1`] ? `n_${x.kind}1` : `n_${x.kind}`, v); };
-const needLink = (x) => ({ finish: `#move/${x.id}`, send: `#send/${x.id}`, replies: `#ask/${x.id}`, offer: `#move/${x.id}`, handover: `#move/${x.id}`, notfound: `#move/${x.id}`, past: `#move/${x.id}`, deadline: '#requests/soon', bundles: '#bundles', approve: '#outbox', mail: '#outbox', quotes: `#bundle/${x.id}`, service_down: '#today' }[x.kind]);
+const needText = (x) => { const v = { route: x.move && route(x.move.move), n: x.count, k: x.answered, km: dist(x.saved || 0), id: x.id }; return t(x.count === 1 && TEXT[`n_${x.kind}1`] ? `n_${x.kind}1` : `n_${x.kind}`, v); };
+const needLink = (x) => ({ finish: `#move/${x.id}`, send: `#send/${x.id}`, replies: `#ask/${x.id}`, sent: `#ask/${x.id}`, offers: `#ask/${x.id}`, offer: `#move/${x.id}`, handover: `#move/${x.id}`, notfound: `#move/${x.id}`, past: `#move/${x.id}`, deadline: '#requests/soon', bundles: '#bundles', approve: '#outbox', mail: '#outbox', quotes: `#bundle/${x.id}`, service_down: '#today' }[x.kind]);
 async function today() {
   const o = await api('GET', '/overview'), owner = view === 'owner';
   o.needs = o.needs.filter((x) => OWNER_NEEDS.includes(x.kind) === owner);
@@ -139,10 +139,15 @@ async function today() {
   on('[data-del]', 'click', (_, b) => deleteMove(b.dataset.del, b));
 }
 /** Take everything along, bring it back, or wipe it. The browser saves the file; nothing is sent anywhere. */
-const dataCard = (some) => html`<section class="card" id="data"><h2>${t('data_h')}</h2><p class="soft small gap">${t(some ? 'data_p' : 'data_p0')}</p><div class="row gap">${some ? html`<button class="btn sm" id="out">${t('data_save')}</button>` : ''}<button class="btn sm" id="in">${t('data_load')}</button><input type="file" id="file" accept=".json,application/json" aria-label="${t('data_load')}" hidden>${some ? html`<button class="btn sm quiet danger" id="wipe">${t('data_del')}</button>` : ''}</div></section>`;
+const dataCard = (some) => html`<section class="card" id="data"><h2>${t('data_h')}</h2><p class="soft small gap">${t(some ? 'data_p' : 'data_p0')}</p><div class="row gap">${some ? html`<button class="btn sm" id="out">${t('data_save')}</button>` : ''}<button class="btn sm" id="in">${t('data_load')}</button><input type="file" id="file" accept=".json,application/json" aria-label="${t('data_load')}" hidden>${some ? html`<button class="btn sm quiet danger" id="wipe">${t('data_del')}</button>` : ''}</div>${some ? html`<details class="gap" id="who"><summary>${t('r_h')}</summary><div class="small gap"></div></details>` : ''}</section>`;
 function bindData() {
   if (!$('#data')) return;
   if ($('#out')) $('#out').onclick = (e) => busy(e.target, async () => saveFile(`bundlemove-${cat.today}.json`, 'application/json', JSON.stringify(await api('GET', '/export'), null, 2)));
+  if ($('#who')) $('#who').ontoggle = async (e) => {
+    if (!e.target.open) return;
+    const list = await api('GET', '/recipients');
+    $('div', $('#who')).innerHTML = put(list.length ? [...new Set(list.map((r) => r.move_id))].map((id) => html`<p class="gap"><a href="#move/${id}" class="num">${id}</a></p><ul class="list">${list.filter((r) => r.move_id === id).map((r) => html`<li><div><b>${r.name}</b><div class="soft"><bdi dir="ltr">${r.email || r.website || r.phone}</bdi></div></div></li>`)}</ul>`) : html`<p class="soft">${t('r_none')}</p>`);
+  };
   $('#in').onclick = () => $('#file').click();
   $('#file').onchange = (e) => busy($('#in'), async () => {
     let data; try { data = JSON.parse(await e.target.files[0].text()); } catch { throw new Error('bad_file'); } finally { e.target.value = ''; }
@@ -327,9 +332,12 @@ const chosen = { id: '', ticked: new Set(), lang: {} }, AT_ONCE = 10, SHOWN = 8;
 async function askPage(id, s) {
   s ||= await api('GET', `/moves/${id}/movers`);
   if (s.status !== 'draft') { location.replace(`#move/${id}`); return; }
-  if (chosen.id !== id) Object.assign(chosen, { id, ticked: new Set(), lang: {} });
+  if (chosen.id !== id) Object.assign(chosen, { id, ticked: new Set(), lang: {}, hand: false });
   frame('today');
-  const again = (n) => askPage(id, n), url = `/moves/${id}/movers`, e = s.estimate, of = (st) => s.movers.filter((m) => m.status === st), found = of('found');
+  const again = (n) => askPage(id, n), url = `/moves/${id}/movers`, e = s.estimate, of = (st) => s.movers.filter((m) => m.status === st && (st === 'quoted' || st === 'found' || !m.by_agent)), found = of('found');
+  // What the agent has sent shows as a number. The person meets a mover once there is an offer.
+  const by = s.movers.filter((m) => m.by_agent && m.status !== 'found'), box = s.mailbox, agent = by.length ? html`<section class="card keep"><h2>${t('s_h', { n: by.length, k: by.filter((m) => m.status !== 'asked').length })}</h2><p class="gap">${t('s_p')}</p>${by.some((m) => m.old) ? html`<p class="note warn gap">${t('s_old')}</p>` : ''}</section>`
+    : box ? html`<section class="card keep"><h2>${t('b_ok_h', { box: t(`box_${box}`) })}</h2><p class="gap">${t(s.agreed ? 'b_yes' : 'b_ok_p', { n: s.most })}</p></section>` : html`<section class="card alert"><h2>${t('b_h')}</h2><p class="gap">${t('b_p')}</p></section>`;
   for (const n of chosen.ticked) if (!found.some((m) => m.id === n && m.email)) chosen.ticked.delete(n);
   const two = place(s.move.from) !== place(s.move.to), towns = new Intl.ListFormat(loc(), { type: 'conjunction' }).format(two ? [place(s.move.from), place(s.move.to)] : [place(s.move.from)]);
   const reach = (m) => html`${m.phone ? html`<a href="tel:${m.phone.replace(/[^+\d]/g, '')}"><bdi dir="ltr">${m.phone}</bdi></a>` : ''}${m.phone && (m.website || m.email) ? ' · ' : ''}${m.website ? html`<a href="${m.website}" target="_blank" rel="noopener noreferrer">${t('m_web')}</a>` : ''}${m.website && m.email ? ' · ' : ''}${m.email ? html`<bdi dir="ltr">${m.email}</bdi>` : ''}`;
@@ -341,14 +349,17 @@ async function askPage(id, s) {
     return html`<section class="card" data-side="${k}"><h2>${t('a_near', { town: list[0].town })}</h2><ul class="list gap">${list.slice(0, SHOWN).map(row)}</ul>${list.length > SHOWN ? html`<details><summary>${t('a_more', { n: list.length - SHOWN })}</summary><ul class="list gap">${list.slice(SHOWN).map(row)}</ul></details>` : ''}
       ${list.some((m) => m.email) ? html`<div class="row gap"><button class="btn main" data-mail="${k}"></button></div><p class="soft small gap">${t('a_bcc', { n: AT_ONCE })}</p>` : ''}
       <details class="gap"><summary>${t('a_text')}</summary><div class="row gap">${field(t('a_lang'), sel('lang', l, Object.keys(s.mails).map((x) => [x, LANGS[x][0]])))}<button class="btn" data-copy="${l}">${t('copy')}</button></div><p class="gap"><b dir="auto">${mail.subject}</b></p><pre class="mail gap" dir="auto">${mail.body}</pre></details></section>`; };
-  show(html`${back(`#move/${id}`, t('edit_move'))}${head(t('a_h'), t('a_p'))}<div class="cols"><div class="stack">
-    ${of('quoted').length ? html`<section class="card goes"><h2>${t('a_quotes')}</h2><ul class="list gap">${of('quoted').map((m) => html`<li><div><div class="big">${cash(m.cents / 100, s.cur, true)}</div>${who(m)}<p class="small">${day(m.day, { weekday: 'long', day: 'numeric', month: 'long' })} · ${t(m.insured ? 'insured_y' : 'insured_n')}</p>${quote(m)}</div><div class="row end"><button class="btn main" data-book="${m.id}">${t('a_book')}</button>${set(m, 'no', 'a_no')}</div></li>`)}</ul></section>` : ''}
-    ${of('asked').length ? html`<section class="card"><h2>${t('a_asked')}</h2><ul class="list gap">${of('asked').map((m) => html`<li><div>${who(m)}${quote(m)}</div><div class="row end">${set(m, 'no', 'a_no')}${set(m, 'found', 'a_undo')}</div></li>`)}</ul></section>` : ''}
-    <section class="card"><button class="btn ${found.length ? '' : 'main'}" id="search">${t('a_find', { x: towns })}</button><p class="soft small gap">${t('a_osm')}</p><p class="note gap" id="nobody" hidden>${t('a_none')}</p></section>
+  const hand = () => html`<section class="card"><button class="btn ${found.length ? '' : 'main'}" id="search">${t('a_find', { x: towns })}</button><p class="soft small gap">${t('a_osm')}</p><p class="note gap" id="nobody" hidden>${t('a_none')}</p></section>
     ${side('from')}${side('to')}
-    <section class="card"><details><summary>${t('m_add')}</summary><form class="grid gap" id="add-own">${field(t('m_name'), html`<input name="name" required maxlength="120">`)}${field(t('p_email'), html`<input name="email" type="email">`)}${field(t('p_phone'), html`<input name="phone">`)}${field(t('m_web'), html`<input name="website">`)}<div class="all"><button class="btn main">${t('save')}</button></div></form></details></section>
+    <section class="card"><details><summary>${t('m_add')}</summary><form class="grid gap" id="add-own">${field(t('m_name'), html`<input name="name" required maxlength="120">`)}${field(t('p_email'), html`<input name="email" type="email">`)}${field(t('p_phone'), html`<input name="phone">`)}${field(t('m_web'), html`<input name="website">`)}<div class="all"><button class="btn main">${t('save')}</button></div></form></details></section>`;
+  show(html`${back(`#move/${id}`, t('edit_move'))}${head(t('a_h'), t(by.length || box ? 'a_p2' : 'a_p'))}<div class="cols"><div class="stack">
+    ${of('quoted').length ? html`<section class="card goes"><h2>${t('a_quotes')}</h2><ul class="list gap">${of('quoted').map((m) => html`<li><div><div class="big">${cash(m.cents / 100, s.cur, true)}</div>${who(m)}<p class="small">${day(m.day, { weekday: 'long', day: 'numeric', month: 'long' })} · ${t(m.insured ? 'insured_y' : 'insured_n')}</p>${quote(m)}</div><div class="row end"><button class="btn main" data-book="${m.id}">${t('a_book')}</button>${set(m, 'no', 'a_no')}</div></li>`)}</ul></section>` : ''}
+    ${agent}
+    ${of('asked').length ? html`<section class="card"><h2>${t('a_asked')}</h2><ul class="list gap">${of('asked').map((m) => html`<li><div>${who(m)}${quote(m)}</div><div class="row end">${set(m, 'no', 'a_no')}${set(m, 'found', 'a_undo')}</div></li>`)}</ul></section>` : ''}
+    ${by.length || box ? html`<details id="hand" ${chosen.hand ? raw('open') : ''}><summary>${t('s_hand')}</summary><div class="stack gap">${hand()}</div></details>` : html`<h2>${t('s_hand_h')}</h2>${hand()}`}
     ${of('no').length ? html`<section class="card"><details><summary>${t('a_nos', { n: of('no').length })}</summary><ul class="list gap">${of('no').map((m) => html`<li><div>${who(m)}</div><div class="row end">${set(m, 'asked', 'a_back')}${gone(m)}</div></li>`)}</ul></details></section>` : ''}
   </div><aside class="stack">${e ? html`<section class="card"><h2>${t('est_h')}</h2><div class="big">${cash(e.low, e.cur)} – ${cash(e.high, e.cur)}</div><p class="soft small">${t('est_own', { eur: cash(e.dedicated, e.cur) })}<br>${e.rough ? t('est_rough', { y: cat.price_year }) : t('est_note')}</p></section>` : ''}<section class="card"><p class="small">${t('a_check')}</p><p class="soft small gap">${t('osm')}</p></section></aside></div>`);
+  if ($('#hand')) $('#hand').ontoggle = (ev) => { chosen.hand = ev.target.open; };
   const picked = (k) => found.filter((m) => m.side === k && chosen.ticked.has(m.id));
   const count = () => main.querySelectorAll('[data-mail]').forEach((b) => { const n = picked(b.dataset.mail).length; b.disabled = !n || n > AT_ONCE; b.textContent = n === 1 ? t('a_mail1') : t('a_mail', { n }); });
   count();

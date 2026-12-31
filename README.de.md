@@ -116,12 +116,14 @@ Sagen Sie dann zum Beispiel: „Ich möchte Mitte Januar ein Sofa und sechs Kart
 
 ### Lassen Sie Ihren Agenten die Umzugsfirmen anfragen
 
-Verbinden Sie Ihr Postfach mit Ihrem Agenten, zum Beispiel Gmail oder Microsoft 365 unter Konnektoren in Claude. Sagen Sie dann: „Frag Umzugsfirmen in meiner Nähe nach einem Angebot.“ So geht es weiter:
+Verbinden Sie zuerst Ihr Postfach mit Ihrem Agenten, zum Beispiel Gmail oder Microsoft 365 unter Konnektoren in Claude. Vorher kann nichts verschickt werden, und Ihr Agent weist Sie darauf hin. Sagen Sie dann: „Frag Umzugsfirmen in meiner Nähe nach einem Angebot.“ So geht es weiter:
 
-1. Bundlemove findet Umzugsfirmen bei beiden Orten und schreibt die Anfrage in deren Sprache.
-2. Ihr Agent zeigt Ihnen die Firmen und den Text. Bevor Sie Ja sagen, geht nichts raus.
-3. Er schreibt den Firmen aus Ihrem eigenen Postfach. Hat eine Firma nur ein Kontaktformular, füllt es ein Agent mit Browser aus. Ihre Kontaktdaten tippen Sie selbst ein oder geben sie ihm dafür.
-4. Fragen Sie später: „Haben die Umzugsfirmen geantwortet?“ Der Agent sieht in Ihrem Postfach nach, notiert die Preise und vergleicht sie.
+1. Bundlemove schreibt die Anfrage in der Sprache der Umzugsfirmen. Ihr Agent zeigt sie Ihnen.
+2. Sie sagen einmal Ja: zu dieser Nachricht und zu bis zu 5 Transporteuren in Ihrer Nähe. Vorher bekommt Ihr Agent von Bundlemove keine Adresse einer Firma.
+3. Er wählt die Firmen aus und schreibt ihnen aus Ihrem eigenen Postfach, ohne noch einmal zu fragen. Hat eine Firma nur ein Kontaktformular, füllt es ein Agent mit Browser aus. Ihre Kontaktdaten tippen Sie selbst ein oder geben sie ihm dafür.
+4. Fragen Sie später: „Haben die Umzugsfirmen geantwortet?“ Der Agent sieht in Ihrem Postfach nach und notiert die Preise. Im Dashboard sehen Sie, wie viele Firmen angefragt sind, und jedes Angebot mit seiner Firma.
+
+Wenn Sie den Transport ändern, gilt Ihr Ja nicht mehr, und Ihr Agent fragt neu. Unter **Ihre Daten** können Sie jederzeit nachsehen, wer Ihre Anfrage bekommen hat. Die E-Mails liegen außerdem im Ordner „Gesendet“ Ihres Postfachs.
 
 Die Firma wählen Sie selbst, im Dashboard. Ohne verbundenes Postfach schicken Sie die Anfragen auch von dort ab. Bundlemove selbst verschickt nichts und sieht Ihr Postfach nie.
 
@@ -181,7 +183,7 @@ Geschätzt nach Volumen und Strecke, kein Angebot.
 - **Tests wachen darüber.** [tests/privacy.test.mjs](tests/privacy.test.mjs) schlägt fehl, sobald der Teil, der mit dem Dienst oder Ihrem Agenten spricht, persönliche Angaben liest.
 - **Keine fremden Pakete.** Die App nutzt nur, was Node.js mitbringt.
 - **Kein Tracking.** Die App kontaktiert nur den Dienst, den Sie wählen, und OpenStreetMap, wenn Sie nach Transporteuren suchen.
-- **Ihr Agent fragt Sie vorher.** Bundlemove gibt ihm kein Werkzeug zum Abschicken, Annehmen oder Freigeben. An Umzugsfirmen schreibt er nur über das Postfach oder den Browser, die Sie mit ihm verbunden haben, und er hat die Anweisung, auf Ihr Ja zu warten.
+- **Ihr Agent fragt Sie vorher.** Bundlemove gibt ihm kein Werkzeug zum Abschicken oder Annehmen. An Umzugsfirmen schreibt er nur über das Postfach oder den Browser, die Sie mit ihm verbunden haben. Deren Adressen bekommt er erst, wenn er Ihr Ja notiert hat, für eine Nachricht und höchstens 5 Firmen.
 
 Von außen geprüft wurde das Projekt noch nicht. Auch die Grenzen stehen unter [Datenschutz](docs/datenschutz.md).
 

@@ -116,12 +116,14 @@ Then say, in your own words: "I need to move a sofa and six boxes from Leeds to 
 
 ### Let your agent ask the movers
 
-Connect your mailbox to your agent, for example Gmail or Microsoft 365 under Connectors in Claude. Then say: "Ask movers near me for a quote." This is what happens:
+Connect your mailbox to your agent first, for example Gmail or Microsoft 365 under Connectors in Claude. Until that is done, nothing can be sent, and your agent tells you so. Then say: "Ask movers near me for a quote." This is what happens:
 
-1. Bundlemove finds moving companies near both towns and writes the request in their language.
-2. Your agent shows you the companies and the message. Nothing goes out before you say yes.
-3. It emails them from your own mailbox. If a company has only a contact form, an agent with a browser fills that in. You type your contact details, or give them to the agent for this.
-4. Later, say: "Any answers from the movers?" The agent looks in your mailbox, notes the prices and compares them.
+1. Bundlemove writes the request in the language of the movers. Your agent shows it to you.
+2. You say yes once: to this message, and to up to 5 movers near you. Before that, your agent gets no mover's address from Bundlemove.
+3. It chooses the movers and emails them from your own mailbox, without asking again. If a company has only a contact form, an agent with a browser fills that in. You type your contact details, or give them to the agent for this.
+4. Later, say: "Any answers from the movers?" The agent looks in your mailbox and notes the prices. In the dashboard you see how many movers were asked and every offer with its mover.
+
+If you change the move, your yes no longer counts and your agent asks again. Under **Your data** you can look up at any time who received your request, and the emails are in the "sent" folder of your mailbox.
 
 You choose the mover yourself, in the dashboard. Without a connected mailbox, you send the requests from there too. Bundlemove itself sends nothing and never sees your mailbox.
 
@@ -181,7 +183,7 @@ All of them are estimated from volume and distance and are not offers.
 - **Tests guard it.** [tests/privacy.test.mjs](tests/privacy.test.mjs) fails if the code that talks to the service or to your agent starts to read your personal details.
 - **No other packages.** The app uses only what comes with Node.js, so there is no third-party code to trust.
 - **No tracking.** The app contacts only the service you choose, and OpenStreetMap when you search for movers.
-- **Your agent asks you first.** Bundlemove gives it no tool to send, accept or approve. It writes to movers only with the mailbox or browser you connected to it, and it is told to wait for your yes.
+- **Your agent asks you first.** Bundlemove gives it no tool to send or accept. It writes to movers only with the mailbox or browser you connected to it. It gets their addresses only after it has noted your yes, for one message and at most 5 movers.
 
 Nobody outside the project has audited it yet. [Privacy](docs/privacy.md) describes the limits too.
 
