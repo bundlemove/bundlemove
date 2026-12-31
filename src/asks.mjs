@@ -71,11 +71,14 @@ export function state(id, tongue = 'en') {
   const mails = Object.fromEntries([...new Set([lang.from, lang.to, 'en', tongue])].map((l) => [l, ownRequest(m.brief, l)]));
   return { id, status: m.status, move: m.move, estimate: m.estimate, cur: currency(m.move.from.area), movers, mails };
 }
-/** Somebody the person knows themselves. */
+/** Somebody the person knows themselves, or found. The same name again completes the entry that is there. */
 export function addOwn(id, input) {
   ready(id); if (clip(input.email, 200) && !mailOk(clip(input.email, 200))) throw new AppError('bad_email');
   const c = clean(input); if (!c) throw new AppError('need_contact');
-  add(id, 'from', c, null, 'manual', null); return state(id);
+  const same = all(`SELECT ${FIELDS} FROM asks WHERE move_id=? AND status='found'`, id).find((m) => m.name.toLowerCase() === c.name.toLowerCase() && (!m.email || !c.email || m.email === c.email) && ['email', 'phone', 'website'].some((k) => !m[k] && c[k]));
+  if (same) run('UPDATE asks SET email=seal(?), phone=seal(?), website=seal(?) WHERE id=?', same.email || c.email, same.phone || c.phone, same.website || c.website, same.id);
+  else add(id, input.side === 'to' ? 'to' : 'from', c, null, 'manual', null);
+  return state(id);
 }
 /** What happened with a mover: asked, a price came, or no offer. */
 export function note(id, n, { status, amount, day, insured }) {

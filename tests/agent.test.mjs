@@ -2,10 +2,11 @@
 import { ROOT, tmp, aMove, soon } from './setup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
 import { spawn } from 'node:child_process';
-import { handle } from '../src/mcp.mjs';
+import { handle, TOOLS } from '../src/mcp.mjs';
 import * as moves from '../src/moves.mjs';
 import * as asks from '../src/asks.mjs';
 import { exportEvents } from '../src/moves.mjs';
@@ -40,6 +41,24 @@ test('a mover with only a website is asked there, and mistakes are explained', a
   await fails('mark_asked', { ...n, movers: [] }, /Missing: movers/); await fails('mark_asked', { ...n, movers: [999999] }, /no mover with that number/); await fails('note_reply', { ...n, answer: 'no_offer' }, /Missing: mover/);
   await fails('find_movers', { id: moves.createMove({}).id }, /not complete/);
   assert.deepEqual((await call('note_reply', { ...n, mover, answer: 'no_offer' })).prices, []);
+});
+test('a looked up address completes the entry, and one more company can be at the other end', async () => {
+  const m = moves.createMove(aMove()), n = { id: m.id };
+  const first = await call('add_mover', { ...n, name: 'Muster Umzüge', website: 'https://www.example.com' }), again = await call('add_mover', { ...n, name: 'muster umzüge', email: 'post@example.com', website: 'https://www.example.com/kontakt' });
+  assert.deepEqual(again.movers.map((x) => [x.mover, x.ask_by, x.email, x.website]), [[first.movers[0].mover, 'email', 'post@example.com', 'https://www.example.com']]);
+  assert.equal((await call('add_mover', { ...n, name: 'Muster Umzüge', email: 'zweites@example.com' })).movers.length, 2, 'another address is another office');
+  assert.ok((await call('add_mover', { ...n, name: 'Drüben', phone: '030 000', near: 'to' })).movers.some((x) => x.name === 'Drüben' && x.near === 'Munich'));
+  await call('mark_asked', { ...n, movers: [again.movers[0].mover] }); assert.equal((await call('add_mover', { ...n, name: 'Muster Umzüge', email: 'post@example.com', phone: '040 000' })).movers.find((x) => x.mover === again.movers[0].mover).phone, undefined, 'an asked company stays as it was');
+});
+test('the agents for Claude Code know only tools that exist, and the finder cannot send', () => {
+  const dir = path.join(ROOT, '.claude/agents'), files = fs.readdirSync(dir); assert.ok(files.includes('mover-finder.md'));
+  for (const f of files) {
+    const s = fs.readFileSync(path.join(dir, f), 'utf8'), head = /^---\n([\s\S]+?)\n---\n/.exec(s.replaceAll('\r', ''))[1], get = (k) => new RegExp(`^${k}: (.+)$`, 'm').exec(head)?.[1];
+    assert.equal(get('name'), f.replace('.md', '')); assert.ok(get('description').length > 60); assert.doesNotMatch(s, /[–—]/);
+    for (const t of get('tools').split(', ')) if (t.startsWith('mcp__')) assert.ok(TOOLS.some((x) => t === `mcp__bundlemove__${x.name}`), t);
+    for (const [, t] of s.matchAll(/`([a-z]+_[a-z]+)`/g)) assert.ok(TOOLS.some((x) => x.name === t), t);
+  }
+  assert.doesNotMatch(/^tools: (.+)$/m.exec(fs.readFileSync(path.join(dir, 'mover-finder.md'), 'utf8'))[1], /mark_asked|note_reply|mail|Bash|Write/i);
 });
 test('works over the wire as an agent starts it, in the demo', async () => {
   const child = spawn(process.execPath, [path.join(ROOT, 'bin/bundlemove.mjs'), 'mcp', '--demo'], { env: { ...process.env, BUNDLEMOVE_DEMO: '', BUNDLEMOVE_DEMO_HOME: tmp() }, stdio: ['pipe', 'pipe', 'inherit'] });

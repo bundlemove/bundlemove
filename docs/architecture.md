@@ -51,6 +51,16 @@ flowchart LR
 - **The owner's side is closed by default.** Everyone's requests are answered only where `npm run owner` was run, and only with that computer's key. Nothing inside the app can switch it on, and the page doesn't mention it to anyone else.
 - **Only this computer.** The server listens on `127.0.0.1`, checks the host name and origin, and needs a key.
 
+## The agents for Claude Code
+
+`.claude/agents/` holds one agent for each part of asking movers. The conversation with the person stays in charge: an agent cannot ask the person anything, so every yes is given there.
+
+| Agent | What it does | What it cannot do |
+| --- | --- | --- |
+| `mover-finder` | Reads the list of companies and their websites, completes addresses, picks three to five | Write to anybody, or note answers |
+
+Whoever reads the pages and mails of strangers gets no tool to send with. A website or a mail that tries to give orders then finds nobody who could carry them out. `tests/agent.test.mjs` checks this.
+
 ## How loads are matched
 
 Each load is a pick-up and a drop-off. Starting from every load, the matcher adds whichever other load saves the most kilometres, as long as the days overlap, the van is never overfull and the detour stays reasonable. Distances are straight lines between towns, or postal areas in Germany, times 1.18, so they are approximate. A quote is split in proportion to what each load would have been estimated at alone, to the cent.

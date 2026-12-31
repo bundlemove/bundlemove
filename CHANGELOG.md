@@ -1,5 +1,10 @@
 # Changelog
 
+## Next
+
+- Claude Code gets an agent, `mover-finder`, that looks at the companies' websites, completes their addresses and picks the best few to ask
+- `add_mover` completes a listed company when an address is found for it, and can add one at either end of the trip
+
 ## 0.1.3, 31 December 2026
 
 - Your agent can ask movers for you: it finds companies near both towns, shows you the message, sends it from the mailbox you connected or through a contact form after your yes, and notes the prices they answer (`find_movers`, `add_mover`, `mark_asked`, `note_reply`)

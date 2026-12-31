@@ -7,5 +7,6 @@ node_modules/
 *.log
 _site/
 site/ip-city/
-.claude/
+.claude/*
+!.claude/agents/
 _bundle/
