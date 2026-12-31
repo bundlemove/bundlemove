@@ -1,5 +1,11 @@
 # Changelog
 
+## Next
+
+- Your agent puts the prices movers named side by side: which is cheapest, earliest and insured, how each compares with the estimate, and what is still open (`compare_offers`). It chooses nothing
+- It also has a draft in each mover's language that asks for a better price, a day that suits you, or the insurance. A lower offer is mentioned only if there is one, and never whose it is. Nothing goes out without your yes to that text
+- `mover-comparer`, an agent for Claude Code that does this and nothing else
+
 ## 0.1.4, 31 December 2026
 
 Security. Please update, above all if you run a service:
