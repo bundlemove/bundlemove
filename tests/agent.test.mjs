@@ -46,7 +46,7 @@ test('from a complete move to noted prices, and the choice stays with the person
   const [a, b] = s.movers; const sent = await call('mark_asked', { id: m.id, movers: [a.mover, b.mover] }); assert.equal(sent.sent_to, 2); assert.ok(!JSON.stringify(sent).includes(a.name)); assert.ok(sent.next[0].includes(m.id));
   assert.match((await call('whats_next', {})).moves[0].next, /Sent to 2 movers, 0 have answered/); assert.ok((await call('find_movers', { id: m.id })).how_to_read_answers);
   let r = await call('note_reply', { id: m.id, mover: a.mover, answer: 'price', price: 280, day: soon(11), insured: true }); assert.equal(r.no_answer_yet, 1);
-  r = await call('note_reply', { id: m.id, mover: b.mover, answer: 'price', price: 245.5, day: soon(12) }); assert.deepEqual(r.prices.map((x) => [x.price, x.currency, x.insured]), [[245.5, 'EUR', false], [280, 'EUR', true]]);
+  r = await call('note_reply', { id: m.id, mover: b.mover, answer: 'price', price: 245.5, day: soon(12) }); assert.deepEqual(r.prices.map((x) => [x.price, x.currency, x.insured]), [[245.5, 'EUR', 'not mentioned'], [280, 'EUR', true]]);
   assert.match((await call('show_moves', {})).moves[0].next, /Only the person chooses/); assert.equal(moves.getMove(m.id).status, 'draft', 'a noted price accepts nothing');
   assert.ok(exportEvents().some((e) => e.actor === 'agent' && e.kind === 'own_asked'), 'the log says that it was the agent');
   asks.book(m.id, a.mover); await fails('mark_asked', { id: m.id, movers: [b.mover] }, /already been chosen/);

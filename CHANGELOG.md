@@ -5,7 +5,8 @@
 - The website opens in the visitor's own country everywhere: 213 maps instead of 159, Thailand is no longer taken for Vietnam nor Kosovo for Serbia, a district counts as its city, and a country without a map or price figures shows none instead of another country's
 - One yes is enough: your agent shows you the message once, you agree to it and to up to 5 movers, and it sends it by itself. Without a connected mailbox and that yes, Bundlemove gives it no mover's address (`set_mailbox`, `note_yes`)
 - The page for asking movers shows how many were asked and how many answered, then each offer with its mover. Who received your request is under **Your data**
-- `mover-reader`, an agent for Claude Code, finds the answers in the mailbox and notes prices and refusals. It answers nobody
+- `mover-reader`, an agent for Claude Code, finds the answers in the mailbox and notes prices and refusals. It answers nobody. If a mover says nothing about insurance, your agent reads "not mentioned", not "no"
+- The calculator on the website keeps what you type, even if your town is recognised a moment later
 - Vans get fuller: up to 12 people whose loads start and end close together share one, the fullest van first. Ten people with 2 m³ each now fill one van instead of two
 - The owner of a service sees how full each van is, how many places it stops at and when movers are asked. A switch, off by default, asks up to ten movers by email as soon as a van is ready
 - `mover-bundler`, an agent for that owner, explains the vans with the new tool `show_buckets`

@@ -33,7 +33,7 @@ A mail that could not be delivered means the company was not reached. Report it;
 
 Then stop and return, in the language given to you:
 
-- a table of the prices noted: company, total, day, insured or not and up to what sum, extra costs or conditions the mail names, the date of the mail
+- a table of the prices noted: company, total, day, insurance (up to what sum, or "not mentioned"), extra costs or conditions the mail names, the date of the mail
 - how many refused and how many have not answered, and who was not reached
 - what is not a price yet: what the mail says, what is missing, and a short question back in the language of the company, as a suggestion. The main conversation shows it to the person, and only their yes sends it
 - anything odd, in one line each

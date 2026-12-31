@@ -17,7 +17,7 @@ test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no
   const server = http.createServer((q, r) => {
     if (q.url === '/country.php') return answer ? r.end(JSON.stringify(answer)) : r.writeHead(403).end();
     let f = path.join(OUT, q.url.split('?')[0]); if (f.endsWith(path.sep)) f += 'index.html'; if (!fs.existsSync(f)) return r.writeHead(404).end();
-    setTimeout(() => r.writeHead(200, { 'content-type': TYPES[path.extname(f).slice(1)] || 'application/octet-stream' }).end(fs.readFileSync(f)), f.endsWith('.woff2') ? late : 0);
+    setTimeout(() => r.writeHead(200, { 'content-type': TYPES[path.extname(f).slice(1)] || 'application/octet-stream' }).end(fs.readFileSync(f)), f.endsWith('.woff2') ? late : /places.it\.json$/.test(f) ? 900 : 0);
   }); await new Promise((r) => server.listen(0, '127.0.0.1', r)); const base = `http://127.0.0.1:${server.address().port}`;
   const visit = async (url, zone, says, size = [1300, 900]) => { answer = says; const p = await chrome.page(); await p.size(...size, 1); await p.cdp('Emulation.setTimezoneOverride', { timezoneId: zone }); await p.goto(base + url); await p.until("document.documentElement.dataset.town!==undefined"); return p; };
   const text = (p, s) => p.run(`document.querySelector(${JSON.stringify(s)}).innerText`), town = (p, n) => p.until(`document.documentElement.dataset.town===${JSON.stringify(n)}&&document.querySelector('#city-in').children.length`);
@@ -60,6 +60,9 @@ test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no
     late = 500;
     p = await visit('/de/', 'Europe/Berlin', { country: 'DE', at: BERLIN }, [412, 823]); await town(p, 'Berlin'); await new Promise((r) => setTimeout(r, 700));
     const moved = await p.run("new Promise((r)=>{let s=0;new PerformanceObserver((l)=>{for(const e of l.getEntries())s+=e.value}).observe({type:'layout-shift',buffered:true});setTimeout(()=>r(s),300)})"); assert.ok(moved < 0.1, `moved ${moved}`); late = 0;
+    // Whoever types before their towns have arrived keeps what they typed.
+    p = await visit('/', 'Europe/Rome', { country: 'IT', at: [41.9, 12.5] }); await p.until("document.querySelector('#c-from')?.value==='London'"); await p.run("(()=>{const e=document.querySelector('#c-from');e.value='Leeds';e.dispatchEvent(new Event('input',{bubbles:true}))})()");
+    await p.until("document.querySelector('#c-from-list button')"); await town(p, 'Rome'); await new Promise((r) => setTimeout(r, 400)); assert.deepEqual(await p.run("[document.querySelector('#c-from').value,document.querySelector('#c-from-land').value]"), ['Leeds', 'GB']);
     // Crawlers may not ask for the town and read the general page.
     p = await visit('/de/', 'Europe/Berlin', null); await new Promise((r) => setTimeout(r, 500)); assert.match(await text(p, 'h1'), /Kleiner Umzug\?/);
   } finally { server.close(); server.closeAllConnections(); await chrome.close(); }

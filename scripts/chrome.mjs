@@ -12,22 +12,24 @@ export async function launch() {
   const child = spawn(bin, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--hide-scrollbars', '--force-color-profile=srgb', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const ws = await new Promise((resolve, reject) => { let s = ''; child.stderr.on('data', (d) => { s += d; const m = /ws:\/\/\S+/.exec(s); if (m) resolve(m[0]); }); child.on('exit', () => reject(new Error('Chrome did not start'))); });
   const sock = new WebSocket(ws); await new Promise((r) => { sock.onopen = r; });
-  let id = 0; const wait = new Map(); const errors = [];
+  let id = 0; const wait = new Map(), heard = new Map(); // errors by page, so that one page never answers for another
+  const note = (m, text) => heard.get(m.sessionId)?.push(text);
   sock.onmessage = (e) => {
     const m = JSON.parse(e.data);
     if (m.id) { const [ok, bad] = wait.get(m.id); wait.delete(m.id); m.error ? bad(new Error(m.error.message)) : ok(m.result); }
-    else if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
-    else if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') errors.push(m.params.entry.text);
+    else if (m.method === 'Runtime.exceptionThrown') note(m, m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
+    else if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') note(m, `${m.params.entry.text} ${m.params.entry.url || ''}`.trim());
     else if (m.method === 'Page.javascriptDialogOpening') send('Page.handleJavaScriptDialog', { accept: true }, m.sessionId);
   };
   const send = (method, params = {}, sessionId) => new Promise((ok, bad) => { wait.set(++id, [ok, bad]); sock.send(JSON.stringify({ id, method, params, sessionId })); });
   async function page() {
     const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
-    const s = (m, p) => send(m, p, sessionId);
+    const s = (m, p) => send(m, p, sessionId), errors = []; heard.set(sessionId, errors);
     await Promise.all([s('Page.enable'), s('Runtime.enable'), s('Log.enable')]);
     const run = async (expression) => { const r = await s('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description); return r.result.value; };
-    const until = async (cond, ms = 10000) => { for (const end = Date.now() + ms; Date.now() < end;) { if (await run(`!!(${cond})`)) return; await new Promise((r) => setTimeout(r, 60)); } throw new Error(`Timed out: ${cond}\nOn screen: ${(await run('document.body.innerText')).slice(0, 600)}\n${errors.join('\n')}`); };
+    // Only an upper limit: GitHub's slowest Mac needs more than ten seconds for a page now and then.
+    const until = async (cond, ms = 30_000) => { for (const end = Date.now() + ms; Date.now() < end;) { if (await run(`!!(${cond})`)) return; await new Promise((r) => setTimeout(r, 60)); } throw new Error(`Timed out: ${cond}\nAt: ${await run('location.pathname+location.hash')}\nOn screen: ${(await run('document.body.innerText')).slice(0, 600)}\n${errors.join('\n')}`); };
     return { run, until, errors, cdp: s,
       goto: async (url) => { await s('Page.navigate', { url }); await until("document.readyState==='complete'"); },
       clear: () => s('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } }),

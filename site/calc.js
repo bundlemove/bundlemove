@@ -35,19 +35,23 @@ function end(box) {
   });
   return me;
 }
+/** Counts what fills the two ends. Lists of towns take a moment to load, and whoever has typed or chosen something since then keeps it. */
+let turn = 0;
 /** Puts both ends into one country. Starts in the visitor's town or in the largest one and goes to the next large town. */
 async function begin(cc, town) {
-  const all = await load(cc), towns = town ? [town, ...all.filter((t) => t !== town)] : all, [a, b] = start(towns, cc, w);
+  const mine = ++turn, all = await load(cc); if (mine !== turn) return;
+  const towns = town ? [town, ...all.filter((t) => t !== town)] : all, [a, b] = start(towns, cc, w);
   for (const [k, t] of [['from', a], ['to', b]]) { ends[k].land.value = cc; ends[k].set(t); } show();
 }
 for (const k of ['from', 'to']) ends[k] = end($(`[data-end=${k}]`));
 let touched = false; const own = document.documentElement.dataset.country;
 for (const k of ['from', 'to']) ends[k].land.onchange = async () => {
   touched = true; const cc = ends[k].land.value; if (k === 'from') return begin(cc);
-  const l = await load(cc); ends.to.set({ ...l[0], cc }); show();
+  const mine = ++turn, l = await load(cc); if (mine === turn) ends.to.set({ ...l[0], cc }); show();
 };
-calc.addEventListener('input', () => { touched = true; });
+calc.addEventListener('input', () => { touched = true; turn++; });
 calc.addEventListener('click', (ev) => { const b = ev.target.closest('[data-d]'); if (!b) return; const o = b.parentElement.querySelector('output'); o.textContent = Math.min(99, Math.max(0, +o.textContent + +b.dataset.d)); show(); });
+for (const k of ['from', 'to']) ends[k].land.value = own;
 await begin(own);
 if (document.documentElement.dataset.hub) (await import('./request.js')).form(ends, () => { const n = [...calc.querySelectorAll('output')].map((o) => [o.dataset.id, +o.textContent]).filter((x) => x[1]); return { items: n.filter(([id]) => id !== 'boxes').map(([id, qty]) => ({ id, qty })), boxes: n.find(([id]) => id === 'boxes')?.[1] || 0 }; });
 /** Follows the town the page shows, until somebody fills in the calculator. A town chosen at the top always counts. */
