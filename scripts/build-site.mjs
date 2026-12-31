@@ -7,6 +7,7 @@ import { prices, VOLUMES, pieces, PIECES, world as routes } from '../docs/conten
 import { catalog, pricing } from '../src/core.mjs';
 import { cleanMove, estimate, volume } from '../src/move.mjs';
 import { countries, zones, towns, label, PRICE_YEAR, PLACE_LANGS } from '../src/places.mjs';
+import { bigOf } from '../site/where.js';
 import { findArea, areaName, regionOf, areaOf, coarse } from '../src/geo.mjs';
 import { invent, opening } from '../site/trips.js';
 import { checklistPdf } from './pdf.mjs';
@@ -45,6 +46,8 @@ for (const p of towns()) {
   list.push([own[1] || p.name, +at.lat.toFixed(3), +at.lon.toFixed(3), p.adm, ...(names || real ? [names] : []), ...(real ? [real] : [])]);
 }
 for (const list of Object.values(PLACES)) { const n = new Map(); for (const t of list) n.set(t[0], (n.get(t[0]) || 0) + 1); for (const t of list) if (n.get(t[0]) < 2) t[3] = ''; }
+
+for (const [cc, list] of Map.groupBy(towns(), (p) => p.cc)) Object.assign(WORLD.countries[cc], bigOf(list.slice(0, 3000).map((p) => ({ pop: p.pop, state: p.adm, at: [p.lat, p.lon] }))));
 
 const put = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
 const eur = (l, c) => LANG[l].money.replace('{}', c.low === c.high ? `${c.low}` : `${c.low} ${LANG[l].upto} ${c.high}`);
@@ -324,8 +327,13 @@ const CITY = path.join(ROOT, 'site/ip-city'); fs.cpSync(fs.existsSync(CITY) && !
 for (const f of ['site.css', 'page.js', 'map.js', 'early.js', 'consent.js', 'stats.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'where.js', 'city.js', 'calc.js', 'dates.js', ...(HUB ? ['request.js', 'mine.js'] : []), 'country.php', '.htaccess']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
 fs.copyFileSync(path.join(ROOT, 'web/logo.svg'), path.join(OUT, 'logo.svg'));
 for (const f of ['favicon.ico', 'icon.png']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
-fs.writeFileSync(path.join(OUT, 'world.json'), JSON.stringify(WORLD)); fs.mkdirSync(path.join(OUT, 'places'));
+fs.mkdirSync(path.join(OUT, 'places'));
 for (const [cc, list] of Object.entries(PLACES)) fs.writeFileSync(path.join(OUT, 'places', `${cc.toLowerCase()}.json`), JSON.stringify(list));
+// Districts, for visitors who let the page know where they are: [name, Arabic name or 0, lat, lon, place of the town in the list above].
+const PARTS = Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'site/parts.json'), 'utf8'))), spots = new Map(towns().map((p) => [p.area, p])), nth = {};
+for (const p of towns()) spots.get(p.area).nth = nth[p.cc] = (nth[p.cc] ?? -1) + 1;
+fs.mkdirSync(path.join(OUT, 'parts')); for (const [cc, list] of PARTS) fs.writeFileSync(path.join(OUT, 'parts', `${cc.toLowerCase()}.json`), JSON.stringify(list.map(([n, ar, lat, lon, id]) => [n, ar || 0, lat, lon, spots.get(cc + id).nth]).filter((x) => x[4] < 3000)));
+WORLD.parts = PARTS.map(([cc]) => cc); fs.writeFileSync(path.join(OUT, 'world.json'), JSON.stringify(WORLD));
 if (HUB) { fs.mkdirSync(path.join(OUT, 'areas')); for (const [cc, list] of Object.entries(AREAS)) fs.writeFileSync(path.join(OUT, 'areas', `${cc.toLowerCase()}.json`), JSON.stringify(list)); }
 /** Browsers keep scripts, styles and data for a week. A new address after every change keeps old and new files apart. */
 const kept = fs.readdirSync(OUT, { recursive: true }).filter((f) => /\.(js|css|json)$/.test(f)).sort();

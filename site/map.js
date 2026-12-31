@@ -135,7 +135,7 @@ pick.replaceChildren(...Object.keys(w.countries).map((c) => [c, names.of(c)]).so
 pick.onchange = () => settleOn(pick.value);
 show(MAP);
 /** The map follows the country and the town the page shows. */
-function follow({ cc, town }) { const was = home, before = pick.value; home = town && { at: town.at, town: nameOf(town, lang) }; if (cc === before && !home && !was) return; pick.value = cc; choose(cc); }
+function follow({ cc, town, at }) { const was = home, before = pick.value; home = town && { at: at || town.at, town: nameOf(town, lang) }; if (cc === before && !home && !was) return; pick.value = cc; choose(cc); }
 document.addEventListener('town', (e) => follow(e.detail)); if (here()) follow(here());
 const visible = new Set(), eye = new IntersectionObserver((list) => { for (const e of list) visible[e.isIntersecting ? 'add' : 'delete'](e.target); seen = visible.size > 0; }); eye.observe(svg); eye.observe(body);
 requestAnimationFrame((n) => { last = n; tick(n); });

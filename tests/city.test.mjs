@@ -13,8 +13,9 @@ const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/jav
 const COLOGNE = [50.933, 6.95], BERLIN = [52.524, 13.411], TUNIS = [36.819, 10.166];
 test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no Chrome', timeout: 180_000 }, async () => {
   assert.equal(spawnSync(process.execPath, [path.join(ROOT, 'scripts/build-site.mjs')], { env: { ...process.env, OUT, SITE: '', REPO: '', NO_CITY: '1' } }).status, 0);
-  let answer = {}, late = 0;
+  let answer = {}, late = 0; const asked = [];
   const server = http.createServer((q, r) => {
+    asked.push(q.url);
     if (q.url === '/country.php') return answer ? r.end(JSON.stringify(answer)) : r.writeHead(403).end();
     let f = path.join(OUT, q.url.split('?')[0]); if (f.endsWith(path.sep)) f += 'index.html'; if (!fs.existsSync(f)) return r.writeHead(404).end();
     setTimeout(() => r.writeHead(200, { 'content-type': TYPES[path.extname(f).slice(1)] || 'application/octet-stream' }).end(fs.readFileSync(f)), f.endsWith('.woff2') ? late : /places.it\.json$/.test(f) ? 900 : 0);
@@ -40,6 +41,13 @@ test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no
     await allow('granted'); await p.cdp('Emulation.setGeolocationOverride', { latitude: COLOGNE[0], longitude: COLOGNE[1], accuracy: 50 });
     await p.run("document.querySelector('[data-ck=yes]').click()"); await p.goto(base + '/de/'); await town(p, 'Cologne'); assert.match(await text(p, 'h1'), /in Köln\?/); await p.until("document.querySelector('#c-from').value==='Köln'");
     assert.doesNotMatch(await p.run('JSON.stringify(localStorage)'), /50\.9|6\.95|Cologne/, 'the place is not kept');
+    // An exact spot gets its district, a rough one only the town, a remote one only the country. The spot itself is sent nowhere.
+    const at = async (latitude, longitude, accuracy, url = '/de/') => { await p.cdp('Emulation.setGeolocationOverride', { latitude, longitude, accuracy }); await p.goto('about:blank'); await p.goto(base + url); }, quarter = (n) => p.until(`document.documentElement.dataset.part===${JSON.stringify(n)}`);
+    await at(52.499, 13.403, 30); await quarter('Kreuzberg'); assert.match(await text(p, 'h1'), /in Berlin-Kreuzberg\?/); assert.match(await text(p, '#city h2'), /Berlin-Kreuzberg/); assert.equal(await p.run('document.documentElement.scrollWidth<=innerWidth'), true);
+    await at(52.499, 13.403, 30, '/'); await quarter('Kreuzberg'); assert.match(await text(p, 'h1'), /in Kreuzberg, Berlin\?/); await at(52.499, 13.403, 6000, '/'); await town(p, 'Berlin'); assert.match(await text(p, 'h1'), /in Berlin\?/);
+    answer = { country: 'AU', at: [-33.87, 151.21] }; await p.cdp('Emulation.setTimezoneOverride', { timezoneId: 'Australia/Sydney' }); await at(-33.89, 151.274, 20, '/'); await quarter('Bondi Beach'); assert.match(await text(p, 'h1'), /in Bondi Beach, Sydney\?/); assert.match(await text(p, '#city'), /AUD|A?\$/);
+    await at(-25.3, 131, 20, '/'); await new Promise((r) => setTimeout(r, 600)); assert.equal(await p.run('document.documentElement.dataset.town'), ''); assert.doesNotMatch(await text(p, 'h1'), / in /); assert.equal(await p.run("document.querySelector('#land').value"), 'AU');
+    assert.ok(!asked.some((u) => /52\.4|13\.40|-33\.8|151\.2|-25\.3/.test(u)), 'the spot leaves the page'); await p.cdp('Emulation.setTimezoneOverride', { timezoneId: 'Europe/Berlin' }); answer = { country: 'DE', at: BERLIN }; await at(...COLOGNE, 50); await town(p, 'Cologne');
     // A town typed into the calculator counts too, and the calculator keeps the rest of what was entered.
     await p.run("(()=>{const e=document.querySelector('#c-to');e.value='Hamburg';e.dispatchEvent(new Event('input',{bubbles:true}))})()"); await p.run("(()=>{const e=document.querySelector('#c-from');e.focus();e.value='Bonn';e.dispatchEvent(new Event('input',{bubbles:true}))})()"); await p.until("document.querySelector('#c-from-list button')"); await p.run("document.querySelector('#c-from').blur()");
     await town(p, 'Bonn'); assert.match(await text(p, 'h1'), /in Bonn\?/); assert.deepEqual(await p.run("[document.querySelector('#c-from').value,document.querySelector('#c-to').value]"), ['Bonn', 'Hamburg']);

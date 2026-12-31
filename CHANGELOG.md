@@ -3,6 +3,7 @@
 ## Next
 
 - The website opens in the visitor's own country everywhere: 213 maps instead of 159, Thailand is no longer taken for Vietnam nor Kosovo for Serbia, a district counts as its city, and a country without a map or price figures shows none instead of another country's
+- After a yes to the browser's question about the location, the website names the district as well, such as "Kreuzberg, Berlin", in 103 countries. Near a border it takes the right side, and far from any town it speaks of the country
 - One yes is enough: your agent shows you the message once, you agree to it and to up to 5 movers, and it sends it by itself. Without a connected mailbox and that yes, Bundlemove gives it no mover's address (`set_mailbox`, `note_yes`)
 - The page for asking movers shows how many were asked and how many answered, then each offer with its mover. Who received your request is under **Your data**
 - `mover-reader`, an agent for Claude Code, finds the answers in the mailbox and notes prices and refusals. It answers nobody. If a mover says nothing about insurance, your agent reads "not mentioned", not "no"

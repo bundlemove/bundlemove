@@ -27,7 +27,7 @@ const LIKE = { GG: 'GB', JE: 'GB', IM: 'GB', GP: 'FR', MQ: 'FR', GF: 'FR', RE: '
 const MONEY = { BG: 'EUR', CW: 'XCG', SX: 'XCG', ZW: 'ZWG' };
 
 const NAMES = { name: 1, ascii: 2, alt: 3, lat: 4, lon: 5, code: 7, cc: 8, adm: 10, pop: 14, zone: 17 };
-const towns = lines('cities5000.txt').filter((r) => !/^PPL[XHQW]$/.test(r[NAMES.code]));
+const listed = lines('cities5000.txt'), towns = listed.filter((r) => !/^PPL[XHQW]$/.test(r[NAMES.code]));
 /** The countries of a time zone, the one it is named for first: "Europe/Belgrade": "RS XK". Which zones a country has comes from Node.js itself; the towns add countries that have none of their own. */
 const zones = {}, used = new Set(), clocks = (cc) => { const l = new Intl.Locale('und', { region: cc }); return l.getTimeZones?.() || l.timeZones || []; };
 const rows = towns.sort((a, b) => b[NAMES.pop] - a[NAMES.pop]).map((r) => {
@@ -40,6 +40,21 @@ const rows = towns.sort((a, b) => b[NAMES.pop] - a[NAMES.pop]).map((r) => {
   return [r[0], cc, name, r[NAMES.adm], (+r[NAMES.lat]).toFixed(3), (+r[NAMES.lon]).toFixed(3), pop, own.length ? own.map((n) => (n === name ? '' : n)).join('|') : '', [...more].filter((x) => !own.includes(x)).join('|')].join('\t');
 });
 fs.writeFileSync(path.join(OUT, 'places.tsv.gz'), gzipSync(rows.join('\n'), { level: 9 }));
+
+// Districts, for visitors who let the website know where they are: site/parts.json, by country [name, Arabic name, lat, lon, id of the town].
+// Where a code names the municipality, a district belongs to the largest town with the same code. Elsewhere the town that weighs most there
+// counts: many people, few kilometres, the same state. Whatever stays unclear is left out.
+const MUNICIPALITY = { DE: 4, FR: 4, BE: 4, ES: 3, IT: 3, CH: 3, PL: 3, FI: 3, NL: 2, DK: 2, SE: 2, NO: 2, PT: 2, BR: 2 };
+const near = Map.groupBy(towns, (r) => r[NAMES.cc]), state = (r) => r[NAMES.adm].replace(/^0+$/, ''), parts = {}, KM = (a, b) => Math.hypot((a[4] - b[4]) * 111, (a[5] - b[5]) * 111 * Math.cos((b[4] * Math.PI) / 180));
+const bare = (n, town) => { const x = n.split(' / ').at(-1), y = x.startsWith(`${town}-`) ? x.slice(town.length + 1) : x; return y === `${town} (${y.slice(town.length + 2, -1)})` ? y : y.replace(/ \([^)]*\)$/, ''); };
+for (const r of listed.filter((x) => x[NAMES.code] === 'PPLX')) {
+  const cc = r[NAMES.cc], pop = (t) => +t[NAMES.pop], larger = near.get(cc).filter((t) => pop(t) > pop(r)), n = MUNICIPALITY[cc], code = (t) => t.slice(10, 10 + n).join(' '); let town;
+  if (n && r[9 + n]) town = larger.filter((t) => code(t) === code(r) && KM(r, t) < 40).sort((x, y) => pop(y) - pop(x))[0];
+  else { const w = (t) => pop(t) / Math.max(KM(r, t), 2) ** 2, reach = larger.filter((t) => state(t) === state(r) && KM(r, t) < Math.sqrt(pop(t)) / 50); town = reach.sort((x, y) => w(y) - w(x))[0]; }
+  const name = town && bare(r[NAMES.name], town[NAMES.name]); if (!town || !/\p{L}{2}/u.test(name) || name === town[NAMES.name]) continue;
+  (parts[cc] ??= []).push([name, r[NAMES.alt].split(',').find((x) => /^[\u0621-\u063a\u0641-\u064a ]{3,}$/.test(x)) || '', +(+r[NAMES.lat]).toFixed(3), +(+r[NAMES.lon]).toFixed(3), +town[0]]);
+}
+fs.writeFileSync(path.resolve(import.meta.dirname, '../site/parts.json'), `{${Object.keys(parts).sort().map((cc) => `\n"${cc}":${JSON.stringify(parts[cc])}`)}}\n`);
 
 for (const cc of [...used].sort()) for (const z of clocks(cc)) if (!zones[z]?.includes(cc)) zones[z] = zones[z] ? `${zones[z]} ${cc}` : cc;
 for (const r of towns) { const cc = r[NAMES.cc], z = r[NAMES.zone]; if (!zones[z]) zones[z] = cc; else if (!clocks(cc).length && !zones[z].includes(cc)) zones[z] += ` ${cc}`; }

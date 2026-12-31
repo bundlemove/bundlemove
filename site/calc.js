@@ -1,6 +1,7 @@
 // The calculator: two towns anywhere, furniture, and a price in the money of the country. Everything is worked out here in the browser.
 import { estimate, tripKm, drivable, customs, start, writer, nameOf, plain } from './estimate.js';
 import { world, places as load, here, live } from './visitor.js';
+import { moved } from './where.js';
 const calc = document.querySelector('.calc'), lang = document.documentElement.lang, say = JSON.parse(calc.dataset.say), $ = (s, el = calc) => el.querySelector(s);
 const w = await world, names = new Intl.DisplayNames(lang, { type: 'region' }), ends = {};
 const put = (k, v) => { const o = $(`[data-o="${k}"]`); o.textContent = v; if (['share', 'km', 'own'].includes(k)) o.parentElement.hidden = !v; };
@@ -40,7 +41,7 @@ let turn = 0;
 /** Puts both ends into one country. Starts in the visitor's town or in the largest one and goes to the next large town. */
 async function begin(cc, town) {
   const mine = ++turn, all = await load(cc); if (mine !== turn) return;
-  const towns = town ? [town, ...all.filter((t) => t !== town)] : all, [a, b] = start(towns, cc, w);
+  const towns = town ? [town, ...all.filter((t) => t.i !== town.i)] : all, [a, b] = start(towns, cc, w);
   for (const [k, t] of [['from', a], ['to', b]]) { ends[k].land.value = cc; ends[k].set(t); } show();
 }
 for (const k of ['from', 'to']) ends[k] = end($(`[data-end=${k}]`));
@@ -55,7 +56,7 @@ for (const k of ['from', 'to']) ends[k].land.value = own;
 await begin(own);
 if (document.documentElement.dataset.hub) (await import('./request.js')).form(ends, () => { const n = [...calc.querySelectorAll('output')].map((o) => [o.dataset.id, +o.textContent]).filter((x) => x[1]); return { items: n.filter(([id]) => id !== 'boxes').map(([id, qty]) => ({ id, qty })), boxes: n.find(([id]) => id === 'boxes')?.[1] || 0 }; });
 /** Follows the town the page shows, until somebody fills in the calculator. A town chosen at the top always counts. */
-const follow = ({ cc, town, how }) => { if (how === 'typed') return; if (how === 'chosen' || !touched) begin(cc, town).catch(() => {}); };
+const follow = ({ cc, town, how, at }) => { if (how === 'typed') return; if (how === 'chosen' || !touched) begin(cc, at && town ? moved(town, at) : town).catch(() => {}); };
 document.addEventListener('town', (e) => follow(e.detail)); if (here()) follow(here());
 /** Whoever enters where the furniture starts has said where they are. The rest of the page follows once they leave the field. */
 let typed = false; ends.from.field.addEventListener('input', () => { typed = true; });

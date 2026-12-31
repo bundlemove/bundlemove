@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { countries, zones, towns } from '../src/places.mjs';
-import { countryFor, clockOf, townAt, sure } from '../site/where.js';
+import { countryFor, clockOf, townAt, sure, spotAt, placeName, bigOf } from '../site/where.js';
 import { invent } from '../site/trips.js';
 
 const w = { countries, zones }, own = Map.groupBy(towns(), (t) => t.cc), all = Object.keys(countries), AMERICAN = ['en-US', 'en'];
@@ -41,4 +41,30 @@ test('the largest town of every country is found at its own place, and a distric
   const list = (cc) => own.get(cc).map((t) => ({ n: t.name, at: [t.lat, t.lon] }));
   for (const cc of all) { const l = list(cc); assert.equal(townAt(l, ...l[0].at).n, l[0].n, cc); }
   for (const [cc, lat, lon, want] of [['AE', 25.2, 55.27, 'Dubai'], ['SG', 1.29, 103.85, 'Singapore'], ['FR', 45.76, 4.84, 'Lyon'], ['US', 40.71, -74.0, 'New York City'], ['TH', 13.75, 100.5, 'Bangkok'], ['VN', 21.03, 105.85, 'Hanoi'], ['HK', 22.3, 114.17, 'Hong Kong'], ['DE', 49.48, 8.44, 'Ludwigshafen am Rhein'], ['DE', 51.57, 6.98, 'Gladbeck'], ['QA', 25.28, 51.53, 'Doha'], ['XK', 42.66, 21.16, 'Pristina']]) assert.equal(townAt(list(cc), lat, lon).n, want, cc);
+});
+
+// The way scripts/build-site.mjs and site/visitor.js prepare them.
+const lists = new Map(), listOf = (cc) => { if (!lists.has(cc)) lists.set(cc, own.get(cc).slice(0, 3000).map((t, i) => ({ n: t.name, adm: t.adm, at: [t.lat, t.lon], cc, i, id: t.area }))); return lists.get(cc); };
+const parts = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/parts.json'), 'utf8')), partsOf = (cc) => (parts[cc] || []).map(([n, ar, lat, lon, id]) => ({ n, more: ar ? { ar } : undefined, at: [lat, lon], of: listOf(cc).findIndex((t) => t.id === cc + id) })).filter((x) => x.of >= 0);
+const bigs = new Map([...own].map(([cc, l]) => [cc, bigOf(l.slice(0, 3000).map((t) => ({ pop: t.pop, state: t.adm, at: [t.lat, t.lon] })))]));
+const spot = (cc, lat, lon) => spotAt(listOf(cc), partsOf(cc), lat, lon, bigs.get(cc)), named = (cc, lat, lon, l = 'en') => { const s = spot(cc, lat, lon); return s.town ? placeName(s.town, s.part, l) : ''; };
+test('an exact spot gets its district and its town, on every continent', () => {
+  for (const [cc, lat, lon, want] of [
+    ['DE', 52.499, 13.403, 'Kreuzberg, Berlin'], ['GB', 51.513, -0.133, 'Soho, London'], ['IT', 41.888, 12.468, 'Trastevere, Rome'], ['CH', 47.41, 8.545, 'Oerlikon, Zürich'], ['US', 40.812, -73.946, 'Harlem, Manhattan'], ['US', 37.76, -122.415, 'Mission District, San Francisco'], ['CA', 45.522, -73.58, 'Le Plateau-Mont-Royal, Montréal'],
+    ['BR', -22.97, -43.185, 'Copacabana, Rio de Janeiro'], ['AR', -34.58, -58.43, 'Palermo, Buenos Aires'], ['JP', 35.66, 139.7, 'Shibuya, Tokyo'], ['SG', 1.31, 103.866, 'Lavender, Singapore'], ['AE', 25.08, 55.14, 'Dubai Marina'], ['AE', 25.27, 55.32, 'Al Muteena, Dubai'], ['ZA', -26.107, 28.056, 'Sandton, Johannesburg'], ['TN', 35.77, 10.79, 'Skanes, Monastir'], ['AU', -33.89, 151.274, 'Bondi Beach, Sydney'], ['NZ', -36.85, 174.74, 'Ponsonby, Auckland'],
+    // No district close enough: the city, and not the small place next to it.
+    ['TR', 40.99, 29.03, 'Istanbul'], ['KR', 37.5, 127.03, 'Seoul'], ['EG', 30.09, 31.32, 'Cairo'], ['PE', -12.12, -77.03, 'Lima'], ['IN', 12.978, 77.64, 'Bengaluru'], ['SA', 24.69, 46.685, 'Riyadh'], ['KE', -1.265, 36.805, 'Nairobi'],
+    ['US', 40.7, -74.09, 'Jersey City'], // another state than New York City, seven kilometres away
+    // Far from any town: the country only.
+    ['AU', -25.3, 131, ''], ['DZ', 24.5, 3, ''], ['GL', 70.67, -52.12, ''], ['US', 43.1, -107.9, ''],
+  ]) assert.equal(named(cc, lat, lon).replace('Roma', 'Rome'), want, `${cc} ${lat} ${lon}`);
+  const b = { n: 'Köln', more: { en: 'Cologne', ar: 'كولونيا' } }; for (const [l, part, want] of [['de', 'Deutz', 'Köln-Deutz'], ['de', 'Porz am Rhein', 'Porz am Rhein, Köln'], ['en', 'Deutz', 'Deutz, Cologne'], ['ar', 'Deutz', 'Deutz، كولونيا'], ['fr', 'Köln Mitte', 'Köln Mitte'], ['en', 'Köln', 'Cologne']]) assert.equal(placeName(b, { n: part }, l), want);
+});
+test('near a border the nearest place decides', () => {
+  for (const [lat, lon, want, ...from] of [[47.558, 7.588, 'CH', 'DE', 'CH', 'FR'], [47.594, 7.612, 'DE', 'CH', 'DE', 'FR'], [47.585, 7.565, 'FR', 'CH', 'DE', 'FR'], [48.573, 7.815, 'DE', 'FR', 'DE'], [48.58, 7.75, 'FR', 'DE', 'FR'], [47.645, 9.175, 'CH', 'DE', 'CH'], [46.204, 6.143, 'CH', 'FR', 'CH'], [31.761, -106.485, 'US', 'MX', 'US'], [42.66, 21.16, 'XK', 'RS', 'XK'], [1.492, 103.741, 'MY', 'SG', 'MY'], [47.8, 13.045, 'AT', 'DE', 'AT'], [50.85, 5.69, 'NL', 'BE', 'NL', 'DE']]) assert.equal(from.map((cc) => [cc, spot(cc, lat, lon).km]).sort((a, b) => a[1] - b[1])[0][0], want, `${lat} ${lon}`);
+});
+test('every district lies near the town it is said to belong to', () => {
+  let n = 0; assert.ok(Object.keys(parts).length > 100);
+  for (const cc of Object.keys(parts)) for (const p of partsOf(cc)) { const t = listOf(cc)[p.of], km = Math.hypot((t.at[0] - p.at[0]) * 111, (t.at[1] - p.at[1]) * 111 * Math.cos((p.at[0] * Math.PI) / 180)); assert.ok(km < 60 && p.n && p.n !== t.n, `${cc} ${p.n} ${t.n} ${km}`); n++; }
+  assert.ok(n > 4500, `${n}`);
 });
