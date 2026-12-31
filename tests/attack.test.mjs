@@ -93,7 +93,7 @@ test('a program of the same name in the current folder is not started', { skip: 
     assert.equal(plain, process.version, 'Windows itself would start it');
     const r = spawnSync(process.execPath, [path.join(ROOT, 'bin/bundlemove.mjs'), 'start', '--no-open'], { cwd: dir, env: { ...env, PORT: 5496 }, encoding: 'utf8', timeout: 6000 });
     assert.match(fs.readFileSync(path.join(home, 'key'), 'utf8'), /^dpapi:/, r.stderr);
-  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  } finally { try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 }); } catch { /* Windows can hold a folder a little longer; it lies in the temporary folder */ } }
 });
 test('the start command gives its key to nobody who only holds the port', async () => {
   const heard = [], squat = await listen((q, r) => { heard.push(`${q.method} ${q.url} ${q.headers.authorization || ''}`); q.resume(); r.setHeader('content-type', 'application/json'); r.end('{"proof":"' + 'a'.repeat(64) + '"}'); });
