@@ -1069,7 +1069,7 @@ Alle Angaben stammen von den Seiten der Städte. Geprüft am {{checked}}.
 | Stuttgart | in der Regel 30 bis 100 Euro | mindestens 2 Wochen vorher | mindestens 3 volle Tage vorher |
 | Kiel | 15 Euro | mindestens 1 Woche vor dem Aufstellen | mindestens 3 volle Tage vorher |
 
-Ihre Stadt fehlt? Suchen Sie nach dem Namen der Stadt und „Haltverbot Umzug“. Zuständig ist die Straßenverkehrsbehörde.
+Weitere Städte stehen auf der Seite [Umzug in Ihrer Stadt](page:cities). Ihre Stadt fehlt auch dort? Suchen Sie nach dem Namen der Stadt und „Haltverbot Umzug“. Zuständig ist die Straßenverkehrsbehörde.
 
 ## So gehen Sie vor
 
@@ -1116,7 +1116,7 @@ All figures come from the cities' own websites. Checked on {{checked}}.
 | Stuttgart | usually €30 to €100 | at least 2 weeks before | at least 3 full days before |
 | Kiel | €15 | at least 1 week before the signs go up | at least 3 full days before |
 
-Your city isn't listed? Search for its name and "Haltverbot Umzug". The office in charge is the Straßenverkehrsbehörde.
+More cities are on the page [moving in German cities](page:cities). Your city isn't there either? Search for its name and "Haltverbot Umzug". The office in charge is the Straßenverkehrsbehörde.
 
 ## Step by step
 

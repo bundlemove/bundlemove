@@ -7,8 +7,6 @@ RewriteEngine On
 RewriteRule ^en/?$ https://bundlemove.com/ [R=301,L]
 RewriteRule ^en/(.*)$ https://bundlemove.com/$1 [R=301,L]
 RewriteRule ^((?:ratgeber|umzugsrechner|impressum|datenschutz|barrierefreiheit)(?:/.*)?)$ https://bundlemove.com/de/$1 [R=301,L]
-# An address of the website that was here before.
-RewriteRule ^how-it-works/?$ https://bundlemove.com/ [R=301,L]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://bundlemove.com%{REQUEST_URI} [R=301,L]

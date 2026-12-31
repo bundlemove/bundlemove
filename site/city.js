@@ -6,7 +6,7 @@ const root = document.documentElement, lang = root.lang, $ = (s) => document.que
 const heads = [...document.querySelectorAll('[data-town]')].map((e) => [e, e.textContent]), box = $('#town'), form = $('#town-form'), field = $('#town-in'), hint = $('#town-hint'), part = $('#city');
 const lands = new Intl.DisplayNames(lang, { type: 'region' });
 /** French joins the article of a town: "à Le Mans" is "au Mans". */
-const put = (s, town) => { const x = s.replaceAll('{town}', town); return lang === 'fr' ? x.replace(/(^|\s)à Le /g, '$1au ').replace(/(^|\s)à Les /g, '$1aux ') : x; };
+const put = (s, town) => { const x = s.replaceAll('{town}', town); return lang === 'fr' ? x.replace(/\b([Dd])e (?=[AEIOUÉ])/g, '$1’').replace(/(^|\s)à Le /g, '$1au ').replace(/(^|\s)à Les /g, '$1aux ') : x; };
 const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 
 function prices(list, a, name) {
@@ -33,7 +33,8 @@ async function show({ cc, town, how }) {
   $('#town-now').textContent = town ? put(t.here, name) : t.none; $('#town-open').textContent = town ? t.change : t.pick; $('#town-how').textContent = town && how === 'guess' ? t.guess : '';
   $('#town-label').textContent = t.field.replace('{land}', lands.of(cc)); box.hidden = false; part.hidden = !town; if (!town) return;
   const rows = prices(await places(cc), town, name); if (here().town !== town) return;
-  $('#city-in').replaceChildren(...(rows || []), ...parking(town, name)); part.hidden = !rows && cc !== 'DE';
+  const own = cc === 'DE' && t.pages[town.n] && make('p'); if (own) { const a = make('a', put(t.more, name), 'btn'); a.href = t.pages[town.n]; own.append(a); }
+  $('#city-in').replaceChildren(...(rows || []), ...parking(town, name), ...(own ? [own] : [])); part.hidden = !rows && cc !== 'DE';
 }
 const keys = (x) => (x.keys ??= [x.n, ...Object.values(x.more || {})].map(plain));
 const done = () => { form.hidden = true; hint.textContent = ''; $('#town-open').setAttribute('aria-expanded', 'false'); $('#town-open').focus({ preventScroll: true }); };

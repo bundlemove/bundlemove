@@ -8,6 +8,8 @@ The source is in `site/`, the builder is `scripts/build-site.mjs`. `npm run site
 | `site/lang/*.mjs` | The same texts, guides and FAQ in Arabic, Spanish and French |
 | `site/langs.mjs` | Addresses, number formats and small words of every language |
 | `site/guides.mjs` | The guides, with sources and the date they were checked |
+| `site/cities.json`, `site/cities.mjs` | Parking zone, bulky waste and low emission zone of German cities, each with its source and a quote, and the words for them |
+| `docs/images/guide-*.png` | The pictures of the guides, drawn by `npm run pictures` |
 | `site/config.mjs` | Address, imprint, address of the service |
 | `site/map.js`, `site/trips.js` | The animated map and the moving list, and the trips simulated for each country |
 | `site/calc.js`, `site/estimate.js` | The calculator, and the price formula. A test compares it with the app |
@@ -25,7 +27,7 @@ The source is in `site/`, the builder is `scripts/build-site.mjs`. `npm run site
 
 ## The visitor's town
 
-There are no pages for single towns. The start page itself changes: headline, map, moving list, calculator, prices and the fee for a parking zone are those of the visitor's town. `site/visitor.js` finds it in this order:
+The start page itself changes: headline, map, moving list, calculator, prices and the fee for a parking zone are those of the visitor's town. `site/visitor.js` finds it in this order:
 
 1. The town and country they chose here before, if they allowed the page to remember it.
 2. The country of the computer's time zone. The browser works that out alone.
@@ -33,9 +35,18 @@ There are no pages for single towns. The start page itself changes: headline, ma
 
 The town is a guess and often a neighbouring one, sometimes one far away: it can be the place where the internet provider connects its customers. The page says so and has a button to change it. "Use my location" asks the browser, and the answer stays in the browser. Without a town the page keeps its general text.
 
-`robots.txt` keeps crawlers from `country.php`. Google would otherwise read the page for the town of its own computers. So search engines know the general page only, and this feature does not make the site rank for a town.
+`robots.txt` keeps crawlers from `country.php`. Google would otherwise read the page for the town of its own computers. So search engines know the general start page only. For searches with a town in them there are the city pages.
 
 DB-IP publishes a new table every month. Download the City Lite CSV from https://db-ip.com/db/download/ip-to-city-lite and run `node scripts/build-ip.mjs <file.csv.gz>`. The licence asks for the link to DB-IP in the footer. Try a place with `VISITOR_IP=134.95.19.1 npm run site:view`.
+
+## City pages
+
+`site/cities.json` has one line for each German city whose fee or deadline for a parking zone we could check. One function, `cityPage` in `scripts/build-site.mjs`, writes the page for every line in five languages: prices from there, fee and deadline, bulky waste, low emission zone, cities nearby. `cityIndex` writes the table of all cities. To add a city, add a line.
+
+- Every figure comes from the city, its waste service, the state portal or the Umweltbundesamt, with the address of the page and a quote from it. No quote, no figure. What we could not check is left out, and the page says "ask the city".
+- Do not make a page for a city without such facts. Pages that differ only in the name of the town are against the rules of the search engines and help nobody.
+- Fees change, often at the turn of the year. Check the quotes again and then change `CHECKED` in the builder.
+- Wuppertal and Mannheim are missing: we found no page of the city that states its fee or deadline and that we could read.
 
 ## Languages
 

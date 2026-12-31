@@ -105,7 +105,7 @@ fieldset{border:0;padding:0;margin:1.4rem 0 0;min-width:0}legend{font:700 1.25re
 .steps{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:clamp(2.5rem,5vw,4rem)}
 .steps li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1.5rem 3.5rem;align-items:center}
 .steps li:nth-child(even) picture{order:-1}.steps li:nth-child(even){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
-.steps h3{font-size:1.75rem}
+.steps :is(h2,h3){font-size:1.75rem}
 .steps img{display:block;width:100%;height:auto}
 .note{border-inline-start:5px solid var(--coral);background:var(--tint);padding:.9rem 1.2rem;border-start-end-radius:8px;border-end-end-radius:8px;margin:1.6rem 0;max-width:46rem}
 #how .note{margin-top:2.5rem}
@@ -132,7 +132,9 @@ main a{overflow-wrap:anywhere}.btn{overflow-wrap:normal}h1,h2,h3,.prose{overflow
 .crumbs,.meta{color:var(--soft);font-size:1rem}
 .guide{display:grid;grid-template-columns:minmax(0,46rem) minmax(0,1fr);gap:0 4rem;align-items:start}
 .guide .head{grid-column:1/-1}.answer{background:var(--deep);color:#fff;border-radius:12px;padding:1.3rem 1.6rem}.answer h2{font-size:1.25rem;color:var(--amber)}.answer p{font-size:1.2rem;margin-bottom:0}
-.toc{grid-column:2;grid-row:2/span 2;position:sticky;top:1.5rem;border-inline-start:5px solid var(--coral);padding-inline-start:1.3rem}.toc h2{font-size:1.25rem}.toc ol{list-style:none;margin:.5rem 0 0;padding:0}.toc li{padding:.25rem 0;line-height:1.35}.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+.guide .pic{display:block;width:100%;height:auto;border-radius:12px;margin-top:1.4rem}.toc{grid-column:2;grid-row:2/span 3;position:sticky;top:1.5rem;border-inline-start:5px solid var(--coral);padding-inline-start:1.3rem}.toc h2{font-size:1.25rem}.toc ol{list-style:none;margin:.5rem 0 0;padding:0}.toc li{padding:.25rem 0;line-height:1.35}.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+.routes{grid-column:2;grid-row:2/span 2;position:sticky;top:1.5rem;margin:0;background:var(--board);color:#fff;border-radius:12px;padding:1rem 1rem .8rem}.routes svg{display:block;width:100%;height:auto;max-height:70vh;direction:ltr}.routes .road{fill:none;stroke-width:5;stroke-linecap:round}.routes figcaption{font-size:1rem;margin-top:.6rem}
+.places{list-style:none;padding:0;margin:1rem 0;display:flex;flex-wrap:wrap;gap:.6rem}.places a{display:inline-block;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.4rem .9rem;text-decoration:none}.places a:hover{border-color:var(--link);text-decoration:underline}.places span{color:var(--soft);font-size:1rem}.places li:has(span){margin:0;padding-inline-end:.6rem}
 .prose{max-width:46rem}.in.prose:not(.wide){margin-inline-start:max(1.25rem,calc((100% - 75rem)/2))}.prose.wide{max-width:75rem}
 .prose h2{margin-top:2.8rem;font-size:clamp(1.6rem,2.8vw,2.1rem)}.prose.wide h2{margin-top:0;font-size:clamp(1.8rem,3.2vw,2.6rem)}
 .prose ul:not([class]),.prose ol{padding-inline-start:1.4rem}.prose li{margin:.45rem 0}.prose li::marker{color:var(--link);font-weight:600}
@@ -196,7 +198,7 @@ footer button{background:none;border:0;padding:0;color:#fff;font:inherit;cursor:
   .board thead{display:none}.board table{display:block}.board tbody{min-height:calc(var(--rows,7)*7.4rem)}
   .board tbody tr{display:grid;grid-template-columns:auto auto 1fr;gap:.1rem 1rem;align-content:center;height:7.4rem;padding-inline:.8rem;border-top:1px solid #ffffff24}
   .board th,.board td{border:0;padding:0!important;width:auto!important;min-width:0}.board tbody th,.board .w{grid-column:1/-1}.board .w{font-weight:400;font-family:Barlow,Plex,sans-serif;font-size:1rem;color:#e7dcf4}.board .d span{display:none}.board .d::before{content:attr(data-l)}.board .s{text-align:end}.board .m,.board .d,.board .s{font-size:1rem}
-  .guide{grid-template-columns:minmax(0,1fr)}.toc{grid-column:1;grid-row:auto;position:static;margin-top:1.6rem}
+  .guide{grid-template-columns:minmax(0,1fr)}.toc,.routes{grid-column:1;grid-row:auto;position:static;margin-top:1.6rem}.routes{max-width:34rem}
   .foot{grid-template-columns:repeat(2,minmax(0,1fr))}.items{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:48rem){
