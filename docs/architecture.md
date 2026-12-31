@@ -58,8 +58,9 @@ flowchart LR
 | Agent | What it does | What it cannot do |
 | --- | --- | --- |
 | `mover-finder` | Reads the list of companies and their websites, completes addresses, picks three to five | Write to anybody, or note answers |
+| `mover-sender` | Sends the agreed message to the agreed companies, by email or contact form, and notes who got it | Add companies, change the text, solve captchas, tick consent, note answers |
 
-Whoever reads the pages and mails of strangers gets no tool to send with. A website or a mail that tries to give orders then finds nobody who could carry them out. `tests/agent.test.mjs` checks this.
+Whoever searches through the pages and mails of strangers gets no tool to send with. The sender opens only the websites of agreed companies. Its limits beyond its tools are instructions, not a lock, so leave the question your app asks before it sends switched on. A website or a mail that tries to give orders then finds nobody who should carry them out. `tests/agent.test.mjs` checks this.
 
 ## How loads are matched
 

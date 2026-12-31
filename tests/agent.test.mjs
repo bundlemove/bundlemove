@@ -50,14 +50,16 @@ test('a looked up address completes the entry, and one more company can be at th
   assert.ok((await call('add_mover', { ...n, name: 'Drüben', phone: '030 000', near: 'to' })).movers.some((x) => x.name === 'Drüben' && x.near === 'Munich'));
   await call('mark_asked', { ...n, movers: [again.movers[0].mover] }); assert.equal((await call('add_mover', { ...n, name: 'Muster Umzüge', email: 'post@example.com', phone: '040 000' })).movers.find((x) => x.mover === again.movers[0].mover).phone, undefined, 'an asked company stays as it was');
 });
-test('the agents for Claude Code know only tools that exist, and the finder cannot send', () => {
+test('the agents for Claude Code know only tools that exist, and nobody has more than the job needs', () => {
   const dir = path.join(ROOT, '.claude/agents'), files = fs.readdirSync(dir); assert.ok(files.includes('mover-finder.md'));
   for (const f of files) {
     const s = fs.readFileSync(path.join(dir, f), 'utf8'), head = /^---\n([\s\S]+?)\n---\n/.exec(s.replaceAll('\r', ''))[1], get = (k) => new RegExp(`^${k}: (.+)$`, 'm').exec(head)?.[1];
     assert.equal(get('name'), f.replace('.md', '')); assert.ok(get('description').length > 60); assert.doesNotMatch(s, /[–—]/);
-    for (const t of get('tools').split(', ')) if (t.startsWith('mcp__')) assert.ok(TOOLS.some((x) => t === `mcp__bundlemove__${x.name}`), t);
+    for (const t of `${get('tools') || ''}, ${get('disallowedTools') || ''}`.split(', ')) if (t.startsWith('mcp__bundlemove__')) assert.ok(TOOLS.some((x) => t === `mcp__bundlemove__${x.name}`), t);
     for (const [, t] of s.matchAll(/`([a-z]+_[a-z]+)`/g)) assert.ok(TOOLS.some((x) => x.name === t), t);
   }
+  // The sender needs the mail tool of whoever uses it, so it is told what it does not get.
+  const held = /^disallowedTools: (.+)$/m.exec(fs.readFileSync(path.join(dir, 'mover-sender.md'), 'utf8'))[1].split(', '); for (const t of ['Bash', 'PowerShell', 'Write', 'Agent', 'mcp__bundlemove__note_reply', 'mcp__bundlemove__add_mover']) assert.ok(held.includes(t), t);
   assert.doesNotMatch(/^tools: (.+)$/m.exec(fs.readFileSync(path.join(dir, 'mover-finder.md'), 'utf8'))[1], /mark_asked|note_reply|mail|Bash|Write/i);
 });
 test('works over the wire as an agent starts it, in the demo', async () => {

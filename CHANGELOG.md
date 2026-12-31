@@ -3,6 +3,7 @@
 ## Next
 
 - Claude Code gets an agent, `mover-finder`, that looks at the companies' websites, completes their addresses and picks the best few to ask
+- A second one, `mover-sender`, sends the agreed message by email or contact form and notes who got it. It leaves captchas and consent to the person
 - `add_mover` completes a listed company when an address is found for it, and can add one at either end of the trip
 
 ## 0.1.3, 31 December 2026
