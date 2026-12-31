@@ -30,7 +30,7 @@ function parking(a, name) {
 async function show({ cc, town, how }) {
   const name = town && nameOf(town, lang); root.dataset.town = town?.n || '';
   for (const [e, was] of heads) e.textContent = town ? put(e.dataset.town === 'city' && cc !== 'DE' ? t.prices : t[e.dataset.town], name) : was;
-  $('#town-now').textContent = town ? put(t.here, name) : t.none; $('#town-open').textContent = town ? t.change : t.pick; $('#town-how').textContent = town && how === 'guess' ? t.guess : '';
+  $('#town-now').textContent = town ? put(t.here, name) : t.none; $('#town-open').textContent = town ? t.change : t.pick; $('#town-how').classList.toggle('on', Boolean(town) && how === 'guess');
   $('#town-label').textContent = t.field.replace('{land}', lands.of(cc)); box.hidden = false; part.hidden = !town; if (!town) return;
   const rows = prices(await places(cc), town, name); if (here().town !== town) return;
   const own = cc === 'DE' && t.pages[town.n] && make('p'); if (own) { const a = make('a', put(t.more, name), 'btn'); a.href = t.pages[town.n]; own.append(a); }

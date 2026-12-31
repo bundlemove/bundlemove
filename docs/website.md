@@ -16,6 +16,7 @@ The source is in `site/`, the builder is `scripts/build-site.mjs`. `npm run site
 | `site/visitor.js` | The visitor's country and town |
 | `site/city.js` | The start page for that town: headings, prices from there, parking zone, "change town" |
 | `site/consent.js` | What the browser may remember, by category |
+| `site/stats.js` | The Google tag (`tag` in `site/config.mjs`), loaded only after a yes to statistics |
 | `site/ease.js`, `site/early.js` | The accessibility menu |
 | `site/page.js`, `site/dates.js` | Language offer, checklist with the reader's own dates and a calendar file |
 | `scripts/pdf.mjs` | Writes the checklist as a PDF from the same text, in every language but Arabic |
@@ -37,6 +38,8 @@ The town is a guess and often a neighbouring one, sometimes one far away: it can
 
 `robots.txt` keeps crawlers from `country.php`. Google would otherwise read the page for the town of its own computers. So search engines know the general start page only. For searches with a town in them there are the city pages.
 
+The town arrives a moment after the page, so its place is kept free from the start (`.hold` in `site/site.css`), and `early.js` decides before the first drawing whether to offer another language. Otherwise the page jumps, which Google counts against it. `tests/city.test.mjs` measures it.
+
 DB-IP publishes a new table every month. Download the City Lite CSV from https://db-ip.com/db/download/ip-to-city-lite and run `node scripts/build-ip.mjs <file.csv.gz>`. The licence asks for the link to DB-IP in the footer. Try a place with `VISITOR_IP=134.95.19.1 npm run site:view`.
 
 ## City pages
@@ -47,6 +50,16 @@ DB-IP publishes a new table every month. Download the City Lite CSV from https:/
 - Do not make a page for a city without such facts. Pages that differ only in the name of the town are against the rules of the search engines and help nobody.
 - Fees change, often at the turn of the year. Check the quotes again and then change `CHECKED` in the builder.
 - Wuppertal and Mannheim are missing: we found no page of the city that states its fee or deadline and that we could read.
+- Distance, driving time, motorways and the cities on the way come from `site/roads.json`. After adding a city, run `node scripts/roads.mjs`; it asks only for the routes that are missing.
+
+## Route pages
+
+`site/routes.mjs` lists the routes with a page of their own. We chose the ones people search for most, such as "umzug berlin hamburg". Both directions share one page, because the facts are the same. `routePage` in `scripts/build-site.mjs` writes it in five languages.
+
+- Prices are those of the app and the calculator. The road distance is a little different from the app's own estimate, and the page says so.
+- Distances, times and cities on the way come from OpenStreetMap, routed by the public OSRM server. The licence (ODbL) asks for the credit in the sources of the page. `node scripts/roads.mjs --all` asks for everything again, one request a second.
+- Both cities need a line in `site/cities.json`: the page compares their fees and deadlines.
+- Do not add routes by the dozen. A page needs a route people look for.
 
 ## Languages
 
@@ -60,7 +73,9 @@ The dashboard has the same languages (`web/i18n.js`, `web/lang/`). Messages to m
 
 ## What the browser may remember
 
-Without a yes, only the answer to the question is stored, with its date. Visitors choose by category: functions (country and town of the start page, ticks and moving day of the checklist, closed language offer) and display (accessibility menu). After twelve months we ask again. Everything is in `localStorage`; nothing is sent. Use `remember` and `recall` from `consent.js` for anything new, give it a category there, and add it to `ck_cats` and the privacy notice in every language. Statistics and advertising are listed as not used. If you ever add statistics, they need a switch of their own that is off by default.
+Without a yes, only the answer to the question is stored, with its date. Visitors choose by category: functions (country and town of the start page, ticks and moving day of the checklist, closed language offer), display (accessibility menu) and statistics (Google Analytics). After twelve months we ask again. Functions and display are in `localStorage` and are never sent. Use `remember` and `recall` from `consent.js` for anything new, give it a category there, and add it to `ck_cats` and the privacy notice in every language.
+
+The Google tag must not be pasted into the pages. German law asks for a yes before it loads (section 25 TDDDG), and the content security policy blocks inline scripts. `stats.js` loads it after a yes, with advertising refused; a no later deletes the `_ga` cookies and reloads the page. The policy allows Google's addresses for statistics only. The tag exists only in a build for the address in `site/config.mjs`, so `npm run site:view` and copies of this repository send nothing. A tag for advertising, or any new tag in the Tag Manager, first needs its own category, a line in `ck_cats` and in the privacy notice in every language. Google's own check of the tag may report it as missing, because it does not answer the question.
 
 ## Rules for texts
 

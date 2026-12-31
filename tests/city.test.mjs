@@ -44,6 +44,9 @@ test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no
     // Another country and right to left; then a phone.
     p = await visit('/ar/', 'Africa/Tunis', { country: 'TN', at: TUNIS }, [375, 800]); await town(p, 'Tunis'); assert.match(await text(p, 'h1'), /تونس/); assert.doesNotMatch(await text(p, '#city'), /Halteverbot|موقف/); assert.equal(await p.run('document.documentElement.scrollWidth<=innerWidth'), true, 'nothing sticks out on a phone');
     p = await visit('/fr/', 'Europe/Paris', { country: 'FR', at: [48.0, 0.197] }); await town(p, 'Le Mans'); assert.match(await text(p, 'h1'), /déménagement au Mans/); assert.deepEqual(p.errors, []);
+    // The town arrives late and nothing jumps. Google calls a page good below 0.1.
+    p = await visit('/de/', 'Europe/Berlin', { country: 'DE', at: BERLIN }, [412, 823]); await town(p, 'Berlin'); await new Promise((r) => setTimeout(r, 700));
+    const moved = await p.run("new Promise((r)=>{let s=0;new PerformanceObserver((l)=>{for(const e of l.getEntries())s+=e.value}).observe({type:'layout-shift',buffered:true});setTimeout(()=>r(s),300)})"); assert.ok(moved < 0.1, `moved ${moved}`);
     // Crawlers may not ask for the town and read the general page.
     p = await visit('/de/', 'Europe/Berlin', null); await new Promise((r) => setTimeout(r, 500)); assert.match(await text(p, 'h1'), /Nur ein paar Möbel/);
   } finally { server.close(); server.closeAllConnections(); await chrome.close(); }

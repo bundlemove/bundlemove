@@ -3,6 +3,8 @@ export const site = {
   url: 'https://bundlemove.com/',
   // The address of the running service, for example https://hub.bundlemove.com. Empty: the map shows simulated trips only.
   hub: '',
+  // Google tag (Tag Manager with Google Analytics). Loads only after a yes to statistics, and only at the address above. Empty: none.
+  tag: 'GTM-PWWJ79MX',
   // Imprint (§ 5 DDG) and privacy notice. These details are public. Source: chattyflow.com/terms, section 1.1.
   legal: {
     name: 'Alden Peak Technologies',

@@ -2,9 +2,9 @@ import { recall, remember } from './consent.js';
 import './ease.js';
 const root = document.documentElement, $ = (s, el = document) => el.querySelector(s);
 
-// ---- the page in the visitor's own language
-const own = navigator.languages.map((l) => l.slice(0, 2)).find((l) => l === root.lang || $(`[data-offer="${l}"]`)), offer = own && own !== root.lang && $(`[data-offer="${own}"]`);
-if (offer && !recall('offer') && !document.referrer.startsWith(location.origin)) { offer.hidden = false; $('button', offer).onclick = () => { offer.hidden = true; remember('offer', 'closed'); }; }
+// ---- the page in the visitor's own language; early.js has already decided and shown it
+const own = /(?:^| )offer-(\w\w)/.exec(root.className)?.[1], offer = own && $(`[data-offer="${own}"]`);
+if (offer) { offer.hidden = false; root.classList.remove(`offer-${own}`); $('button', offer).onclick = () => { offer.hidden = true; remember('offer', 'closed'); }; }
 const menu = $('details.lang');
 document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
 menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menu.open = false; $('summary', menu).focus(); } });

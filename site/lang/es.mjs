@@ -125,7 +125,7 @@ Nuestra empresa tiene su sede en Túnez. La Comisión Europea no ha adoptado nin
 
 ## Qué ocurre cuando visita este sitio web
 
-Este sitio web no usa cookies publicitarias ni estadísticas y no mide las visitas. Las tipografías, los mapas y las imágenes proceden del mismo servidor. No se carga ningún servicio de Google ni de redes sociales.
+Este sitio web no usa cookies publicitarias. Las tipografías, los mapas y las imágenes proceden del mismo servidor. Solo cuenta las visitas si usted lo permite, véase «Estadísticas con Google Analytics». No se carga ningún servicio de redes sociales.
 
 Nuestro proveedor de alojamiento ({{host}}) trata su dirección IP para mostrarle la página. Al hacerlo pueden generarse archivos de registro. La base jurídica es el art. 6, apdo. 1, letra f) del RGPD.
 
@@ -133,7 +133,15 @@ Nuestro proveedor de alojamiento ({{host}}) trata su dirección IP para mostrarl
 
 Su respuesta en la ventana «Cookies y ajustes» se guarda con la fecha en su dispositivo a través del navegador. Es necesario para no volver a preguntarle en cada página (§ 25, apdo. 2 de la ley alemana TDDDG).
 
-Solo si usted lo acepta, el navegador recuerda además, doce meses como máximo, el país del mapa, las marcas y el día de la mudanza de la lista de tareas, los ajustes de visualización y si ha cerrado el aviso sobre otro idioma. La base jurídica es su consentimiento (§ 25, apdo. 1 de la TDDDG). Estos datos se quedan en su dispositivo y no se nos envían. Puede retirar su consentimiento en «Ajustes de cookies», al final de cada página. Entonces se borran los datos.
+Solo si usted permite «Funciones» o «Visualización», el navegador recuerda además, doce meses como máximo, el país del mapa, las marcas y el día de la mudanza de la lista de tareas, los ajustes de visualización y si ha cerrado el aviso sobre otro idioma. La base jurídica es su consentimiento (§ 25, apdo. 1 de la TDDDG). Estos datos se quedan en su dispositivo y no se nos envían. Puede retirar su consentimiento en «Ajustes de cookies», al final de cada página. Entonces se borran los datos.
+
+## Estadísticas con Google Analytics
+
+Solo si usted permite «Estadísticas», el sitio web carga Google Analytics a través de Google Tag Manager. Antes no se envía nada a Google. El proveedor es Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanda. Los datos también pueden llegar a Google LLC en Estados Unidos. Google LLC está certificada conforme al Marco de Privacidad de Datos UE-EE. UU.
+
+Google Analytics instala las cookies _ga y _ga_C3PJCKLXF4 con un identificador aleatorio, doce meses como máximo. Recibe las páginas que visita, la página de la que viene, los clics en enlaces y descargas, hasta dónde se desplaza, si usa un formulario, la fecha y la hora, el navegador, el dispositivo, el idioma y su dirección IP. A partir de ella, Google calcula su región aproximada y afirma que no guarda la dirección IP. Así vemos qué páginas se leen y dónde se van los visitantes. No cedemos los datos para publicidad. Google borra los datos de cada visitante al cabo de 14 meses como máximo.
+
+La base jurídica es su consentimiento (§ 25, apdo. 1 de la TDDDG y art. 6, apdo. 1, letra a) del RGPD). Puede retirarlo en «Ajustes de cookies», al final de cada página. Entonces el sitio web borra las cookies y deja de cargar Google. Más información en la [política de privacidad de Google](https://policies.google.com/privacy).
 
 ## Mapa
 
@@ -163,17 +171,17 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   lang_go: 'Leer en español',
   close: 'Cerrar',
   ck_h: "Cookies y ajustes",
-  ck_p: "Este sitio web no usa cookies publicitarias ni estadísticas. Si usted lo permite, su navegador recordará lo que ajuste aquí, por ejemplo el país del mapa o el tamaño del texto. Puede cambiar su elección en cualquier momento.",
+  ck_p: "Si usted lo permite, contamos las visitas con Google Analytics. Para ello se envían datos a Google, también a Estados Unidos. Además, su navegador recordará lo que ajuste aquí, por ejemplo el país del mapa o el tamaño del texto. No hay publicidad. Puede cambiar su elección en cualquier momento.",
   ck_yes: "Aceptar todo",
   ck_no: "Rechazar todo",
   ck_more: "Configurar",
   ck_save: "Guardar mi elección",
   ck_set_h: "Su elección sobre cookies y almacenamiento",
-  ck_set_p: "Aquí decide qué guarda su navegador en este dispositivo. Nada de ello se envía a nosotros ni a terceros. Volveremos a preguntar pasados doce meses.",
+  ck_set_p: "Aquí decide qué guarda su navegador en este dispositivo. Solo con «Estadísticas» se envían datos a Google. Volveremos a preguntar pasados doce meses.",
   ck_always: "Siempre activo",
   ck_unused: "No se usa",
   ck_details: "Qué se guarda",
-  ck_cats: [["Necesarias","Guarda solo lo que ha decidido en esta ventana.","bundlemove-consent: su elección y la fecha, doce meses"],["Funciones","Recuerda el país y la ciudad de la página de inicio, las marcas y el día de la mudanza de la lista de tareas y si ha cerrado el aviso sobre otro idioma.","bundlemove-settings: country, town, ticks, day, offer, doce meses como máximo"],["Visualización","Recuerda lo que ha elegido en el menú de accesibilidad para aplicarlo en todas las páginas.","bundlemove-settings: look, doce meses como máximo"],["Estadísticas","No contamos las visitas ni analizamos su comportamiento."],["Publicidad","Este sitio web no muestra publicidad ni cede datos a redes publicitarias."]],
+  ck_cats: [["Necesarias","Guarda solo lo que ha decidido en esta ventana.","bundlemove-consent: su elección y la fecha, doce meses"],["Funciones","Recuerda el país y la ciudad de la página de inicio, las marcas y el día de la mudanza de la lista de tareas y si ha cerrado el aviso sobre otro idioma.","bundlemove-settings: country, town, ticks, day, offer, doce meses como máximo"],["Visualización","Recuerda lo que ha elegido en el menú de accesibilidad para aplicarlo en todas las páginas.","bundlemove-settings: look, doce meses como máximo"],["Estadísticas","Cuenta con Google Analytics qué páginas se leen y en qué enlaces se hace clic. Para ello se envían datos a Google, también a Estados Unidos.","_ga, _ga_C3PJCKLXF4: identificador aleatorio y momento de la visita, doce meses como máximo. Destinatario: Google"],["Publicidad","Este sitio web no muestra publicidad ni cede datos a redes publicitarias."]],
   a_prof: "Perfiles listos",
   a_profs: ["Baja visión","Dislexia","Concentración","Epilepsia","Uso con teclado"],
   a_text: "Texto y lectura",
@@ -214,11 +222,11 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   ci_lead: "Datos de {n} ciudades alemanas, tomados de las páginas de las ciudades y de sus servicios de recogida. Comprobado el {{checked}}.",
   ci_t: ["Ciudad","Zona de prohibido parar","Solicitud","Muebles viejos"],
   ci_more: "¿No aparece su ciudad? Solo incluimos ciudades cuyos datos pudimos comprobar. La [calculadora](page:calc) muestra un precio orientativo para cualquier otro lugar. Cómo se solicita la zona se explica en [zona de Halteverbot](guide:halteverbot).",
-  cy_title: "Mudanza pequeña en {c}: compartir furgoneta y gastos",
+  cy_title: "Mudanza pequeña en {c}: su parte, unos {p}",
   cy_desc: "Pocos muebles en {c}: precios para 3 y 5 m³ en furgoneta compartida, zona de prohibido parar, muebles viejos y zona de bajas emisiones. Con fuentes.",
   cy_h1: "Mudanza pequeña en {c}: comparta furgoneta y gastos",
   cy_answer: "Para 3 m³ de muebles, su parte en una furgoneta compartida dentro de {c} es de unos {near}. De {c} a {b} son unos {far}. Son valores orientativos de nuestra fórmula, no ofertas.",
-  cy_dist: "Distancia",
+  cy_dist: "Distancia y duración",
   cy_answer2: "Tasa de la ciudad por la zona de Halteverbot: {fee}.",
   cy_map: "Rutas desde {c} de la tabla de precios",
   cy_price_h: "¿Cuánto cuesta una mudanza pequeña en {c}?",
@@ -242,10 +250,37 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   cy_lez_h: "¿Hay zona de bajas emisiones en {c}?",
   cy_lez: ["Sí. En la zona (Umweltzone), una furgoneta alquilada también necesita el distintivo verde. Pregunte por él al alquilar.","No, actualmente no. Para pasar por otras ciudades, la furgoneta puede necesitar igualmente el distintivo verde."],
   cy_share_h: "¿Cómo compartir una furgoneta desde {c}?",
-  cy_share: "1. **Calcule el volumen.** La [calculadora](page:calc) suma sus muebles.\n2. **Indique varios días.** Con unos días de margen es más fácil que su mudanza encaje en otro viaje.\n3. **Pregunte por una Beiladung.** Así se llama en alemán la carga compartida. Nuestro servicio aún no ha empezado; mientras tanto, pregunte a dos o tres empresas. [Qué poner en la solicitud](guide:beiladung)\n\n[Cómo funciona Bundlemove](page:how)",
+  cy_share: "Pregunte a dos o tres empresas de mudanzas en {c} por una Beiladung, la palabra alemana para la carga compartida, e indique varios días posibles. Nuestro propio servicio aún no ha empezado. [Qué poner en la solicitud](guide:beiladung)\n\n[Cómo funciona Bundlemove](page:how)",
+  cy_via_h: "¿Quién cabe en la misma furgoneta desde {c}?",
+  cy_via: "Una segunda carga compensa si queda de camino. Estas ciudades grandes están a 13 km de la ruta como máximo.",
   cy_near: "Otras ciudades cerca de {c}",
   cy_all: "Comparar todas las ciudades",
   cy_src: ["{c}: zona de Halteverbot","{c}: muebles viejos","{c}: zona de bajas emisiones"],
+  ro_title: "Mudanza de {a} a {b}: 3 m³ por unos {p}",
+  ro_desc: "Mudanza entre {a} y {b}: precios orientativos para 3, 5 y 10 m³ en furgoneta compartida, {km} de ruta, duración y permisos en ambas ciudades.",
+  ro_h1: "Mudanza de {a} a {b}: precio y ruta",
+  ro_answer: "En una furgoneta compartida, la mudanza de {a} a {b} cuesta unos {p3} para 3 m³ de muebles y unos {p5} para 5 m³. Una furgoneta solo para usted empieza en unos {own} con 5 m³. La ruta tiene {km}. Son valores orientativos de nuestra fórmula, no ofertas.",
+  ro_map: "La ruta entre {a} y {b}",
+  ro_price_h: "¿Cuánto cuesta una mudanza de {a} a {b}?",
+  ro_price: "En sentido contrario, de {b} a {a}, valen los mismos precios orientativos.",
+  ro_t: ["Volumen","Parte en furgoneta compartida","Furgoneta propia desde unos"],
+  ro_way_h: "¿Qué distancia hay de {a} a {b}?",
+  ro_facts: ["Distancia por carretera","Tiempo en coche, sin atascos ni pausas","Autopistas más largas de la ruta"],
+  ro_note: "Una furgoneta cargada tarda más. La calculadora estima las distancias a partir de la línea recta, por lo que su cifra puede variar un poco.",
+  ro_via_h: "¿Qué ciudades hay en el camino?",
+  ro_via: "Estas ciudades están a 13 km de la ruta como máximo. Quien carga o descarga allí encaja bien en la misma furgoneta. La cifra indica la distancia desde {a}.",
+  ro_via0: "Entre {a} y {b} no hay ninguna ciudad grande a menos de 13 km de la ruta. Por eso encaja mejor alguien que también necesita la ruta entera.",
+  ro_park_h: "Zona de Halteverbot y muebles viejos en {a} y {b}",
+  ro_park: "La furgoneta necesita sitio en ambas direcciones. Cada ciudad autoriza su propia zona, así que hay que presentar dos solicitudes.",
+  ro_lez: ["Recogida de muebles viejos","Zona de bajas emisiones","sí","no"],
+  ro_share_h: "¿Cómo encontrar una carga compartida de {a} a {b}?",
+  ro_share: "Pregunte a empresas de mudanzas en ambas ciudades. Una empresa de {b} que descarga en {a} quizá volvería vacía. Indique varios días posibles. Bundlemove quiere reunir esos viajes, pero el servicio aún no ha empezado. [Qué poner en la solicitud](guide:beiladung)",
+  ro_more: "Otras rutas",
+  ro_home: "Rutas entre ciudades alemanas",
+  ro_src: "Distancia y duración: © colaboradores de OpenStreetMap, ruta de OSRM",
+  cy_roads: "Las autopistas más largas de estas rutas: {x}.",
+  cy_ex: "Un ejemplo: {w} ocupan {v}. De {c} a {b} cuesta unos {p} compartiendo y desde unos {own} en furgoneta propia.",
+  cy_fees: "Junto a cada ciudad figura su tasa por la zona de prohibido parar.",
   cy_home: "Mudanzas pequeñas en ciudades alemanas",
   t_more: "Todo sobre la mudanza en {town}",
   g_alts: ["Una furgoneta con muebles de varios clientes va de casa en casa","Un sofá, una lámpara y una furgoneta medio cargada","Una furgoneta con muebles ante una barrera de aduana","Una furgoneta con sitio para una lavadora y cajas","Tres columnas comparan una furgoneta, un sofá y cajas","Una casa, una furgoneta y una calculadora","Una lista con marcas junto a cajas de mudanza","Dos señales de prohibido parar guardan sitio para una furgoneta","Una lavadora sobre una carretilla","Un frigorífico de pie junto a una furgoneta","Una casa y un formulario firmado","Tres presupuestos uno junto a otro"],

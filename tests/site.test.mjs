@@ -5,12 +5,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { cleanMove, estimate as inApp } from '../src/move.mjs';
-import { findArea } from '../src/geo.mjs';
+import { findArea, areaOfCity } from '../src/geo.mjs';
 import { countries } from '../src/places.mjs';
 import { estimate, townOf, start, writer, drivable } from '../site/estimate.js';
 import { invent, saved } from '../site/trips.js';
 import { L, LANG, texts, guides, faq } from '../site/langs.mjs';
 import { cities } from '../site/cities.mjs';
+import { ROUTES, pair } from '../site/routes.mjs';
 import { check } from '../scripts/check-lang.mjs';
 
 const OUT = path.join(tmp(), 'out');
@@ -22,7 +23,7 @@ const one = (s, re) => re.exec(s)?.[1];
 
 test('every page has its own title, description, language links and valid data for search engines', () => {
   const open = pages.filter((p) => !p.s.includes('content="noindex"')), titles = open.map((p) => one(p.s, /<title>(.+?)<\/title>/)), descs = open.map((p) => one(p.s, /name="description" content="(.+?)"/));
-  const n = (6 + guides.length + cities.length) * L.length; assert.equal(open.length, n); assert.equal(new Set(titles).size, n); assert.equal(new Set(descs).size, n);
+  const n = (6 + guides.length + cities.length + ROUTES.length) * L.length; assert.equal(open.length, n); assert.equal(new Set(titles).size, n); assert.equal(new Set(descs).size, n);
   for (const x of titles) assert.ok(x.length <= 65, x); for (const x of descs) assert.ok(x.length >= 90 && x.length <= 165, `${x.length} ${x}`);
   for (const { f, s } of open) {
     assert.equal(one(s, /rel="canonical" href="(.+?)"/), `https://bundlemove.com/${f.replace(/index\.html$/, '')}`, f);
@@ -60,12 +61,19 @@ test('every page asks before it remembers settings, with two equal buttons, and 
 test('the consent window switches nothing on by itself, and the accessibility menu names every button', () => {
   for (const { f, s } of pages) {
     const box = one(s, /(<dialog[\s\S]*?<\/dialog>)/), menu = one(s, /(<div class="ease"[\s\S]*)<\/body>/);
-    assert.equal([...box.matchAll(/class="toggle"/g)].length, 2, f); assert.doesNotMatch(box, / checked/, f);
+    assert.equal([...box.matchAll(/class="toggle"/g)].length, 3, f); assert.doesNotMatch(box, / checked/, f);
     const looks = [...menu.matchAll(/data-look="(\w+)" aria-pressed="false"(?: hidden)?>[\s\S]*?<span>([^<]*)<\/span>/g)]; assert.equal(looks.length, s.includes('lang="ar" dir') && f.startsWith('ar/') ? 18 : 20, f);
     for (const [, k, n] of looks) assert.ok(n && n !== 'undefined', `${f} ${k}`);
   }
 });
-test('nothing on the website is loaded from another address', () => {
+test('the Google tag waits for a yes to statistics, and refuses advertising', () => {
+  for (const { f, s } of pages) { assert.match(s, /<html [^>]*data-tag="GTM-/, f); assert.doesNotMatch(s.replace(/<html [^>]+>/, ''), /GTM-|gtag\(/, f); assert.doesNotMatch(one(s, /content-security-policy" content="([^"]+)"/), /unsafe|doubleclick|google\.com\/ads/, f); }
+  const files = fs.readdirSync(OUT).filter((f) => f.endsWith('.js')), js = (f) => fs.readFileSync(path.join(OUT, f), 'utf8');
+  assert.deepEqual(files.filter((f) => /googletagmanager|dataLayer/.test(js(f))), ['stats.js']); assert.deepEqual(files.filter((f) => /import\('\.\/stats\.js|from '\.\/stats\.js/.test(js(f))), ['consent.js']);
+  assert.match(js('consent.js'), /if \(said\?\.stats\) \{ if \(TAG && !counting\)[^\n]*stats\.js/); assert.match(js('stats.js'), /ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'/);
+  for (const l of L) { assert.match(texts[l].privacy_b, /Google Analytics/); assert.match(texts[l].ck_p, /Google Analytics/); }
+});
+test('nothing on the website is loaded from another address without a yes', () => {
   for (const { f, s } of pages) assert.doesNotMatch(s, /<(?:script|img|iframe)[^>]+(?:src)="https?:|<link rel="(?:stylesheet|preload|preconnect)"[^>]+href="https?:/, f);
   for (const f of ['site.css', 'page.js', 'map.js', 'consent.js', 'ease.js', 'early.js', 'estimate.js', 'trips.js', 'visitor.js', 'city.js', 'calc.js', 'dates.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8').replaceAll('http://www.w3.org/2000/svg', ''), /https?:/, f);
 });
@@ -119,6 +127,16 @@ test('every city page shows its own prices, fee and sources, in every language, 
   const own = pages.filter((p) => /class="in guide city"/.test(p.s)); assert.equal(own.length, cities.length * L.length);
   for (const { f, s } of own) { assert.doesNotMatch(s.replace(/<script[\s\S]*?<\/script>/g, ''), /undefined|NaN|\{\w+\}|null/, f); assert.equal([...s.matchAll(/<tr><th scope="row">/g)].length, 6, f); assert.ok([...s.matchAll(/<li><a href="https:/g)].length >= 2, f); assert.match(s, /<svg viewBox/, f); }
   for (const l of L) { const s = pages.find((p) => p.f === `${LANG[l].cities}index.html`).s; assert.equal([...s.matchAll(/<tr><th scope="row"><a /g)].length, cities.length, l); }
+});
+test('every route page names the road, the prices of the app and the facts of both cities, in every language', () => {
+  const roads = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/roads.json'), 'utf8')), own = pages.filter((p) => /class="in guide route"/.test(p.s)); assert.equal(own.length, ROUTES.length * L.length);
+  for (const { f, s } of own) { assert.doesNotMatch(s.replace(/<script[\s\S]*?<\/script>/g, ''), /undefined|NaN|\{\w+\}|null|data-h="[^"]*</, f); assert.ok([...s.matchAll(/<tr><th scope="row">/g)].length >= 7, f); assert.match(s, /openstreetmap\.org\/copyright/, f); assert.match(s, /class="road"/, f); }
+  for (const [a, b] of ROUTES) {
+    const r = roads[pair(a, b)], e = inApp(cleanMove({ from: { area: areaOfCity(a) }, to: { area: areaOfCity(b) }, boxes: 30 })), s = own.find((p) => p.f.startsWith('de/') && p.s.includes(`<h1>Umzug von ${a} nach ${b}:`)).s;
+    assert.ok(r.km > 50 && r.min > 30 && r.roads.length && r.line.length > 10, `${a} ${b}`); assert.match(s, new RegExp(`<title>[^<]*etwa ${e.low} bis ${e.high} €</title>`)); assert.ok(s.includes(`<dd>${r.km} km</dd>`), a + b);
+  }
+  // The road is never shorter than the straight line, and the app's estimate is close to it.
+  for (const [k, r] of Object.entries(roads)) { const [a, b] = [r.line[0], r.line.at(-1)], crow = Math.hypot((a[0] - b[0]) * 111.2, (a[1] - b[1]) * 111.2 * Math.cos((a[0] * Math.PI) / 180)); assert.ok(r.km > crow && r.km < crow * 1.7, `${k} ${r.km} ${crow}`); }
 });
 test('the website does not go online without an imprint', async () => {
   const { site } = await import('../site/config.mjs'), full = Object.entries(site.legal).every(([k, v]) => v || (k === 'eu_representative' && !site.hub));
