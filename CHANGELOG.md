@@ -1,6 +1,6 @@
 # Changelog
 
-## Next
+## 0.1.6, 1 January 2027
 
 - For the owner of a service: long trips come first when vans are filled, because movers want them. A van from Cologne to Berlin with space left now takes in people going from Cologne to Hanover, also if they had a small van of their own. From 300 km a van may hold up to 12 people with up to 4 stop areas
 - Automatic emails to movers: the limit of 50 a day also holds in the hours around midnight

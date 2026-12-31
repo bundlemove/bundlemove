@@ -5,8 +5,8 @@ abstract: Open-source, privacy-first app for shared furniture transport (part lo
 type: software
 authors:
   - name: Bundlemove contributors
-version: 0.1.5
-date-released: 2026-12-31
+version: 0.1.6
+date-released: 2027-01-01
 license: AGPL-3.0-only
 repository-code: https://github.com/bundlemove/bundlemove
 keywords: [part load, backloading, groupage, Beiladung, furniture transport, privacy, local-first, MCP]
