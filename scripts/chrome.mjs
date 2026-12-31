@@ -28,8 +28,9 @@ export async function launch() {
     const s = (m, p) => send(m, p, sessionId), errors = []; heard.set(sessionId, errors);
     await Promise.all([s('Page.enable'), s('Runtime.enable'), s('Log.enable')]);
     const run = async (expression) => { const r = await s('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description); return r.result.value; };
+    // An element that is not there yet makes the condition fail with an error. That is a "not yet" as well.
     // Only an upper limit: GitHub's slowest Mac needs more than ten seconds for a page now and then.
-    const until = async (cond, ms = 30_000) => { for (const end = Date.now() + ms; Date.now() < end;) { if (await run(`!!(${cond})`)) return; await new Promise((r) => setTimeout(r, 60)); } throw new Error(`Timed out: ${cond}\nAt: ${await run('location.pathname+location.hash')}\nOn screen: ${(await run('document.body.innerText')).slice(0, 600)}\n${errors.join('\n')}`); };
+    const until = async (cond, ms = 30_000) => { let why = ''; for (const end = Date.now() + ms; Date.now() < end;) { try { if (await run(`!!(${cond})`)) return; why = ''; } catch (e) { why = e.message; } await new Promise((r) => setTimeout(r, 60)); } throw new Error(`Timed out: ${cond}\nAt: ${await run('location.pathname+location.hash')}\nOn screen: ${(await run('document.body.innerText')).slice(0, 600)}\n${[why, ...errors].join('\n')}`); };
     return { run, until, errors, cdp: s,
       goto: async (url) => { await s('Page.navigate', { url }); await until("document.readyState==='complete'"); },
       clear: () => s('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } }),
