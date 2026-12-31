@@ -34,7 +34,8 @@ export const visitor = (async () => {
   return known(recall('country')) || sure(zone, navigator.languages, w) || countryFor(zone, (await Promise.race([server, slow])).country, navigator.languages, w) || document.documentElement.dataset.country;
 })();
 const said = () => now && ['chosen', 'typed'].includes(now.how);
-(async () => {
+/** Done when the device's place is on the page, or at once after a no. */
+const placed = (async () => {
   const spot = await device; if (!spot) return; const { at, exact } = spot, w = await world, found = [];
   // Near a border the nearest place decides, not the country the clock was set in.
   for (const cc of new Set([await visitor, ...clockOf(zone, w), (await server).country])) if (w.countries[cc]) {
@@ -42,9 +43,9 @@ const said = () => now && ['chosen', 'typed'].includes(now.how);
   }
   // Without a town within 30 km the page speaks of the country only.
   const best = found.sort((a, b) => a.km - b.km)[0]; if (best && best.km < 800 && !said()) settle(best.cc, best.town, 'device', { part: exact && best.part, at });
-})();
+})().catch(() => {});
 (async () => {
-  const cc = await visitor; if (await allowed) await Promise.race([device, new Promise((r) => { setTimeout(r, 2500); })]);
+  const cc = await visitor; if (await allowed) await Promise.race([placed, new Promise((r) => { setTimeout(r, 2500); })]);
   if (now) return; settle(cc, null, 'guess');
   const mine = now, kept = recall('town') && (await places(cc).catch(() => [])).find((t) => t.n === recall('town'));
   if (kept) { if (now === mine) settle(cc, kept, 'guess'); return; }
