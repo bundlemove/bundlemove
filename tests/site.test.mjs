@@ -40,6 +40,7 @@ test('every internal link, picture and jump mark exists', () => {
     assert.ok(fs.existsSync(target), `${f}: ${u}`); if (hash) assert.ok(fs.readFileSync(target, 'utf8').includes(`id="${hash}"`), `${f}: ${u}`);
   }
 });
+test('every guide has its picture and a description of it', () => { for (const l of L) assert.equal(texts[l].g_alts.length, guides.length, l); for (const g of guides) assert.ok(fs.existsSync(new URL(`../docs/images/guide-${g.id}.png`, import.meta.url)), g.id); });
 test('the texts keep to the rules: no dashes, nothing left to fill in', () => {
   for (const { f, s } of pages) { const text = s.replace(/<script[\s\S]*?<\/script>/g, ''); assert.doesNotMatch(text, /[–—]/, f); assert.doesNotMatch(s, /\{\{|undefined|NaN|guide:|page:/, f); assert.doesNotMatch(text, / style=|<script>/, f); }
 });

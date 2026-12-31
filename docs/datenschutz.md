@@ -54,7 +54,8 @@ Mit einem Dienst: Sobald alle im Bündel zugesagt haben, erhalten Sie die Kontak
 ## Wann Daten an andere gehen können
 
 - **Ihr Agent.** Wenn Sie Bundlemove in Claude Code, Claude Desktop, Cursor oder Codex nutzen, sieht der Anbieter, was Sie dort schreiben. Das Dashboard selbst nutzt keine KI.
-- **Transporteure suchen.** Die ungefähre Lage der beiden Orte geht an den Overpass-Dienst von OpenStreetMap. Wie jede Website sieht er dabei Ihre Internetadresse, sonst erfährt er nichts über den Transport. Gefragt wird nur, wenn Sie auf Suchen klicken.
+- **Umzugsfirmen über Ihren Agenten anfragen.** Wenn Sie es erlauben, bekommt Ihr Agent die Liste der Firmen und die Anfrage. Er verschickt sie aus dem Postfach, das Sie verbunden haben, und liest dort die Antworten. Der Anbieter Ihres Agenten und der Verbindung sieht diese E-Mails. In der Anfrage stehen ungefähre Gegend, Stockwerke, Termin und Möbel, nicht Ihr Name und Ihre Straße. Ihr Postfach zeigt den Firmen Ihren Absendernamen und Ihre E-Mail-Adresse, wie bei jeder E-Mail. Bei einem Kontaktformular entscheiden Sie, welche Kontaktdaten hineinkommen. Bundlemove selbst hat keinen Zugriff auf Ihr Postfach.
+- **Transporteure suchen.** Die ungefähre Lage der beiden Orte geht an den Overpass-Dienst von OpenStreetMap. Wie jede Website sieht er dabei Ihre Internetadresse, sonst erfährt er nichts über den Transport. Gefragt wird nur, wenn Sie auf Suchen klicken oder Ihr Agent für Sie sucht.
 
 ## Wenn Sie einen Dienst betreiben
 

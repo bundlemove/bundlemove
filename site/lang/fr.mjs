@@ -135,7 +135,7 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
 | Vous payez | votre part | tout le trajet | tout le trajet et l’équipe |`,
   cmp_src: 'Le nom de ce service selon les pays, et qui paie en cas de casse, se trouvent dans le guide [Déménagement groupé](guide:teilen). Les prix des trois solutions en Allemagne sont dans [Transport de meubles : les prix comparés](guide:moebeltransport).',
   ai_h: "Décrivez simplement votre transport : avec Claude Code, Cursor ou Codex",
-  ai_p: "Vous utilisez déjà un assistant IA ? Dites-lui ce qui doit aller où. Il remplit le formulaire et demande ce qui manque. Vous seul pouvez envoyer la demande et accepter une offre.",
+  ai_p: "Vous utilisez déjà un assistant IA ? Dites-lui ce qui doit aller où. Il remplit le formulaire et demande ce qui manque. Si vous connectez votre messagerie, il demande aussi des devis aux déménageurs et note leurs prix. Il vous montre d’abord les entreprises et le texte. Vous seul pouvez accepter une offre.",
   ai_said: 'Un canapé et six cartons de Lyon à Paris, troisième étage sans ascenseur, mi-janvier.',
   ai_got: 'C’est noté : {v}, {km}. D’après un calcul approximatif, partager le fourgon coûte {price}. À quel étage se trouve le nouvel appartement ?',
   ai_cap: "Exemple de conversation. Les chiffres viennent de l’appli.",
@@ -288,7 +288,7 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   cy_fees: "À côté de chaque ville figure son tarif pour la zone de stationnement interdit.",
   cy_home: "Petits déménagements dans les villes allemandes",
   t_more: "Tout sur le déménagement à {town}",
-  g_alts: ["Un camion avec les meubles de plusieurs clients va de maison en maison","Un canapé, une lampe et un camion en partie chargé","Un camion avec des meubles devant une barrière de douane","Un camion avec de la place pour un lave-linge et des cartons","Trois colonnes comparent un camion, un canapé et des cartons","Une maison, un camion et une calculatrice","Une liste avec des cases cochées à côté de cartons","Deux panneaux d’arrêt interdit gardent une place pour un camion","Un lave-linge sur un chariot","Un réfrigérateur debout à côté d’un camion","Une maison et un formulaire signé","Trois devis côte à côte"],
+  g_alts: ["Un camion avec les meubles de plusieurs clients va de maison en maison","Un canapé, une lampe et un camion en partie chargé","Un camion avec des meubles devant une barrière de douane","Un camion avec de la place pour un lave-linge et des cartons","Trois colonnes comparent un camion, un canapé et des cartons","Une maison, un camion et une calculatrice","Une maison, un camion et un décompte avec des pièces en euros","Une liste avec des cases cochées à côté de cartons","Deux panneaux d’arrêt interdit gardent une place pour un camion","Un piano sanglé sur un chariot entre un camion et un escalier","Un lave-linge sur un chariot","Un réfrigérateur debout à côté d’un camion","Une maison et un formulaire signé","Trois devis côte à côte"],
   t_link: "Comment demander une zone de Halteverbot",
   days_m: "possible sur {n} jours",
   c_next: '**Et maintenant ?** Tant que notre service n’est pas lancé, demandez un transport groupé à deux ou trois entreprises de déménagement. Indiquez le volume, les deux villes, les étages et plusieurs jours possibles. [Son nom dans votre pays et les questions à poser](guide:teilen)',
@@ -687,7 +687,7 @@ Tout dépend de la raison du déménagement.
 | Professionnelle, sans logement à vous auparavant | forfait | 193 € |
 | Privée | 20 % des frais de main-d’œuvre | jusqu’à 4 000 € par an |
 
-Pour un déménagement professionnel, vous pouvez déclarer les frais de l’entreprise en plus du forfait. Pour un déménagement privé, la main-d’œuvre et les frais de déplacement comptent, pas le matériel. Ne payez jamais en espèces, car le fisc demande une facture et un virement.
+Pour un déménagement professionnel, vous pouvez déclarer les frais de l’entreprise en plus du forfait. Pour un déménagement privé, la main-d’œuvre et les frais de déplacement comptent, pas le matériel. Ne payez jamais en espèces, car le fisc demande une facture et un virement. Les règles et des exemples figurent dans le guide [forfait déménagement en Allemagne](guide:pauschale).
 
 > **À noter :** il s’agit d’une information générale et non d’un conseil fiscal.
 
@@ -700,6 +700,159 @@ Pour un déménagement professionnel, vous pouvez déclarer les frais de l’ent
 5. Partagez un fourgon si vous avez peu de choses.
 ` },
 
+pauschale: { slug: 'forfait-demenagement-allemagne', title: 'Forfait déménagement en Allemagne : 964 €, règles, exemples', short: 'Forfait déménagement et impôts en Allemagne', desc: 'Le forfait déménagement allemand (Umzugskostenpauschale) est de 964 € pour une personne et 643 € par personne en plus. Qui y a droit et que peut-on ajouter.',
+    answer: 'Le forfait déménagement en Allemagne (Umzugskostenpauschale) est de 964 € pour une personne et de 643 € pour chaque autre personne du foyer. Il vaut pour les déménagements professionnels depuis le 1er mars 2024, sans justificatifs. Le déménageur, les trajets et le double loyer s’y ajoutent.',
+    faq: [['Quel est le montant du forfait en 2026 ?', '964 € pour une personne et 643 € pour chaque autre personne du foyer. Sans logement à soi avant ou après, c’est 193 €. Fin décembre 2026, nous n’avons trouvé aucun nouveau montant pour 2027.'], ['Faut-il des justificatifs ?', 'Pas pour le forfait. Vous devez pouvoir prouver la raison, par exemple avec le nouveau contrat. Pour le déménageur, les trajets et le loyer que vous ajoutez, il faut des justificatifs.'], ['Le forfait vaut-il pour un déménagement privé ?', 'Non. Pour un déménagement privé, 20 % des frais de main-d’œuvre sont déduits directement de l’impôt, jusqu’à 4 000 € par an. Il faut une facture et un virement.'], ['Mon employeur peut-il payer ?', 'Oui. Il peut rembourser les frais sans impôt, dans la mesure où vous auriez pu les déduire vous-même. Ce qu’il rembourse, vous ne le déduisez pas une seconde fois.']],
+    body: `
+## Quel est le montant du forfait ?
+
+| Qui déménage | Montant |
+| --- | --- |
+| Vous, avec votre propre logement avant et après | 964 € |
+| Chaque autre personne du foyer | 643 € |
+| Vous, sans logement à vous avant ou après | 193 € |
+| Cours de soutien pour un enfant à cause du déménagement, avec justificatif | 1 286 € au maximum |
+
+Ces montants valent si la veille du chargement des meubles tombe le 1er mars 2024 ou plus tard. Ils figurent dans une lettre du ministère fédéral des Finances du 28 décembre 2023. Le manuel officiel de l’impôt sur les salaires 2026 n’en cite pas de plus récente.
+
+Les autres personnes sont le conjoint, le partenaire enregistré et les enfants célibataires, y compris ceux du conjoint et les enfants accueillis. Un partenaire non marié ne compte pas.
+
+| Foyer | Calcul | Forfait |
+| --- | --- | --- |
+| Une personne | 964 | 964 € |
+| Couple marié | 964 plus 643 | 1 607 € |
+| Couple avec un enfant | 964 plus 2 fois 643 | 2 250 € |
+| Couple avec deux enfants | 964 plus 3 fois 643 | 2 893 € |
+
+## Le forfait augmente-t-il en 2027 ?
+
+Fin décembre 2026, nous n’avons trouvé aucun nouveau montant pour l’impôt. Une hausse est possible, car le forfait suit le traitement des fonctionnaires fédéraux : il vaut 15 % du traitement final du grade A 13.
+
+L’Office fédéral d’administration indique déjà 1 074,62 € aux agents fédéraux depuis mai 2026. Pour l’impôt, l’administration fiscale de Rhénanie-du-Nord-Westphalie indique toujours 964 €. Vérifiez le montant avant de déposer votre déclaration.
+
+## Quand un déménagement est-il professionnel ?
+
+Le fisc l’accepte dans ces cas :
+
+- Vous prenez votre premier emploi, changez d’employeur ou êtes muté.
+- Le déménagement vous fait gagner au moins une heure de trajet par jour, aller et retour ensemble.
+- Il sert surtout l’intérêt de l’employeur, par exemple pour un logement de fonction.
+- Vous quittez une seconde résidence et vous installez pour de bon sur le lieu de travail.
+
+Déménager pour avoir une pièce de télétravail ne compte pas. La Cour fédérale des finances l’a décidé le 5 février 2025 (VI R 3/23). Si vous prenez une seconde résidence sur le lieu de travail, vous ne déduisez que des frais précis, pas le forfait.
+
+## Que peut-on ajouter au forfait ?
+
+Le forfait couvre seulement les autres frais, comme les pourboires, la peinture de l’ancien logement et le changement d’adresse. Ces frais s’ajoutent avec des justificatifs :
+
+| Frais | Ce qui compte |
+| --- | --- |
+| Transport | Déménageur, utilitaire loué ou [camion partagé](guide:beiladung) |
+| Trajets | Le trajet du jour du déménagement et, pour chercher un logement, deux voyages seul ou un à deux |
+| Double loyer | Pour l’ancien logement, au plus tard jusqu’à la fin du préavis ; pour le nouveau, jusqu’à trois mois tant que vous ne pouvez pas y habiter |
+| Agence | Seulement pour un logement en location, au tarif habituel du lieu |
+
+Les meubles et les travaux dans le nouveau logement ne comptent pas. Le coût d’un déménagement est expliqué dans [prix d’un déménagement en Allemagne](guide:umzugskosten).
+
+## Que rapporte vraiment le forfait ?
+
+Personne ne vous verse le forfait. Il compte parmi les frais professionnels. Le fisc retire déjà 1 230 € par an à chaque salarié. Le déménagement ne change quelque chose que si tous vos frais professionnels dépassent ce montant.
+
+| Poste | Montant |
+| --- | --- |
+| Forfait pour une personne | 964 € |
+| Transport avec justificatif | 900 € |
+| Total | 1 864 € |
+| Au-dessus de 1 230 € | 634 € |
+
+Votre revenu imposable baisse de ces 634 €. Si vous déduisez aussi vos trajets vers le travail, vous dépassez peut-être déjà la limite sans déménager.
+
+## Comment déclarer le déménagement
+
+1. Notez la raison et gardez la preuve, par exemple le nouveau contrat.
+2. Réunissez les justificatifs du transport, des trajets, du loyer et de l’agence.
+3. Retirez ce que l’employeur vous a remboursé sans impôt. On ne peut pas avoir les deux.
+4. Inscrivez le total dans l’Anlage N, avec les autres frais professionnels (weitere Werbungskosten).
+
+## Deuxième déménagement en cinq ans ?
+
+Le forfait peut alors augmenter de 50 %. Pour les deux déménagements, il faut avoir eu son propre logement avant et après. Ce supplément n’est pas sûr : en 2020, le tribunal des finances de Mecklembourg-Poméranie-Occidentale l’a refusé après un changement d’employeur volontaire (3 K 75/18).
+
+> **À noter :** Ceci est une information générale et non un conseil fiscal.
+` },
+klavier: { slug: 'transport-piano-prix', title: 'Transport de piano : prix pour piano droit et à queue', short: 'Combien coûte le transport d’un piano ?', desc: 'Prix du transport d’un piano : 120 à 350 € dans une ville allemande, plus 25 à 100 € par étage. Avec les prix en France, les poids et sept étapes.',
+    answer: 'Transporter un piano droit dans une ville allemande coûte environ 120 à 350 € s’il est au rez-de-chaussée. Chaque étage sans ascenseur ajoute en général 25 à 100 €. À travers l’Allemagne, un atelier de pianos prend 420 € dans un camion partagé. Un piano à queue coûte plus cher.',
+    faq: [['Combien coûte la montée d’un piano au troisième étage ?', 'Sans ascenseur, les entreprises allemandes indiquent 25 à 100 € par étage. Pour trois étages, cela fait 75 à 300 € en plus du transport.'], ['Combien de personnes faut-il pour un piano ?', 'Les déménageurs envoient en général deux à trois personnes pour un piano droit et trois à quatre pour un piano à queue. Un piano droit pèse environ 200 à 250 kg.'], ['Faut-il accorder un piano après le transport ?', 'Oui, mais seulement après quelques semaines. L’instrument doit d’abord s’habituer à l’air de la nouvelle pièce.'], ['Un piano peut-il voyager dans un camion partagé ?', 'Oui. Il prend environ 1,5 m³. Dites au transporteur qu’il s’agit d’un piano, pour qu’il vienne avec assez de monde et de sangles.']],
+    body: `
+## Combien coûte le transport d’un piano en ville ?
+
+Pour un piano droit au rez-de-chaussée, les entreprises allemandes indiquent environ 120 à 350 €. Un piano à queue coûte environ 250 à 700 €, car il faut démonter les pieds et les pédales.
+
+| Source | Piano droit | Piano à queue | Par étage sans ascenseur |
+| --- | --- | --- | --- |
+| Déménageur à Berlin-Pankow | à partir de 132 € | à partir de 282 € | 34 € |
+| klaviertransport-in-berlin.de | 150 à 350 € | 250 à 550 € | 30 à 80 € |
+| umzug-berlin.de | 160 à 280 € | 280 à 700 € | 50 à 100 € |
+| meister-job.de | 120 à 180 € | 280 à 700 € | 25 à 100 € |
+
+Un exemple avec les prix de Pankow : le piano est au deuxième étage sans ascenseur et va au rez-de-chaussée. Cela fait 132 € plus 2 fois 34 €, soit 200 €.
+
+## Combien coûte une longue distance ?
+
+C’est là que le camion partagé est intéressant. L’atelier Rothe Piano prend 420 € pour un piano droit dans un camion partagé en Allemagne. Chaque étage ajoute 75 €. Un piano à queue de 200 cm au plus coûte 480 €, et 95 € par étage.
+
+Si le piano voyage seul, on paie au kilomètre. Hausjournal et meister-job.de indiquent 1 à 2 € par kilomètre. Le partage est expliqué dans le guide du [camion partagé](guide:beiladung).
+
+## Combien cela coûte-t-il dans d’autres pays ?
+
+| Pays | Transport local | Source |
+| --- | --- | --- |
+| Royaume-Uni | 150 à 400 livres | The Piano Gallery |
+| États-Unis | piano droit environ 330 dollars, à queue environ 525 dollars | HireAHelper |
+| France | piano droit 300 à 900 €, plus 75 € par étage | La Poste |
+
+## Combien pèse un piano ?
+
+| Instrument | Poids |
+| --- | --- |
+| Piano droit Yamaha b1, 110 cm de haut | 200 kg |
+| Piano droit Yamaha U1, 121 cm de haut | 228 kg |
+| Piano droit Yamaha YUS5, 131 cm de haut | 253 kg |
+| Piano à queue Yamaha GB1K, 151 cm de long | 261 kg |
+| Piano de concert Steinway D-274, 274 cm de long | 500 kg |
+
+Le poids d’un piano droit est très en arrière, car le cadre en fonte s’y trouve. Il bascule donc facilement vers l’arrière.
+
+## Le faire soi-même ou appeler une entreprise ?
+
+Prenez une entreprise qui transporte des pianos. L’association britannique des accordeurs le conseille pour tous les pianos, et Steinway aussi. Il faut en général deux à trois porteurs pour un piano droit et trois à quatre pour un piano à queue. Si vous le faites quand même, le magazine bonedo conseille quatre personnes, et les escaliers sont alors une mauvaise idée.
+
+## Comment se passe le transport
+
+1. **Mesurer.** Notez la hauteur, la largeur et la profondeur du piano. Mesurez aussi les portes, les couloirs et l’endroit le plus étroit de l’escalier.
+2. **Tout indiquer.** Donnez la marque, le modèle, les étages, l’ascenseur et la distance jusqu’au véhicule. Le prix en dépend.
+3. **Garder une place devant la porte.** Un trajet court fait gagner du temps. Dans les villes allemandes, une [zone d’interdiction de stationner](guide:halteverbot) aide.
+4. **Fermer le couvercle.** Fermez le couvercle du clavier à clé ou collez-le avec soin.
+5. **Emballer.** Des couvertures et des protections d’angle protègent le meuble. Sur un piano à queue, on retire les pieds, les pédales et le couvercle, puis on le pose sur le côté, sur une planche.
+6. **Le poser sur un chariot.** Les petites roulettes du piano ne servent pas au transport. On soulève le piano et on le pose sur un chariot.
+7. **Le sangler dans le véhicule.** Le piano est contre la paroi et tenu par des sangles.
+
+> **Bon à savoir :** Les spécialistes ne sont pas d’accord sur le transport d’un piano droit couché sur le dos. Des porteurs suisses le jugent sûr. Laissez faire l’entreprise et ne le couchez pas vous-même.
+
+## Quand faut-il accorder le piano ?
+
+Après quelques semaines. L’instrument a besoin de ce temps pour s’habituer à l’air de la nouvelle pièce. L’association allemande du piano conseille cette pause, et le fabricant Petrof parle d’environ six semaines. L’accord coûte 80 à 120 € selon meister-job.de, et 110 à 180 € à Berlin selon umzug-berlin.de.
+
+Un piano aime 20 à 22 °C et 45 à 60 % d’humidité.
+
+## Qui paie en cas de dommage ?
+
+En Allemagne, le déménageur répond au maximum de 620 € par mètre cube d’espace dans le véhicule. Un piano droit prend environ 1,5 m³, soit 930 €. Cela ne suffit pas pour un bon instrument. Demandez une assurance sur la valeur totale avant de commander.
+
+- Prenez avant des photos de tous les côtés.
+- Signalez les dommages visibles au plus tard le lendemain de la livraison.
+- Pour les dommages cachés, vous avez 14 jours.
+` },
 checkliste: { slug: 'checklist-demenagement-allemagne', title: 'Checklist de déménagement en Allemagne, dates et PDF', short: 'Checklist de déménagement', desc: 'Checklist de déménagement en Allemagne : indiquez le jour et voyez vos délais pour le bail, le stationnement, le courrier et l’Anmeldung. PDF gratuit.',
   answer: 'Commencez trois mois avant avec le préavis et les devis. Quatre à six semaines avant, demandez la réservation du stationnement (Halteverbot) et la réexpédition du courrier. Après l’emménagement, vous avez deux semaines pour déclarer votre adresse (Anmeldung).',
   faq: [['Quel est le délai pour l’Anmeldung ?', 'Deux semaines après l’emménagement. Il vous faut une attestation de votre bailleur, la Wohnungsgeberbestätigung.'], ['Quand dois-je donner mon préavis ?', 'Au plus tard le troisième jour ouvrable d’un mois, pour la fin du deuxième mois suivant. En pratique, cela fait environ trois mois.'], ['Que devient mon contrat internet ?', 'Votre fournisseur doit maintenir le service à la nouvelle adresse s’il le propose à cet endroit. S’il ne le peut pas, vous pouvez résilier avec un préavis d’un mois.'], ["Existe-t-il un PDF de la checklist de déménagement ?","Oui. Vous pouvez le télécharger en haut de cette page, gratuitement et sans inscription. Pour imprimer la liste avec vos propres dates, utilisez le bouton d’impression."]],

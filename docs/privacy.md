@@ -54,7 +54,8 @@ With a service: after everyone in the bundle has accepted, you get the mover's c
 ## Where data can go to others
 
 - **Your agent.** If you use Bundlemove in Claude Code, Claude desktop, Cursor or Codex, the provider sees what you write there. The dashboard itself uses no AI.
-- **Searching for movers.** The rough position of the two towns goes to OpenStreetMap's Overpass service, and as with any website it sees your internet address. It learns nothing else about the move. The app asks only when you press the search button.
+- **Asking movers through your agent.** If you let it, your agent gets the list of movers and the request, then sends it from the mailbox you connected and reads the answers there. The provider of your agent and of the connection sees these emails. The request names the rough area, floors, dates and furniture, not your name or street. Your mail account shows your name and address to the movers, as with every email. For a contact form, you decide which contact details go in. Bundlemove itself has no access to your mailbox.
+- **Searching for movers.** The rough position of the two towns goes to OpenStreetMap's Overpass service, and as with any website it sees your internet address. It learns nothing else about the move. The app asks only when you press the search button or your agent searches for you.
 
 ## If you run a service
 

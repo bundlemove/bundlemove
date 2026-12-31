@@ -105,7 +105,7 @@ Sirve como orientación. El precio definitivo lo fija el transportista. También
 | Fecha | varios días posibles | la que usted elija | día fijo |
 | Usted paga | su parte | todo el viaje | todo el viaje y el equipo |`,
   cmp_src: 'Cómo se llama este servicio en cada país y quién paga si algo se rompe está en la guía [Mudanza compartida](guide:teilen). Los precios de las tres opciones en Alemania están en [precios del transporte de muebles](guide:moebeltransport).',
-  ai_h: 'Describa su transporte con sus palabras en Claude Code, Cursor o Codex', ai_p: '¿Ya trabaja con un asistente de IA? Escríbale qué hay que llevar y adónde. El asistente rellena el formulario y pregunta lo que falta. Solo usted puede enviar la solicitud y aceptar una oferta.',
+  ai_h: 'Describa su transporte con sus palabras en Claude Code, Cursor o Codex', ai_p: '¿Ya trabaja con un asistente de IA? Escríbale qué hay que llevar y adónde. El asistente rellena el formulario y pregunta lo que falta. Si conecta su correo, también pide presupuesto a empresas de mudanzas y anota los precios. Antes le enseña las empresas y el texto. Solo usted puede aceptar una oferta.',
   ai_said: 'Un sofá y seis cajas de Madrid a Valencia, tercer piso sin ascensor, a mediados de enero.', ai_got: 'Anotado: {v}, {km}. Según un cálculo aproximado, compartir furgoneta cuesta {price}. ¿En qué piso está la nueva vivienda?', ai_cap: 'Conversación de ejemplo. Las cifras proceden de la app.',
   ai_steps: [["Claude Code","Descargue el proyecto, abra la carpeta y empiece. La conexión ya está configurada.","git clone {gh}.git\ncd {name}\nclaude"],["Cursor","Abra la misma carpeta en Cursor y active el servidor de Bundlemove en los ajustes de MCP.","git clone {gh}.git\ncursor {name}"],["Codex","Este comando muestra las líneas que debe añadir a la configuración de Codex.","git clone {gh}.git\ncd {name}\nnpm run connect"]],
   ai_warn: 'Lo que escribe en el chat llega al proveedor del asistente. No ponga ahí su nombre ni su dirección. Bundlemove no los necesita.',
@@ -298,7 +298,7 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   cy_fees: "Junto a cada ciudad figura su tasa por la zona de prohibido parar.",
   cy_home: "Mudanzas pequeñas en ciudades alemanas",
   t_more: "Todo sobre la mudanza en {town}",
-  g_alts: ["Una furgoneta con muebles de varios clientes va de casa en casa","Un sofá, una lámpara y una furgoneta medio cargada","Una furgoneta con muebles ante una barrera de aduana","Una furgoneta con sitio para una lavadora y cajas","Tres columnas comparan una furgoneta, un sofá y cajas","Una casa, una furgoneta y una calculadora","Una lista con marcas junto a cajas de mudanza","Dos señales de prohibido parar guardan sitio para una furgoneta","Una lavadora sobre una carretilla","Un frigorífico de pie junto a una furgoneta","Una casa y un formulario firmado","Tres presupuestos uno junto a otro"],
+  g_alts: ["Una furgoneta con muebles de varios clientes va de casa en casa","Un sofá, una lámpara y una furgoneta medio cargada","Una furgoneta con muebles ante una barrera de aduana","Una furgoneta con sitio para una lavadora y cajas","Tres columnas comparan una furgoneta, un sofá y cajas","Una casa, una furgoneta y una calculadora","Una casa, una furgoneta y una cuenta con monedas de euro","Una lista con marcas junto a cajas de mudanza","Dos señales de prohibido parar guardan sitio para una furgoneta","Un piano sujeto con correas sobre una plataforma, entre una furgoneta y una escalera","Una lavadora sobre una carretilla","Un frigorífico de pie junto a una furgoneta","Una casa y un formulario firmado","Tres presupuestos uno junto a otro"],
   t_link: "Cómo solicitar una zona de Halteverbot",
   days_m: "{n} días posibles",
   c_next: '**¿Y ahora?** Mientras nuestro servicio no esté en marcha, pida una carga compartida a dos o tres empresas de mudanzas. Indique el volumen, las dos localidades, los pisos y varios días posibles. [Cómo se llama en su país y qué preguntar](guide:teilen)',
@@ -717,7 +717,7 @@ Depende del motivo de la mudanza.
 | Por trabajo, sin vivienda propia antes | importe fijo | 193 € |
 | Privado | 20 por ciento de la mano de obra | hasta 4.000 € al año |
 
-Si se muda por trabajo, puede declarar los gastos de la empresa de mudanzas además del importe fijo. En una mudanza privada cuentan la mano de obra y los desplazamientos, no el material. No pague nunca en efectivo, porque la oficina de impuestos exige una factura y una transferencia.
+Si se muda por trabajo, puede declarar los gastos de la empresa de mudanzas además del importe fijo. En una mudanza privada cuentan la mano de obra y los desplazamientos, no el material. No pague nunca en efectivo, porque la oficina de impuestos exige una factura y una transferencia. Las reglas y los ejemplos están en la guía [deducir la mudanza en Alemania](guide:pauschale).
 
 > **Nota:** Esta es información general y no asesoramiento fiscal.
 
@@ -730,6 +730,159 @@ Si se muda por trabajo, puede declarar los gastos de la empresa de mudanzas adem
 5. Comparta furgoneta si tiene pocas cosas.
 ` },
 
+pauschale: { slug: 'deduccion-mudanza-alemania', title: 'Deducir una mudanza en Alemania: 964 € de importe fijo', short: 'Deducir la mudanza en Alemania', desc: 'El importe fijo por mudanza en Alemania (Umzugskostenpauschale) es de 964 € por persona y 643 € por cada una más. Quién lo recibe y qué se puede sumar.',
+    answer: 'El importe fijo por mudanza en Alemania (Umzugskostenpauschale) es de 964 € para una persona y de 643 € por cada persona más del hogar. Vale para mudanzas por trabajo desde el 1 de marzo de 2024 y no necesita recibos. La empresa de mudanzas, los viajes y el doble alquiler se suman aparte.',
+    faq: [['¿De cuánto es el importe fijo en 2026?', '964 € para una persona y 643 € por cada persona más del hogar. Quien no tenía vivienda propia antes o después recibe 193 €. A finales de diciembre de 2026 no hemos encontrado importes nuevos para 2027.'], ['¿Necesito recibos?', 'No para el importe fijo. Sí debe poder demostrar el motivo, por ejemplo con el contrato nuevo. Para la empresa de mudanzas, los viajes y el alquiler que sume aparte necesita recibos.'], ['¿Vale también para una mudanza privada?', 'No. En una mudanza privada, el 20 por ciento de la mano de obra se resta directamente del impuesto, hasta 4.000 € al año. Necesita una factura y pagar por transferencia.'], ['¿Puede pagarlo mi empresa?', 'Sí. La empresa puede devolverle los gastos de mudanza libres de impuestos, en la medida en que usted podría deducirlos. Lo que le devuelva no se deduce otra vez.']],
+    body: `
+## ¿De cuánto es el importe fijo por mudanza?
+
+| Quién se muda | Importe |
+| --- | --- |
+| Usted, con vivienda propia antes y después | 964 € |
+| Cada persona más del hogar | 643 € |
+| Usted, sin vivienda propia antes o después | 193 € |
+| Clases de apoyo para un hijo por la mudanza, con recibo | hasta 1.286 € |
+
+Los importes valen si el día anterior a la carga de los muebles es el 1 de marzo de 2024 o posterior. Figuran en una carta del Ministerio Federal de Hacienda del 28 de diciembre de 2023. El manual oficial del impuesto sobre los salarios de 2026 no recoge ninguna más reciente.
+
+Las demás personas son el cónyuge, la pareja registrada y los hijos solteros, también hijastros e hijos acogidos. Una pareja sin casar no cuenta.
+
+| Hogar | Cálculo | Importe fijo |
+| --- | --- | --- |
+| Una persona | 964 | 964 € |
+| Matrimonio | 964 más 643 | 1.607 € |
+| Matrimonio con un hijo | 964 más 2 por 643 | 2.250 € |
+| Matrimonio con dos hijos | 964 más 3 por 643 | 2.893 € |
+
+## ¿Subirá en 2027?
+
+A finales de diciembre de 2026 no hemos encontrado importes nuevos para los impuestos. Una subida es posible, porque el importe depende del sueldo de los funcionarios federales: es el 15 por ciento del sueldo máximo del grupo A 13.
+
+La Oficina Federal de Administración ya indica al personal federal 1.074,62 € desde mayo de 2026. Para los impuestos, la hacienda de Renania del Norte-Westfalia sigue indicando 964 €. Compruebe el importe otra vez antes de presentar la declaración.
+
+## ¿Cuándo es una mudanza por trabajo?
+
+La oficina de impuestos (Finanzamt) reconoce la mudanza en estos casos:
+
+- Empieza su primer empleo, cambia de empresa o lo trasladan.
+- La mudanza le ahorra al menos una hora de viaje al día, ida y vuelta juntas.
+- La mudanza interesa sobre todo a la empresa, por ejemplo a una vivienda de servicio.
+- Deja una segunda vivienda y se muda del todo al lugar de trabajo.
+
+Mudarse para tener un cuarto de teletrabajo no cuenta. Lo decidió el Tribunal Federal de Hacienda el 5 de febrero de 2025 (VI R 3/23). Si monta una segunda vivienda en el lugar de trabajo, solo puede deducir gastos concretos, no el importe fijo.
+
+## ¿Qué se puede sumar al importe fijo?
+
+El importe fijo cubre solo los demás gastos, como propinas, pintar la vivienda antigua y registrar la dirección nueva. Estos gastos se suman con recibos:
+
+| Gasto | Qué cuenta |
+| --- | --- |
+| Transporte | Empresa de mudanzas, furgoneta alquilada o [furgoneta compartida](guide:beiladung) |
+| Viajes | El viaje del día de la mudanza y, para buscar vivienda, dos viajes de una persona o uno de dos |
+| Doble alquiler | De la vivienda antigua, como máximo hasta el fin del preaviso; de la nueva, hasta tres meses mientras aún no pueda vivir en ella |
+| Agencia | Solo para una vivienda de alquiler, al precio habitual del lugar |
+
+Los muebles y la reforma de la vivienda nueva no cuentan. Lo que cuesta una mudanza está en [¿Cuánto cuesta una mudanza en Alemania?](guide:umzugskosten)
+
+## ¿Cuánto vale de verdad?
+
+Nadie le paga el importe fijo. Cuenta como gasto de trabajo. Hacienda ya resta 1.230 € al año a cada empleado. La mudanza solo se nota cuando todos sus gastos de trabajo juntos superan esa cifra.
+
+| Concepto | Importe |
+| --- | --- |
+| Importe fijo para una persona | 964 € |
+| Transporte con recibo | 900 € |
+| Total | 1.864 € |
+| Por encima de 1.230 € | 634 € |
+
+En esos 634 € bajan los ingresos por los que paga impuestos. Si también deduce el camino al trabajo, quizá ya supere el límite sin la mudanza.
+
+## Cómo poner la mudanza en la declaración
+
+1. Anote el motivo y guarde la prueba, por ejemplo el contrato nuevo.
+2. Reúna los recibos de transporte, viajes, alquiler y agencia.
+3. Reste lo que su empresa le haya devuelto libre de impuestos. Las dos cosas a la vez no se pueden.
+4. Ponga el total en el Anlage N, en los demás gastos de trabajo (weitere Werbungskosten).
+
+## ¿Segunda mudanza en cinco años?
+
+Entonces el importe puede subir un 50 por ciento. En ambas mudanzas debe haber tenido vivienda propia antes y después. El suplemento no es seguro: en 2020 el tribunal de hacienda de Mecklemburgo-Pomerania Occidental lo negó tras un cambio voluntario de empresa (3 K 75/18).
+
+> **Nota:** Esto es información general y no asesoramiento fiscal.
+` },
+klavier: { slug: 'transporte-piano-precio', title: 'Transporte de piano: precio para piano vertical y de cola', short: '¿Cuánto cuesta transportar un piano?', desc: 'Precio del transporte de un piano: de 120 a 350 € en una ciudad alemana, más 25 a 100 € por piso. Con precios de otros países, pesos y siete pasos.',
+    answer: 'Transportar un piano vertical dentro de una ciudad alemana cuesta entre 120 y 350 € si está en planta baja. Cada piso sin ascensor suele sumar de 25 a 100 €. Dentro de Alemania, un taller de pianos cobra 420 € en furgoneta compartida. Un piano de cola cuesta más.',
+    faq: [['¿Cuánto cuesta subir un piano a un tercer piso?', 'Sin ascensor, las empresas alemanas indican de 25 a 100 € por piso. En tres pisos son de 75 a 300 € además del transporte.'], ['¿Cuántas personas hacen falta para mover un piano?', 'Las empresas suelen enviar dos o tres personas para un piano vertical y tres o cuatro para uno de cola. Un piano vertical pesa entre 200 y 250 kg.'], ['¿Hay que afinar el piano después del transporte?', 'Sí, pero solo después de unas semanas. Antes, el instrumento tiene que acostumbrarse al aire de la sala nueva.'], ['¿Puede viajar un piano en una furgoneta compartida?', 'Sí. Ocupa unos 1,5 m³. Diga antes al transportista que es un piano, para que traiga suficientes personas y correas.']],
+    body: `
+## ¿Cuánto cuesta transportar un piano dentro de la ciudad?
+
+Para un piano vertical en planta baja, las empresas alemanas indican entre 120 y 350 €. Un piano de cola cuesta entre 250 y 700 €, porque hay que quitar las patas y los pedales.
+
+| Fuente | Piano vertical | Piano de cola | Por piso sin ascensor |
+| --- | --- | --- | --- |
+| Empresa de mudanzas en Berlín-Pankow | desde 132 € | desde 282 € | 34 € |
+| klaviertransport-in-berlin.de | de 150 a 350 € | de 250 a 550 € | de 30 a 80 € |
+| umzug-berlin.de | de 160 a 280 € | de 280 a 700 € | de 50 a 100 € |
+| meister-job.de | de 120 a 180 € | de 280 a 700 € | de 25 a 100 € |
+
+Un ejemplo con los precios de Pankow: el piano está en el segundo piso sin ascensor y va a una planta baja. Son 132 € más 2 por 34 €, es decir, 200 €.
+
+## ¿Cuánto cuesta una distancia larga?
+
+Aquí conviene compartir furgoneta. El taller Rothe Piano cobra 420 € por un piano vertical en una furgoneta compartida dentro de Alemania. Cada piso suma 75 €. Un piano de cola de hasta 200 cm cuesta 480 € y 95 € por piso.
+
+Si el piano viaja solo, se paga por kilómetro. Hausjournal y meister-job.de indican de 1 a 2 € por kilómetro. Cómo se comparte el viaje está en la guía sobre [furgonetas compartidas](guide:beiladung).
+
+## ¿Cuánto cuesta en otros países?
+
+| País | Transporte cercano | Fuente |
+| --- | --- | --- |
+| Reino Unido | de 150 a 400 libras | The Piano Gallery |
+| Estados Unidos | vertical, unos 330 dólares; de cola, unos 525 dólares | HireAHelper |
+| Francia | vertical, de 300 a 900 €, más 75 € por piso | La Poste |
+
+## ¿Cuánto pesa un piano?
+
+| Instrumento | Peso |
+| --- | --- |
+| Vertical Yamaha b1, 110 cm de alto | 200 kg |
+| Vertical Yamaha U1, 121 cm de alto | 228 kg |
+| Vertical Yamaha YUS5, 131 cm de alto | 253 kg |
+| De cola Yamaha GB1K, 151 cm de largo | 261 kg |
+| De concierto Steinway D-274, 274 cm de largo | 500 kg |
+
+En un piano vertical, el peso está muy atrás, porque ahí va el bastidor de hierro. Por eso vuelca con facilidad hacia atrás.
+
+## ¿Hacerlo uno mismo o llamar a una empresa?
+
+Llame a una empresa que transporte pianos. La asociación británica de afinadores lo aconseja para cualquier piano, y Steinway también. Suelen venir dos o tres personas para un piano vertical y tres o cuatro para uno de cola. Si aun así lo hace usted, la revista bonedo aconseja cuatro personas, y entonces las escaleras no son buena idea.
+
+## Cómo se transporta un piano
+
+1. **Medir.** Anote alto, ancho y fondo del piano. Mida también puertas, pasillos y el punto más estrecho de la escalera.
+2. **Dar todos los datos.** Diga marca, modelo, pisos, ascensor y distancia hasta la furgoneta. De eso depende el precio.
+3. **Reservar sitio en la puerta.** Un camino corto ahorra tiempo. En las ciudades alemanas ayuda una [zona de prohibido estacionar](guide:halteverbot).
+4. **Cerrar la tapa.** Cierre con llave la tapa del teclado o péguela con cuidado.
+5. **Envolver.** Mantas y cantoneras protegen el mueble. En un piano de cola se quitan patas, pedales y tapa, y se coloca de lado sobre una tabla.
+6. **Subirlo a una plataforma con ruedas.** Las ruedecitas del piano no sirven para el transporte. El piano se levanta y se pone sobre la plataforma.
+7. **Sujetarlo en la furgoneta.** El piano va contra la pared de la caja y se sujeta con correas.
+
+> **Conviene saberlo:** Los expertos no se ponen de acuerdo en si un piano vertical puede ir tumbado sobre la parte trasera. Unos transportistas suizos lo consideran seguro. Déjelo en manos de la empresa y no lo tumbe usted.
+
+## ¿Cuándo hay que afinar el piano?
+
+Después de unas semanas. El instrumento necesita ese tiempo para acostumbrarse al aire de la sala nueva. La asociación alemana del piano aconseja esa pausa, y el fabricante Petrof habla de unas seis semanas. Afinar cuesta de 80 a 120 € según meister-job.de, y de 110 a 180 € en Berlín según umzug-berlin.de.
+
+Al piano le convienen de 20 a 22 °C y de 45 a 60 por ciento de humedad.
+
+## ¿Quién paga si hay daños?
+
+En Alemania, la empresa responde con un máximo de 620 € por metro cúbico de espacio en la furgoneta. Un piano vertical ocupa unos 1,5 m³, es decir, 930 €. Para un buen instrumento no basta. Pregunte por un seguro por el valor total antes de contratar.
+
+- Haga antes fotos de todos los lados.
+- Comunique los daños visibles como muy tarde el día después de la entrega.
+- Para los daños ocultos tiene 14 días.
+` },
 checkliste: { slug: 'lista-mudanza-alemania', title: 'Lista para su mudanza en Alemania con fechas y PDF', short: 'Lista de tareas para la mudanza', desc: 'Lista para mudarse en Alemania: indique el día y vea sus plazos para el alquiler, el aparcamiento, el correo y el empadronamiento. PDF gratis, sin registro.',
   answer: 'Empiece tres meses antes con la rescisión del contrato de alquiler y los presupuestos. De cuatro a seis semanas antes, solicite la zona de Halteverbot y el reenvío del correo. Después de entrar en la nueva vivienda tiene dos semanas para empadronarse (Anmeldung).',
   faq: [['¿Qué plazo tengo para la Anmeldung?', 'Dos semanas después de entrar en la vivienda. Necesita una confirmación de su casero, llamada Wohnungsgeberbestätigung.'], ['¿Cuándo tengo que rescindir el contrato de alquiler?', 'Como máximo el tercer día laborable de un mes, con efecto al final del segundo mes siguiente. En la práctica son unos tres meses.'], ['¿Qué pasa con mi contrato de internet?', 'Su proveedor debe seguir prestando el servicio en la nueva dirección si lo ofrece allí. Si no puede, usted puede rescindir el contrato con un mes de preaviso.'], ["¿Hay un PDF de la lista de la mudanza?","Sí. Puede descargarlo al principio de esta página, gratis y sin registrarse. Para imprimir la lista con sus propias fechas, use el botón de imprimir."]],

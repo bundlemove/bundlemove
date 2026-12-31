@@ -26,6 +26,12 @@ test('mid-January is a few days around the 15th', () => {
   const late = understand('Mitte Januar', { today: '2027-01-15' }).move; assert.deepEqual([late.date_from, late.date_to], ['2027-01-15', '2027-01-17'], 'never in the past');
   assert.equal(understand('Mitte Januar', { today: '2027-01-18' }).move.date_from, '2028-01-13');
 });
+test('a town named again tells which end is meant, and a day without a month belongs to the date before it', () => {
+  const ends = (s) => { const { move: m } = understand(s, { today }); return [m.from.region, m.from.floor, m.from.lift, m.to.region, m.to.floor, m.to.lift, m.date_from, m.date_to]; };
+  assert.deepEqual(ends('Ich ziehe am 20. Januar 2027 mit einem Sofa von Köln nach Berlin um, flexibel bis zum 25. Köln 2. Stock ohne Aufzug, Berlin 1. Stock mit kleinem Aufzug.'), ['Köln', 2, 'none', 'Berlin', 1, 'small', '2027-01-20', '2027-01-25']);
+  assert.deepEqual(ends('A sofa from Cologne to Berlin on 28 January, flexible until the 3rd. Berlin is on the first floor with no lift, Cologne on the second floor without a lift.'), ['Köln', 2, 'none', 'Berlin', 1, 'none', '2027-01-28', '2027-02-03']);
+  assert.deepEqual(ends('Ein Sofa am 20. Januar von Köln nach Berlin, wir tragen es bis zum 2. Stock').slice(6), ['2027-01-20', '2027-01-20'], 'a floor is no day');
+});
 test('unknown things are asked for, not guessed', () => {
   const u = understand('Ein Regal nach Bremen', { today });
   assert.ok(u.missing.includes('from.area')); assert.ok(u.missing.includes('date')); assert.equal(u.move.from.floor, null);

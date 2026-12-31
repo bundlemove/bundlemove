@@ -103,6 +103,12 @@ function dates(t, today, us) {
   // 1/15/2027 in the USA, 15/1/2027 elsewhere. A number above 12 settles it.
   eat(/(?<!\d)(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?!\d)/g, (_, a, b, y) => add(0, (us && a <= 12) || b > 12 ? make(b, a, y) : make(a, b, y)));
   eat(/(?<!\d)(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2}(?!\d))?/g, (_, d, m, y) => add(0, make(d, m, y)));
+  // "On 20 January, flexible until the 25th": a day without a month belongs to the date before it.
+  const last = found.map((f) => f[1]).sort().at(-1);
+  if (last) eat(word(`(?:bis(?: zum)?|until(?: the)?|till(?: the)?|to the)\\s+(\\d{1,2})(?:\\.|st|nd|rd|th)(?!\\s*(?:${LEVEL}|\\d))`), (_, d) => {
+    const [y, m] = last.split('-').map(Number), same = make(d, m, y), end = same && same >= last ? same : m === 12 ? make(d, 1, y + 1) : make(d, m + 1, y);
+    if (end && end <= addDays(last, 14)) add(0, end);
+  });
   if (has(t, 'übermorgen|day after tomorrow')) add(0, addDays(today, 2));
   else if (has(t, 'tomorrow')) add(0, addDays(today, 1));
   const s = found.map((f) => f[1]).sort();
@@ -140,9 +146,14 @@ export function understand(input, { today = localDay() } = {}) {
     const cues = [...before.matchAll(word('von|aus|from|abholung|auszug|pickup|pick-up|alte wohnung|old flat|old place|nach|to|lieferung|einzug|delivery|dropoff|drop-off|neue wohnung|new flat|new place|dort|there|ziel|destination'))]
       .filter((c) => !/^\s+(?:dem|the)?\s*\d/.test(before.slice(c.index + c[0].length)) || /\d{5}/.test(before.slice(c.index, c.index + 20)));
     const c = cues.at(-1)?.[0].toLowerCase();
+    // "Cologne 2nd floor, Berlin 1st floor": a town named again says it more clearly than the last "to".
+    const town = names.filter((n) => n.at < at).at(-1);
+    if (town && town.at > (cues.at(-1)?.index ?? -1)) return town.side;
     if (!c) return 'from';
     return /^(nach|to|lieferung|einzug|delivery|dropoff|drop-off|neue wohnung|new flat|new place|dort|there|ziel|destination)$/.test(c) ? 'to' : 'from';
   };
+  const said = (s) => p[s]?.city?.toLowerCase(), names = said('from') && said('to') && said('from') !== said('to')
+    ? ['from', 'to'].flatMap((side) => [...text.matchAll(word(esc(said(side))))].map((m) => ({ at: m.index, side }))).sort((a, b) => a.at - b.at) : [];
   const setEnd = (at, key, value) => { let s = sideAt(at); if (move[s][key] !== undefined) s = s === 'from' ? 'to' : 'from'; if (move[s][key] === undefined) move[s][key] = key === 'floor' && value > 0 && american(s) ? value - 1 : value; };
 
   const floorHits = [];

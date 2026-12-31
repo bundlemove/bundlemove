@@ -45,6 +45,7 @@ test('what the agent hears goes to the vault and is not repeated back', () => {
 });
 test('the agent has no tool to send, accept or approve', () => {
   const names = handle({ jsonrpc: '2.0', id: 1, method: 'tools/list' }).result.tools.map((t) => t.name);
-  assert.deepEqual(names, ['start_move', 'update_move', 'show_moves', 'estimate_price', 'whats_next']);
-  assert.ok(!/import[^;]*\b(send|answer|chooseQuote|moveMessage)\b[^;]*from/.test(src('mcp.mjs')));
+  assert.deepEqual(names, ['start_move', 'update_move', 'show_moves', 'estimate_price', 'find_movers', 'add_mover', 'mark_asked', 'note_reply', 'whats_next']);
+  assert.ok(!/import[^;]*\b(send|answer|chooseQuote|moveMessage|book)\b[^;]*from/.test(src('mcp.mjs')));
+  assert.ok(!/asks\.(book|drop)\b|\bfetch\(|readPrivate/.test(src('mcp.mjs')), 'choosing a mover and sending stay out of here');
 });

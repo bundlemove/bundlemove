@@ -39,6 +39,17 @@ Die Links Ihres Agenten verwenden immer Port 5252.
 
 Die Links Ihres Agenten funktionieren nur, solange das Dashboard läuft. Sie starten es mit `npm start`.
 
+## Mein Agent kann den Umzugsfirmen nicht schreiben
+
+Bundlemove hat kein eigenes Postfach. Ihr Agent braucht eine Verbindung zu Ihrem.
+
+1. Öffnen Sie in Claude die Einstellungen, dann Konnektoren, und verbinden Sie Gmail oder Microsoft 365. Claude Code nutzt dieselben Konnektoren, wenn Sie dort mit Ihrem Claude-Konto angemeldet sind. `/mcp` zeigt sie an.
+2. Für ein anderes Postfach oder in Cursor und Codex fügen Sie einen MCP-Server für E-Mail hinzu, dem Sie vertrauen.
+3. Für Kontaktformulare braucht der Agent einen Browser, zum Beispiel Claude in Chrome.
+4. Ohne all das schicken Sie die Anfragen aus dem Dashboard ab. Die Preise kann Ihr Agent trotzdem notieren, wenn Sie ihm sagen, was die Firmen geantwortet haben.
+
+Bundlemove weist den Agenten an, Ihnen Firmen und Text vor dem Abschicken zu zeigen. Vielleicht fragt Ihr Agent auch selbst, bevor er das Postfach nutzt. Lassen Sie diese Frage eingeschaltet.
+
 ## Ich kann meine Anfrage nicht abschicken
 
 Ohne Dienst fragen Sie Transporteure selbst an: Die App sucht Firmen in der Nähe und schreibt die Anfrage, Sie schicken sie aus Ihrem Postfach. Findet die Suche niemanden, tragen Sie eine Firma von Hand ein.

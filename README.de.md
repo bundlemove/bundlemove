@@ -114,7 +114,18 @@ Sagen Sie dann zum Beispiel: „Ich möchte Mitte Januar ein Sofa und sechs Kart
 
 *Illustration. Die Zahlen stammen aus der App, die Formulierung wählt Claude.*
 
-Ihr Agent kann einen Transport anlegen, ergänzen und den Preis schätzen. Abschicken und Angebote annehmen kann er nicht. Das machen Sie im Dashboard. Was Sie im Chat sagen, geht an den Anbieter Ihres Agenten, zum Beispiel Anthropic oder OpenAI. Lassen Sie Name und Adresse dort weg, Bundlemove braucht sie nicht.
+### Lassen Sie Ihren Agenten die Umzugsfirmen anfragen
+
+Verbinden Sie Ihr Postfach mit Ihrem Agenten, zum Beispiel Gmail oder Microsoft 365 unter Konnektoren in Claude. Sagen Sie dann: „Frag Umzugsfirmen in meiner Nähe nach einem Angebot.“ So geht es weiter:
+
+1. Bundlemove findet Umzugsfirmen bei beiden Orten und schreibt die Anfrage in deren Sprache.
+2. Ihr Agent zeigt Ihnen die Firmen und den Text. Bevor Sie Ja sagen, geht nichts raus.
+3. Er schreibt den Firmen aus Ihrem eigenen Postfach. Hat eine Firma nur ein Kontaktformular, füllt es ein Agent mit Browser aus. Ihre Kontaktdaten tippen Sie selbst ein oder geben sie ihm dafür.
+4. Fragen Sie später: „Haben die Umzugsfirmen geantwortet?“ Der Agent sieht in Ihrem Postfach nach, notiert die Preise und vergleicht sie.
+
+Die Firma wählen Sie selbst, im Dashboard. Ohne verbundenes Postfach schicken Sie die Anfragen auch von dort ab. Bundlemove selbst verschickt nichts und sieht Ihr Postfach nie.
+
+Ihr Agent kann auch einen Transport anlegen, ergänzen und den Preis schätzen. Ein Angebot annehmen kann er nicht. Was Sie im Chat sagen, geht an den Anbieter Ihres Agenten, zum Beispiel Anthropic oder OpenAI. Lassen Sie Name und Adresse dort weg, Bundlemove braucht sie nicht.
 
 ## Was es kostet
 
@@ -170,7 +181,7 @@ Geschätzt nach Volumen und Strecke, kein Angebot.
 - **Tests wachen darüber.** [tests/privacy.test.mjs](tests/privacy.test.mjs) schlägt fehl, sobald der Teil, der mit dem Dienst oder Ihrem Agenten spricht, persönliche Angaben liest.
 - **Keine fremden Pakete.** Die App nutzt nur, was Node.js mitbringt.
 - **Kein Tracking.** Die App kontaktiert nur den Dienst, den Sie wählen, und OpenStreetMap, wenn Sie nach Transporteuren suchen.
-- **Ihr Agent kann nicht für Sie handeln.** Er hat kein Werkzeug zum Abschicken, Annehmen oder Freigeben.
+- **Ihr Agent fragt Sie vorher.** Bundlemove gibt ihm kein Werkzeug zum Abschicken, Annehmen oder Freigeben. An Umzugsfirmen schreibt er nur über das Postfach oder den Browser, die Sie mit ihm verbunden haben, und er hat die Anweisung, auf Ihr Ja zu warten.
 
 Von außen geprüft wurde das Projekt noch nicht. Auch die Grenzen stehen unter [Datenschutz](docs/datenschutz.md).
 

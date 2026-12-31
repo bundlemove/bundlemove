@@ -39,6 +39,17 @@ The links your agent gives you always use port 5252.
 
 The links from your agent work only while the dashboard is running. Start it with `npm start`.
 
+## My agent can't write to the movers
+
+Bundlemove has no mailbox of its own. Your agent needs a connection to yours.
+
+1. In Claude, open Settings, Connectors, and connect Gmail or Microsoft 365. Claude Code uses the same connectors if you are signed in with your Claude account. `/mcp` shows them.
+2. For another mailbox, or in Cursor and Codex, add an MCP server for email that you trust.
+3. For contact forms, the agent needs a browser, such as Claude in Chrome.
+4. Without any of these, send the requests from the dashboard. Your agent can still note the prices if you tell it what the movers answered.
+
+Bundlemove tells the agent to show you companies and text before it sends. Your agent may also ask before it uses the mailbox. Leave that question switched on.
+
 ## I can't send my request
 
 Without a service, you ask movers yourself: the app finds companies nearby and writes the request, and you send it from your mailbox. If the search finds nobody, add a company by hand.

@@ -87,8 +87,11 @@ else if (cmd === 'demo') {
       console.log(`It works. An example is on its way to ${box.to}. From now on every new move is reported there.`);
     }
   } catch (e) { console.error(WHY[e.code] || (e.code === 'stopped' ? 'Stopped.' : 'That did not work.'), 'Nothing was stored.'); process.exitCode = 1; }
-} else if (cmd === 'mcp') (await import('../src/mcp.mjs')).serve();
-else if (cmd === 'connect') {
+} else if (cmd === 'mcp') {
+  // For trying it out: the demo's data and invented movers.
+  if (flag('demo')) Object.assign(process.env, { BUNDLEMOVE_HOME: process.env.BUNDLEMOVE_DEMO_HOME || path.join(home(), 'demo'), BUNDLEMOVE_DEMO: '1' });
+  (await import('../src/mcp.mjs')).serve();
+} else if (cmd === 'connect') {
   const j = (s) => JSON.stringify(s.replaceAll('\\', '/')); // works in every shell, JSON and TOML
   console.log(`Connect Bundlemove to your agent. Nothing is changed by this command; copy what you need.
 

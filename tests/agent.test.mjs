@@ -1,0 +1,56 @@
+// Asking movers through the person's own agent: the tools find, write and note. Nothing here sends anything.
+import { ROOT, tmp, aMove, soon } from './setup.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import readline from 'node:readline';
+import { spawn } from 'node:child_process';
+import { handle } from '../src/mcp.mjs';
+import * as moves from '../src/moves.mjs';
+import * as asks from '../src/asks.mjs';
+import { exportEvents } from '../src/moves.mjs';
+import { putPrivate } from '../src/vault.mjs';
+
+process.env.BUNDLEMOVE_DEMO = '1'; // invented movers, no internet
+const raw = async (name, args) => (await handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } })).result;
+const call = async (name, args) => { const r = await raw(name, args); assert.ok(!r.isError, r.content[0].text); return JSON.parse(r.content[0].text); };
+const fails = async (name, args, why) => { const r = await raw(name, args); assert.equal(r.isError, true, name); assert.match(r.content[0].text, why); };
+
+test('from a complete move to noted prices, and the choice stays with the person', async () => {
+  const m = moves.createMove(aMove()); putPrivate(m.id, { name: 'Zora Zitrone', phone: '01701234567', from_street: 'Geheimgasse 7' });
+  assert.match((await call('show_moves', {})).moves[0].next, /find_movers/);
+  const s = await call('find_movers', { id: m.id }); assert.equal(s.movers.length, 6);
+  assert.deepEqual([...new Set(s.movers.map((x) => x.ask_by))].sort(), ['email', 'phone']); assert.ok(s.messages.de.subject.includes(m.id)); assert.match(s.how_to_ask[0], /send nothing/); assert.match(s.how_to_ask[1], /clear yes/);
+  for (const w of ['Zitrone', '01701234567', 'Geheimgasse', '10437', '80331']) assert.ok(!JSON.stringify(s).includes(w), w);
+  assert.equal((await call('find_movers', { id: m.id })).added, undefined, 'the second look only reads the list'); assert.equal((await call('find_movers', { id: m.id, search_again: true })).added, 0);
+  const [a, b] = s.movers; const sent = await call('mark_asked', { id: m.id, movers: [a.mover, b.mover] }); assert.equal(sent.asked.length, 2); assert.ok(sent.next[0].includes(m.id));
+  assert.match((await call('whats_next', {})).moves[0].next, /2 movers have been asked/); assert.ok((await call('find_movers', { id: m.id })).how_to_read_answers);
+  let r = await call('note_reply', { id: m.id, mover: a.mover, answer: 'price', price: 280, day: soon(11), insured: true }); assert.deepEqual(r.no_answer_yet, [b.name]);
+  r = await call('note_reply', { id: m.id, mover: b.mover, answer: 'price', price: 245.5, day: soon(12) }); assert.deepEqual(r.prices.map((x) => [x.price, x.currency, x.insured]), [[245.5, 'EUR', false], [280, 'EUR', true]]);
+  assert.match((await call('show_moves', {})).moves[0].next, /Only the person chooses/); assert.equal(moves.getMove(m.id).status, 'draft', 'a noted price accepts nothing');
+  assert.ok(exportEvents().some((e) => e.actor === 'agent' && e.kind === 'own_asked'), 'the log says that it was the agent');
+  asks.book(m.id, a.mover); await fails('mark_asked', { id: m.id, movers: [b.mover] }, /already been chosen/);
+});
+test('a mover with only a website is asked there, and mistakes are explained', async () => {
+  const m = moves.createMove(aMove()), n = { id: m.id };
+  const s = await call('add_mover', { ...n, name: 'Muster Umzüge', website: 'www.example.com/kontakt' }); assert.deepEqual([s.movers[0].ask_by, s.movers[0].website], ['website', 'https://www.example.com/kontakt']); assert.match(s.how_to_ask.join(' '), /contact form/); assert.match(s.how_to_ask.join(' '), /captcha/);
+  const mover = s.movers[0].mover;
+  await fails('add_mover', { ...n, name: 'Nur Name' }, /email address, a website or a phone/); await fails('add_mover', { ...n, name: 'X', email: 'kaputt' }, /not an email/);
+  await fails('note_reply', { ...n, mover, answer: 'price', price: 200 }, /named no day/); await fails('note_reply', { ...n, mover, answer: 'price', price: 200, day: '2020-01-01' }, /not in the past/); await fails('note_reply', { ...n, mover, answer: 'maybe' }, /bad_request/);
+  await fails('mark_asked', { ...n, movers: [] }, /Missing: movers/); await fails('mark_asked', { ...n, movers: [999999] }, /no mover with that number/); await fails('note_reply', { ...n, answer: 'no_offer' }, /Missing: mover/);
+  await fails('find_movers', { id: moves.createMove({}).id }, /not complete/);
+  assert.deepEqual((await call('note_reply', { ...n, mover, answer: 'no_offer' })).prices, []);
+});
+test('works over the wire as an agent starts it, in the demo', async () => {
+  const child = spawn(process.execPath, [path.join(ROOT, 'bin/bundlemove.mjs'), 'mcp', '--demo'], { env: { ...process.env, BUNDLEMOVE_DEMO: '', BUNDLEMOVE_DEMO_HOME: tmp() }, stdio: ['pipe', 'pipe', 'inherit'] });
+  try {
+    const lines = readline.createInterface({ input: child.stdout })[Symbol.asyncIterator](); let id = 0;
+    const say = async (method, params) => { child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id: ++id, method, params })}\n`); const r = JSON.parse((await lines.next()).value); assert.equal(r.id, id); return r.result; };
+    const use = async (name, args) => JSON.parse((await say('tools/call', { name, arguments: args })).content[0].text);
+    assert.match((await say('initialize', { protocolVersion: '2025-06-18' })).instructions, /find_movers/); assert.equal((await say('tools/list')).tools.find((t) => t.name === 'find_movers').annotations.openWorldHint, true);
+    const m = await use('start_move', { said: 'Ein Sofa und sechs Kartons von Berlin nach München' });
+    const done = await use('update_move', { id: m.id, changes: { from: { floor: 3, lift: 'none' }, to: { floor: 1, lift: 'none' }, date_from: soon(20), date_to: soon(24) } }); assert.deepEqual(done.still_to_ask, []); assert.match(done.next, /find_movers/);
+    const s = await use('find_movers', { id: m.id }); assert.ok(s.movers.every((x) => !x.email || x.email.endsWith('@example.com')));
+    await use('mark_asked', { id: m.id, movers: [s.movers[0].mover] }); assert.equal((await use('note_reply', { id: m.id, mover: s.movers[0].mover, answer: 'price', price: 210, day: soon(21) })).prices[0].price, 210);
+  } finally { child.kill(); }
+});

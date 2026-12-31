@@ -1,5 +1,5 @@
 // Asking movers for your own move, without any service: find companies near both towns, write the request, note
-// what they answer, book one. The person sends the messages from their own mailbox; nothing goes out from here.
+// what they answer, book one. The messages go out from the person's own mailbox, sent by them or by their agent after their yes; nothing goes out from here.
 import { AppError, VERSION, localDay } from './core.mjs';
 import { all, one, run, now, log, tx } from './db.mjs';
 import { regionOf, areaName, talk, currency } from './geo.mjs';
@@ -34,7 +34,7 @@ export async function companies(points, radius, fetcher = fetch) {
 }
 /** Movers for the demo. Nobody real gets a message from somebody who only tries the app. */
 const INVENTED = [['Beispiel Umzüge', 'umzug@example.com', '', 4], ['Example Movers', 'movers@example.com', '', 9], ['Demo Transport', '', '+49 30 000000', 15]];
-export const invented = async (points) => points.flatMap((p, i) => INVENTED.map(([name, email, phone, km], n) => ({ key: `demo:${i}${n}`, name: i ? `${name} ${i + 1}` : name, email, phone, website: '', lat: p.lat + km / 111, lon: p.lon })));
+export const invented = async (points) => points.flatMap((p, i) => INVENTED.map(([name, email, phone, km], n) => ({ key: `demo:${i}${n}`, name: i ? `${name} ${i + 1}` : name, email: i ? email.replace('@', `${i + 1}@`) : email, phone: i && phone ? `${phone}${i + 1}` : phone, website: '', lat: p.lat + km / 111, lon: p.lon })));
 
 const add = (id, side, m, km, source, key) => run('INSERT OR IGNORE INTO asks (move_id,source_id,side,name,email,phone,website,km,status,source,created) VALUES (?,?,?,seal(?),seal(?),seal(?),seal(?),?,?,?,?)', id, key, side, m.name, m.email, m.phone, m.website, km, 'found', source, now());
 const own = (id, n) => { const r = one(`SELECT ${FIELDS} FROM asks WHERE id=? AND move_id=?`, Number(n), id); if (!r) throw new AppError('not_found', 404); return r; };
@@ -43,14 +43,14 @@ function ready(id) { const m = getMove(id); if (m.status !== 'draft') throw new 
 const ends = (m) => ['from', 'to'].map((side) => ({ side, area: m.move[side].area, ...regionOf(m.move[side].area) }));
 
 /** Looks near both towns, and wider where hardly anybody is listed. Movers already on the list keep what was noted. */
-export async function find(id, source = companies) {
+export async function find(id, source = companies, actor = 'you') {
   const m = ready(id), points = ends(m), spots = points[0].lat === points[1].lat && points[0].lon === points[1].lon ? points.slice(0, 1) : points;
   let list = await source(spots, 35_000); if (list.length < 5) list = await source(spots, 100_000);
   const before = count(id), seen = new Set(all('SELECT name,email,phone,website FROM asks WHERE move_id=?', id).map(who));
   const placed = list.map((c) => { const [km, side] = spots.map((p) => [away(p, c), p.side]).sort((a, b) => a[0] - b[0])[0]; return { ...c, km: Math.round(km), side }; })
     .sort((a, b) => !!b.email - !!a.email || a.km - b.km);
   tx(() => { for (const p of spots) for (const c of placed.filter((x) => x.side === p.side && !seen.has(who(x))).slice(0, 20)) { if (seen.has(who(c))) continue; seen.add(who(c)); add(id, c.side, c, c.km, c.key.split(':')[0], c.key); } });
-  log('you', 'own_found', id);
+  log(actor, 'own_found', id);
   return { ...state(id), added: count(id) - before };
 }
 /** One company with two offices in the list is still one company. */
@@ -58,6 +58,9 @@ const who = (m) => `${m.name.toLowerCase()}|${m.email || m.website || m.phone}`;
 const count = (id) => one('SELECT count(*) n FROM asks WHERE move_id=?', id).n;
 /** How many have been asked and have not answered or been given up yet. */
 export const waiting = (id) => one("SELECT count(*) n FROM asks WHERE move_id=? AND status IN ('asked','quoted')", id).n;
+
+/** How many movers are at which stage. */
+export const tally = (id) => Object.fromEntries(all('SELECT status, count(*) n FROM asks WHERE move_id=? GROUP BY status', id).map((r) => [r.status, r.n]));
 
 /** Everything the page needs. `mails` holds the request in every language it may go out in, `mine` in the reader's. */
 export function state(id, tongue = 'en') {
@@ -82,10 +85,10 @@ export function note(id, n, { status, amount, day, insured }) {
   const q = status === 'quoted'; run('UPDATE asks SET status=?, cents=?, day=?, insured=? WHERE id=?', status, q ? cents : null, q ? day : null, q && insured === true ? 1 : 0, Number(n));
 }
 /** Several at once, after one email to all of them. */
-export function markAsked(id, ids) {
+export function markAsked(id, ids, actor = 'you') {
   ready(id); const list = [...new Set(Array.isArray(ids) ? ids.map(Number) : [])].slice(0, 50).map((n) => own(id, n)); if (!list.length) throw new AppError('bad_request');
   tx(() => { for (const a of list) if (['found', 'no'].includes(a.status)) run("UPDATE asks SET status='asked' WHERE id=?", a.id); });
-  log('you', 'own_asked', id);
+  log(actor, 'own_asked', id);
 }
 export function drop(id, n) { ready(id); own(id, n); run('DELETE FROM asks WHERE id=?', Number(n)); }
 /** The person has chosen. From here on it goes like any confirmed transport: they give the mover their address. */

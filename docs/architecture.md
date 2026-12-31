@@ -47,7 +47,7 @@ flowchart LR
 
 - **Random numbers instead of account IDs.** A number derived from a Claude account would link all of a person's moves. Each move gets its own.
 - **The hub cannot leak what it never had.** Personal details are left out before sending. The hub checks again and drops anything not on the list.
-- **The agent proposes, the person decides.** The MCP server has no tool to send, accept or approve.
+- **The agent proposes, the person decides.** The MCP server has no tool to send, accept or approve. It finds movers, writes the request and notes prices. Sending is done by the agent with the person's own mail or browser tools, and the rules for that, first of all the person's yes, come with the answer of `find_movers`. They are instructions to the agent, not a technical lock, so the texts in `src/mcp.mjs` matter.
 - **The owner's side is closed by default.** Everyone's requests are answered only where `npm run owner` was run, and only with that computer's key. Nothing inside the app can switch it on, and the page doesn't mention it to anyone else.
 - **Only this computer.** The server listens on `127.0.0.1`, checks the host name and origin, and needs a key.
 

@@ -96,6 +96,41 @@ const S = {
   uzimp: ['umzuege.de, Impressum', 'https://www.umzuege.de/de/impressum/'],
   uorgpriv: ['umzug.org, Datenschutz', 'https://umzug.org/index.php/privacy-policy/'],
   u365home: ['Umzug-365, Startseite', 'https://www.umzug-365.de/'],
+  bmfuk: ['BMF-Schreiben vom 28. Dezember 2023 zu Umzugskosten (Lohnsteuer-Handbuch 2026)', 'https://esth.bundesfinanzministerium.de/lsth/2026/B-Anhaenge/Anhang-29/IV/inhalt.html'],
+  lsth99: ['Lohnsteuer-Handbuch 2026, Umzugskosten (H 9.9)', 'https://lsth.bundesfinanzministerium.de/lsth/2026/A-Einkommensteuergesetz/II-Einkommen-2-24b/4-Ueberschuss-d-Einnahmen-ueber-die-Werbungsk-8-9a/Paragraf-9/h-9-9.html'],
+  fanrw: ['Finanzamt NRW, Umzugskosten', 'https://www.finanzamt.nrw.de/steuerinfos/privatpersonen/arbeitnehmende/werbungskosten/umzugskosten'],
+  bukg6: ['§ 6 BUKG (Beförderung des Umzugsguts)', 'https://www.gesetze-im-internet.de/bukg_1990/__6.html'],
+  bukg7: ['§ 7 BUKG (Reisekosten)', 'https://www.gesetze-im-internet.de/bukg_1990/__7.html'],
+  bukg8: ['§ 8 BUKG (Mietentschädigung)', 'https://www.gesetze-im-internet.de/bukg_1990/__8.html'],
+  bukg9: ['§ 9 BUKG (Maklergebühren)', 'https://www.gesetze-im-internet.de/bukg_1990/__9.html'],
+  bukg10: ['§ 10 BUKG (Pauschvergütung)', 'https://www.gesetze-im-internet.de/bukg_1990/__10.html'],
+  estg9a: ['§ 9a EStG (Arbeitnehmer-Pauschbetrag)', 'https://www.gesetze-im-internet.de/estg/__9a.html'],
+  estg3: ['§ 3 EStG (Erstattung durch den Arbeitgeber, Nr. 16)', 'https://www.gesetze-im-internet.de/estg/__3.html'],
+  bva: ['Bundesverwaltungsamt, Umzugsratgeber ab 1. Mai 2026', 'https://www.bva.bund.de/SharedDocs/Downloads/DE/Bundesbedienstete/Mobilitaet-Reisen/RV_RK_TG_UK/Informationen_Umzugskosten/Umzugsratgeber_ab_01_05_2026.pdf?__blob=publicationFile&v=3'],
+  bfhaz: ['Bundesfinanzhof, Pressemitteilung zu VI R 3/23', 'https://www.bundesfinanzhof.de/de/presse/pressemeldungen/detail/kein-werbungskostenabzug-bei-umzug-des-steuerpflichtigen-wegen-einrichtung-eines-arbeitszimmers'],
+  fgmv: ['Finanzgericht Mecklenburg-Vorpommern, 3 K 75/18', 'https://www.iww.de/ssp/quellenmaterial/id/216814'],
+  haufe: ['Haufe, Umzugskostenpauschale nach BUKG', 'https://www.haufe.de/steuern/finanzverwaltung/umzugskostenpauschale-nach-bukg-steigt-an_164_395666.html'],
+  kpankow: ['Umzugsfirma in Berlin-Pankow, Klaviertransport', 'https://umzugsunternehmen-berlin-pankow.de/klaviertransport-pankow'],
+  kberlin: ['klaviertransport-in-berlin.de, Preise', 'https://klaviertransport-in-berlin.de/preise/'],
+  kumzb: ['umzug-berlin.de, Klaviertransport Kosten', 'https://www.umzug-berlin.de/blog/klaviertransport-kosten/'],
+  kmeister: ['meister-job.de, Klavier transportieren', 'https://meister-job.de/was-kostet-klavier-transportieren/'],
+  krothe: ['Rothe Piano, Preisliste', 'https://www.rothe-piano.com/index.php/preisliste-klaviertransport-fluegeltransport'],
+  khaus: ['Hausjournal, Klaviertransport Kosten', 'https://www.hausjournal.net/klaviertransport-kosten'],
+  kbonedo: ['bonedo, Klavier und Flügel transportieren', 'https://www.bonedo.de/artikel/klavier-und-fluegel-transportieren-worauf-muss-man-achten/'],
+  kgallery: ['The Piano Gallery: moving house with a piano (United Kingdom)', 'https://www.thepianogallery.co.uk/blogs/news/moving-house-with-a-piano'],
+  khire: ['HireAHelper: cost to move a piano (USA)', 'https://www.hireahelper.com/advice/cost-to-move-a-piano/'],
+  kposte: ['La Poste: déménager un piano (France)', 'https://www.laposte.fr/demenager/piano-demenagement'],
+  kpta: ["Pianoforte Tuners' Association: piano moving (United Kingdom)", 'https://pianotuner.org.uk/piano-moving/'],
+  ksteinuk: ['Steinway: caring for your Steinway', 'https://steinway.co.uk/services/caring-for-your-steinway/'],
+  kb1: ['Yamaha b1, specifications', 'https://europe.yamaha.com/en/musical-instruments/pianos/products/upright-pianos/b-series-2026/specs.html'],
+  ku1: ['Yamaha U1, specifications', 'https://ca.yamaha.com/en/musical-instruments/pianos/products/upright-pianos/u-series/specs.html'],
+  kyus: ['Yamaha YUS5, specifications', 'https://ca.yamaha.com/en/musical-instruments/pianos/products/upright-pianos/yus-series/specs.html'],
+  kgb1: ['Yamaha GB1K, specifications', 'https://europe.yamaha.com/en/musical-instruments/pianos/products/grand-pianos/gb1k/specs.html'],
+  kd274: ['Steinway D-274', 'https://eu.steinway.com/en/pianos/grand-pianos/d-274'],
+  kswiss: ['Klaviertransportprofis, Fragen (Schweiz)', 'https://www.klaviertransportprofis.ch/faq/'],
+  kbdk: ['Bundesverband Klavier, Stimmung', 'https://www.bdk-piano.de/index.php?id=37'],
+  kbdkluft: ['Bundesverband Klavier, Raumklima', 'https://www.bdk-piano.de/index.php?id=39'],
+  kpetrof: ['Petrof: how often should a piano be tuned', 'https://www.petrof.com/news-how-often-should-a-piano-be-tuned'],
 };
 const src = (...k) => k.map((x) => S[x]);
 
@@ -727,7 +762,7 @@ Es kommt darauf an, warum Sie umziehen.
 | Beruflich, vorher keine eigene Wohnung | Pauschale | 193 Euro |
 | Privat | 20 Prozent der Arbeitskosten | höchstens 4.000 Euro im Jahr |
 
-Bei einem beruflichen Umzug setzen Sie die Kosten für die Firma zusätzlich zur Pauschale an. Bei einem privaten Umzug zählen Arbeitszeit und Fahrtkosten, kein Material. Zahlen Sie nie bar, denn das Finanzamt verlangt eine Rechnung und eine Überweisung.
+Bei einem beruflichen Umzug setzen Sie die Kosten für die Firma zusätzlich zur Pauschale an. Bei einem privaten Umzug zählen Arbeitszeit und Fahrtkosten, kein Material. Zahlen Sie nie bar, denn das Finanzamt verlangt eine Rechnung und eine Überweisung. Regeln und Beispiele stehen im Ratgeber [Umzugskostenpauschale](guide:pauschale).
 
 > **Hinweis:** Das ist eine allgemeine Information und keine Steuerberatung.
 
@@ -796,7 +831,7 @@ It depends on why you move.
 | For work, no flat of your own before | flat rate | €193 |
 | Private | 20 percent of labour costs | up to €4,000 a year |
 
-If you move for work, you can claim the moving company on top of the flat rate. For a private move, labour and travel costs count, but not materials. Never pay in cash, because the tax office wants an invoice and a bank transfer.
+If you move for work, you can claim the moving company on top of the flat rate. For a private move, labour and travel costs count, but not materials. Never pay in cash, because the tax office wants an invoice and a bank transfer. Rules and examples are in our guide to the [German moving allowance](guide:pauschale).
 
 > **Please note:** This is general information and not tax advice.
 
@@ -807,6 +842,168 @@ If you move for work, you can claim the moving company on top of the flat rate. 
 3. Compare at least three quotes based on the same list.
 4. Pack the boxes and take the furniture apart yourself.
 5. Share a van if you don't have much.
+` } },
+
+{ id: 'pauschale', sources: src('bmfuk', 'lsth99', 'fanrw', 'bukg6', 'bukg7', 'bukg8', 'bukg9', 'bukg10', 'estg9a', 'estg3', 'estg35a', 'bva', 'bfhaz', 'fgmv', 'haufe'),
+  de: { slug: 'umzugskostenpauschale', title: 'Umzugskostenpauschale 2026: Beträge, Regeln und Beispiele', short: 'Umzugskostenpauschale', desc: 'Umzugskostenpauschale: 964 Euro für eine Person, 643 Euro für jede weitere. Wer sie bekommt, was dazukommt, was sie bringt und wo sie eingetragen wird.',
+    answer: 'Die Umzugskostenpauschale beträgt 964 Euro für eine Person und 643 Euro für jede weitere Person im Haushalt. Sie gilt für berufliche Umzüge seit dem 1. März 2024, und Belege brauchen Sie dafür nicht. Umzugsfirma, Fahrten und doppelte Miete setzen Sie zusätzlich an.',
+    faq: [['Wie hoch ist die Umzugskostenpauschale 2026?', '964 Euro für eine Person und 643 Euro für jede weitere Person im Haushalt. Wer vorher oder nachher keine eigene Wohnung hat, bekommt 193 Euro. Neue Beträge für 2027 haben wir bis Ende Dezember 2026 nicht gefunden.'], ['Brauche ich Belege für die Pauschale?', 'Nein, für die Pauschale selbst nicht. Den beruflichen Grund müssen Sie nachweisen können. Für Umzugsfirma, Fahrten und Miete, die Sie zusätzlich ansetzen, brauchen Sie Belege.'], ['Zählt die Pauschale auch bei einem privaten Umzug?', 'Nein. Bei einem privaten Umzug ziehen Sie 20 Prozent der Arbeitskosten direkt von der Steuer ab, höchstens 4.000 Euro im Jahr. Dafür brauchen Sie eine Rechnung und eine Überweisung.'], ['Kann mein Arbeitgeber die Pauschale zahlen?', 'Ja. Er kann Umzugskosten steuerfrei erstatten, soweit Sie sie sonst selbst absetzen könnten. Was er erstattet, setzen Sie nicht noch einmal an.']],
+    body: `
+## Wie hoch ist die Umzugskostenpauschale?
+
+| Wer umzieht | Betrag |
+| --- | --- |
+| Sie selbst, mit eigener Wohnung vorher und nachher | 964 Euro |
+| Jede weitere Person im Haushalt | 643 Euro |
+| Sie selbst, ohne eigene Wohnung vorher oder nachher | 193 Euro |
+| Nachhilfe für ein Kind wegen des Umzugs, mit Beleg | höchstens 1.286 Euro |
+
+Die Beträge gelten, wenn der Tag vor dem Einladen der Möbel auf den 1. März 2024 oder später fällt. Sie stehen im Schreiben des Bundesfinanzministeriums vom 28. Dezember 2023. Das Lohnsteuer-Handbuch 2026 nennt kein neueres.
+
+Weitere Personen sind Ehepartner, eingetragene Lebenspartner und ledige Kinder, auch Stief- und Pflegekinder. Ein unverheirateter Partner zählt nicht dazu.
+
+| Haushalt | Rechnung | Pauschale |
+| --- | --- | --- |
+| Eine Person | 964 | 964 Euro |
+| Ehepaar | 964 plus 643 | 1.607 Euro |
+| Ehepaar mit einem Kind | 964 plus 2 mal 643 | 2.250 Euro |
+| Ehepaar mit zwei Kindern | 964 plus 3 mal 643 | 2.893 Euro |
+
+## Steigt die Pauschale 2027?
+
+Bis Ende Dezember 2026 haben wir keine neuen Beträge für die Steuer gefunden. Eine Erhöhung ist möglich, denn die Pauschale hängt am Gehalt der Bundesbeamten: Es sind 15 Prozent des Endgehalts in der Gruppe A 13.
+
+Das Bundesverwaltungsamt nennt den Beschäftigten des Bundes seit Mai 2026 schon 1.074,62 Euro. Das Finanzamt NRW nennt für die Steuer weiter 964 Euro. Prüfen Sie den Betrag noch einmal, bevor Sie die Erklärung abgeben.
+
+## Wann ist ein Umzug beruflich?
+
+Das Finanzamt erkennt den Umzug in diesen Fällen an:
+
+- Sie treten Ihre erste Stelle an, wechseln den Arbeitgeber oder werden versetzt.
+- Sie sparen durch den Umzug mindestens eine Stunde Fahrzeit am Tag, Hin- und Rückweg zusammen.
+- Der Umzug liegt vor allem im Interesse des Arbeitgebers, zum Beispiel beim Einzug in eine Dienstwohnung.
+- Sie beenden eine doppelte Haushaltsführung und ziehen ganz an den Arbeitsort.
+
+Ein Umzug, um ein Arbeitszimmer für das Homeoffice zu bekommen, zählt nicht. Das hat der Bundesfinanzhof am 5. Februar 2025 entschieden (VI R 3/23). Richten Sie am Arbeitsort eine zweite Wohnung ein, können Sie die Kosten nur einzeln ansetzen, nicht als Pauschale.
+
+## Was kommt zur Pauschale dazu?
+
+Die Pauschale deckt nur die sonstigen Kosten ab, zum Beispiel Trinkgelder, das Streichen der alten Wohnung und das Ummelden. Diese Kosten setzen Sie mit Belegen zusätzlich an:
+
+| Kosten | Was zählt |
+| --- | --- |
+| Transport | Umzugsfirma, gemieteter Transporter oder [Beiladung](guide:beiladung) |
+| Fahrten | Die Fahrt am Umzugstag und zur Wohnungssuche zwei Reisen allein oder eine zu zweit |
+| Doppelte Miete | Für die alte Wohnung höchstens bis zum Ende der Kündigungsfrist, für die neue bis zu drei Monate, solange Sie dort noch nicht wohnen können |
+| Makler | Nur für eine Mietwohnung, in ortsüblicher Höhe |
+
+Möbel und das Renovieren der neuen Wohnung zählen nicht. Was ein Umzug kostet, steht unter [Was kostet ein Umzug?](guide:umzugskosten)
+
+## Was bringt die Pauschale wirklich?
+
+Die Pauschale wird nicht ausgezahlt. Sie zählt zu den Werbungskosten. Das Finanzamt zieht jedem Arbeitnehmer ohnehin 1.230 Euro im Jahr ab. Der Umzug wirkt sich erst aus, wenn alle Werbungskosten zusammen darüber liegen.
+
+| Posten | Betrag |
+| --- | --- |
+| Pauschale für eine Person | 964 Euro |
+| Transport mit Beleg | 900 Euro |
+| Zusammen | 1.864 Euro |
+| Davon über 1.230 Euro | 634 Euro |
+
+Um diese 634 Euro sinkt Ihr Einkommen, auf das Sie Steuern zahlen. Haben Sie auch Fahrtkosten zur Arbeit, liegen Sie vielleicht schon ohne Umzug über der Grenze.
+
+## So tragen Sie den Umzug ein
+
+1. Notieren Sie den Grund und heben Sie den Nachweis auf, zum Beispiel den neuen Arbeitsvertrag.
+2. Sammeln Sie die Belege für Transport, Fahrten, Miete und Makler.
+3. Ziehen Sie ab, was der Arbeitgeber steuerfrei erstattet hat. Beides zusammen geht nicht.
+4. Tragen Sie die Summe in der Anlage N bei den weiteren Werbungskosten ein.
+
+## Zum zweiten Mal in fünf Jahren umgezogen?
+
+Dann kann die Pauschale um 50 Prozent steigen. Bei beiden Umzügen müssen Sie vorher und nachher eine eigene Wohnung gehabt haben. Sicher ist der Zuschlag nicht: Das Finanzgericht Mecklenburg-Vorpommern hat ihn 2020 nach einem freiwilligen Wechsel des Arbeitgebers abgelehnt (3 K 75/18).
+
+> **Hinweis:** Das ist eine allgemeine Information und keine Steuerberatung.
+` },
+  en: { slug: 'moving-allowance-germany-tax', title: 'German moving allowance 2026: €964, rules and examples', short: 'German moving allowance for tax', desc: 'The German moving allowance (Umzugskostenpauschale) is €964 for one person and €643 for each further one. Who gets it, what you add and where it goes.',
+    answer: 'The German moving allowance (Umzugskostenpauschale) is €964 for one person and €643 for each further person in the household. It applies to moves for work since 1 March 2024, and you need no receipts for it. You claim the moving company, travel and double rent on top.',
+    faq: [['How much is the moving allowance in 2026?', '€964 for one person and €643 for each further person in the household. If you had no home of your own before or after, it is €193. By the end of December 2026 we found no new amounts for 2027.'], ['Do I need receipts?', 'Not for the allowance itself. You must be able to prove the reason, for example with your new contract. For the moving company, travel and rent that you claim on top, you need receipts.'], ['Does it apply to a private move?', 'No. For a private move, 20 percent of the labour costs come straight off your tax, up to €4,000 a year. You need an invoice and have to pay by bank transfer.'], ['Can my employer pay it?', 'Yes. Your employer can refund moving costs free of tax, as far as you could have claimed them yourself. Whatever is refunded, you don\'t claim again.']],
+    body: `
+## How much is the German moving allowance?
+
+| Who moves | Amount |
+| --- | --- |
+| You, with a home of your own before and after | €964 |
+| Each further person in the household | €643 |
+| You, without a home of your own before or after | €193 |
+| Extra lessons for a child because of the move, with receipts | up to €1,286 |
+
+The amounts apply if the day before your furniture is loaded is 1 March 2024 or later. They are in a letter from the Federal Ministry of Finance dated 28 December 2023. The official wage tax handbook for 2026 lists no newer one.
+
+Further persons are a husband, wife or registered partner and unmarried children, including stepchildren and foster children. A partner you are not married to does not count.
+
+| Household | Sum | Allowance |
+| --- | --- | --- |
+| One person | 964 | €964 |
+| Married couple | 964 plus 643 | €1,607 |
+| Couple with one child | 964 plus 2 times 643 | €2,250 |
+| Couple with two children | 964 plus 3 times 643 | €2,893 |
+
+## Will it go up in 2027?
+
+By the end of December 2026 we found no new amounts for tax. A rise is possible, because the allowance follows the pay of federal civil servants: it is 15 percent of the top salary in grade A 13.
+
+The Federal Office of Administration already gives federal staff a figure of €1,074.62 since May 2026. For tax, the tax office of North Rhine-Westphalia still names €964. Check the amount again before you hand in your return.
+
+## When does a move count as work-related?
+
+The tax office accepts the move in these cases:
+
+- You start your first job, change employer or are transferred.
+- The move saves you at least one hour of travel a day, there and back together.
+- The move is mainly in your employer's interest, for example into a staff flat.
+- You give up a second home and move to the place of work for good.
+
+Moving to get a room for your home office does not count. The Federal Fiscal Court decided this on 5 February 2025 (VI R 3/23). If you set up a second home at your place of work, you can claim single costs only, not the allowance.
+
+## What can you claim on top?
+
+The allowance covers only the other costs, such as tips, painting the old flat and registering the new address. You claim these with receipts as well:
+
+| Cost | What counts |
+| --- | --- |
+| Transport | A moving company, a rented van or a [shared van](guide:beiladung) |
+| Travel | The trip on moving day and, to look for a flat, two trips alone or one for two people |
+| Double rent | For the old flat until the notice period ends at the latest, for the new one up to three months while you can't live there yet |
+| Agent | Only for a rented flat, at the usual local rate |
+
+Furniture and decorating the new flat don't count. For the cost of a move, see [What does moving cost in Germany?](guide:umzugskosten)
+
+## What is the allowance really worth?
+
+Nobody pays you the allowance. It counts as a work expense. The tax office takes €1,230 a year off every employee's income anyway. The move only makes a difference once all your work expenses together are higher than that.
+
+| Item | Amount |
+| --- | --- |
+| Allowance for one person | €964 |
+| Transport with a receipt | €900 |
+| Together | €1,864 |
+| Above €1,230 | €634 |
+
+Your taxable income goes down by these €634. If you also claim your way to work, you may be above the limit without the move.
+
+## How to enter the move in your tax return
+
+1. Write down the reason and keep the proof, for example your new contract.
+2. Collect the receipts for transport, travel, rent and agent.
+3. Take off whatever your employer refunded free of tax. You can't have both.
+4. Enter the total in Anlage N, under the other work expenses (weitere Werbungskosten).
+
+## Second move in five years?
+
+Then the allowance can go up by 50 percent. For both moves you need a home of your own before and after. The extra is not certain: in 2020 the fiscal court of Mecklenburg-Western Pomerania refused it after someone changed employer by choice (3 K 75/18).
+
+> **Please note:** This is general information and not tax advice.
 ` } },
 
 { id: 'checkliste', check: true, sources: src('bgb573c', 'bgb568', 'bgb126', 'be', 'tkg60', 'post', 'bnetza', 'bmg17', 'bmg19', 'hgb451f', 'fzv15', 'rund', 'bgb616', 'frei'),
@@ -1141,6 +1338,154 @@ If you have time, apply yourself and rent only the signs. If you are in a hurry,
 Often not. For a sofa, a short stop is usually enough. You need the zone if the van will stand there for longer or your street is always full. With a [shared van](guide:beiladung), ask the mover. They know how big the van is and how long it will stop.
 
 All the other dates are in the [moving checklist](guide:checkliste).
+` } },
+
+{ id: 'klavier', world: true, howto: true, sources: src('kpankow', 'kberlin', 'kumzb', 'kmeister', 'krothe', 'khaus', 'kgallery', 'khire', 'kposte', 'kb1', 'ku1', 'kyus', 'kgb1', 'kd274', 'kpta', 'ksteinuk', 'kbonedo', 'kswiss', 'kbdk', 'kpetrof', 'kbdkluft', 'hgb451e', 'hgb451f'),
+  de: { slug: 'klaviertransport-kosten', title: 'Klaviertransport: Kosten für Klavier und Flügel', short: 'Was kostet ein Klaviertransport?', desc: 'Klaviertransport Kosten: in der Stadt etwa 120 bis 350 Euro, je Etage 25 bis 100 Euro mehr. Mit Preistabelle, Gewichten, Ablauf in sieben Schritten und Haftung.',
+    answer: 'Ein Klaviertransport kostet innerhalb der Stadt etwa 120 bis 350 Euro, wenn das Klavier im Erdgeschoss steht. Je Etage ohne Aufzug kommen meist 25 bis 100 Euro dazu. Quer durch Deutschland nimmt eine Klavierwerkstatt als Beiladung 420 Euro. Ein Flügel kostet mehr.',
+    faq: [['Was kostet es, ein Klavier in den dritten Stock zu tragen?', 'Ohne Aufzug nennen die Anbieter 25 bis 100 Euro je Etage. Bei drei Etagen sind das 75 bis 300 Euro zusätzlich zum Transport.'], ['Wie viele Leute braucht man für ein Klavier?', 'Umzugsfirmen kommen meist mit zwei bis drei Trägern für ein Klavier und drei bis vier für einen Flügel. Ein Klavier wiegt etwa 200 bis 250 kg.'], ['Muss man ein Klavier nach dem Transport stimmen?', 'Ja, aber erst nach einigen Wochen. Vorher muss sich das Instrument an die Luft im neuen Raum gewöhnen.'], ['Kann ein Klavier als Beiladung mitfahren?', 'Ja. Es braucht etwa 1,5 m³. Sagen Sie dem Transporteur vorher, dass es ein Klavier ist, damit er genug Leute und Gurte mitbringt.']],
+    body: `
+## Was kostet ein Klaviertransport in der Stadt?
+
+Für ein Klavier im Erdgeschoss nennen die Anbieter etwa 120 bis 350 Euro. Ein Flügel kostet etwa 250 bis 700 Euro, denn Beine und Pedale müssen abgebaut werden.
+
+| Quelle | Klavier | Flügel | Je Etage ohne Aufzug |
+| --- | --- | --- | --- |
+| Umzugsfirma in Berlin-Pankow | ab 132 Euro | ab 282 Euro | 34 Euro |
+| klaviertransport-in-berlin.de | 150 bis 350 Euro | 250 bis 550 Euro | 30 bis 80 Euro |
+| umzug-berlin.de | 160 bis 280 Euro | 280 bis 700 Euro | 50 bis 100 Euro |
+| meister-job.de | 120 bis 180 Euro | 280 bis 700 Euro | 25 bis 100 Euro |
+
+Ein Beispiel mit den Preisen aus Pankow: Das Klavier steht im zweiten Stock ohne Aufzug und kommt ins Erdgeschoss. Das sind 132 Euro plus 2 mal 34 Euro, also 200 Euro.
+
+## Was kostet der Transport über eine lange Strecke?
+
+Hier lohnt sich die Beiladung. Die Klavierwerkstatt Rothe Piano nimmt für ein Klavier als Beiladung 420 Euro innerhalb Deutschlands. Dazu kommen 75 Euro je Etage. Ein Flügel bis 200 cm kostet 480 Euro und 95 Euro je Etage.
+
+Wer allein fährt, zahlt nach Kilometern. Hausjournal und meister-job.de nennen 1 bis 2 Euro je Kilometer. Wie das Mitfahren funktioniert, steht im Ratgeber [Beiladung](guide:beiladung).
+
+## Was kostet es in anderen Ländern?
+
+| Land | Transport in der Nähe | Quelle |
+| --- | --- | --- |
+| Großbritannien | 150 bis 400 Pfund | The Piano Gallery |
+| USA | Klavier etwa 330 Dollar, Flügel etwa 525 Dollar | HireAHelper |
+| Frankreich | Klavier 300 bis 900 Euro, dazu 75 Euro je Etage | La Poste |
+
+## Wie schwer ist ein Klavier?
+
+| Instrument | Gewicht |
+| --- | --- |
+| Klavier Yamaha b1, 110 cm hoch | 200 kg |
+| Klavier Yamaha U1, 121 cm hoch | 228 kg |
+| Klavier Yamaha YUS5, 131 cm hoch | 253 kg |
+| Flügel Yamaha GB1K, 151 cm lang | 261 kg |
+| Konzertflügel Steinway D-274, 274 cm lang | 500 kg |
+
+Der Schwerpunkt liegt beim Klavier weit hinten, weil dort der Eisenrahmen sitzt. Darum kippt es leicht nach hinten.
+
+## Selbst transportieren oder eine Firma holen?
+
+Holen Sie eine Firma, die Klaviere transportiert. Der britische Verband der Klavierstimmer rät dazu bei jedem Klavier, Steinway ebenso. Meist kommen zwei bis drei Träger für ein Klavier und drei bis vier für einen Flügel. Wer es trotzdem selbst macht, braucht laut bonedo am besten vier Personen, und Treppen sind dann keine gute Idee.
+
+## So läuft der Transport ab
+
+1. **Messen.** Notieren Sie Höhe, Breite und Tiefe des Klaviers. Messen Sie auch Türen, Flure und die engste Stelle der Treppe.
+2. **Alles angeben.** Nennen Sie Hersteller, Modell, Stockwerke, Aufzug und den Weg bis zum Wagen. Danach richtet sich der Preis.
+3. **Platz vor der Tür sichern.** Ein kurzer Weg spart Zeit. In der Stadt hilft eine [Halteverbotszone](guide:halteverbot).
+4. **Deckel schließen.** Schließen Sie den Tastendeckel ab oder kleben Sie ihn vorsichtig zu.
+5. **Einpacken.** Decken und Kantenschutz schützen das Gehäuse. Beim Flügel kommen Beine, Pedale und Deckel ab, dann wird er hochkant auf ein Brett gestellt.
+6. **Auf den Roller stellen.** Die kleinen Rollen am Klavier taugen nicht für den Transport. Das Klavier wird angehoben und auf ein Rollbrett gesetzt.
+7. **Im Wagen festzurren.** Das Klavier steht an der Wand des Laderaums und wird mit Gurten gesichert.
+
+> **Gut zu wissen:** Ob ein Klavier auf dem Rücken liegen darf, sehen Fachleute verschieden. Schweizer Klavierträger halten es für sicher. Überlassen Sie das der Firma und legen Sie es nicht selbst hin.
+
+## Wann muss das Klavier gestimmt werden?
+
+Nach einigen Wochen. So lange braucht das Instrument, um sich an die Luft im neuen Raum zu gewöhnen. Der Bundesverband Klavier rät zu dieser Pause, der Hersteller Petrof nennt etwa sechs Wochen. Das Stimmen kostet laut meister-job.de 80 bis 120 Euro, in Berlin laut umzug-berlin.de 110 bis 180 Euro.
+
+Gut für das Klavier sind 20 bis 22 Grad und 45 bis 60 Prozent Luftfeuchte.
+
+## Wer zahlt bei einem Schaden?
+
+In Deutschland haftet die Umzugsfirma mit höchstens 620 Euro je Kubikmeter Laderaum. Ein Klavier braucht etwa 1,5 m³, das wären 930 Euro. Für ein gutes Instrument reicht das nicht. Fragen Sie vor dem Auftrag nach einer Versicherung über den vollen Wert.
+
+- Machen Sie vorher Fotos von allen Seiten.
+- Sichtbare Schäden melden Sie spätestens am Tag nach der Lieferung.
+- Für versteckte Schäden haben Sie 14 Tage Zeit.
+` },
+  en: { slug: 'piano-moving-cost', title: 'Piano moving cost: prices for uprights and grands', short: 'What does it cost to move a piano?', desc: 'Piano moving cost: about €120 to €350 within a German city, plus €25 to €100 per floor. With prices from the UK, USA and France, weights and seven steps.',
+    answer: 'Moving an upright piano within a German city costs about €120 to €350 if it stands on the ground floor. Each floor without a lift usually adds €25 to €100. Across Germany, a piano workshop charges €420 in a shared van. A grand piano costs more.',
+    faq: [['What does it cost to carry a piano to the third floor?', 'Without a lift, German providers name €25 to €100 per floor. For three floors that is €75 to €300 on top of the transport.'], ['How many people does it take to move a piano?', 'Movers usually send two or three people for an upright and three or four for a grand. An upright weighs about 200 to 250 kg.'], ['Does a piano need tuning after a move?', 'Yes, but only after a few weeks. First the instrument has to get used to the air in the new room.'], ['Can a piano travel in a shared van?', 'Yes. It takes about 1.5 m³. Tell the mover beforehand that it is a piano, so that they bring enough people and straps.']],
+    body: `
+## What does it cost to move a piano within a city?
+
+For an upright piano on the ground floor, German providers name about €120 to €350. A grand piano costs about €250 to €700, because the legs and pedals have to come off.
+
+| Source | Upright | Grand | Per floor without a lift |
+| --- | --- | --- | --- |
+| Mover in Berlin-Pankow | from €132 | from €282 | €34 |
+| klaviertransport-in-berlin.de | €150 to €350 | €250 to €550 | €30 to €80 |
+| umzug-berlin.de | €160 to €280 | €280 to €700 | €50 to €100 |
+| meister-job.de | €120 to €180 | €280 to €700 | €25 to €100 |
+
+An example with the prices from Pankow: the piano is on the second floor without a lift and goes to a ground floor. That is €132 plus 2 times €34, so €200.
+
+## What does a long distance cost?
+
+This is where a shared van pays off. The piano workshop Rothe Piano charges €420 for an upright in a shared van within Germany. Each floor adds €75. A grand piano of up to 200 cm costs €480 and €95 per floor.
+
+If the piano travels alone, you pay by the kilometre. Hausjournal and meister-job.de name €1 to €2 per kilometre. How sharing works is in our guide to [shared vans](guide:beiladung).
+
+## What does it cost in other countries?
+
+| Country | Local move | Source |
+| --- | --- | --- |
+| United Kingdom | £150 to £400 | The Piano Gallery |
+| USA | upright about $330, grand about $525 | HireAHelper |
+| France | upright €300 to €900, plus €75 per floor | La Poste |
+
+## How heavy is a piano?
+
+| Instrument | Weight |
+| --- | --- |
+| Upright Yamaha b1, 110 cm high | 200 kg |
+| Upright Yamaha U1, 121 cm high | 228 kg |
+| Upright Yamaha YUS5, 131 cm high | 253 kg |
+| Grand Yamaha GB1K, 151 cm long | 261 kg |
+| Concert grand Steinway D-274, 274 cm long | 500 kg |
+
+An upright has its weight far at the back, because that is where the iron frame sits. So it tips backwards easily.
+
+## Do it yourself or hire a mover?
+
+Hire a company that moves pianos. The British Pianoforte Tuners' Association recommends it for every piano, and so does Steinway. Usually two or three people come for an upright and three or four for a grand. If you still do it yourself, the magazine bonedo says four people are best, and then stairs are not a good idea.
+
+## How a piano is moved
+
+1. **Measure.** Write down the height, width and depth of the piano. Measure doors, hallways and the tightest spot on the stairs too.
+2. **Give all the details.** Name the maker, model, floors, lift and the distance to the van. The price depends on them.
+3. **Keep a space free at the door.** A short way saves time. In German cities a [no-parking zone](guide:halteverbot) helps.
+4. **Close the lid.** Lock the lid over the keys or tape it shut with care.
+5. **Wrap it.** Blankets and edge guards protect the case. On a grand, the legs, pedals and lid come off, then it is stood on its side on a board.
+6. **Put it on a dolly.** The small castors on a piano are no use for transport. The piano is lifted and set on a dolly.
+7. **Strap it down in the van.** The piano stands against the wall of the van and is held by straps.
+
+> **Good to know:** Experts disagree on whether an upright may lie on its back. Swiss piano movers call it safe. Leave that to the company and don't lay it down yourself.
+
+## When does the piano need tuning?
+
+After a few weeks. The instrument needs that long to get used to the air in the new room. The German piano association advises this break, and the maker Petrof names about six weeks. Tuning costs €80 to €120 according to meister-job.de, and €110 to €180 in Berlin according to umzug-berlin.de.
+
+A piano likes 20 to 22 °C and 45 to 60 percent humidity.
+
+## Who pays for damage?
+
+In Germany, a moving company is liable for up to €620 per cubic metre of space in the van. An upright takes about 1.5 m³, which makes €930. That is not enough for a good instrument. Ask for insurance over the full value before you book.
+
+- Take photos of every side beforehand.
+- Report visible damage on the day after delivery at the latest.
+- For hidden damage you have 14 days.
 ` } },
 
 { id: 'waschmaschine', world: true, howto: true, sources: src('umzw', 'otto', 'beko', 'stvo22'),
