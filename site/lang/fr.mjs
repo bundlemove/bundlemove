@@ -293,7 +293,7 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   try_p: "Il vous faut un ordinateur avec Git et Node.js 22.13 ou plus récent. L’appli ne fonctionne pas sur un téléphone. La démo s’ouvre dans votre navigateur, et ce que vous y saisissez reste sur votre ordinateur. Pour votre propre transport, lancez ensuite `npm start`.",
   not_h: "Ce qui ne marche pas encore",
   not_b: `- Réunir votre chargement avec d’autres. Il n’y a pas encore de service public pour cela.
-- Écrire d’elle-même aux entreprises de déménagement. Elle prépare le message et vous l’envoyez.
+- Écrire aux entreprises de déménagement sans agent comme Claude Code. Seule, l’appli prépare le message et vous l’envoyez.
 - Utiliser l’appli sur un téléphone.
 - Vous prévenir quand l’appli est fermée.
 - Calculer des distances exactes. Elles sont estimées de ville à ville.`,

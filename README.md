@@ -190,7 +190,7 @@ Nobody outside the project has audited it yet. [Privacy](docs/privacy.md) descri
 ## What it cannot do yet
 
 - **Send your request to a public service.** There is none. This is the most important missing piece.
-- **Write to movers by itself.** It prepares the message, and you send it. It does not read your mailbox, so you enter the prices you get.
+- **Write to movers without an agent.** On its own, the app prepares the message, you send it and you enter the prices you get. An agent connected to your mailbox, such as Claude Code, does that after your yes.
 - **Know every mover.** It finds the ones listed in OpenStreetMap. Whether they are licensed and insured is for you to check.
 - **Understand free text in every language.** The form has five languages. It understands descriptions in your own words in German and English. An agent translates other languages for it.
 - **Name a checked price outside Germany.** The figures there are calculated, and for 30 countries there are none.

@@ -190,7 +190,7 @@ Von außen geprüft wurde das Projekt noch nicht. Auch die Grenzen stehen unter 
 ## Was noch nicht geht
 
 - **Anfragen an einen öffentlichen Dienst schicken.** Es gibt noch keinen. Das ist die wichtigste Lücke.
-- **Von selbst an Transporteure schreiben.** Sie bereitet die Nachricht vor, und Sie schicken sie ab. Ihr Postfach liest sie nicht, deshalb tragen Sie die Preise selbst ein.
+- **Ohne Agenten an Transporteure schreiben.** Allein bereitet die App die Nachricht vor, Sie schicken sie ab und tragen die Preise ein, die Sie bekommen. Ein Agent mit Zugang zu Ihrem Postfach, etwa Claude Code, übernimmt das nach Ihrem Ja.
 - **Jeden Transporteur kennen.** Sie findet die, die in OpenStreetMap stehen. Genehmigung und Versicherung prüfen Sie selbst.
 - **Freien Text in jeder Sprache verstehen.** Das Formular gibt es in fünf Sprachen. Freie Beschreibungen versteht die App auf Deutsch und Englisch. Andere Sprachen übersetzt ein Agent für sie.
 - **Geprüfte Preise außerhalb Deutschlands nennen.** Dort sind die Werte berechnet, und für 30 Länder gibt es keine.

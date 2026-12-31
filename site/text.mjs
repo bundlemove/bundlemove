@@ -255,11 +255,11 @@ It gives you an idea. The mover sets the final price. It also depends on the flo
   try_p: ["Sie brauchen einen Computer mit Git und Node.js 22.13 oder neuer. Auf dem Handy läuft die App nicht. Die Demo öffnet sich im Browser, und was Sie dort eintragen, bleibt auf Ihrem Computer. Für Ihren eigenen Transport starten Sie danach `npm start`.","You need a computer with Git and Node.js 22.13 or newer. The app does not run on a phone. The demo opens in your browser, and what you enter there stays on your computer. For your own move, run `npm start` afterwards."],
   not_h: ["Was noch nicht geht","What does not work yet"],
   not_b: [`- Ihre Ladung mit anderen zusammenbringen. Dafür gibt es noch keinen öffentlichen Dienst.
-- Von selbst an Umzugsfirmen schreiben. Sie bereitet die Nachricht vor, und Sie schicken sie ab.
+- Ohne einen Agenten wie Claude Code an Umzugsfirmen schreiben. Allein bereitet die App die Nachricht vor, und Sie schicken sie ab.
 - Die App auf dem Handy nutzen.
 - Ihnen Bescheid geben, wenn die App geschlossen ist.
 - Genaue Entfernungen berechnen. Sie werden von Ort zu Ort geschätzt.`, `- Matching your load with other people's. There is no public service for it yet.
-- Writing to movers by itself. It prepares the message, and you send it.
+- Writing to movers without an agent such as Claude Code. On its own, the app prepares the message and you send it.
 - Using the app on a phone.
 - Telling you something while the app is closed.
 - Working out exact distances. They are estimated from town to town.`],

@@ -303,7 +303,7 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   try_p: "Necesita un ordenador con Git y Node.js 22.13 o posterior. La aplicación no funciona en el móvil. La demostración se abre en el navegador, y lo que escriba allí se queda en su ordenador. Para su propio transporte, ejecute después `npm start`.",
   not_h: "Lo que todavía no funciona",
   not_b: `- Juntar su carga con la de otras personas. Todavía no hay un servicio público para eso.
-- Escribir sola a las empresas de mudanzas. Prepara el mensaje y usted lo envía.
+- Escribir a las empresas de mudanzas sin un agente como Claude Code. Por sí sola, la aplicación prepara el mensaje y usted lo envía.
 - Usar la aplicación en el móvil.
 - Avisarle cuando la aplicación está cerrada.
 - Calcular distancias exactas. Se estiman de localidad a localidad.`,
