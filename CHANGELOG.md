@@ -1,11 +1,12 @@
 # Changelog
 
-## Next
+## 0.1.4, 31 December 2026
 
 Security. Please update, above all if you run a service:
 
 - A single request with a very long place name could stop a service for several seconds. Text is now cut before it is read, broken input is refused, and a request has to arrive within 20 seconds
 - On Windows, a program called `powershell.exe` in the folder Bundlemove was started from could be run in place of the real one and get the key. System programs are now started by their full path
+- If Windows took long to protect the key, on a computer that had just started for example, the key stayed next to the data without protection. Now the app waits longer, or stores nothing and says so. A key that lies there from before is protected at the next start
 - The limits for new requests count a whole IPv6 connection, not each of its addresses. A service keeps 5,000 requests at most, and invented ones for one route no longer push out the others
 - Phone numbers, emails, streets and names are recognised in many more ways of writing, such as Arabic digits, "(at)" and small letters
 - "Accepted" and "confirmed" from a service count only for the offer you agreed to in the app. Links that are no web address are dropped, endless answers are cut off
