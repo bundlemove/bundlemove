@@ -9,6 +9,8 @@ export const RULES = {
   near_km: 25,       // pick-ups this close to each other, and deliveries too, are one stop area for a mover
   most: 12,          // people in a van whose loads start and end close together
   most_apart: 6,     // people in a van that has to drive around for them
+  long_km: 300,      // from here on a trip is a long one, and a stop on the way costs a mover little
+  long_stops: 4,     // so a long trip may take up to `most` people, as long as it has no more stop areas than this
   min_saving: 0.35,  // apart from each other, each load must save this share of its own trip
   full: 0.8,         // from here on movers are asked
   lead_days: 21,     // or this many days before the first possible day, with two people or more
@@ -41,6 +43,9 @@ function insert(stops, b, van) {
   return best;
 }
 const solo = (b) => tripKm(b.from.area, b.to.area);
+const single = (b) => ({ loads: [b], km: solo(b) });
+/** What a van is worth to a mover: how much it carries, times how far. */
+const worth = (members) => members.reduce((s, b) => s + b.volume_m3 * solo(b), 0);
 
 function plan(members, stops, km, from, to) {
   const soloKm = members.reduce((s, b) => s + solo(b), 0);
@@ -107,29 +112,33 @@ function fair(list, most) {
 /** Vans from the open requests: first loads that start and end close together, then those that share a longer trip. The same requests always give the same vans. */
 export function findBundles(briefs, van = 20, today = localDay()) {
   const some = briefs.filter((b) => b.volume_m3 > 0 && b.volume_m3 <= van).sort((a, b) => a.date_from.localeCompare(b.date_from) || a.id.localeCompare(b.id)), all = fair(some, 150);
-  let [first, rest] = closeBundles(all, van);
+  const byId = new Map(all.map((b) => [b.id, b])), of = (p) => p.members.map((id) => byId.get(id)), far = (a, b) => worth(of(b)) - worth(of(a)) || a.members[0].localeCompare(b.members[0]);
+  const [close, left] = closeBundles(all, van), full = (p) => p.peak >= RULES.full * van, out = close.filter(full);
+  let rest = left, open = close.filter((p) => !full(p)).sort(far);
   // A van that is not full yet also takes loads on its way. Otherwise the space stays empty and those people wait for nothing.
-  first = first.map((p) => {
-    if (p.peak >= RULES.full * van) return p;
-    const members = p.members.map((id) => all.find((b) => b.id === id)), g = grow({ members, stops: p.stops, km: p.km, from: p.date_from, to: p.date_to }, rest, van);
-    if (g.members.length === members.length) return p;
-    rest = rest.filter((b) => !g.members.includes(b)); return done(g);
-  });
-  return [...first, ...apart(rest, van)].map((p) => judge(p, van, today));
+  // Movers want long trips, so the van that carries most over the longest way chooses first. It may take in a smaller van
+  // that lies on its way, but only with everybody in it, so that nobody is left behind.
+  while (open.length) {
+    const p = open.shift(), members = of(p), g = grow({ members, stops: p.stops, km: p.km, from: p.date_from, to: p.date_to }, [...rest.map(single), ...open.map((o) => ({ loads: of(o), km: o.km }))], van);
+    if (g.members.length === members.length) { out.push(p); continue; }
+    const taken = new Set(g.members); rest = rest.filter((b) => !taken.has(b)); open = open.filter((o) => !taken.has(byId.get(o.members[0]))); out.push(done(g));
+  }
+  return [...out, ...apart(rest, van)].sort(far).map((p) => judge(p, van, today));
 }
-/** Takes in one more load after the other, the one that saves most first, as long as each is worth the detour. */
+/** So many people are fine for a van that has to drive around, more of them on a long trip with few places to stop. */
+const roomy = (members, stops) => members.length <= RULES.most_apart || (members.length <= RULES.most && members.some((b) => solo(b) >= RULES.long_km) && areas(stops) <= RULES.long_stops);
+/** Takes in one more load after the other, the one that saves most first, as long as each is worth the detour. The pool holds single loads and whole small vans, each with the way it drives without this van. */
 function grow(g, pool, van) {
-  while (g.members.length < RULES.most_apart) {
+  while (g.members.length < RULES.most) {
     let step = null;
     for (const c of pool) {
-      if (g.members.includes(c)) continue;
-      const from = g.from > c.date_from ? g.from : c.date_from, to = g.to < c.date_to ? g.to : c.date_to;
-      if (from > to) continue;
-      const r = insert(g.stops, c, van);
+      if (g.members.includes(c.loads[0]) || g.members.length + c.loads.length > RULES.most) continue;
+      let r = g, { from, to } = g;
+      for (const b of c.loads) { from = from > b.date_from ? from : b.date_from; to = to < b.date_to ? to : b.date_to; r = from <= to && insert(r.stops, b, van); if (!r) break; }
       if (!r) continue;
-      const saved = solo(c) - (r.km - g.km);
-      if (saved < RULES.min_saving * solo(c)) continue;
-      if (!step || saved > step.saved) step = { saved, members: [...g.members, c], stops: r.stops, km: r.km, from, to };
+      const saved = c.km - (r.km - g.km), members = [...g.members, ...c.loads];
+      if (saved < RULES.min_saving * c.km || !roomy(members, r.stops)) continue;
+      if (!step || saved > step.saved) step = { saved, members, stops: r.stops, km: r.km, from, to };
     }
     if (!step) break;
     g = step;
@@ -140,9 +149,9 @@ const done = (g) => plan(g.members, g.stops, g.km, g.from, g.to);
 function apart(pool, van) {
   const out = [];
   while (pool.length > 1) {
-    let best = null;
+    let best = null; const each = pool.map(single);
     for (const seed of pool) {
-      const g = grow({ members: [seed], ...insert([], seed, van), from: seed.date_from, to: seed.date_to }, pool, van);
+      const g = grow({ members: [seed], ...insert([], seed, van), from: seed.date_from, to: seed.date_to }, each, van);
       if (g.members.length < 2) continue;
       const p = done(g);
       if (!best || p.saved_km > best.p.saved_km) best = { p, members: g.members };

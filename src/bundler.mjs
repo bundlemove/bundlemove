@@ -39,7 +39,7 @@ export async function work({ box = mailbox(), post = send, today = localDay() } 
     }
     const done = new Map();
     for (const { id } of all("SELECT id FROM messages WHERE auto='waiting' AND status='approved' ORDER BY id")) {
-      if (!on() || one('SELECT count(*) n FROM messages WHERE auto>=? AND auto<>?', today, 'waiting').n >= MOST_A_DAY) break;
+      if (!on() || one('SELECT count(*) n FROM messages WHERE auto>=? AND auto<>?', new Date(`${today}T00:00`).toISOString(), 'waiting').n >= MOST_A_DAY) break;
       const m = one('SELECT x.*, m.email, m.no_contact, b.status AS stage FROM messages x JOIN movers m ON m.id=x.mover_id JOIN bundles b ON b.id=x.bundle_id WHERE x.id=?', id);
       if (!m || m.status !== 'approved') continue;
       if (m.no_contact || !m.email || m.stage !== 'asking') { run("UPDATE messages SET status='rejected' WHERE id=?", id); continue; }

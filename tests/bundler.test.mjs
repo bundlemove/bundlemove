@@ -42,6 +42,21 @@ test('a half-full van waits, and goes 21 days before its first day', () => {
   assert.equal(findBundles(two)[0].ready, ''); assert.equal(findBundles(two)[0].asks_on, soon(9)); assert.equal(findBundles(two, 20, soon(8))[0].ready, ''); assert.equal(findBundles(two, 20, soon(9))[0].ready, 'date');
   assert.deepEqual(findBundles(two.slice(0, 1), 20, soon(9)), [], 'one person alone is no bucket');
 });
+test('a long trip fills its space first, and a small van on its way joins with everybody in it', () => {
+  const many = (n, from, to, m3, a, b) => Array.from({ length: n }, () => load(from, to, m3, a, b)), ids = (l) => l.map((x) => x.id).sort(), has = (v) => [...v.members].sort();
+  // Cologne to Berlin has space left, and Hanover lies on the way: one full van instead of two half-empty ones.
+  const berlin = many(6, '506', '104', 2), hanover = many(2, '506', '301', 2), vans = findBundles([...hanover, ...berlin]);
+  assert.equal(vans.length, 1); assert.deepEqual(has(vans[0]), ids([...berlin, ...hanover])); assert.equal(vans[0].people, 8, 'more than six people'); assert.equal(vans[0].ready, 'full'); assert.equal(vans[0].areas, 3);
+  assert.ok(planBundle(vans[0].members.map((id) => [...berlin, ...hanover].find((x) => x.id === id))), 'the owner can bundle it');
+  assert.deepEqual(findBundles([...berlin, ...hanover]), vans, 'in whatever order they came');
+  // Not on the way, not on the same days, or no space: both vans stay as they are, the long trip first.
+  for (const other of [many(2, '506', '803', 2), many(2, '506', '301', 2, 38, 40), many(5, '506', '301', 2)]) {
+    const two = findBundles([...other, ...berlin]); assert.equal(two.length, 2); assert.ok(two.some((v) => has(v).join() === ids(other).join()), 'nobody is left behind'); for (const v of two) assert.ok(peakLoad(v.stops) <= 20);
+  }
+  assert.deepEqual(has(findBundles([...many(6, '506', '401', 2), ...berlin])[0]), ids(berlin), 'as full, but further');
+  // A short trip does not drive around for more than six people.
+  assert.equal(findBundles([...many(5, '506', '401', 2), ...many(2, '441', '401', 1)]).every((v) => v.close || v.people <= RULES.most_apart), true);
+});
 test('150 moves are sorted in a few seconds', () => {
   let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, towns = ['506', '104', '200', '803', '601', '701', '040', '401', '901', '281'];
   const list = Array.from({ length: 150 }, () => { const d = Math.floor(r() * 30) + 3; return load(towns[Math.floor(r() * 10)], towns[Math.floor(r() * 10)], 0.3 + Math.round(r() * 50) / 10, d, d + 8); }), t = performance.now();
@@ -97,7 +112,9 @@ test('a failed mail server loses nothing, a wrong address is dropped, and switch
 });
 test('not more than fifty emails leave in one day', async () => {
   clear(); saveMailbox(check({ user: 'owner@example.com', host: '127.0.0.1:2525', pass: 'x' })); let n = 0;
-  try { for (let i = 1; i <= 10; i++) mover(i); for (let v = 0; v < 6; v++) post4(6 + v * 2); saveSettings({ auto_ask: true }); await bundler.work({ post: async (b) => { if (b.to !== 'owner@example.com') n++; } }); assert.ok(ops.bundles().length >= 6); assert.equal(n, bundler.MOST_A_DAY); }
+  try { for (let i = 1; i <= 10; i++) mover(i); for (let v = 0; v < 6; v++) post4(6 + v * 2); saveSettings({ auto_ask: true }); await bundler.work({ post: async (b) => { if (b.to !== 'owner@example.com') n++; } }); assert.ok(ops.bundles().length >= 6); assert.equal(n, bundler.MOST_A_DAY);
+    // Times are stored in UTC, and the day is the owner's. Emails from just after their midnight count for today too.
+    const t = new Date(); t.setHours(0, 0, 1, 0); run("UPDATE messages SET auto=? WHERE status='sent'", t.toISOString()); await bundler.work({ post: async (b) => { if (b.to !== 'owner@example.com') n++; } }); assert.equal(n, bundler.MOST_A_DAY); }
   finally { bundler.turn(false); forgetMailbox(); }
 });
 test('the notice to the owner reads well in every language', () => {

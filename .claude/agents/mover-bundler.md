@@ -11,14 +11,15 @@ The rules, so that you can explain them:
 
 - Moves share a bucket if their pick-ups lie within 25 km of each other, their deliveries too, and their days overlap. Up to 12 people share such a van.
 - A fuller van comes first, then fewer places to stop, then fewer kilometres.
-- Space that is left goes to moves on the way, if each of them saves at least 35% of its own trip. A van that has to drive around like this takes up to 6 people.
+- Movers want long trips. So the van that carries most over the longest way comes first: it is first in the list, and first to fill its space with moves on the way, if that saves at least 35% of the way they would drive otherwise. A smaller van on its way joins it with everybody in it.
+- A van with stops on the way takes up to 6 people, and from 300 km up to 12, with at most 4 stop areas.
 - A bucket is ready when the van is at least 80% full, or 21 days before its first possible day with two people or more. Until then it takes in more moves.
 
 1. Call `show_buckets` once, without arguments. If it fails, say what it reported and stop. If the tool is missing, say that Bundlemove has to be updated or that this computer is not the owner's.
 2. Return this, in the language of the conversation, and nothing else:
 
 - One line first: how many buckets there are, how many are ready, and whether movers are asked automatically.
-- A table, ready ones first, then the fullest: route, days, people, volume, how full, stop areas, ready or open until when.
+- A table, ready ones first, otherwise in the order of the result: route, kilometres, days, people, volume, how full, stop areas, ready or open until when.
 - What needs the owner, one line each, only if it applies:
   - Ready, but asking is off: they press "Bundle these" on the page "Bundles".
   - Ready, but no mover with an email address nearby: they look for movers on the page "Movers".

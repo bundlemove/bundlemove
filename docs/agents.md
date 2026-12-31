@@ -66,9 +66,11 @@ The rules stand in one place, `RULES` in `src/match.mjs`:
 | --- | --- |
 | Close together | Pick-ups within 25 km of each other, and deliveries too |
 | People in such a van | Up to 12 |
-| Which van first | The fuller one, then fewer stop areas, then fewer kilometres |
+| Which van first, close together | The fuller one, then fewer stop areas, then fewer kilometres |
 | Ready to ask | At least 80% full, or 21 days before the first possible day with two people or more |
-| Space left over | Goes to moves on the way, if each saves at least 35% of its own trip. Up to 6 people in such a van |
+| Long distance first | The van that carries most over the longest way (cubic metres times kilometres) chooses first who fills its space, and stands first in the list |
+| Space left over | Goes to moves on the way, if that saves at least 35% of the way they would drive otherwise. A smaller van on the way joins with everybody in it, so nobody is left behind |
+| People in a van with stops on the way | Up to 6. From 300 km up to 12, with at most 4 stop areas |
 
 Asking by itself is off until the owner switches it on, on the page **Bundles**. It needs the mailbox set with `node bin/bundlemove.mjs alert`. It asks at most ten movers per van and sends at most 50 emails a day. Each mover is asked once per van, and those marked "do not contact" are left out. The emails hold no name and no address. The owner gets an email each time and can switch it off at any moment. If a van falls apart afterwards, its moves wait for the owner, so that the same movers are not asked again.
 

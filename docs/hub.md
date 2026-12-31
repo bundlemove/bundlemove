@@ -89,7 +89,7 @@ With an agent connected to your mailbox, you don't have to type the prices in: a
 
 ## Asking movers by itself
 
-On the page **Bundles** you see each van that is filling up: route, days, people, volume, how full it is and when movers are asked. A van is ready at 80% of its volume, or 21 days before its first possible day with two people or more.
+On the page **Bundles** you see each van that is filling up: route, days, people, volume, how full it is and when movers are asked. A van is ready at 80% of its volume, or 21 days before its first possible day with two people or more. Long, well filled trips stand first, because movers like them best, and they take in moves on their way.
 
 Without the switch, you bundle the loads and approve each request yourself. With it, the service does this: it bundles the loads as soon as a van is ready and emails the request from the same mailbox to at most ten movers from your list within 120 km of the route, licensed and insured ones first. You get an email each time.
 
