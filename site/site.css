@@ -64,6 +64,7 @@ svg.gh{width:1.35em;height:1.35em;fill:currentColor;flex:none}.btn:has(.gh){disp
 .ticker label{min-width:0;font-size:1rem;display:flex;gap:.6rem;align-items:center}
 select{font:inherit;line-height:1.6;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.5rem .6rem;max-width:100%;min-width:0}
 .pick input{font:inherit;line-height:1.6;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.5rem .6rem}.ends select{width:100%}
+.no-map :is(#map svg,#say,.board){display:none}.no-map .hero .in{grid-template-columns:minmax(0,1fr)}
 .ticker select{font-size:1rem;max-width:11rem;padding:.35rem .5rem}
 
 .board{position:relative;color:#fff;z-index:0;padding-block:2.6rem!important}

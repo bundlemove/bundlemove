@@ -103,7 +103,7 @@ function show(map) {
   mine.forEach((l, i) => { l.i = i; });
   const groups = [...new Set(mine.map((l) => l.group).filter(Boolean))].map((g) => mine.filter((l) => l.group === g)).filter((g) => g.length > 1);
   scene = { w: map.w, loads: [...mine, ...play.loads.map((l) => ({ ...l, i: l.i + n }))], vans: [...groups.map((g) => ({ stops: order(g), saved: saved(g, order(g), map.u) })), ...play.vans.map((v) => ({ ...v, stops: v.stops.map((s) => ({ ...s, load: s.load + n })) }))] };
-  if (map.d) {
+  root.classList.remove('no-map'); if (map.d) {
     svg.setAttribute('viewBox', `-20 -20 ${map.w + 40} ${map.h + 40}`); svg.querySelector('.land').setAttribute('d', map.d);
     svg.querySelector('.dots').replaceChildren(...map.cities.map((c) => el('circle', { cx: c.x, cy: c.y, r: 3 })));
   }
@@ -112,8 +112,9 @@ function show(map) {
   setUp(0); if (calm && !playing) { clock = shot.end; frame(); }
 }
 async function choose(code) {
-  try { const map = await get(`maps/${code.toLowerCase()}.json`); if (pick.value === code) show(map); }
-  catch { pick.value = own; if (scene.w !== MAP.w) choose(own); }
+  // Without a map of its own a country shows none. Another country's would be wrong.
+  const map = w.maps.includes(code) && await get(`maps/${code.toLowerCase()}.json`).catch(() => null); if (pick.value !== code) return;
+  if (map) show(map); else root.classList.add('no-map');
 }
 /** Where a town lies on a map, if it is on it. */
 function spot(map, { at: [lat, lon], town }) {
@@ -130,11 +131,11 @@ async function ask() {
 const run = (on) => { playing = on; if (on && clock >= shot.end) setUp(turn); };
 document.addEventListener('still', (e) => run(!e.detail));
 const names = new Intl.DisplayNames(lang, { type: 'region' });
-pick.replaceChildren(...w.maps.map((c) => [c, names.of(c)]).sort((a, b) => a[1].localeCompare(b[1], lang)).map(([c, n]) => new Option(n, c, c === own, c === own)));
+pick.replaceChildren(...Object.keys(w.countries).map((c) => [c, names.of(c)]).sort((a, b) => a[1].localeCompare(b[1], lang)).map(([c, n]) => new Option(n, c, c === own, c === own)));
 pick.onchange = () => settleOn(pick.value);
 show(MAP);
 /** The map follows the country and the town the page shows. */
-function follow({ cc, town }) { if (!w.maps.includes(cc)) return; const was = home, before = pick.value; home = town && { at: town.at, town: nameOf(town, lang) }; if (cc === before && !home && !was) return; pick.value = cc; choose(cc); }
+function follow({ cc, town }) { const was = home, before = pick.value; home = town && { at: town.at, town: nameOf(town, lang) }; if (cc === before && !home && !was) return; pick.value = cc; choose(cc); }
 document.addEventListener('town', (e) => follow(e.detail)); if (here()) follow(here());
 const visible = new Set(), eye = new IntersectionObserver((list) => { for (const e of list) visible[e.isIntersecting ? 'add' : 'delete'](e.target); seen = visible.size > 0; }); eye.observe(svg); eye.observe(body);
 requestAnimationFrame((n) => { last = n; tick(n); });

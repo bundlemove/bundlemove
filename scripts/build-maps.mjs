@@ -2,8 +2,10 @@
 // Needed only when the maps change; the results are in site/maps. The folder holds these files from
 // https://github.com/nvkelso/natural-earth-vector (geojson): ne_10m_admin_0_countries as c10.json,
 // ne_50m_admin_0_countries as c50.json, ne_10m_populated_places as p10.json.
+// Where Natural Earth names too few cities, the largest towns of our own list stand in (src/places.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
+import { towns, countries, label } from '../src/places.mjs';
 
 const src = process.argv[2], OUT = path.resolve(import.meta.dirname, '../site/maps');
 const load = (f) => JSON.parse(fs.readFileSync(path.join(src, f), 'utf8')).features;
@@ -20,9 +22,17 @@ function thin(p, tol) {
   for (let i = 1; i < p.length - 1; i++) { const [x, y] = p[i], d = len ? Math.abs((bx - ax) * (ay - y) - (ax - x) * (by - ay)) / len : Math.hypot(x - ax, y - ay); if (d > far) { far = d; at = i; } }
   return far > tol ? [...thin(p.slice(0, at + 1), tol).slice(0, -1), ...thin(p.slice(at), tol)] : [p[0], p.at(-1)];
 }
-const index = [];
-for (const c of coarse) {
-  const code = iso(c.properties), g = (fine.find((f) => iso(f.properties) === code) || c).geometry;
+const LANGS = ['de', 'en', 'es', 'fr', 'ar'], own = Map.groupBy(towns(), (p) => p.cc);
+/** Whether a point lies in a ring of longitudes and latitudes, or closer than `by` degrees to its edge. */
+const within = (ring, x, y, by) => { let hit = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [a, b] = ring[i], [c, d] = ring[j]; if (Math.hypot(a - x, b - y) < by) return true; if ((b > y) !== (d > y) && x < ((c - a) * (y - b)) / (d - b) + a) hit = !hit; } return hit; };
+/** Réunion or Bonaire are drawn as a part of France or the Netherlands: the land their own towns stand on. */
+function part(code) {
+  const at = (own.get(code) || []).slice(0, 40), all = fine.flatMap((f) => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates));
+  const land = all.filter((p) => at.some((t) => within(p[0], t.lon, t.lat, 0.02))); return land.length && { type: 'MultiPolygon', coordinates: land };
+}
+const index = [], shapes = [...coarse.map((c) => [iso(c.properties), c.geometry]), ...fine.map((c) => [iso(c.properties), c.geometry]), ...Object.keys(countries).map((cc) => [cc, null])];
+for (const [code, rough] of shapes) {
+  const g = fine.find((f) => iso(f.properties) === code)?.geometry || rough || (countries[code] && !index.some((x) => x.code === code) && part(code)); if (!g) continue;
   if (!/^[A-Z]{2}$/.test(code) || code === 'AQ' || index.some((x) => x.code === code)) continue;
   let rings = (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map((p) => p[0].map(merc)).sort((a, b) => area(b) - area(a));
   const [x0, y0, x1, y1] = box([rings[0]]), w0 = x1 - x0, h0 = y1 - y0, big = area(rings[0]);
@@ -41,7 +51,13 @@ for (const c of coarse) {
     cities.push({ ...Object.fromEntries(['de', 'en', 'es', 'fr', 'ar'].map((l) => [l, p.properties[`NAME_${l.toUpperCase()}`] || p.properties.NAME])), x, y });
     if (cities.length === 9) break;
   }
-  if (cities.length < 3) continue;
+  // Small countries: our own towns, as far apart as it takes to have at least three of them.
+  for (const gap of cities.length < 3 ? [1, 0.7, 0.45, 0.25] : []) for (const p of own.get(code) || []) {
+    const [x, y] = at([p.lon, p.lat]); if (cities.length > 5 || (gap < 1 && cities.length > 2)) break;
+    if (x < 0 || y < 0 || x > w || y > h || cities.some((q) => Math.hypot(q.x - x, q.y - y) < near * gap || LANGS.some((l) => q[l] === label(p, l)))) continue;
+    cities.push({ ...Object.fromEntries(LANGS.map((l) => [l, label(p, l)])), x, y });
+  }
+  if (cities.length < 3 || !countries[code]) continue;
   map.cities = cities;
   fs.writeFileSync(path.join(OUT, `${code.toLowerCase()}.json`), JSON.stringify(map));
   index.push({ code });

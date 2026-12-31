@@ -13,14 +13,14 @@ The source is in `site/`, the builder is `scripts/build-site.mjs`. `npm run site
 | `site/config.mjs` | Address, imprint, address of the service |
 | `site/map.js`, `site/trips.js` | The animated map and the moving list, and the trips simulated for each country |
 | `site/calc.js`, `site/estimate.js` | The calculator, and the price formula. A test compares it with the app |
-| `site/visitor.js` | The visitor's country and town |
+| `site/visitor.js`, `site/where.js` | The visitor's country and town, and the rules for it. `tests/where.test.mjs` goes through all 245 countries |
 | `site/city.js` | The start page for that town: headings, prices from there, parking zone |
 | `site/consent.js` | What the browser may remember, by category |
 | `site/stats.js` | The Google tag (`tag` in `site/config.mjs`), loaded only after a yes to statistics |
 | `site/ease.js`, `site/early.js` | The accessibility menu |
 | `site/page.js`, `site/dates.js` | Language offer, checklist with the reader's own dates and a calendar file |
 | `scripts/pdf.mjs` | Writes the checklist as a PDF from the same text, in every language but Arabic |
-| `site/maps/` | 159 country outlines, made by `scripts/build-maps.mjs` from Natural Earth (public domain) |
+| `site/maps/` | 213 country outlines, made by `scripts/build-maps.mjs` from Natural Earth (public domain). The other 32 are small islands and city states with too few towns; they show no map |
 | `world.json`, `places/` | Made by the builder: currencies and price levels, and the 3,000 largest towns of each country |
 | `site/country.php` | Looks up country and town of an IP address on our own server |
 | `site/ip/` | Country of each IP address, made by `scripts/build-ip.mjs` from DB-IP City Lite (CC BY 4.0) |
@@ -31,8 +31,9 @@ The source is in `site/`, the builder is `scripts/build-site.mjs`. `npm run site
 The start page itself changes: headline, map, moving list, calculator, prices and the fee for a parking zone are those of the visitor's town. `site/visitor.js` finds it in this order:
 
 1. The country or town they gave before, if they allowed the page to remember it.
-2. The country of the computer's time zone. The browser works that out alone.
-3. The town `country.php` finds for the IP address, on our own server. It counts only if its country is the one of the time zone. The nearest of the 3,000 largest towns of the country is taken.
+2. The country of the computer's time zone, if the language of the browser belongs to the same country. The browser works that out alone.
+   Otherwise the IP address decides between countries whose clocks show the same time. Windows calls the time in Doha "Riyadh" if its region is set to another country, and Kosovo shares the time zone of Serbia. If the clocks differ, the address belongs to a VPN or a network abroad, and the time zone decides.
+3. The town `country.php` finds for the IP address, on our own server. It counts only if its country is the one found in step 2. The nearest of the 3,000 largest towns of the country is taken.
 
 The town is a guess and often a neighbouring one, sometimes one far away: it can be the place where the internet provider connects its customers. The page shows no line about it. When it opens, the page asks the device for its location, and the browser asks the person first; there is no button for it. After a yes the device decides, after a no the order above. The coordinates never leave the page. A start town entered in the calculator counts as well. Another country can be chosen below the map. Without a town the page keeps its general text.
 

@@ -282,7 +282,7 @@ function howPage(l) {
 }
 /** The words for site/city.js, which fits the first page to the town of the visitor. */
 function townWords(l) {
-  const t = (k) => texts[l][k], { head, park, pages: own } = parkRows(l), words = { more: t('t_more'), pages: own, h1: t('t_h1'), board: t('t_board'), calc: t('t_calc'), city: t('t_h'), prices: t('t_h_all'), park_h: t('t_park'), park_other: t('t_other'), park_link: t('t_link'), park_to: to('halteverbot', l), park_head: head, park, route: LANG[l].route, trip: LANG[l].trip, within: LANG[l].within, rough: t('c_rough'), note: t('c_note'), unit: { m3: LANG[l].m3, ft3: LANG[l].ft3, km: LANG[l].km, mi: LANG[l].mi, upto: LANG[l].upto } };
+  const t = (k) => texts[l][k], { head, park, pages: own } = parkRows(l), words = { more: t('t_more'), pages: own, h1: t('t_h1'), board: t('t_board'), calc: t('t_calc'), city: t('t_h'), prices: t('t_h_all'), park_h: t('t_park'), park_other: t('t_other'), park_link: t('t_link'), park_to: to('halteverbot', l), park_head: head, park, route: LANG[l].route, trip: LANG[l].trip, within: LANG[l].within, rough: t('c_rough'), note: t('c_note'), nofig: t('c_nofig'), unit: { m3: LANG[l].m3, ft3: LANG[l].ft3, km: LANG[l].km, mi: LANG[l].mi, upto: LANG[l].upto } };
   return `<script type="application/json" id="town-words">${json(words)}</script>`;
 }
 const COMMON = ['sofa3', 'bed', 'mattress', 'wardrobe_l', 'desk', 'drawers', 'washer', 'bicycle'];
@@ -321,7 +321,7 @@ fs.cpSync(path.join(ROOT, 'docs/images'), path.join(OUT, 'images'), { recursive:
 for (const d of ['maps', 'fonts']) fs.cpSync(path.join(ROOT, 'site', d), path.join(OUT, d), { recursive: true });
 // The table with towns is too large for the repository. Where it is missing, the website knows the country only.
 const CITY = path.join(ROOT, 'site/ip-city'); fs.cpSync(fs.existsSync(CITY) && !process.env.NO_CITY ? CITY : path.join(ROOT, 'site/ip'), path.join(OUT, 'ip'), { recursive: true });
-for (const f of ['site.css', 'page.js', 'map.js', 'early.js', 'consent.js', 'stats.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'city.js', 'calc.js', 'dates.js', ...(HUB ? ['request.js', 'mine.js'] : []), 'country.php', '.htaccess']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
+for (const f of ['site.css', 'page.js', 'map.js', 'early.js', 'consent.js', 'stats.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'where.js', 'city.js', 'calc.js', 'dates.js', ...(HUB ? ['request.js', 'mine.js'] : []), 'country.php', '.htaccess']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
 fs.copyFileSync(path.join(ROOT, 'web/logo.svg'), path.join(OUT, 'logo.svg'));
 for (const f of ['favicon.ico', 'icon.png']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
 fs.writeFileSync(path.join(OUT, 'world.json'), JSON.stringify(WORLD)); fs.mkdirSync(path.join(OUT, 'places'));

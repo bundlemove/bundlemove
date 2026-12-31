@@ -36,10 +36,10 @@ const on = (sel, ev, fn, el = main) => el.querySelectorAll(sel).forEach((n) => n
 
 let cat, conf;
 const loc = locale;
-/** Where the person is: what they last chose as the country of a pick-up, before that the time zone of the computer. */
+/** Where the person is: what they last chose as the country of a pick-up, before that the time zone of the computer. Where countries share one, the language settings decide. */
 let homeland = 'DE';
 function settle(cc) {
-  if (!cc) { try { cc = localStorage.getItem('country'); } catch { /* private mode */ } cc ||= cat.zones[Intl.DateTimeFormat().resolvedOptions().timeZone]; } else try { localStorage.setItem('country', cc); } catch { /* private mode */ }
+  if (!cc) { try { cc = localStorage.getItem('country'); } catch { /* private mode */ } if (!cc) { const l = (cat.zones[Intl.DateTimeFormat().resolvedOptions().timeZone] || '').split(' '), said = navigator.languages.map((x) => new Intl.Locale(x).maximize().region); cc = l.find((c) => said.includes(c)) || l[0]; } } else try { localStorage.setItem('country', cc); } catch { /* private mode */ }
   homeland = cat.countries[cc] ? cc : 'DE'; tune();
 }
 const tune = () => { if (!cat) return; const c = cat.countries[homeland]; setRegion(c.talk === getLang() ? homeland : ''); };

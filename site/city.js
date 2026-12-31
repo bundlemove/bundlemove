@@ -30,8 +30,8 @@ async function show({ cc, town }) {
   const name = town && nameOf(town, lang); root.dataset.town = town?.n || '';
   for (const [e, was] of heads) e.textContent = town ? put(e.dataset.town === 'city' && cc !== 'DE' ? t.prices : t[e.dataset.town], name) : was;
   part.hidden = !town; if (!town) return;
-  const rows = prices(await places(cc), town, name); if (here().town !== town) return;
+  const rows = prices(await places(cc), town, name) || [make('p', t.nofig)]; if (here().town !== town) return; $('#city .sub').hidden = rows.length === 1;
   const own = cc === 'DE' && t.pages[town.n] && make('p'); if (own) { const a = make('a', put(t.more, name), 'btn'); a.href = t.pages[town.n]; own.append(a); }
-  $('#city-in').replaceChildren(...(rows || []), ...parking(town, name), ...(own ? [own] : [])); part.hidden = !rows && cc !== 'DE';
+  $('#city-in').replaceChildren(...rows, ...parking(town, name), ...(own ? [own] : [])); part.hidden = false;
 }
 document.addEventListener('town', (e) => show(e.detail)); if (here()) show(here());

@@ -28,10 +28,11 @@ const MONEY = { BG: 'EUR', CW: 'XCG', SX: 'XCG', ZW: 'ZWG' };
 
 const NAMES = { name: 1, ascii: 2, alt: 3, lat: 4, lon: 5, code: 7, cc: 8, adm: 10, pop: 14, zone: 17 };
 const towns = lines('cities5000.txt').filter((r) => !/^PPL[XHQW]$/.test(r[NAMES.code]));
-const zones = {}, used = new Set();
+/** The countries of a time zone, the one it is named for first: "Europe/Belgrade": "RS XK". Which zones a country has comes from Node.js itself; the towns add countries that have none of their own. */
+const zones = {}, used = new Set(), clocks = (cc) => { const l = new Intl.Locale('und', { region: cc }); return l.getTimeZones?.() || l.timeZones || []; };
 const rows = towns.sort((a, b) => b[NAMES.pop] - a[NAMES.pop]).map((r) => {
   const cc = r[NAMES.cc], pop = +r[NAMES.pop], name = r[NAMES.name].replace(/[|\t]/g, ' ');
-  used.add(cc); zones[r[NAMES.zone]] ??= cc;
+  used.add(cc);
   const own = names.get(r[0]) || [], alts = r[NAMES.alt].split(',');
   const more = new Set([r[NAMES.ascii], ...own, ...alts.filter((a) => /^[\u0600-\u06ff ]{3,}$/.test(a)).slice(0, 2)]);
   if (pop > 300000) for (const a of alts.filter((x) => /^[A-Za-zÀ-ž' -]{4,}$/.test(x)).slice(0, 12)) more.add(a);
@@ -39,6 +40,9 @@ const rows = towns.sort((a, b) => b[NAMES.pop] - a[NAMES.pop]).map((r) => {
   return [r[0], cc, name, r[NAMES.adm], (+r[NAMES.lat]).toFixed(3), (+r[NAMES.lon]).toFixed(3), pop, own.length ? own.map((n) => (n === name ? '' : n)).join('|') : '', [...more].filter((x) => !own.includes(x)).join('|')].join('\t');
 });
 fs.writeFileSync(path.join(OUT, 'places.tsv.gz'), gzipSync(rows.join('\n'), { level: 9 }));
+
+for (const cc of [...used].sort()) for (const z of clocks(cc)) if (!zones[z]?.includes(cc)) zones[z] = zones[z] ? `${zones[z]} ${cc}` : cc;
+for (const r of towns) { const cc = r[NAMES.cc], z = r[NAMES.zone]; if (!zones[z]) zones[z] = cc; else if (!clocks(cc).length && !zones[z].includes(cc)) zones[z] += ` ${cc}`; }
 
 // Countries a van can drive to from its neighbours, ferries that carry vans included: Europe, Asia and Africa are one,
 // Great Britain, Ireland and North Africa too. The islands below are each on their own.

@@ -51,6 +51,11 @@ test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no
     // Another country and right to left; then a phone.
     p = await visit('/ar/', 'Africa/Tunis', { country: 'TN', at: TUNIS }, [375, 800]); await town(p, 'Tunis'); assert.match(await text(p, 'h1'), /تونس/); assert.doesNotMatch(await text(p, '#city'), /Halteverbot|موقف/); assert.equal(await p.run('document.documentElement.scrollWidth<=innerWidth'), true, 'nothing sticks out on a phone');
     p = await visit('/fr/', 'Europe/Paris', { country: 'FR', at: [48.0, 0.197] }); await town(p, 'Le Mans'); assert.match(await text(p, 'h1'), /déménagement au Mans/); assert.deepEqual(p.errors, []);
+    // Singapore has a map of its own, Monaco shows none instead of another country's, and Taiwan has no price instead of an invented one. Windows in Doha may say Riyadh.
+    p = await visit('/', 'Asia/Singapore', { country: 'SG', at: [1.29, 103.85] }); await town(p, 'Singapore'); await p.until("document.querySelector('.place.home text')?.textContent==='Singapore'"); assert.equal(await p.run("document.querySelector('#land').value"), 'SG'); assert.doesNotMatch((await names(p)).join(), /London|Glasgow/);
+    p = await visit('/', 'Europe/Monaco', { country: 'MC', at: [43.74, 7.42] }); await town(p, 'Monaco'); await p.until("document.documentElement.classList.contains('no-map')"); assert.equal(await p.run("getComputedStyle(document.querySelector('#map svg')).display+getComputedStyle(document.querySelector('.board')).display"), 'nonenone'); assert.deepEqual(p.errors, []);
+    p = await visit('/', 'Asia/Taipei', { country: 'TW', at: [25.03, 121.56] }); await town(p, 'Taipei'); assert.match(await text(p, '#city'), /Moving in Taipei[\s\S]*no reliable figures/); assert.equal(await p.run("document.querySelectorAll('#city td').length"), 0);
+    p = await visit('/', 'Asia/Riyadh', { country: 'QA', at: [25.28, 51.53] }); await town(p, 'Doha'); assert.match(await text(p, '#city'), /QAR/);
     // The town and the fonts arrive late and nothing jumps. Google calls a page good below 0.1.
     late = 500;
     p = await visit('/de/', 'Europe/Berlin', { country: 'DE', at: BERLIN }, [412, 823]); await town(p, 'Berlin'); await new Promise((r) => setTimeout(r, 700));
