@@ -1,6 +1,6 @@
 # Changelog
 
-## Next
+## 0.1.2, 31 December 2026
 
 - Ask movers yourself, without a service: the app finds moving companies near both towns in OpenStreetMap and writes the request, you send it from your own mailbox, note the prices and choose one
 - A service can run on a web hosting plan with Node.js (`bin/service.mjs`), and its owner sees the requests on their own computer
