@@ -154,12 +154,16 @@ export function understand(input, { today = localDay() } = {}) {
   };
   const said = (s) => p[s]?.city?.toLowerCase(), names = said('from') && said('to') && said('from') !== said('to')
     ? ['from', 'to'].flatMap((side) => [...text.matchAll(word(esc(said(side))))].map((m) => ({ at: m.index, side }))).sort((a, b) => a.at - b.at) : [];
-  const setEnd = (at, key, value) => { let s = sideAt(at); if (move[s][key] !== undefined) s = s === 'from' ? 'to' : 'from'; if (move[s][key] === undefined) move[s][key] = key === 'floor' && value > 0 && american(s) ? value - 1 : value; };
+  let turn = null; const other = (s) => (s === 'from' ? 'to' : 'from');
+  const setEnd = (at, key, value) => { let s = sideAt(at); if (turn && at < turn.at && s === turn.side) s = other(s); if (move[s][key] !== undefined) s = s === 'from' ? 'to' : 'from'; if (move[s][key] === undefined) move[s][key] = key === 'floor' && value > 0 && american(s) ? value - 1 : value; };
 
   const floorHits = [];
   for (const [re, n] of FLOORS) for (const m of text.matchAll(word(n > 0 ? `(?:${re})\\s+(?:${LEVEL})` : re))) floorHits.push([m.index, n]);
   for (const m of text.matchAll(word(`(\\d{1,2})(?:\\.|st|nd|rd|th)?\\s*(?:${LEVEL})`))) floorHits.push([m.index, Math.min(6, Number(m[1]))]);
-  floorHits.sort((a, b) => a[0] - b[0]).forEach(([at, n]) => setEnd(at, 'floor', n));
+  floorHits.sort((a, b) => a[0] - b[0]);
+  // "From Cologne to Berlin, second floor, in Berlin ground floor": Berlin gets a floor of its own later on, so what stands before that is about Cologne.
+  if (floorHits.length === 2) { const [[a], [b]] = floorHits, side = sideAt(a); if (side === sideAt(b)) turn = names.find((n) => n.at > a && n.at < b && n.side === side) || null; }
+  floorHits.forEach(([at, n]) => setEnd(at, 'floor', n));
 
   const none = 'kein(?:en|em)? (?:aufzug|fahrstuhl|lift)|ohne (?:aufzug|fahrstuhl|lift)|no (?:lift|elevator)|without (?:a |an )?(?:lift|elevator)';
   const liftHits = [...text.matchAll(word(none))].map((m) => [m.index, 'none', m[0].length]);

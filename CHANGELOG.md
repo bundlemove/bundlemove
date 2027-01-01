@@ -1,18 +1,26 @@
 # Changelog
 
-## Not released yet
+## 0.1.8, 1 January 2027
+
+Your agent finds more movers:
+
+- It now searches Google as well as OpenStreetMap, or Bing if Google does not work, and looks for at least ten different movers. It still asks five at most for each move
+- Only the name of the town goes into that search, never your name, your address or what you are moving
+- Movers with the same email address, phone number or website count as one company, even under two names
+- The finder reads the imprint and leaves out agencies and portals. It works in a browser tab of its own
+- Adding a company no longer repeats the whole list, so a search uses far less of your plan with Claude
+
+If a real company says on its website that it is insured, Bundlemove takes its word for it, also in the offers. The company is responsible for what it says. [TERMS.md](TERMS.md) says so now, so the app asks for your permission once more.
 
 Found while trying the app as somebody who has just downloaded it:
 
 - The start page no longer promises to look for others on the same route if no service is connected. It says what the app does then
 - **Ask movers for a price** shows two ways side by side: send the request yourself, or let Claude do it
 - Movers count as asked only after you say that the email went out, not when your mail program opens
-- One company with the same email address, phone number or website is listed once, even under two names
+- "From Cologne to Berlin, second floor, in Berlin ground floor" no longer swaps the two floors
 - The download command fetches only the current files and takes a fraction of the time
 
-Agents now search Google or Bing as well as OpenStreetMap, for at least ten different movers. Only the name of the town goes into that search. Two names with the same website, email address or phone number count as one company.
-
-If a real company says on its website that it is insured, Bundlemove takes its word for it, also in the offers. The company is responsible for what it says. [TERMS.md](TERMS.md) says so now, so the app asks for your permission once more.
+If you run a service, there is nothing to change. The scheduled check on GitHub now asks from a second machine before it opens an issue.
 
 ## 0.1.7, 1 January 2027
 

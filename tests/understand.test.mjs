@@ -30,6 +30,12 @@ test('a town named again tells which end is meant, and a day without a month bel
   const ends = (s) => { const { move: m } = understand(s, { today }); return [m.from.region, m.from.floor, m.from.lift, m.to.region, m.to.floor, m.to.lift, m.date_from, m.date_to]; };
   assert.deepEqual(ends('Ich ziehe am 20. Januar 2027 mit einem Sofa von Köln nach Berlin um, flexibel bis zum 25. Köln 2. Stock ohne Aufzug, Berlin 1. Stock mit kleinem Aufzug.'), ['Köln', 2, 'none', 'Berlin', 1, 'small', '2027-01-20', '2027-01-25']);
   assert.deepEqual(ends('A sofa from Cologne to Berlin on 28 January, flexible until the 3rd. Berlin is on the first floor with no lift, Cologne on the second floor without a lift.'), ['Köln', 2, 'none', 'Berlin', 1, 'none', '2027-01-28', '2027-02-03']);
+  // The first floor named belongs to the other end when the town named last comes up again with its own.
+  const both = (s) => ends(s).slice(0, 6);
+  assert.deepEqual(both('Ein Sofa von Köln nach Berlin, am 20. Januar, zweiter Stock ohne Aufzug, in Berlin Erdgeschoss'), ['Köln', 2, 'none', 'Berlin', 0, 'unknown']);
+  assert.deepEqual(both('A sofa from Cologne to Berlin on 20 January, second floor with a lift, in Berlin 1st floor without a lift'), ['Köln', 2, 'medium', 'Berlin', 1, 'none']);
+  assert.deepEqual(both('Ein Sofa von Köln nach Berlin, 3. Stock ohne Aufzug, am 20. Januar'), ['Köln', null, 'unknown', 'Berlin', 3, 'none'], 'a single floor stays where it was');
+  assert.deepEqual(both('Ein Sofa von Köln nach Berlin, in Berlin 2. Stock, in Köln Erdgeschoss'), ['Köln', 0, 'unknown', 'Berlin', 2, 'unknown']);
   assert.deepEqual(ends('Ein Sofa am 20. Januar von Köln nach Berlin, wir tragen es bis zum 2. Stock').slice(6), ['2027-01-20', '2027-01-20'], 'a floor is no day');
 });
 test('unknown things are asked for, not guessed', () => {

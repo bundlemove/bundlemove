@@ -125,10 +125,10 @@ export function addOwn(id, input) {
   const c = clean(input); if (!c) throw new AppError('need_contact');
   const keys = marks(c).filter((k) => !k.startsWith('n:')), here = all(`SELECT ${FIELDS} FROM asks WHERE move_id=?`, id), twin = here.find((m) => marks(m).some((k) => keys.includes(k)));
   const same = twin || here.filter((m) => m.status === 'found').find((m) => m.name.toLowerCase() === c.name.toLowerCase() && (!m.email || !c.email || m.email === c.email) && ['email', 'phone', 'website'].some((k) => !m[k] && c[k]));
-  if (twin && twin.status !== 'found') return state(id);
+  if (twin && twin.status !== 'found') return { ...state(id), entry: twin.id, listed: true };
   if (same) run('UPDATE asks SET email=seal(?), phone=seal(?), website=seal(?) WHERE id=?', same.email || c.email, same.phone || c.phone, same.website || c.website, same.id);
-  else add(id, input.side === 'to' ? 'to' : 'from', c, null, 'manual', null);
-  return state(id);
+  const fresh = same ? null : add(id, input.side === 'to' ? 'to' : 'from', c, null, 'manual', null);
+  return { ...state(id), entry: Number(same ? same.id : fresh.lastInsertRowid), listed: !!same };
 }
 /** What happened with a mover: asked, a price came, or no offer. */
 export function note(id, n, { status, amount, day, insured }, actor = 'you') {

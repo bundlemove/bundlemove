@@ -55,7 +55,7 @@ test('from a complete move to noted prices, and the choice stays with the person
 });
 test('a mover with only a website is asked there, and mistakes are explained', async () => {
   const m = moves.createMove(aMove()), n = { id: m.id }; await yes(m.id);
-  const s = await call('add_mover', { ...n, name: 'Muster Umzüge', website: 'www.example.com/kontakt' }); assert.deepEqual([s.movers[0].ask_by, s.movers[0].website], ['website', 'https://www.example.com/kontakt']); assert.match(s.how_to_ask.join(' '), /contact form/); assert.match(s.how_to_ask.join(' '), /captcha/);
+  const s = await call('add_mover', { ...n, name: 'Muster Umzüge', website: 'www.example.com/kontakt' }); assert.deepEqual([s.movers[0].ask_by, s.movers[0].website], ['website', 'https://www.example.com/kontakt']); const how = (await call('find_movers', n)).how_to_ask.join(' '); assert.match(how, /contact form/); assert.match(how, /captcha/);
   const mover = s.movers[0].mover;
   await fails('add_mover', { ...n, name: 'Nur Name' }, /email address, a website or a phone/); await fails('add_mover', { ...n, name: 'X', email: 'kaputt' }, /not an email/);
   await fails('note_reply', { ...n, mover, answer: 'price', price: 200 }, /named no day/); await fails('note_reply', { ...n, mover, answer: 'price', price: 200, day: '2020-01-01' }, /not in the past/); await fails('note_reply', { ...n, mover, answer: 'maybe' }, /bad_request/);
@@ -63,13 +63,16 @@ test('a mover with only a website is asked there, and mistakes are explained', a
   await fails('find_movers', { id: moves.createMove({}).id }, /not complete/);
   assert.deepEqual((await call('note_reply', { ...n, mover, answer: 'no_offer' })).prices, []);
 });
+test('nobody hears that there are no movers before anybody has looked', async () => {
+  const m = moves.createMove(aMove()); await call('set_mailbox', { kind: 'none' }); const s = await call('find_movers', { id: m.id }); assert.ok(s.connect_first); assert.equal(s.none, undefined); await moves.remove(m.id);
+});
 test('the agent is told to search Google or Bing for ten different movers, with the town only', async () => {
   const m = moves.createMove(aMove()), n = { id: m.id }, was = process.env.BUNDLEMOVE_DEMO; await yes(m.id);
   try {
     process.env.BUNDLEMOVE_DEMO = '1'; assert.equal((await call('add_mover', { ...n, name: 'Erste', website: 'https://erste.example.com' })).movers.length, 1); assert.equal((await call('find_movers', n)).how_to_search, undefined, 'the demo sends nobody to real companies');
     process.env.BUNDLEMOVE_DEMO = ''; const how = (await call('find_movers', n)).how_to_search.join(' '); assert.match(how, /google\.com\/search.*bing\.com\/search/); assert.match(how, /at least 10 different/); assert.match(how, /Berlin/); assert.match(how, /Munich/); assert.match(how, /1 added so far/);
     // Found under another name, but with the same page: one company.
-    const s = await call('add_mover', { ...n, name: 'Erste Umzüge GmbH', website: 'http://www.erste.example.com/', email: 'post@erste.example.com' }); assert.equal(s.movers.length, 1); assert.equal(s.movers[0].email, 'post@erste.example.com'); assert.equal(s.how_to_search, undefined);
+    const s = await call('add_mover', { ...n, name: 'Erste Umzüge GmbH', website: 'http://www.erste.example.com/', email: 'post@erste.example.com' }); assert.ok(s.already_listed); assert.equal(s.companies_listed, 1); assert.equal(s.movers[0].email, 'post@erste.example.com'); assert.deepEqual(Object.keys(s).sort(), ['already_listed', 'companies_listed', 'id', 'movers'], 'the instructions are not repeated for every company');
     for (let i = 2; i <= 14; i++) await call('add_mover', { ...n, name: `Firma ${i}`, website: `https://firma${i}.example.com` }); const all = await call('find_movers', n); assert.equal(all.movers.length, 14, 'whoever was found by hand is always listed'); assert.equal(all.how_to_search, undefined);
   } finally { process.env.BUNDLEMOVE_DEMO = was; }
 });
@@ -77,9 +80,9 @@ test('a looked up address completes the entry, and one more company can be at th
   const m = moves.createMove(aMove()), n = { id: m.id }; await yes(m.id);
   const first = await call('add_mover', { ...n, name: 'Muster Umzüge', website: 'https://www.example.com' }), again = await call('add_mover', { ...n, name: 'muster umzüge', email: 'post@example.com', website: 'https://www.example.com/kontakt' });
   assert.deepEqual(again.movers.map((x) => [x.mover, x.ask_by, x.email, x.website]), [[first.movers[0].mover, 'email', 'post@example.com', 'https://www.example.com']]);
-  assert.equal((await call('add_mover', { ...n, name: 'Muster Umzüge', email: 'zweites@example.com' })).movers.length, 2, 'another address is another office');
+  assert.equal((await call('add_mover', { ...n, name: 'Muster Umzüge', email: 'zweites@example.com' })).companies_listed, 2, 'another address is another office');
   assert.ok((await call('add_mover', { ...n, name: 'Drüben', phone: '030 000', near: 'to' })).movers.some((x) => x.name === 'Drüben' && x.near === 'Munich'));
-  await call('mark_asked', { ...n, movers: [again.movers[0].mover] }); assert.equal((await call('add_mover', { ...n, name: 'Muster Umzüge', email: 'post@example.com', phone: '040 000' })).movers.find((x) => x.mover === again.movers[0].mover).phone, undefined, 'an asked company stays as it was');
+  await call('mark_asked', { ...n, movers: [again.movers[0].mover] }); assert.equal((await call('add_mover', { ...n, name: 'Muster Umzüge', email: 'post@example.com', phone: '040 000' })).movers[0].phone, undefined, 'an asked company stays as it was');
 });
 test('offers stand side by side, and only those that can be compared', async () => {
   const m = moves.createMove(aMove()), n = { id: m.id }; await yes(m.id); assert.match((await call('compare_offers', n)).none, /No mover has named a price/);
