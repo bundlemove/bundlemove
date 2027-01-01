@@ -1,4 +1,6 @@
-# Looks every 15 minutes whether the website and the service answer. If not, it opens one issue, and GitHub emails the
+# Looks again and again whether the website and the service answer. It is set to every 15 minutes, but GitHub often starts
+# it only once an hour. If something is silent, a second machine looks again a few minutes later, because the trouble may
+# lie between the first one and the host. Only if that one gets no answer either, it opens one issue, and GitHub emails the
 # owner. When both answer again, it closes the issue. It asks for two public addresses and sends nothing about anybody.
 name: Uptime
 on:
@@ -6,27 +8,44 @@ on:
   workflow_dispatch: # by hand
 permissions: {}
 concurrency: { group: uptime }
+env:
+  GH_REPO: ${{ github.repository }}
+  OWNER: ${{ github.repository_owner }}
+  TITLE: Something does not answer
+  # Both machines do the same. What is silent stands in $down, the number of an open issue in $number.
+  LOOK: |
+    # Three tries, a minute apart: a short hiccup is no alarm.
+    answers() { for n in 1 2 3; do curl -fsS -m 20 "$1" | grep -q "$2" && return 0; [ "$n" = 3 ] || sleep 60; done; return 1; }
+    down=""
+    answers https://bundlemove.com/ Bundlemove || down="the website bundlemove.com"
+    answers https://api.bundlemove.com/hub/v1/health '"ok":true' || down="${down:+$down and }the service api.bundlemove.com"
+    number=$(gh issue list --state open --limit 200 --json number,title,author --jq "[.[] | select(.title == \"$TITLE\" and .author.is_bot)][0].number // empty")
+    [ -n "$down" ] && echo "No answer from $down." || echo "Both answer."
+    if [ -z "$down" ] && [ -n "$number" ]; then gh issue close "$number" --comment "@$OWNER Everything answers again."; fi
 jobs:
   look:
     if: ${{ github.repository == 'bundlemove/bundlemove' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions: { issues: write }
+    outputs: { down: '${{ steps.look.outputs.down }}' }
     steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          OWNER: ${{ github.repository_owner }}
+      - id: look
+        env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          # Three tries, a minute apart: a short hiccup is no alarm.
-          answers() { for n in 1 2 3; do curl -fsS -m 20 "$1" | grep -q "$2" && return 0; [ "$n" = 3 ] || sleep 60; done; return 1; }
-          down=""
-          answers https://bundlemove.com/ Bundlemove || down="the website bundlemove.com"
-          answers https://api.bundlemove.com/hub/v1/health '"ok":true' || down="${down:+$down and }the service api.bundlemove.com"
-          title="Something does not answer"
-          number=$(gh issue list --state open --limit 200 --json number,title,author --jq "[.[] | select(.title == \"$title\" and .author.is_bot)][0].number // empty")
-          if [ -n "$down" ]; then
-            echo "No answer from $down."
-            [ -n "$number" ] || gh issue create --title "$title" --body "@$OWNER No answer from $down after three tries. This issue closes by itself when it answers again."
-          elif [ -n "$number" ]; then gh issue close "$number" --comment "@$OWNER Everything answers again."
-          else echo "Both answer."; fi
+          eval "$LOOK"
+          echo "down=$down" >> "$GITHUB_OUTPUT"
+  again:
+    needs: look
+    if: ${{ needs.look.outputs.down }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { issues: write }
+    steps:
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          sleep 180
+          eval "$LOOK"
+          if [ -n "$down" ] && [ -z "$number" ]; then
+            gh issue create --title "$TITLE" --body "@$OWNER No answer from $down. Two machines tried three times each, a few minutes apart. This issue closes by itself when it answers again."
+          fi
