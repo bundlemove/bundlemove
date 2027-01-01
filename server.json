@@ -22,7 +22,7 @@
     {
       "registryType": "mcpb",
       "identifier": "https://github.com/bundlemove/bundlemove/releases/download/v0.1.7/bundlemove.mcpb",
-      "fileSha256": "2e75cd55c31bad3a6ad13cfa6aa2d50e83352f75c03e3ed79de950d57b7d50d9",
+      "fileSha256": "92d648cec87d63a25be2533e50cf4a8efb72d8d4fcdbef3e3821e8b31752b734",
       "transport": {
         "type": "stdio"
       }
