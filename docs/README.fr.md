@@ -45,7 +45,7 @@ npx github:bundlemove/bundlemove demo
 Ou téléchargez le projet complet. Les commandes sont les mêmes sous Windows, macOS et Linux.
 
 ```bash
-git clone https://github.com/bundlemove/bundlemove.git
+git clone --depth 1 https://github.com/bundlemove/bundlemove.git
 cd bundlemove
 npm run demo
 ```

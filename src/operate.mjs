@@ -62,7 +62,7 @@ export function bundle(id) {
   const b = row(id);
   const members = b.data.members.map((m) => brief(m)).filter(Boolean).map((m) => ({ ...m.data, status: m.status, offer: m.offer, source: m.source }));
   const quotes = all('SELECT q.*, m.name, m.licensed, m.insured AS mover_insured FROM quotes q JOIN movers m ON m.id=q.mover_id WHERE bundle_id=? ORDER BY cents', id)
-    .map((q) => ({ ...q, shares: split(q.cents, members) }));
+    .map((q) => ({ ...q, insured: safe(q.insured, q.mover_insured), shares: split(q.cents, members) }));
   return { id: b.id, status: b.status, quote_id: b.quote_id, created: b.created, ...b.data, cur: currency(b.data.stops[0].area), members, quotes,
     messages: all('SELECT id,mover_id,kind,status,answer FROM messages WHERE bundle_id=?', id), movers: nearbyMovers(b.data) };
 }
@@ -159,6 +159,8 @@ export function moveMessage(id, { status, subject, body }) {
   }
 }
 
+/** Insured if the answer says so (1), or if the owner has ticked that the mover is and the answer does not say otherwise (-1). */
+const safe = (said, mover) => said > 0 || (!(said < 0) && !!mover);
 export function addQuote(id, { mover_id, euros, day, insured, note }) {
   const b = row(id), cents = Math.round(Number(euros) * 100);
   if (!['planned', 'asking'].includes(b.status)) throw new AppError('wrong_step', 409);
@@ -172,9 +174,9 @@ export function addQuote(id, { mover_id, euros, day, insured, note }) {
 // ---- answers an agent of the owner finds in their mailbox
 /** The vans movers have been asked about, with who really got the request, when, and what came back. */
 export const replies = () => bundles().filter((b) => b.status === 'asking').map((b) => {
-  const sent = all("SELECT x.mover_id, x.subject, x.created, x.auto, x.answer, m.name, m.email, m.website FROM messages x JOIN movers m ON m.id=x.mover_id WHERE x.bundle_id=? AND x.kind='request' AND x.status='sent' ORDER BY x.id", b.id), last = (n) => one('SELECT cents,day,insured FROM quotes WHERE bundle_id=? AND mover_id=? ORDER BY id DESC LIMIT 1', b.id, n);
+  const sent = all("SELECT x.mover_id, x.subject, x.created, x.auto, x.answer, m.name, m.email, m.website, m.insured FROM messages x JOIN movers m ON m.id=x.mover_id WHERE x.bundle_id=? AND x.kind='request' AND x.status='sent' ORDER BY x.id", b.id), last = (n) => one('SELECT cents,day,insured FROM quotes WHERE bundle_id=? AND mover_id=? ORDER BY id DESC LIMIT 1', b.id, n);
   return { id: b.id, stops: b.stops, volume: b.volume, people: b.members.length, date_from: b.date_from, date_to: b.date_to, cur: currency(b.stops[0].area), subjects: [...new Set(sent.map((x) => x.subject))],
-    movers: sent.map((x) => { const q = last(x.mover_id); return { id: x.mover_id, name: x.name, email: x.email || '', website: x.website || '', asked_on: askedOn(x), status: q ? 'quoted' : x.answer === 'no' ? 'no' : 'asked', ...(q ? { cents: q.cents, day: q.day, insured: !!q.insured } : {}) }; }) };
+    movers: sent.map((x) => { const q = last(x.mover_id); return { id: x.mover_id, name: x.name, email: x.email || '', website: x.website || '', asked_on: askedOn(x), status: q ? 'quoted' : x.answer === 'no' ? 'no' : 'asked', ...(q ? { cents: q.cents, day: q.day, insured: safe(q.insured, x.insured) } : {}) }; }) };
 }).filter((b) => b.movers.length);
 /** Sent by hand, only the day it was written is known. It cannot have gone out before. */
 const askedOn = (m) => (/^\d{4}-/.test(m.auto || '') ? m.auto : m.created).slice(0, 10);
@@ -188,7 +190,7 @@ export function noteReply({ van, mover, answer, price, day, insured, mail_date }
   if (yes && !(cents > 0 && cents < 1e14)) throw new AppError('van_price'); if (yes && (!isDate(day) || day < b.data.date_from || day > b.data.date_to || day < localDay())) throw new AppError('van_day');
   tx(() => {
     run('DELETE FROM quotes WHERE bundle_id=? AND mover_id=?', b.id, m.mover_id); run('UPDATE messages SET answer=? WHERE id=?', yes ? null : 'no', m.id);
-    if (yes) { run('INSERT INTO quotes (bundle_id,mover_id,cents,day,insured,note,created) VALUES (?,?,?,?,?,seal(?),?)', b.id, m.mover_id, cents, day, insured === true ? 1 : 0, '', now()); log('agent', 'quote_added', b.id); }
+    if (yes) { run('INSERT INTO quotes (bundle_id,mover_id,cents,day,insured,note,created) VALUES (?,?,?,?,?,seal(?),?)', b.id, m.mover_id, cents, day, insured === true ? 1 : insured === false ? -1 : 0, '', now()); log('agent', 'quote_added', b.id); }
   });
   return replies().find((x) => x.id === b.id);
 }
@@ -201,7 +203,7 @@ export function chooseQuote(quoteId) {
   if (b.status !== 'asking') throw new AppError('wrong_step', 409);
   const m = one('SELECT * FROM movers WHERE id=?', q.mover_id), shares = split(q.cents, b.members);
   tx(() => {
-    for (const x of b.members) run("UPDATE briefs SET status='offered', offer=seal(?), notice_early=NULL, notice_seen=NULL WHERE id=?", JSON.stringify({ cents: shares[x.id], cur: b.cur, day: q.day, mover: m.name, city: m.city, insured: !!q.insured, licensed: !!m.licensed, loads: b.members.length, note: q.note || '', contact: { email: m.email || '', phone: m.phone || '', website: m.website || '' } }), x.id);
+    for (const x of b.members) run("UPDATE briefs SET status='offered', offer=seal(?), notice_early=NULL, notice_seen=NULL WHERE id=?", JSON.stringify({ cents: shares[x.id], cur: b.cur, day: q.day, mover: m.name, city: m.city, insured: safe(q.insured, m.insured), licensed: !!m.licensed, loads: b.members.length, note: q.note || '', contact: { email: m.email || '', phone: m.phone || '', website: m.website || '' } }), x.id);
     run("UPDATE bundles SET status='offered', quote_id=? WHERE id=?", q.id, b.id);
     log('you', 'offers_made', b.id);
   });

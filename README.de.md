@@ -90,7 +90,7 @@ Bundlemove kann Ihnen nicht schreiben, weil es nicht weiß, wer Sie sind. Die Ap
 Sie brauchen [Node.js](https://nodejs.org) ab Version 22.13. Die Befehle sind unter Windows, macOS und Linux gleich.
 
 ```bash
-git clone https://github.com/bundlemove/bundlemove.git
+git clone --depth 1 https://github.com/bundlemove/bundlemove.git
 cd bundlemove
 npm run demo
 ```
@@ -121,7 +121,7 @@ Sagen Sie dann zum Beispiel: „Ich möchte Mitte Januar ein Sofa und sechs Kart
 
 ### Lassen Sie Ihren Agenten die Umzugsfirmen anfragen
 
-Verbinden Sie zuerst Ihr Postfach mit Ihrem Agenten, zum Beispiel Gmail oder Microsoft 365 unter Konnektoren in Claude. Vorher kann nichts verschickt werden, und Ihr Agent weist Sie darauf hin. Sagen Sie dann: „Frag Umzugsfirmen in meiner Nähe nach einem Angebot.“ So geht es weiter:
+Sie können die Anfrage selbst aus dem Dashboard verschicken oder das Ihrem Agenten überlassen. Für den zweiten Weg verbinden Sie zuerst Ihr Postfach mit Ihrem Agenten, zum Beispiel Gmail oder Microsoft 365 unter Konnektoren in Claude. Vorher kann Ihr Agent nichts verschicken und weist Sie darauf hin. Sagen Sie dann: „Frag Umzugsfirmen in meiner Nähe nach einem Angebot.“ So geht es weiter:
 
 1. Bundlemove schreibt die Anfrage in der Sprache der Umzugsfirmen. Ihr Agent zeigt sie Ihnen.
 2. Sie sagen Ja: zu dieser Nachricht und bis zu 5 Transporteuren in Ihrer Nähe, oder einmal für alle Ihre Transporte. Das Zweite ist die [Erlaubnis](TERMS.md#erlaubnis-transporteure-anzufragen), und Sie können sie zurücknehmen. Vorher bekommt Ihr Agent von Bundlemove keine Adresse einer Firma.
@@ -197,7 +197,7 @@ Von außen geprüft wurde das Projekt noch nicht. Auch die Grenzen stehen unter 
 
 - **Anfragen an einen öffentlichen Dienst schicken.** Es gibt noch keinen. Das ist die wichtigste Lücke.
 - **Ohne Agenten an Transporteure schreiben.** Allein bereitet die App die Nachricht vor, Sie schicken sie ab und tragen die Preise ein, die Sie bekommen. Ein Agent mit Zugang zu Ihrem Postfach, etwa Claude Code, übernimmt das nach Ihrem Ja.
-- **Jeden Transporteur kennen.** Sie findet die, die in OpenStreetMap stehen. Ein Agent kann nachsehen, ob es sie gibt und ob sie versichert sind, aber nur auf öffentlichen Seiten. Das ist keine Garantie. Lassen Sie sich vor der Zusage den Versicherungsnachweis zeigen.
+- **Jeden Transporteur kennen.** Sie findet die, die in OpenStreetMap stehen. Ein Agent kann nachsehen, ob es sie gibt und ob sie versichert sind, aber nur auf öffentlichen Seiten. Das ist keine Garantie. Sagt eine echte Firma, dass sie versichert ist, glaubt Bundlemove ihr das, und die Firma ist dafür verantwortlich. Den Nachweis können Sie sich zeigen lassen.
 - **Freien Text in jeder Sprache verstehen.** Das Formular gibt es in fünf Sprachen. Freie Beschreibungen versteht die App auf Deutsch und Englisch. Andere Sprachen übersetzt ein Agent für sie.
 - **Geprüfte Preise außerhalb Deutschlands nennen.** Dort sind die Werte berechnet, und für 30 Länder gibt es keine.
 - **Straßen oder Postleitzahlen außerhalb Deutschlands nachschlagen.** Dort kennt sie die Orte mit Namen.

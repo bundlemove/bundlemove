@@ -1,5 +1,17 @@
 # Changelog
 
+## Not released yet
+
+Found while trying the app as somebody who has just downloaded it:
+
+- The start page no longer promises to look for others on the same route if no service is connected. It says what the app does then
+- **Ask movers for a price** shows two ways side by side: send the request yourself, or let Claude do it
+- Movers count as asked only after you say that the email went out, not when your mail program opens
+- One company with the same email address, phone number or website is listed once, even under two names
+- The download command fetches only the current files and takes a fraction of the time
+
+If a real company says on its website that it is insured, Bundlemove takes its word for it, also in the offers. The company is responsible for what it says. [TERMS.md](TERMS.md) says so now, so the app asks for your permission once more.
+
 ## 0.1.7, 1 January 2027
 
 If OpenStreetMap does not answer, `find_movers` now still shows the request and the next step, and you can add a mover yourself.

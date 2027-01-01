@@ -137,7 +137,7 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   ai_said: 'Un canapé et six cartons de Lyon à Paris, troisième étage sans ascenseur, mi-janvier.',
   ai_got: 'C’est noté : {v}, {km}. D’après un calcul approximatif, partager le fourgon coûte {price}. À quel étage se trouve le nouvel appartement ?',
   ai_cap: "Exemple de conversation. Les chiffres viennent de l’appli.",
-  ai_steps: [["Claude Code","Téléchargez le projet, ouvrez le dossier et commencez. La connexion est déjà configurée.","git clone {gh}.git\ncd {name}\nclaude"],["Cursor","Ouvrez le même dossier dans Cursor et activez le serveur Bundlemove dans les réglages MCP.","git clone {gh}.git\ncursor {name}"],["Codex","Cette commande affiche les lignes à ajouter aux réglages de Codex.","git clone {gh}.git\ncd {name}\nnpm run connect"]],
+  ai_steps: [["Claude Code","Téléchargez le projet, ouvrez le dossier et commencez. La connexion est déjà configurée.","git clone --depth 1 {gh}.git\ncd {name}\nclaude"],["Cursor","Ouvrez le même dossier dans Cursor et activez le serveur Bundlemove dans les réglages MCP.","git clone --depth 1 {gh}.git\ncursor {name}"],["Codex","Cette commande affiche les lignes à ajouter aux réglages de Codex.","git clone --depth 1 {gh}.git\ncd {name}\nnpm run connect"]],
   ai_warn: "Ce que vous écrivez dans la conversation est transmis au fournisseur de l’assistant. N’y mettez ni votre nom ni votre adresse. Bundlemove n’en a pas besoin.",
   guides_h: 'Guides pour déménager et transporter des meubles',
   guides_title: 'Guides : déménagement groupé, douane, prix | Bundlemove',

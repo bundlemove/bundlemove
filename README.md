@@ -90,7 +90,7 @@ Bundlemove has no way to write to you, because it doesn't know who you are. Your
 You need [Node.js](https://nodejs.org) 22.13 or newer. The commands are the same on Windows, macOS and Linux.
 
 ```bash
-git clone https://github.com/bundlemove/bundlemove.git
+git clone --depth 1 https://github.com/bundlemove/bundlemove.git
 cd bundlemove
 npm run demo
 ```
@@ -121,7 +121,7 @@ Then say, in your own words: "I need to move a sofa and six boxes from Leeds to 
 
 ### Let your agent ask the movers
 
-Connect your mailbox to your agent first, for example Gmail or Microsoft 365 under Connectors in Claude. Until that is done, nothing can be sent, and your agent tells you so. Then say: "Ask movers near me for a quote." This is what happens:
+You can send the request yourself from the dashboard, or leave it to your agent. For the second way, connect your mailbox to your agent first, for example Gmail or Microsoft 365 under Connectors in Claude. Until that is done, your agent cannot send anything, and it tells you so. Then say: "Ask movers near me for a quote." This is what happens:
 
 1. Bundlemove writes the request in the language of the movers. Your agent shows it to you.
 2. You say yes: to this message and up to 5 movers near you, or once for all your moves. The second one is the [permission](TERMS.md), and you can take it back. Before that, your agent gets no mover's address from Bundlemove.
@@ -197,7 +197,7 @@ Nobody outside the project has audited it yet. [Privacy](docs/privacy.md) descri
 
 - **Send your request to a public service.** There is none. This is the most important missing piece.
 - **Write to movers without an agent.** On its own, the app prepares the message, you send it and you enter the prices you get. An agent connected to your mailbox, such as Claude Code, does that after your yes.
-- **Know every mover.** It finds the ones listed in OpenStreetMap. An agent can look up whether they are real and insured, but only on public pages. That is no guarantee, so ask for the insurance papers before you accept.
+- **Know every mover.** It finds the ones listed in OpenStreetMap. An agent can look up whether they are real and insured, but only on public pages. That is no guarantee. If a real company says it is insured, Bundlemove takes its word for it, and the company is responsible for that. You can ask it for the papers.
 - **Understand free text in every language.** The form has five languages. It understands descriptions in your own words in German and English. An agent translates other languages for it.
 - **Name a checked price outside Germany.** The figures there are calculated, and for 30 countries there are none.
 - **Look up streets or postal codes outside Germany.** There it knows towns, by name.

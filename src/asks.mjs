@@ -3,7 +3,7 @@
 import { AppError, readAnswer, seen as clip, VERSION, localDay, sha256, isDate } from './core.mjs';
 import { settings } from './settings.mjs';
 import { all, one, run, now, log, tx, fact, setFact } from './db.mjs';
-import { merge, verdict, facts, rank as order, better } from './check.mjs';
+import { merge, verdict, facts, covered, rank as order, better } from './check.mjs';
 import { regionOf, areaName, talk, currency } from './geo.mjs';
 import { away } from './places.mjs';
 import { ownRequest, askBack } from './messages.mjs';
@@ -49,15 +49,15 @@ const ends = (m) => ['from', 'to'].map((side) => ({ side, area: m.move[side].are
 export async function find(id, source = companies, actor = 'you') {
   going(); const m = ready(id), points = ends(m), spots = points[0].lat === points[1].lat && points[0].lon === points[1].lon ? points.slice(0, 1) : points;
   let list = await source(spots, 35_000); if (list.length < 5) list = await source(spots, 100_000);
-  const before = count(id), seen = new Set(all('SELECT name,email,phone,website FROM asks WHERE move_id=?', id).map(who));
+  const before = count(id), seen = new Set(all('SELECT name,email,phone,website FROM asks WHERE move_id=?', id).flatMap(marks)), known = (c) => marks(c).some((k) => seen.has(k));
   const placed = list.map((c) => { const [km, side] = spots.map((p) => [away(p, c), p.side]).sort((a, b) => a[0] - b[0])[0]; return { ...c, km: Math.round(km), side }; })
     .sort((a, b) => !!b.email - !!a.email || a.km - b.km);
-  tx(() => { for (const p of spots) for (const c of placed.filter((x) => x.side === p.side && !seen.has(who(x))).slice(0, 20)) { if (seen.has(who(c))) continue; seen.add(who(c)); add(id, c.side, c, c.km, c.key.split(':')[0], c.key); } });
+  tx(() => { for (const p of spots) for (const c of placed.filter((x) => x.side === p.side && !known(x)).slice(0, 20)) { if (known(c)) continue; marks(c).forEach((k) => seen.add(k)); add(id, c.side, c, c.km, c.key.split(':')[0], c.key); } });
   log(actor, 'own_found', id);
   return { ...state(id), added: count(id) - before };
 }
-/** One company with two offices in the list is still one company. */
-const who = (m) => `${m.name.toLowerCase()}|${m.email || m.website || m.phone}`;
+/** One company with two offices or two names in the list is still one company: the same mailbox, number or page gets one request. */
+const marks = (m) => { const tel = m.phone.replace(/\D/g, ''), page = m.website.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/[?#].*$/, '').replace(/\/+$/, ''); return [`n:${m.name.toLowerCase()}|${m.email || m.website || m.phone}`, m.email && `e:${m.email.toLowerCase()}`, tel.length > 6 && `t:${tel.slice(-9)}`, page && `w:${page}`].filter(Boolean); };
 const count = (id) => one('SELECT count(*) n FROM asks WHERE move_id=?', id).n;
 /** How many have been asked and have not answered or been given up yet. */
 export const waiting = (id) => one("SELECT count(*) n FROM asks WHERE move_id=? AND status IN ('asked','quoted')", id).n;
@@ -72,7 +72,7 @@ const print = (m) => sha256(['from', 'to'].map((s) => { const { subject, body } 
 /** With the standing permission: whoever declines is replaced, but never more than this many movers for one move. */
 export const MOST_EVER = 15;
 /** Which text the person agreed to. A new text needs a new yes. The text itself is TERMS.md, and `permit_p` on the page. */
-export const TERMS = 1;
+export const TERMS = 2;
 /** The standing permission: movers may be asked in the person's name for every move they complete, and asked for a better price. { at }, or null. */
 export const mandate = () => { const m = fact('mandate'); return m?.terms === TERMS ? { at: m.at } : null; };
 export function setMandate(on, actor = 'you') {
@@ -104,7 +104,7 @@ export const recipients = () => all("SELECT move_id,name,email,phone,website,sta
 export function state(id, tongue = 'en') {
   const m = getMove(id), lang = { from: talk(m.move.from.area), to: talk(m.move.to.area) }, rank = { quoted: 0, asked: 1, found: 2, no: 3 };
   if (m.missing.length) throw new AppError('incomplete');
-  const mark = print(m), movers = all(`SELECT ${FIELDS} FROM asks WHERE move_id=?`, id).map((a) => ({ ...a, insured: !!a.insured, profile: facts(a.profile ? JSON.parse(a.profile) : null), by_agent: !!a.yes, old: !!a.yes && a.yes.split(' ')[1] !== mark, yes: undefined, lang: lang[a.side], town: areaName(m.move[a.side].area, tongue) }))
+  const mark = print(m), movers = all(`SELECT ${FIELDS} FROM asks WHERE move_id=?`, id).map((a) => ({ ...a, insured: covered(a.insured, a.profile ? JSON.parse(a.profile) : null), profile: facts(a.profile ? JSON.parse(a.profile) : null), by_agent: !!a.yes, old: !!a.yes && a.yes.split(' ')[1] !== mark, yes: undefined, lang: lang[a.side], town: areaName(m.move[a.side].area, tongue) }))
     .sort((a, b) => rank[a.status] - rank[b.status] || (a.cents ?? 0) - (b.cents ?? 0) || (a.status === 'found' ? better(a, b) : 0) || !!b.email - !!a.email || (a.km ?? 0) - (b.km ?? 0) || a.id - b.id);
   const mails = Object.fromEntries([...new Set([lang.from, lang.to, 'en', tongue])].map((l) => [l, ownRequest(m.brief, l)]));
   return { id, status: m.status, move: m.move, estimate: m.estimate, cur: currency(m.move.from.area), movers, mails, mailbox: settings().mailbox, agreed: agreed(id), most: MOST, mandate: mandate() };
@@ -134,7 +134,7 @@ export function note(id, n, { status, amount, day, insured }, actor = 'you') {
   const cents = Math.round(Number(amount) * 100);
   if (status === 'quoted' && (!(cents > 0 && cents < 1e10) || !/^\d{4}-\d{2}-\d{2}$/.test(day) || Number.isNaN(Date.parse(day)) || day < localDay())) throw new AppError('bad_own_quote');
   if (actor === 'agent' && status === 'quoted' && was.status === 'found') throw new AppError('not_asked', 409); // an answer to a request nobody sent: a forged mail
-  const q = status === 'quoted'; run('UPDATE asks SET status=?, cents=?, day=?, insured=? WHERE id=?', status, q ? cents : null, q ? day : null, q && insured === true ? 1 : 0, Number(n));
+  const q = status === 'quoted'; run('UPDATE asks SET status=?, cents=?, day=?, insured=? WHERE id=?', status, q ? cents : null, q ? day : null, !q ? 0 : insured === true ? 1 : insured === false ? -1 : 0, Number(n));
 }
 /** What somebody looked up about a mover: ways to reach it, other services, ratings, whether it is a real and insured company. */
 export function check(id, n, found) {
@@ -170,7 +170,7 @@ export function drop(id, n) { ready(id); own(id, n); run('DELETE FROM asks WHERE
 export function book(id, n) {
   const m = ready(id), a = own(id, n); if (a.status !== 'quoted') throw new AppError('wrong_step', 409);
   const p = a.profile ? JSON.parse(a.profile) : null;
-  const offer = { cents: a.cents, cur: currency(m.move.from.area), day: a.day, mover: a.name, city: '', insured: !!a.insured, licensed: p?.licence === 'yes', ...(p?.stars ? { stars: p.stars, reviews: p.reviews, reviews_from: p.reviews_from } : {}), loads: 1, note: '', contact: { email: a.email, phone: a.phone, website: a.website } };
+  const offer = { cents: a.cents, cur: currency(m.move.from.area), day: a.day, mover: a.name, city: '', insured: covered(a.insured, p), licensed: p?.licence === 'yes', ...(p?.stars ? { stars: p.stars, reviews: p.reviews, reviews_from: p.reviews_from } : {}), loads: 1, note: '', contact: { email: a.email, phone: a.phone, website: a.website } };
   run("UPDATE moves SET status='confirmed', via='own', hub=NULL, offer=seal(?), sent=?, handed=NULL WHERE id=?", JSON.stringify(offer), now(), id);
   log('you', 'own_booked', id);
 }
@@ -186,6 +186,6 @@ export function restore(id, list) {
     const r = add(id, x.side === 'to' ? 'to' : 'from', c, Number.isFinite(x.km) ? Math.round(x.km) : null, x.source === 'osm' ? 'osm' : 'manual', x.source === 'osm' && /^(?:osm:\w+\/\d+|m:[0-9a-f]{32})$/.test(x.source_id) ? x.source_id : null);
     if (r.changes && typeof x.yes === 'string' && /^[\dTZ:.-]{20,30} [0-9a-f]{16}( standing)?$/.test(x.yes)) run('UPDATE asks SET yes=? WHERE id=?', x.yes, Number(r.lastInsertRowid));
     if (r.changes && typeof x.profile === 'string') try { run('UPDATE asks SET profile=seal(?) WHERE id=?', JSON.stringify(safe(JSON.parse(x.profile))), Number(r.lastInsertRowid)); } catch { /* not ours */ }
-    if (r.changes && status !== 'found') run('UPDATE asks SET status=?, cents=?, day=?, insured=? WHERE id=?', status, quoted ? x.cents : null, quoted ? x.day : null, quoted && x.insured ? 1 : 0, Number(r.lastInsertRowid));
+    if (r.changes && status !== 'found') run('UPDATE asks SET status=?, cents=?, day=?, insured=? WHERE id=?', status, quoted ? x.cents : null, quoted ? x.day : null, !quoted ? 0 : x.insured === -1 ? -1 : x.insured ? 1 : 0, Number(r.lastInsertRowid));
   }
 }

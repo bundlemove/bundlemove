@@ -4,7 +4,7 @@
 
 Bundlemove writes to moving companies for you. For that it needs your permission. If you use Bundlemove to look for movers, this is what you agree to. It counts from the moment you press **I allow this** in the dashboard, say yes to your assistant, or tick the boxes before you send a request to a service. Running the software alone does not give it, because nobody can agree to something they have not seen.
 
-**Version 1.** If the text changes, your permission ends and you are asked again.
+**Version 2.** If the text changes, your permission ends and you are asked again.
 
 ## What you allow
 
@@ -25,7 +25,8 @@ The town, in Germany with its postal code, the floors, lifts and the way to the 
 ## What you accept
 
 - **Nobody promises you a result**: no price, no mover, no date and no answer. A request can be worded or timed badly, or go to a mover that does not suit you. You accept the outcome as it is.
-- The check of a mover says what public pages showed on one day. It is not a guarantee, and a mover can still be dishonest or break a promise. Look at the insurance papers before you accept, and never pay before the drive.
+- The check of a mover says what public pages showed on one day. It is not a guarantee, and a mover can still be dishonest or break a promise. Never pay before the drive.
+- **What a mover says about itself is the mover's responsibility**, such as being insured. If public pages show that the company is real, Bundlemove takes it at its word and asks for no proof. You can ask the mover for the insurance papers at any time before you accept.
 - The software comes without warranty, as the section "No Liability" of the [license](LICENSE) says.
 
 These points hold as far as the law allows. Some rights nobody can sign away, above all as a consumer, and liability for intent, gross negligence and injury cannot be excluded in many countries. This page does not try to.
@@ -44,7 +45,7 @@ People give this permission to **you**. Tell them who you are, and have the text
 
 Bundlemove schreibt für Sie an Umzugsfirmen. Dafür braucht es Ihre Erlaubnis. Wenn Sie mit Bundlemove Transporteure suchen, stimmen Sie Folgendem zu. Es gilt ab dem Moment, in dem Sie im Dashboard auf **Ich erlaube das** klicken, Ihrem Assistenten Ja sagen oder vor dem Senden an einen Dienst die Häkchen setzen. Die Software nur zu starten reicht nicht, denn niemand kann etwas zustimmen, das er nicht gesehen hat.
 
-**Fassung 1.** Ändert sich der Text, endet Ihre Erlaubnis, und Sie werden neu gefragt.
+**Fassung 2.** Ändert sich der Text, endet Ihre Erlaubnis, und Sie werden neu gefragt.
 
 ## Was Sie erlauben
 
@@ -65,7 +66,8 @@ Den Ort, in Deutschland mit Postleitzahl, die Stockwerke, Aufzüge und den Weg z
 ## Was Sie hinnehmen
 
 - **Niemand verspricht Ihnen ein Ergebnis**: keinen Preis, keinen Transporteur, keinen Termin und keine Antwort. Eine Anfrage kann schlecht formuliert sein, zu spät kommen oder an einen Transporteur gehen, der nicht passt. Sie nehmen das Ergebnis so an, wie es ausfällt.
-- Die Prüfung eines Transporteurs sagt, was öffentliche Seiten an einem Tag zeigten. Sie ist keine Garantie, und ein Transporteur kann trotzdem unehrlich sein oder eine Zusage brechen. Lassen Sie sich vor der Zusage den Versicherungsnachweis zeigen und zahlen Sie nie vor der Fahrt.
+- Die Prüfung eines Transporteurs sagt, was öffentliche Seiten an einem Tag zeigten. Sie ist keine Garantie, und ein Transporteur kann trotzdem unehrlich sein oder eine Zusage brechen. Zahlen Sie nie vor der Fahrt.
+- **Für das, was ein Transporteur über sich selbst sagt, ist er verantwortlich**, etwa dass er versichert ist. Zeigen öffentliche Seiten, dass es die Firma gibt, glaubt Bundlemove ihr das und verlangt keinen Nachweis. Sie können sich den Versicherungsnachweis vor der Zusage jederzeit zeigen lassen.
 - Die Software kommt ohne Gewährleistung, wie im Abschnitt „No Liability“ der [Lizenz](LICENSE) beschrieben.
 
 Das gilt, soweit das Gesetz es zulässt. Auf manche Rechte kann niemand verzichten, vor allem nicht als Verbraucher, und die Haftung für Vorsatz, grobe Fahrlässigkeit und Verletzungen lässt sich in vielen Ländern nicht ausschließen. Diese Seite versucht das auch nicht.

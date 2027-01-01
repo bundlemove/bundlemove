@@ -61,3 +61,20 @@ test('works for everyone, is encrypted, and survives saving to a file', async ()
     assert.equal((await fetch(`${me.base}/api${url}`)).status, 401);
   } finally { await Promise.all([me.stop(), two.stop()]); }
 });
+test('one company is listed once, whatever it calls itself', async () => {
+  const at = (id, name, tags) => el(id, 52.52 + id / 1000, 13.4, { name, ...tags }), m = moves.createMove(aMove());
+  const s = await asks.find(m.id, from([at(1, 'Beispiel Umzüge', { email: 'info@example.com' }), at(2, 'Beispiel Umzüge Nord', { email: 'Info@example.com' }), at(3, 'Muster', { email: 'm@example.com', phone: '+49 30 1234567' }), at(4, 'Muster Transporte', { phone: '030 1234567' }),
+    at(5, 'Seite', { website: 'https://www.example.com/a/' }), at(6, 'Seite zwei', { website: 'http://example.com/a' }), at(7, 'Andere Seite', { website: 'https://example.com/b' })]));
+  assert.deepEqual(s.movers.map((x) => x.name).sort(), ['Andere Seite', 'Beispiel Umzüge', 'Muster', 'Seite']);
+});
+test('a real company that says it is insured is taken at its word, unless its answer says no', async () => {
+  const m = moves.createMove(aMove()), [a, b, c] = (await asks.find(m.id, from(LIST))).movers.map((x) => x.id), real = { company: 'yes', insurance: 'yes', sources: ['https://example.com/'] }, says = () => Object.fromEntries(asks.state(m.id).movers.map((x) => [x.id, x.insured]));
+  asks.check(m.id, a, real); asks.check(m.id, b, { ...real, company: 'not_found' }); asks.markAsked(m.id, [a, b, c]);
+  for (const n of [a, b, c]) asks.note(m.id, n, { status: 'quoted', amount: 300, day: soon(11) });
+  assert.deepEqual(says(), { [a]: true, [b]: false, [c]: false }); const r = asks.compare(m.id); assert.deepEqual(r.insured, [a]); assert.equal(r.best, a);
+  assert.doesNotMatch(r.back.find((x) => x.id === a).body, /versichert ist/); assert.match(r.back.find((x) => x.id === c).body, /versichert ist/);
+  asks.note(m.id, a, { status: 'quoted', amount: 300, day: soon(11), insured: false }); assert.equal(says()[a], false); assert.equal(asks.saved(m.id).find((x) => x.status === 'quoted' && x.insured === -1)?.cents, 30000);
+  const copy = moves.createMove(aMove()); asks.restore(copy.id, asks.saved(m.id)); assert.ok(asks.state(copy.id).movers.every((x) => !x.insured), 'a clear no survives a file');
+  asks.note(m.id, a, { status: 'quoted', amount: 300, day: soon(11) }); asks.check(m.id, a, { flags: ['deposit'], sources: ['https://example.com/'] }); assert.equal(says()[a], false, 'not with a warning');
+  asks.check(m.id, a, { flags: [], sources: ['https://example.com/'] }); asks.book(m.id, a); assert.equal(moves.getMove(m.id).offer.insured, true);
+});

@@ -43,6 +43,10 @@ export function verdict(p, today = localDay()) {
   if (p.stars < LOW_STARS && p.reviews >= ENOUGH) return 'unclear';
   return p.company === 'yes' && p.insurance === 'yes' && p.licence !== 'no' ? 'ok' : 'unclear';
 }
+/** A real company that writes it insures the load is taken at its word. Nobody asks it for proof: what it says about itself is its own responsibility. */
+export const vouches = (p, today = localDay()) => !!p?.day && p.company === 'yes' && p.insurance === 'yes' && !p.flags?.length && daysBetween(p.day, today) <= FRESH_DAYS;
+/** Insured, as far as anybody has said: in the answer itself (1), or on the website of a real company unless the answer says no (-1). */
+export const covered = (said, p) => said > 0 || (!(said < 0) && vouches(p));
 /** Stars that a handful of friends cannot push up: every mover starts with ten middling reviews. Nobody rated: middling. */
 export const rating = (p) => (p?.stars ? (p.stars * p.reviews + 3.5 * 10) / (p.reviews + 10) : 3.5);
 const RANK = { ok: 2, unclear: 1, '': 1, warning: 0 };

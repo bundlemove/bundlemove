@@ -20,14 +20,14 @@ At most five pages, in this order:
 Then call `note_mover_check` once, with `sources`:
 
 - `company`: "yes" if a legal name and a street address are given and the same name stands in one place that is not its own: a register, a trade association, a review page with that address. "no" only if a register says it does not exist or is closed.
-- `insurance`: "yes" if the company writes that loads are insured, or names its insurer or the sum, or a register shows cover. General words such as "safe" or "reliable" are not that. What the law makes every mover liable for is not insurance either.
+- `insurance`: "yes" if the company writes that it or its loads are insured, or names its insurer, or a register shows cover. A plain sentence such as "we are insured" is enough. Do not look for a sum, a policy or a second source: a real company is taken at its word, and what it says is its own responsibility. General words such as "safe" or "reliable" are not that, and neither is a page that only explains what the law makes every mover liable for, or offers insurance for an extra price.
 - `licence`: "yes" only from a register or an association, or with a licence number on its page. In many countries small vans need no licence, so "not_found" is no reproach.
 - `insured_up_to`: only the figure from the page.
 - `warnings`, only with a page that shows it: `broker` (sells or passes on requests and has no vans), `no_company` (no legal name or no address anywhere), `closed`, `deposit` (wants money before the drive, or cash or crypto in advance), `name_differs` (website, register and mailbox name different companies), `bad_reports` (at least three separate serious reports).
 - `stars`, `reviews` and `reviews_from` together, or none of them.
 - `contact_form` and `also_offers`, if you came across them.
 
-A page you could not open is not a warning. A company without a website, or a new one with few reviews, is not a bad one. A company that says it is insured has said so, and nobody has seen the policy: write it like that.
+A page you could not open is not a warning. A company without a website, or a new one with few reviews, is not a bad one. A company that says it is insured has said so. Write "says it is insured", and leave it at that.
 
 ## Report
 
