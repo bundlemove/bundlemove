@@ -101,6 +101,8 @@ Kein Git? Wählen Sie auf der GitHub-Seite **Code** und dann **Download ZIP**, e
 
 ## In Claude, Cursor oder Codex nutzen
 
+[![Bundlemove MCP server](https://mcprush.com/badge/bundlemove-mcp/card.svg)](https://mcprush.com/to/bundlemove-mcp?ref=badge)
+
 | Agent | Einrichtung |
 | --- | --- |
 | Claude Code | Ordner öffnen und den Server `bundlemove` auf Nachfrage erlauben |
