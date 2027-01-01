@@ -3,7 +3,7 @@
   "name": "io.github.bundlemove/bundlemove",
   "title": "Bundlemove",
   "description": "Plan a small move, estimate the price and share a van. Name and address stay on your computer.",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "websiteUrl": "https://bundlemove.com/",
   "icons": [
     {
@@ -21,8 +21,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/bundlemove/bundlemove/releases/download/v0.1.8/bundlemove.mcpb",
-      "fileSha256": "c69c98f23c9482bc05d810e3a55b376b07f0d8497e29626a36198fe0ce119c8c",
+      "identifier": "https://github.com/bundlemove/bundlemove/releases/download/v0.1.9/bundlemove.mcpb",
+      "fileSha256": "e1a56bb2fa36fd054ad98395372a039b12144c8400ad2aa06e8b47b6f9ac1ee7",
       "transport": {
         "type": "stdio"
       }

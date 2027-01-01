@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { files, manifest, plain, zip } from '../scripts/bundle.mjs';
+import { TOOLS } from '../src/mcp.mjs';
 
 const json = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 test('the entry for the MCP Registry fits its rules and the version', () => {
@@ -21,6 +22,8 @@ test('the file for Claude desktop is a sound ZIP and holds only the app', () => 
   assert.equal(String(plain('LICENSE', Buffer.from('a\r\nb\n'))), 'a\nb\n'); assert.equal(plain('x.gz', Buffer.from('\r\n')).length, 2);
   for (const [n, d] of list) if (!/\.(png|gz)$/.test(n)) assert.ok(!d.includes('\r\n'), n);
   for (const t of manifest().tools) assert.ok(t.description.length > 10);
+  // Directories show only the first sentence, so it has to say what a tool saves.
+  for (const t of TOOLS.filter((x) => !x.readOnly)) assert.match(t.description.split(/(?<=\.) /)[0], /\b(save|update|add)\b/i, t.name);
 });
 test('the unpacked file answers an agent, in a folder with a space and without the project around it', () => {
   const dir = path.join(tmp(), 'Claude Extensions'); for (const [n, d] of files()) { const f = path.join(dir, n); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, d); }

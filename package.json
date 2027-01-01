@@ -1,6 +1,6 @@
 {
   "name": "bundlemove",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Free moving app: share a van and split the cost of a small move, in any country. Bundles moves on the same route and splits the mover's price fairly. Prices in local money, five languages. Your name and address stay on your computer. Works with Claude, Codex or without AI.",
   "type": "module",
   "bin": {

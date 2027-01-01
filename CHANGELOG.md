@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.9, 1 January 2027
+
+- Each tool for your agent now says in its first sentence what it saves. Directories such as mcprush show only that sentence
+
 ## 0.1.8, 1 January 2027
 
 Your agent finds more movers:
