@@ -1,11 +1,11 @@
-// The hub: takes anonymous briefs in, gives offers back. No accounts, no names,
+// The hub: a messenger. It takes requests without names in, gives offers back. No accounts, no names,
 // no IP addresses stored. A brief is opened again only with the secret made on
 // the sender's computer; the hub keeps just that secret's hash.
 import { AppError, readAnswer, sameSecret, sha256, daysBetween, localDay, MOVE_ID } from './core.mjs';
-import { readBrief } from './move.mjs';
+import { readBrief, toService } from './move.mjs';
 import { all, one, run, now, log, tx } from './db.mjs';
 import { notice } from './notice.mjs';
-import { regionOf, countryAt } from './geo.mjs';
+import { regionOf, countryAt, coarse } from './geo.mjs';
 import { answerOffer, eraseBundle } from './operate.mjs';
 
 export const MOST = 5000;
@@ -17,7 +17,7 @@ function authed(id, secret) {
 }
 
 export function receive(body, source = 'hub') {
-  const brief = readBrief(body?.brief);
+  const brief = toService(readBrief(body?.brief));
   const key = String(body?.key || '');
   if (!/^[0-9a-f]{64}$/.test(key)) throw new AppError('bad_brief');
   return tx(() => {
@@ -47,7 +47,7 @@ export function progress(id, secret) {
 export function answer(id, secret, accept) { authed(id, secret); answerOffer(id, accept === true); return progress(id, secret); }
 export function withdraw(id, secret) {
   const row = authed(id, secret);
-  if (['confirmed', 'accepted'].includes(row.status)) throw new AppError('already_confirmed', 409);
+  if (['confirmed', 'done'].includes(row.status)) throw new AppError('already_confirmed', 409);
   tx(() => { dropFromBundles(id); run('DELETE FROM briefs WHERE id=?', id); });
   return { id, status: 'withdrawn' };
 }
@@ -64,7 +64,7 @@ function drawMap(today) {
   const vans = new Map(), van = {};
   for (const b of all("SELECT id,data FROM bundles WHERE status<>'declined'")) for (const m of JSON.parse(b.data).members) van[m] = b.id;
   const rows = all("SELECT id,status,data FROM briefs WHERE on_map='yes' AND status<>'done' ORDER BY created DESC LIMIT 300").map((r) => ({ id: r.id, status: r.status, ...JSON.parse(r.data) })).filter((r) => r.date_to >= today);
-  const spot = (area) => { const p = regionOf(area); return countryAt(area) === 'DE' || p.pop >= 50_000 ? { country: countryAt(area), town: p.name, at: [p.lat, p.lon] } : null; };
+  const spot = (exact) => { const area = coarse(exact), p = regionOf(area); return countryAt(area) === 'DE' || p.pop >= 50_000 ? { country: countryAt(area), town: p.name, at: [p.lat, p.lon] } : null; };
   return { requests: rows.filter((r) => spot(r.from.area) && spot(r.to.area)).map((r) => {
     if (van[r.id] && !vans.has(van[r.id])) vans.set(van[r.id], vans.size + 1);
     return { from: spot(r.from.area), to: spot(r.to.area), m3: Math.max(1, Math.round(r.volume_m3)), days: daysBetween(r.date_from, r.date_to) + 1, stage: r.status === 'confirmed' ? 'confirmed' : r.status === 'open' ? 'open' : 'bundled', van: vans.get(van[r.id]) || null };

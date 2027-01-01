@@ -45,11 +45,11 @@ async function start(port) {
     }
     console.error(`Port ${port} is in use. Bundlemove may already be running. To use another one: PORT=${port + 1}`); process.exit(1);
   }
-  const { refreshAll } = await import('../src/moves.mjs');
+  const moves = await import('../src/moves.mjs'), off = await import('../src/stop.mjs'), refreshAll = () => (off.state()?.left.length ? off.stop() : Promise.resolve()).then(moves.refreshAll).catch(() => {});
   refreshAll(); setInterval(refreshAll, 36e5).unref();
   if (cmd !== 'demo') { (await import('../src/alert.mjs')).ring(); (await import('../src/bundler.mjs')).start(); } // what came in while it could not be sent
   const url = link(port, dashboardToken());
-  console.log(`\n  Bundlemove is running on this computer.\n\n  Open:  ${url}\n  Stop:  Ctrl+C\n`);
+  console.log(`\n  Bundlemove is running on this computer.\n\n  Open:  ${url}\n  Stop:  Ctrl+C\n\n  To ask movers in your name, Bundlemove needs your permission once: TERMS.md\n`);
   if (!flag('no-open')) openBrowser(once(url, onceCode()));
 }
 
@@ -83,7 +83,7 @@ else if (cmd === 'demo') {
   const WHY = { bad_email: 'That is not an email address.', bad_mailbox: 'Name the mail server too, for example smtp.example.com, and enter the password.', mail_password: 'The mail server did not accept the address or password.', mail_unreachable: 'The mail server cannot be reached over an encrypted connection (port 465).', mail_refused: 'The mail server refused the email.' };
   try {
     if (flag('off')) { if (far) await ask(far, 'DELETE', '/alert'); else alert.forgetMailbox(); console.log('No more emails about new moves. The stored password is deleted.'); }
-    else if (flag('show')) { const m = posted([alert.example()], lang); console.log(`${m.subject}\n\n${m.body}`); }
+    else if (flag('show')) { const m = posted(1, lang); console.log(`${m.subject}\n\n${m.body}`); }
     else if (!user) { const b = far ? await ask(far, 'GET', '/alert') : alert.mailbox(); console.log(b?.to ? `New moves are reported to ${b.to}.` : 'Emails about new moves are off. Turn them on with your address and mail server:\n  node bin/bundlemove.mjs alert you@example.com smtp.example.com'); }
     else {
       const { keyIsBare, key } = await import('../src/seal.mjs'); key();
@@ -92,7 +92,7 @@ else if (cmd === 'demo') {
       const pass = await (await import('../scripts/seo/key.mjs')).askHidden(`Password of ${user} (nothing is shown): `);
       const box = alert.check({ user, host, pass, to: opt('to'), lang });
       // Stored only once it works. A service elsewhere sends the emails itself, so it gets the password, over HTTPS, and keeps it encrypted.
-      if (far) await ask(far, 'PUT', '/alert', { body: box }); else { await alert.send(box, posted([alert.example()], lang)); alert.saveMailbox(box); }
+      if (far) await ask(far, 'PUT', '/alert', { body: box }); else { await alert.send(box, posted(1, lang)); alert.saveMailbox(box); }
       console.log(`It works. An example is on its way to ${box.to}. From now on every new move is reported there.`);
     }
   } catch (e) { console.error(WHY[e.code] || (e.code === 'stopped' ? 'Stopped.' : 'That did not work.'), 'Nothing was stored.'); process.exitCode = 1; }

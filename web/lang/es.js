@@ -5,7 +5,6 @@ export const TEXT = {
   nav_today: 'Hoy', nav_new: 'Nuevo transporte', nav_requests: 'Solicitudes', nav_bundles: 'Grupos', nav_movers: 'Transportistas', nav_outbox: 'Bandeja de salida',
   locked_h: 'Este panel está bloqueado', locked_p: 'Aquí están sus direcciones, por eso el panel solo se abre con su clave. Vuelva a ejecutar «npm start» en la carpeta de Bundlemove: así se abre el panel con la clave.',
   back: 'Atrás', save: 'Guardar', saved: 'Guardado', cancel: 'Cancelar', open: 'Abrir', remove: 'Quitar', copy: 'Copiar texto', copied: 'Copiado', edit: 'Editar',
-
   first_h: 'Todavía no hay transportes', first_p: 'Cuando haya rellenado una solicitud, la encontrará aquí. Podrá modificarla o eliminarla.',
   new_p: 'Sus datos se guardan a medida que los escribe. No se envía nada hasta que usted lo indique.', del: 'Eliminar', edit_move: 'Editar este transporte',
   hello_h: '¿Solo unos pocos muebles? Comparta la furgoneta.',
@@ -17,30 +16,26 @@ export const TEXT = {
   n_finish1: '{route}: falta una respuesta', n_send: '{route} está listo para enviar', n_offer: 'Oferta para {route}', n_handover: '{route} está confirmado. Dé su dirección al transportista.',
   n_bundles: '{n} grupos posibles, {km} menos', n_approve: '{n} mensajes por aprobar', n_mail: '{n} mensajes aprobados por enviar', n_quotes: 'Grupo {id}: {n} presupuestos para comparar',
   stat_open: 'Cargas a la espera de furgoneta', stat_saved: 'Kilómetros ahorrados con grupos confirmados',
-
   edit_h: 'Revise su transporte', from_h: 'Recogida', to_h: 'Entrega', area: 'Código postal o ciudad', floor: 'Piso', floor_none: 'Elija una opción', fl_b: 'Sótano', fl_0: 'Planta baja', fl_n: 'Piso {n}', fl_6: 'Piso 6 o superior',
   lift: 'Ascensor', lift_unknown: 'No lo sé', lift_none: 'Sin ascensor', lift_small: 'Pequeño, de 2 a 4 personas', lift_medium: 'Mediano, de 4 a 8 personas', lift_large: 'Grande, más de 8 personas',
   building: 'Edificio', b_none: 'Sin indicar', b_front: 'Edificio delantero', b_back: 'Edificio interior', b_side: 'Ala lateral', b_house: 'Casa unifamiliar', carry: 'Metros de la puerta al vehículo', parking: 'Reservar aparcamiento (zona de Halteverbot)',
   when_h: 'Cuándo', date_from: 'Primer día posible', date_to: 'Último día posible', when_hint: 'Cuantos más días, más posibilidades de compartir furgoneta. Máximo 14.', slot: 'Hora del día', slot_any: 'Me da igual', slot_morning: 'De 7 a 12 h', slot_midday: 'De 12 a 16 h', slot_evening: 'De 16 a 21 h', stops: 'Paradas adicionales',
   what_h: 'Qué', add_item: 'Añadir muebles', add_ph: 'Sofá, escritorio, bicicleta…', add_own: 'Añadir «{q}» como objeto propio', own_dims: 'Ancho × fondo × alto en cm', w: 'Ancho', d: 'Fondo', h: 'Alto', boxes: 'Cajas de mudanza', small: 'Objetos pequeños de menos de 20 kg', less: 'Uno menos: {x}', more: 'Uno más: {x}',
   special_h: '¿Hay algo especial?', sp_over80: 'Un objeto de más de 80 kg', sp_piano: 'Piano', sp_sbs_fridge: 'Frigorífico de dos puertas (side by side)', sp_glass: 'Muebles de cristal',
-  extra_h: 'Ayuda que desea', sv_pack: 'Embalar cajas', sv_unpack: 'Desembalar cajas', sv_dismantle: 'Desmontar muebles', sv_reassemble: 'Montar muebles', sv_storage: 'Almacenamiento', sv_disposal: 'Retirada de objetos viejos', note: '¿Qué más debe saber el transportista?', note_hint: 'Los transportistas ven este texto. Se eliminan los nombres, direcciones y teléfonos que reconocemos.',
+  extra_h: 'Ayuda que desea', sv_pack: 'Embalar cajas', sv_unpack: 'Desembalar cajas', sv_dismantle: 'Desmontar muebles', sv_reassemble: 'Montar muebles', sv_storage: 'Almacenamiento', sv_disposal: 'Retirada de objetos viejos', note: 'Sus notas', note_hint: 'Se quedan en este ordenador. Los transportistas no las ven.', region_of: 'zona de {x}',
   est_h: 'Precio estimado, compartido', est_own: 'Una furgoneta solo para usted: desde unos {eur}', est_note: 'Es un precio orientativo, no una oferta.', est_none: 'Aparece cuando se conocen la ruta y los muebles.', est_large: 'A partir de {v} suele convenir más una furgoneta propia.', vol: '{v} de {max} en la furgoneta',
   miss_h: 'Falta por indicar', miss_from_area: 'Dónde se recoge', miss_to_area: 'Adónde va', miss_date: 'Qué días le convienen', miss_date_past: 'Una fecha que no haya pasado', miss_date_long: 'Un plazo de 14 días como máximo', miss_date_far: 'Una fecha dentro de los próximos doce meses', miss_items: 'Qué se transporta', miss_from_floor: 'Piso de recogida', miss_to_floor: 'Piso de entrega', miss_from_lift: 'Ascensor en la recogida', miss_to_lift: 'Ascensor en la entrega',
   check_send: 'Continuar', del_move: 'Eliminar este transporte', del_sure: '¿Eliminar este transporte y todo lo que se ha guardado sobre él? Si ya se envió, también se retirará.', del_here: 'No se pudo retirar: {why} ¿Eliminar de todos modos todo lo que hay en este ordenador?', deleted: 'Eliminado',
-
   send_h: 'Vea exactamente qué sale de este ordenador', keep_h: 'Se queda en este ordenador', keep_p: 'Usted mismo da estos datos al transportista cuando haya aceptado una oferta.', goes_h: 'Llega a Bundlemove y a los transportistas', goes_p: 'Un número aleatorio en lugar de su nombre. Solo vale para este transporte y no está vinculado a ninguna cuenta.',
   p_name: 'Nombre', p_email: 'Correo electrónico', p_phone: 'Teléfono', p_from: 'Dirección de recogida', p_to: 'Dirección de entrega', p_street: 'Calle y número', p_extra: 'Nombre en el timbre, entrada', p_plz: 'Código postal', p_city: 'Ciudad', p_notyet: 'aún no hace falta',
-  b_id: 'Número', b_from: 'Desde', b_to: 'Hasta', b_when: 'Cuándo', b_what: 'Carga', b_extra: 'Extras', b_note: 'Nota', b_vol: 'Volumen',
+  b_id: 'Número', b_from: 'Desde', b_to: 'Hasta', b_when: 'Cuándo', b_what: 'Carga', b_extra: 'Extras', b_vol: 'Volumen',
   c_map: 'Opcional: mostrar mi transporte en el mapa de la web de Bundlemove. Los visitantes solo ven las dos regiones, la cantidad aproximada, cuántos días son posibles y si se ha encontrado furgoneta.',
-  c_share: 'Bundlemove puede transmitir los datos de la derecha a empresas de transporte para que me hagan una oferta. Puedo revocarlo en cualquier momento eliminando el transporte.', c_broker: 'Entiendo que Bundlemove solo actúa como intermediario. El contrato de transporte lo celebro con la empresa de transporte, que es la que responde del transporte.',
+  c_share: 'Bundlemove puede transmitir en mi nombre los datos de la derecha a empresas de transporte, solos o junto con otras cargas, pedirles un precio mejor y enviarme sus ofertas. Puedo revocarlo en cualquier momento eliminando el transporte.', c_broker: 'Entiendo que Bundlemove solo actúa como intermediario y no promete ningún precio, transportista ni resultado. El contrato de transporte lo celebro con la empresa de transporte, que es la que responde del transporte.',
   send_hub: 'Que Bundlemove busque una furgoneta', send_self: 'Buscar una furgoneta por mi cuenta', sent: 'Enviado',
-
   st_draft: 'Borrador', st_open: 'Buscando furgoneta', st_bundled: 'Consultando a transportistas', st_offered: 'Hay una oferta', st_accepted: 'Aceptado por usted', st_confirmed: 'Confirmado', st_done: 'Terminado', st_planned: 'Planificado', st_asking: 'Consultando a transportistas', st_declined: 'Rechazado',
   track_h: 'Estado actual', ex_open: 'Estamos buscando cargas con la misma ruta.', ex_bundled: 'Su carga está en un grupo. Se está pidiendo precio a los transportistas.', ex_accepted: 'Usted ha aceptado. Quedará confirmado cuando acepten todas las personas del grupo.', ex_done: 'Este transporte ha terminado.', refresh: 'Ver si hay novedades', reopened: 'Alguien ha rechazado la oferta, así que la búsqueda continúa.',
   offer_h: 'Su oferta', offer_by: '{mover}, {city}, el {day}', offer_loads: '{n} cargas comparten esta furgoneta. Esta es su parte.', offer_solo: 'Solo su carga en esta furgoneta.', insured_y: 'Según el transportista, la carga está asegurada', insured_n: 'No se indica nada sobre el seguro. Pregunte antes de aceptar.', accept: 'Aceptar', decline: 'Rechazar', accept_sure: '¿Aceptar esta oferta de {eur}? Cuando todos hayan aceptado, la furgoneta quedará reservada.',
   hand_h: 'Dé su dirección a {mover}', hand_p: 'Este mensaje va directamente de su correo al transportista. Bundlemove no lo ve.', hand_mail: 'Abrir en mi programa de correo', hand_nomail: 'No se conoce ningún correo electrónico. Llame al {phone} o copie el texto.',
-
   rq_h: 'Todas las solicitudes', rq_p: 'Si 14 días antes del transporte no hay ninguna oferta, la persona recibe un aviso en su aplicación. Las más urgentes aparecen arriba.', rq_none: 'Todavía no hay solicitudes', rq_none_p: 'Aparecerán aquí en cuanto alguien envíe una.', rq_nomatch: 'Ninguna solicitud coincide',
   rf_all: 'Todas', rf_soon: 'Decidir en 7 días', rf_told: 'Sin furgoneta', rf_waiting: 'En espera', rf_offered: 'Con oferta', rf_confirmed: 'Confirmadas', rf_past: 'Pasadas',
   rq_find: 'Buscar número o lugar', rq_req: 'Solicitud', rq_dates: 'Fecha', rq_stage: 'Estado', rq_notice: 'Aviso de 14 días', rq_details: 'Detalles', rq_fits: 'Encaja en un grupo', rq_bundle: 'Grupo {id}', rq_expired: 'Fecha pasada', rq_waiting: 'A la espera de furgoneta',
@@ -48,7 +43,7 @@ export const TEXT = {
   nf_h: 'Aún no se ha encontrado furgoneta', nf_p: 'Su transporte es el {day}. Todavía no hay ninguna oferta, así que conviene prever otra solución. Estas son sus opciones:', nf_dates: 'Cambiar las fechas y volver a enviar', nf_keep: 'Seguir buscando', nf_own: 'Reservar una furgoneta solo para usted. Precio orientativo: desde unos {eur}.', nf_dates_p: 'Con más días posibles es más fácil compartir furgoneta.', nf_kept: 'Aún no se ha encontrado furgoneta. La búsqueda continúa. Si llega una oferta, la verá aquí.', nf_sure: '¿Retirar la solicitud para modificarla? Podrá volver a enviarla enseguida.',
   wt_p: 'Si el {day} todavía no hay ninguna oferta, se le avisará aquí.', wt_short: 'Faltan menos de 14 días para su transporte. Tenga preparada otra solución por si no aparece ninguna furgoneta.', wt_note: 'Bundlemove no conoce ni su correo electrónico ni su teléfono. La aplicación tiene que estar abierta para avisarle, así que lo más seguro es un recordatorio en el calendario.', wt_cal: 'Añadir recordatorio al calendario', wt_push: 'Avisarme en este ordenador', wt_push_ok: 'Los avisos están activados mientras Bundlemove esté abierto en el navegador', wt_push_no: 'El navegador bloquea los avisos de esta página.',
   cal_title: 'Bundlemove: ¿hay furgoneta para {route}?', cal_text: 'Abra Bundlemove y consulte el transporte {id}. Si aún no hay oferta, cambie las fechas o reserve otra furgoneta.',
-  auto_h: 'Preguntar automáticamente a transportistas', auto_p: 'En cuanto una furgoneta está bastante llena o queda poco tiempo, la solicitud sale por correo a un máximo de 10 transportistas cercanos al trayecto. No contiene nombres ni direcciones. Usted recibe un correo cada vez.', auto_from: 'Se envía desde {box}.', auto_box: 'Configure primero su correo. Ejecute este comando en su ordenador:', auto_on: 'Activar', auto_off: 'Desactivar', auto_is: 'Activado', auto_sure: 'A partir de ahora, las solicitudes salen a los transportistas sin preguntarle antes. ¿Activar?', bk_full: '{n} % de ocupación', bk_areas: 'Zonas de parada: {n}', bk_r_full: 'Lista: bastante llena', bk_r_date: 'Lista: queda poco tiempo', bk_open: 'Admite más mudanzas hasta el {day}', bk_movers: 'Transportistas cercanos con correo electrónico: {n}', bk_hand: 'Este viaje ya se deshizo una vez, por eso espera su decisión.', out_auto: 'Sale automáticamente', ev_auto_on: 'Consultas automáticas activadas', ev_auto_off: 'Consultas automáticas desactivadas', ev_bucket_asked: 'Transportistas consultados automáticamente', e_no_mailbox: 'Configure primero su correo.',
+  auto_h: 'Preguntar automáticamente a transportistas', auto_p: 'En cuanto una furgoneta está bastante llena o queda poco tiempo, la solicitud sale por correo a un máximo de 10 transportistas cercanos al trayecto. No contiene nombres ni direcciones. Usted recibe un correo cada vez.', auto_from: 'Se envía desde {box}.', auto_box: 'Configure primero su correo. Ejecute este comando en su ordenador:', auto_on: 'Activar', auto_off: 'Desactivar', auto_is: 'Activado', auto_sure: 'A partir de ahora, las solicitudes salen a los transportistas sin preguntarle antes. ¿Activar?', bk_full: '{n} % de ocupación', bk_areas: 'Zonas de parada: {n}', bk_r_full: 'Lista: bastante llena', bk_r_date: 'Lista: queda poco tiempo', bk_open: 'Admite más mudanzas hasta el {day}', bk_movers: 'Transportistas comprobados y asegurados cercanos: {n}', bk_hand: 'Este viaje ya se deshizo una vez, por eso espera su decisión.', out_auto: 'Sale automáticamente', ev_auto_on: 'Consultas automáticas activadas', ev_auto_off: 'Consultas automáticas desactivadas', ev_bucket_asked: 'Transportistas consultados automáticamente', e_no_mailbox: 'Configure primero su correo.',
   b_h: 'Conecte primero su correo', b_p: 'Para que Claude pueda enviar su solicitud y encontrar las respuestas, conecte Gmail, Microsoft 365 u otro correo. En Claude: Configuración, Conectores. Después diga: «Mi correo está conectado».', b_ok_h: 'Su correo está conectado: {box}', b_ok_p: 'Diga a Claude: «Pide presupuesto a transportistas». Verá el mensaje una vez y dirá que sí. Entonces Claude lo enviará a un máximo de {n} transportistas cercanos.', b_yes: 'Ha dicho que sí. Claude ya puede enviarlo.', box_gmail: 'Gmail', box_microsoft: 'Microsoft 365', box_other: 'otro proveedor', s_h: 'Transportistas consultados: {n}. Respuestas: {k}.', s_p: 'Las ofertas aparecen aquí con el transportista, el precio y el día. Diga a Claude: «¿Han contestado los transportistas?»', s_old: 'Ha cambiado su mudanza desde entonces. Los transportistas conocen la versión anterior. Pida a Claude que envíe la nueva.', s_hand: 'Prefiero consultarlos yo', s_hand_h: 'O envíelo usted', r_h: 'Quién ha recibido mi solicitud', r_none: 'Nadie hasta ahora.', n_sent: '{route}: {n} transportistas consultados, {k} han contestado.', n_sent1: '{route}: un transportista consultado, respuestas: {k}.', n_offers: '{route}: {n} ofertas para elegir.', n_offers1: '{route}: ha llegado una oferta.', ev_own_yes: 'Solicitud autorizada',
   bundles_h: 'Cargas que pueden compartir furgoneta', bundles_p: 'Los mismos días, espacio suficiente y un viaje claramente más corto que llevar cada carga por separado.', sug_h: 'Furgonetas que se están llenando', sug_none: 'De momento no hay cargas que encajen. Las nuevas propuestas aparecerán aquí automáticamente.', loads: '{n} cargas', load1: '1 carga', saves: '{a} en lugar de {b}', make: 'Agrupar', running_h: 'En curso', open_h: 'A la espera de furgoneta', alone: 'Consultar solo para esta carga', bundle_n: 'Grupo {id}',
   route_h: 'Ruta', load: 'Cargar {x}', unload: 'Descargar {x}', in_van: 'En la furgoneta', dissolve: 'Deshacer grupo', dissolve_sure: '¿Deshacer este grupo? Sus cargas volverán a quedar en espera.',
@@ -93,7 +88,6 @@ export const TEXT = {
   ev_own_booked: 'Transportista elegido',
   e_need_contact: 'Indique una empresa y un correo, teléfono o sitio web.',
   e_bad_own_quote: 'Indique un precio y un día a partir de hoy.',
-
   ev_move_created: 'Transporte creado', ev_move_updated: 'Transporte completado por su agente', ev_move_reopened: 'Solicitud retirada para modificarla', ev_notice_given: 'Persona avisada: aún sin furgoneta', ev_move_deleted: 'Transporte eliminado', ev_sent_hub: 'Solicitud enviada a Bundlemove', ev_sent_self: 'Búsqueda iniciada', ev_brief_received: 'Carga recibida', ev_bundle_created: 'Grupo creado', ev_bundle_dissolved: 'Grupo deshecho', ev_movers_found: 'Búsqueda de transportistas realizada', ev_requests_written: 'Solicitudes escritas', ev_message_approved: 'Mensaje aprobado', ev_message_sent: 'Mensaje enviado', ev_message_rejected: 'Mensaje descartado', ev_message_draft: 'Aprobación retirada', ev_quote_added: 'Presupuesto introducido', ev_offers_made: 'Partes ofrecidas', ev_offer_accepted: 'Oferta aceptada', ev_offer_declined: 'Oferta rechazada', ev_bundle_confirmed: 'Furgoneta confirmada', ev_bundle_done: 'Transporte terminado',
   area_unknown: 'No reconocemos «{q}». Compruebe el país o introduzca la ciudad mayor más cercana.', hits: '{n} sugerencias. Elija con las teclas de flecha.', print: 'Imprimir', copy_move: 'Usar para un transporte nuevo', copied_move: 'Copiado. Elija nuevas fechas.', decline_sure: '¿Rechazar esta oferta? La búsqueda empieza de nuevo, también para quienes comparten la furgoneta con usted.',
   n_service_down: "No se puede acceder al servicio en este momento. Solo ve sus propios transportes.", n_past: '{route}: las fechas han pasado y no se encontró furgoneta', past_h: 'Las fechas han pasado', past_p: 'No se encontró furgoneta a tiempo. Puede elegir otras fechas y volver a enviar la solicitud, o eliminarla.', hand_miss: 'Para el mensaje al transportista aún falta:', hand_contact: 'Contacto del transportista: {x}', hand_done: 'Ya ha dado su dirección al transportista.',
@@ -107,12 +101,148 @@ export const TEXT = {
   fl_us6: 'Piso 7 o superior',
   no_road: 'Entre estos dos lugares no puede circular ninguna furgoneta. Ese traslado va por barco o avión, y Bundlemove no lo organiza.',
   miss_no_road: 'Dos lugares entre los que pueda circular una furgoneta',
-  est_rough: 'Es un cálculo aproximado, no una oferta ni un precio de mercado comprobado: precios orientativos alemanes adaptados al nivel de precios local con datos del Banco Mundial de {y}.',
+  est_rough: "Es un cálculo aproximado con los niveles de precios del Banco Mundial de {y}, no una oferta ni un precio de mercado comprobado.",
   est_nofig: 'Para este país no hay cifras fiables con las que calcular. Pida precio a dos o tres transportistas.',
   customs: 'Este transporte cruza una frontera aduanera. Los enseres suelen poder entrar sin aranceles, pero hacen falta documentos. Pregunte en la aduana del país al que se muda.',
   b_customs: 'Aduana',
   b_customs_y: 'cruza una frontera aduanera',
-  src_places: 'Localidades: GeoNames, CC BY 4.0. Si tienen menos de 50 000 habitantes, solo se transmite la ciudad mayor más cercana en un radio de 30 km.',
+  src_places: 'Localidades: GeoNames, CC BY 4.0.',
+  sv_paint: 'Pintar',
+  sv_clean: 'Limpiar el piso antiguo',
+  sv_kitchen: 'Desmontar y montar la cocina',
+  permit_h: 'Consultar a transportistas en mi nombre',
+  permit_p: 'Permito que Bundlemove y mi asistente pidan presupuestos en mi nombre para cada mudanza que complete aquí: a un máximo de {n} transportistas por mudanza, a otros en lugar de los que rechacen, y a cada uno una vez un precio mejor. Los transportistas reciben la localidad, en Alemania con su código postal, las plantas, los días, los objetos y el volumen. No reciben mi nombre, mi calle ni mi teléfono.',
+  permit_p2: 'Yo decido sobre cada oferta. Nadie me promete un precio, un transportista ni un buen resultado, y acepto el resultado tal como sea. Puedo retirar este permiso aquí en cualquier momento.',
+  permit_on: 'Lo permito',
+  permit_off: 'Retirar el permiso',
+  permit_is: 'Permitido desde el {day}',
+  chk_ok: 'Comprobado',
+  chk_unclear: 'No confirmado del todo',
+  chk_warning: 'Advertencia',
+  chk_none: 'Sin comprobar',
+  chk_note: 'Es lo que decían páginas públicas ese día. Aun así, un transportista puede ser deshonesto o incumplir lo prometido.',
+  chk_on: 'Consultado el {day}',
+  chk_company: 'Empresa real',
+  chk_licence: 'Licencia',
+  chk_insurance: 'Asegura la carga',
+  v_yes: 'sí',
+  v_no: 'no',
+  v_not_found: 'no encontrado',
+  f_broker: 'solo reenvía solicitudes y no transporta',
+  f_no_company: 'sin nombre de empresa o dirección',
+  f_closed: 'cerrada',
+  f_deposit: 'pide dinero antes del viaje',
+  f_name_differs: 'el nombre no coincide con el registro',
+  f_bad_reports: 'varias quejas graves',
+  stars: '{s} de 5 estrellas, {n} opiniones ({x})',
+  also: 'También ofrece: {x}',
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  talked: 'se pidió un precio mejor',
+  words_h: 'Un mensaje de un transportista',
+  words_p: 'Es un breve resumen. Bundlemove solo lo transmite y no lo ha comprobado. Para responder, modifique su solicitud y vuelva a enviarla. No pague nunca antes del viaje.',
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  stop_h: 'Detenerlo todo',
+  stop_p: 'Con un clic deja de salir todo en su nombre: ni solicitudes a transportistas, ni negociación de precios, ni búsqueda de respuestas, ni viaje compartido. Las solicitudes en un servicio se retiran y su permiso termina.',
+  stop_do: 'Detenerlo todo ahora',
+  stopped_h: 'Todo está detenido',
+  stopped_p: 'Desde el {day} no sale nada más en su nombre, y su asistente no puede consultar a transportistas, negociar ni buscar respuestas.',
+  stopped_sent: 'Lo que ya se ha enviado no se puede recuperar. Transportistas con una solicitud: {n}. Los encontrará abajo, en «Sus datos». Escríbales si ya no desea su respuesta.',
+  stopped_none: 'Ningún transportista ha recibido una solicitud desde su correo.',
+  stopped_left: 'Aún sin retirar: {x}. El servicio no ha respondido o el transporte ya está acordado. La aplicación lo intenta de nuevo cada hora mientras está abierta.',
+  stop_again: 'Volver a activar',
+  stop_again_p: 'Su permiso anterior sigue terminado. Antes de que vuelva a salir algo, se le preguntará de nuevo.',
+  e_stopped: 'Lo ha detenido todo. Vuelva a activarlo primero en la página Hoy.',
+  ev_all_stopped: 'Todo detenido',
+  ev_all_started: 'Activado de nuevo',
+  nf_self_sure: '¿Retirar la solicitud y preguntar usted mismo a los transportistas? En el servicio no queda nada.',
+  nf_ask_p: 'Su propio asistente puede pedir a transportistas un viaje solo para usted, desde su correo.',
+  send_full: 'Su carga llena una furgoneta por sí sola, así que no necesita compartir. Pregunte directamente a los transportistas con su propio asistente. Así no llega nada a ningún servicio.',
+  goes_own: 'Los nombres que escribió para sus propias cosas se sustituyen por «otro mueble». Los transportistas ven el tamaño.',
+  own_thing: 'otro mueble',
+  ev_mandate_on: 'Ha permitido consultar a transportistas',
+  ev_mandate_off: 'Permiso retirado',
+  ev_own_checked: 'Se consultó un transportista',
+  ev_own_haggled: 'Se pidió un precio mejor',
+  
+  ev_message_sent: 'Solicitudes enviadas',
+  
+  
+  
+  
+  
+  
+  
+  e_bad_rating: 'Una valoración necesita de 1 a 5 estrellas, el número de opiniones y la fuente.',
 };
 
 export const ITEMS = {

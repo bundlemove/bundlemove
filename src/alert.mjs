@@ -1,6 +1,6 @@
 // Tells the owner of a service by email that somebody posted a move. Off until
-// `bundlemove alert` is run. The email is written from the anonymous request, so
-// it cannot hold a name or an address. The free note of the sender stays out too.
+// `bundlemove alert` is run. The email says how many moves are new and nothing about them,
+// because it stays in a mailbox after a request is withdrawn.
 import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
@@ -12,7 +12,6 @@ import { all, one, run, now } from './db.mjs';
 import { settings } from './settings.mjs';
 import { seal, unseal } from './seal.mjs';
 import { posted } from './messages.mjs';
-import { toBrief } from './move.mjs';
 
 const file = () => path.join(home(), 'alert.json');
 const ADDRESS = /^[^\s@,;<>"]+@[a-z0-9.-]+\.[a-z]{2,}$/i, HOST = /^([a-z0-9.-]+)(?::(\d{2,5}))?$/i;
@@ -74,8 +73,8 @@ const MOST = 20, GAP = 60_000, AGAIN = 300_000;
 /** One email for everything new. What could not be sent stays new. */
 export async function tell(box = mailbox()) {
   if (!box) return 0;
-  const rows = all('SELECT id,data,created FROM briefs WHERE alerted IS NULL ORDER BY created LIMIT ?', MOST); if (!rows.length) return 0;
-  await send(box, posted(rows.map((r) => ({ ...JSON.parse(r.data), sent: r.created })), box.lang));
+  const rows = all('SELECT id FROM briefs WHERE alerted IS NULL ORDER BY created LIMIT ?', MOST); if (!rows.length) return 0;
+  await send(box, posted(rows.length, box.lang));
   for (const r of rows) run('UPDATE briefs SET alerted=? WHERE id=?', now(), r.id);
   return rows.length;
 }
@@ -89,10 +88,4 @@ export function ring(wait = 500) {
     if (one('SELECT count(*) n FROM briefs WHERE alerted IS NULL').n) ring();
   }, Math.max(wait, last + GAP - Date.now()));
   timer.unref();
-}
-
-/** An invented move, to see what the email looks like. */
-export function example(today = new Date()) {
-  const d = (n) => new Date(today.getTime() + n * 864e5).toISOString().slice(0, 10);
-  return { ...toBrief('BM-7K2M-Q4XT', { from: { area: '104', floor: 3, lift: 'none' }, to: { area: '803', floor: 1, lift: 'small' }, date_from: d(26), date_to: d(30), items: [{ id: 'sofa3', qty: 1 }, { id: 'bed', qty: 1 }, { id: 'desk', qty: 1 }], boxes: 6 }), sent: today.toISOString() };
 }

@@ -11,7 +11,7 @@ export const home = () => process.env.BUNDLEMOVE_HOME || path.join(os.homedir(),
 export function ensureHome() { fs.mkdirSync(home(), { recursive: true, mode: 0o700 }); return home(); }
 
 export const { version: VERSION } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
-const ref = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'reference', f), 'utf8'));
+export const ref = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'reference', f), 'utf8'));
 export const catalog = ref('catalog.json');
 export const pricing = ref('pricing.json');
 export const { regions, cities } = ref('regions.json');
@@ -47,3 +47,5 @@ export const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test
 export const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const addDays = (day, n) => new Date(Date.parse(day) + n * 864e5).toISOString().slice(0, 10);
 export const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+/** Only whole https addresses without a user name in them. */
+export const link = (v) => { try { const u = new URL(String(v)); return u.protocol === 'https:' && !u.username && u.href.length <= 300 ? u.href : ''; } catch { return ''; } };

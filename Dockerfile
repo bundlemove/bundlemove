@@ -2,7 +2,7 @@
 # To use Bundlemove yourself you don't need this: npm start
 FROM node:24-slim
 WORKDIR /app
-COPY package.json LICENSE ./
+COPY package.json LICENSE NOTICE ./
 COPY bin bin
 COPY reference reference
 COPY src src

@@ -16,7 +16,7 @@ test('the entry for the MCP Registry fits its rules and the version', () => {
 test('the file for Claude desktop is a sound ZIP and holds only the app', () => {
   const list = files(), z = zip(list), names = list.map(([n]) => n); assert.ok(z.equals(zip(files())), 'the same every time');
   assert.equal(names[0], 'manifest.json'); assert.equal(new Set(names).size, names.length); assert.ok(names.includes(manifest().server.entry_point));
-  for (const n of names) assert.match(n, /^(manifest\.json|icon\.png|LICENSE|package\.json|(bin|reference|src|web)\/[\w./-]+)$/);
+  for (const n of names) assert.match(n, /^(manifest\.json|icon\.png|LICENSE|NOTICE|TERMS\.md|package\.json|(bin|reference|src|web)\/[\w./-]+)$/);
   assert.equal(z.readUInt32LE(0), 0x04034b50); assert.equal(z.readUInt16LE(z.length - 12), list.length); assert.equal(z.readUInt32LE(z.readUInt32LE(z.length - 6)), 0x02014b50);
   assert.equal(String(plain('LICENSE', Buffer.from('a\r\nb\n'))), 'a\nb\n'); assert.equal(plain('x.gz', Buffer.from('\r\n')).length, 2);
   for (const [n, d] of list) if (!/\.(png|gz)$/.test(n)) assert.ok(!d.includes('\r\n'), n);

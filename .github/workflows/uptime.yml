@@ -1,0 +1,32 @@
+# Looks every 15 minutes whether the website and the service answer. If not, it opens one issue, and GitHub emails the
+# owner. When both answer again, it closes the issue. It asks for two public addresses and sends nothing about anybody.
+name: Uptime
+on:
+  schedule: [{ cron: '7,22,37,52 * * * *' }]
+  workflow_dispatch: # by hand
+permissions: {}
+concurrency: { group: uptime }
+jobs:
+  look:
+    if: ${{ github.repository == 'bundlemove/bundlemove' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { issues: write }
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          # Three tries, a minute apart: a short hiccup is no alarm.
+          answers() { for n in 1 2 3; do curl -fsS -m 20 "$1" | grep -q "$2" && return 0; [ "$n" = 3 ] || sleep 60; done; return 1; }
+          down=""
+          answers https://bundlemove.com/ Bundlemove || down="the website bundlemove.com"
+          answers https://api.bundlemove.com/hub/v1/health '"ok":true' || down="${down:+$down and }the service api.bundlemove.com"
+          title="Something does not answer"
+          number=$(gh issue list --state open --limit 200 --json number,title,author --jq "[.[] | select(.title == \"$title\" and .author.is_bot)][0].number // empty")
+          if [ -n "$down" ]; then
+            echo "No answer from $down."
+            [ -n "$number" ] || gh issue create --title "$title" --body "@$OWNER No answer from $down after three tries. This issue closes by itself when it answers again."
+          elif [ -n "$number" ]; then gh issue close "$number" --comment "@$OWNER Everything answers again."
+          else echo "Both answer."; fi

@@ -6,9 +6,9 @@
 
 **Nur ein paar Möbel? Teilen Sie sich den Transporter und die Kosten, in jedem Land.**
 
-Tragen Sie ein, was wohin soll. Bundlemove findet andere mit derselben Strecke und teilt den Preis fair auf.<br>Name und Adresse bleiben auf Ihrem Computer.
+Tragen Sie ein, was wohin soll. Bundlemove findet Umzugsfirmen in Ihrer Nähe und schreibt die Anfrage.<br>Name und Adresse bleiben auf Ihrem Computer.
 
-[![Tests](https://github.com/bundlemove/bundlemove/actions/workflows/test.yml/badge.svg)](https://github.com/bundlemove/bundlemove/actions/workflows/test.yml) [![Lizenz: AGPL-3.0](https://img.shields.io/badge/Lizenz-AGPL--3.0-401966)](LICENSE) ![Node.js 22.13 oder neuer](https://img.shields.io/badge/Node.js-22.13%2B-401966)
+[![Tests](https://github.com/bundlemove/bundlemove/actions/workflows/test.yml/badge.svg)](https://github.com/bundlemove/bundlemove/actions/workflows/test.yml) [![Lizenz: PolyForm Noncommercial](https://img.shields.io/badge/Lizenz-PolyForm_Noncommercial-401966)](LICENSE) ![Node.js 22.13 oder neuer](https://img.shields.io/badge/Node.js-22.13%2B-401966)
 
 [English](README.md) · [العربية](docs/README.ar.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md)
 
@@ -29,12 +29,15 @@ npx github:bundlemove/bundlemove demo
 
 Die Demo öffnet sich im Browser. Ihre Eingaben bleiben auf Ihrem Computer, und Sie müssen sich nicht registrieren.
 
-Bundlemove ist eine kostenlose Open-Source-App für **Beiladungen**, also für geteilte Möbeltransporte: Ihre Möbel fahren in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist.
+Bundlemove ist eine kostenlose App für kleine Umzüge, in jedem Land, in dem ein Transporter fahren kann. Sie ist für **Beiladungen** gemacht, also für geteilte Möbeltransporte: Ihre Möbel fahren in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist.
 
-Die App funktioniert in Deutschland und in jedem anderen Land, auch über Grenzen, solange ein Transporter von einem Ort zum anderen fahren kann. Preise zeigt sie in der Währung vor Ort. Sie läuft auf Ihrem eigenen Computer, auf Deutsch, Englisch, Arabisch, Spanisch und Französisch. Sie funktioniert ohne KI, aber auch in Claude, Cursor oder Codex.
+Auch Umzüge über Grenzen sind möglich. Preise zeigt die App in der Währung vor Ort. Sie läuft auf Ihrem eigenen Computer, auf Deutsch, Englisch, Arabisch, Spanisch und Französisch. Sie funktioniert ohne KI, aber auch in Claude, Cursor oder Codex.
+
+> [!IMPORTANT]
+> **Bundlemove fragt Transporteure in Ihrem Namen an.** Wenn Sie damit einen Transporteur suchen, geben Sie dafür einmal die [Erlaubnis](TERMS.md#erlaubnis-transporteure-anzufragen), mit einem Klick oder einem Ja: Es darf Transporteure auswählen, ihnen Ihre Anfrage schicken und nach einem besseren Preis fragen. Über jedes Angebot entscheiden Sie. Niemand verspricht Ihnen ein Ergebnis, und Sie nehmen es so an, wie es ausfällt.
 
 > [!NOTE]
-> Für einen echten Umzug können Sie Bundlemove schon heute nutzen: Die App findet Umzugsfirmen in Ihrer Nähe und schreibt Ihre Anfrage, Sie schicken sie aus Ihrem eigenen Postfach ab. Um Ihre Ladung mit anderen zusammenzubringen, braucht es einen Dienst. Einen öffentlichen gibt es noch nicht, [betreiben](docs/hub.md) kann ihn jeder (Anleitung auf Englisch).
+> Für einen echten Umzug können Sie Bundlemove schon heute nutzen: Die App findet Umzugsfirmen in Ihrer Nähe und schreibt Ihre Anfrage, Sie schicken sie aus Ihrem eigenen Postfach ab. Ihre Ladung mit der von anderen zusammenbringen geht noch nicht, außer jemand [betreibt dafür einen Dienst](docs/hub.md) (Anleitung auf Englisch).
 
 ## So funktioniert es
 
@@ -119,11 +122,12 @@ Sagen Sie dann zum Beispiel: „Ich möchte Mitte Januar ein Sofa und sechs Kart
 Verbinden Sie zuerst Ihr Postfach mit Ihrem Agenten, zum Beispiel Gmail oder Microsoft 365 unter Konnektoren in Claude. Vorher kann nichts verschickt werden, und Ihr Agent weist Sie darauf hin. Sagen Sie dann: „Frag Umzugsfirmen in meiner Nähe nach einem Angebot.“ So geht es weiter:
 
 1. Bundlemove schreibt die Anfrage in der Sprache der Umzugsfirmen. Ihr Agent zeigt sie Ihnen.
-2. Sie sagen einmal Ja: zu dieser Nachricht und zu bis zu 5 Transporteuren in Ihrer Nähe. Vorher bekommt Ihr Agent von Bundlemove keine Adresse einer Firma.
-3. Er wählt die Firmen aus und schreibt ihnen aus Ihrem eigenen Postfach, ohne noch einmal zu fragen. Hat eine Firma nur ein Kontaktformular, füllt es ein Agent mit Browser aus. Ihre Kontaktdaten tippen Sie selbst ein oder geben sie ihm dafür.
-4. Fragen Sie später: „Haben die Umzugsfirmen geantwortet?“ Der Agent sieht in Ihrem Postfach nach und notiert die Preise. Im Dashboard sehen Sie, wie viele Firmen angefragt sind, und jedes Angebot mit seiner Firma.
+2. Sie sagen Ja: zu dieser Nachricht und bis zu 5 Transporteuren in Ihrer Nähe, oder einmal für alle Ihre Transporte. Das Zweite ist die [Erlaubnis](TERMS.md#erlaubnis-transporteure-anzufragen), und Sie können sie zurücknehmen. Vorher bekommt Ihr Agent von Bundlemove keine Adresse einer Firma.
+3. Er schlägt die Firmen in öffentlichen Registern und auf Bewertungsseiten nach: Gibt es die Firma, schreibt sie, dass sie die Ladung versichert, wie wird sie bewertet? Firmen mit einer Warnung bekommen nichts.
+4. Er wählt die Firmen aus und schreibt ihnen aus Ihrem eigenen Postfach, ohne noch einmal zu fragen. Hat eine Firma nur ein Kontaktformular, füllt es ein Agent mit Browser aus. Ihre Kontaktdaten tippen Sie selbst ein oder geben sie ihm dafür.
+5. Fragen Sie später: „Haben die Umzugsfirmen geantwortet?“ Der Agent sieht in Ihrem Postfach nach, notiert die Preise, vergleicht sie mit den Bewertungen und kann jede Firma einmal nach einem besseren Preis fragen. Im Dashboard sehen Sie, wie viele Firmen angefragt sind, und jedes Angebot mit seiner Firma.
 
-Wenn Sie den Transport ändern, gilt Ihr Ja nicht mehr, und Ihr Agent fragt neu. Unter **Ihre Daten** können Sie jederzeit nachsehen, wer Ihre Anfrage bekommen hat. Die E-Mails liegen außerdem im Ordner „Gesendet“ Ihres Postfachs.
+Wenn Sie den Transport ändern, gilt ein Ja zu einer einzelnen Nachricht nicht mehr, und Ihr Agent fragt neu. Unter **Ihre Daten** können Sie jederzeit nachsehen, wer Ihre Anfrage bekommen hat. Die E-Mails liegen außerdem im Ordner „Gesendet“ Ihres Postfachs.
 
 Die Firma wählen Sie selbst, im Dashboard. Ohne verbundenes Postfach schicken Sie die Anfragen auch von dort ab. Bundlemove selbst verschickt nichts und sieht Ihr Postfach nie.
 
@@ -149,7 +153,7 @@ Die App ist kostenlos. Für den Transport gelten diese Richtwerte für Ihren Ant
 
 ### In anderen Ländern
 
-Hier rechnet die App grob: die deutsche Formel, mit Preisniveau und Wechselkurs der Weltbank für das jeweilige Land. Das sind keine geprüften Marktpreise. Ihre eigene Strecke berechnet der [Umzugsrechner](https://bundlemove.com/de/umzugsrechner/).
+Hier rechnet die App grob, mit Preisniveau und Wechselkurs der Weltbank für das jeweilige Land. Das sind keine geprüften Marktpreise. Auf der Website steht eine [Tabelle mit 215 Ländern und Gebieten](https://bundlemove.com/de/laender/). Ihre eigene Strecke berechnet der [Umzugsrechner](https://bundlemove.com/de/umzugsrechner/).
 
 <!-- world -->
 | Strecke | Strecke | 3 m³ | 5 m³ |
@@ -183,7 +187,7 @@ Geschätzt nach Volumen und Strecke, kein Angebot.
 - **Tests wachen darüber.** [tests/privacy.test.mjs](tests/privacy.test.mjs) schlägt fehl, sobald der Teil, der mit dem Dienst oder Ihrem Agenten spricht, persönliche Angaben liest.
 - **Keine fremden Pakete.** Die App nutzt nur, was Node.js mitbringt.
 - **Kein Tracking.** Die App kontaktiert nur den Dienst, den Sie wählen, und OpenStreetMap, wenn Sie nach Transporteuren suchen.
-- **Ihr Agent fragt Sie vorher.** Bundlemove gibt ihm kein Werkzeug zum Abschicken oder Annehmen. An Umzugsfirmen schreibt er nur über das Postfach oder den Browser, die Sie mit ihm verbunden haben. Deren Adressen bekommt er erst, wenn er Ihr Ja notiert hat, für eine Nachricht und höchstens 5 Firmen.
+- **Ihr Agent fragt Sie vorher.** Bundlemove gibt ihm kein Werkzeug zum Abschicken oder Annehmen. An Umzugsfirmen schreibt er nur über das Postfach oder den Browser, die Sie mit ihm verbunden haben. Deren Adressen bekommt er erst, wenn er Ihr Ja notiert hat, für eine Nachricht oder für alle Ihre Transporte, und höchstens 5 Firmen auf einmal.
 
 Von außen geprüft wurde das Projekt noch nicht. Auch die Grenzen stehen unter [Datenschutz](docs/datenschutz.md).
 
@@ -191,7 +195,7 @@ Von außen geprüft wurde das Projekt noch nicht. Auch die Grenzen stehen unter 
 
 - **Anfragen an einen öffentlichen Dienst schicken.** Es gibt noch keinen. Das ist die wichtigste Lücke.
 - **Ohne Agenten an Transporteure schreiben.** Allein bereitet die App die Nachricht vor, Sie schicken sie ab und tragen die Preise ein, die Sie bekommen. Ein Agent mit Zugang zu Ihrem Postfach, etwa Claude Code, übernimmt das nach Ihrem Ja.
-- **Jeden Transporteur kennen.** Sie findet die, die in OpenStreetMap stehen. Genehmigung und Versicherung prüfen Sie selbst.
+- **Jeden Transporteur kennen.** Sie findet die, die in OpenStreetMap stehen. Ein Agent kann nachsehen, ob es sie gibt und ob sie versichert sind, aber nur auf öffentlichen Seiten. Das ist keine Garantie. Lassen Sie sich vor der Zusage den Versicherungsnachweis zeigen.
 - **Freien Text in jeder Sprache verstehen.** Das Formular gibt es in fünf Sprachen. Freie Beschreibungen versteht die App auf Deutsch und Englisch. Andere Sprachen übersetzt ein Agent für sie.
 - **Geprüfte Preise außerhalb Deutschlands nennen.** Dort sind die Werte berechnet, und für 30 Länder gibt es keine.
 - **Straßen oder Postleitzahlen außerhalb Deutschlands nachschlagen.** Dort kennt sie die Orte mit Namen.
@@ -206,6 +210,18 @@ Die App meldet nichts, deshalb wissen wir nicht, wer sie nutzt. Wenn Sie Bundlem
 ## Häufige Fragen
 
 <!-- faq -->
+### Was ist Bundlemove?
+
+Bundlemove ist eine kostenlose App für kleine Umzüge, in jedem Land, in dem ein Transporter fahren kann. Sie tragen ein, was wohin soll. Die App schätzt den Preis, findet Umzugsfirmen in Ihrer Nähe und schreibt die Anfrage, die Sie ihnen schicken. Bundlemove ist keine Umzugsfirma. Den Vertrag schließen Sie direkt mit der Firma, die Sie auswählen.
+
+### Kann ich Bundlemove heute schon nutzen?
+
+Ja. Mit der App auf Ihrem Computer können Sie heute Umzugsfirmen in Ihrer Nähe anfragen. Für private Zwecke ist sie kostenlos. Bundlemove nimmt keine Buchungen an: Tag und Preis vereinbaren Sie mit der Firma. Ihre Ladung mit der von anderen zusammenbringen geht noch nicht.
+
+### In welchen Ländern funktioniert Bundlemove?
+
+In jedem Land, solange ein Transporter von einem Ort zum anderen fahren kann. Fähren zählen mit: London nach Paris geht, Berlin nach New York nicht. Die App kennt rund 65.000 Orte und zeigt Strecken und Preise in den Einheiten und der Währung vor Ort. Für 30 Länder gibt es keine verlässlichen Zahlen, dort zeigt sie keinen Preis.
+
 ### Was ist eine Beiladung?
 
 Bei einer Beiladung nimmt ein Transporter, der ohnehin in Ihre Richtung fährt, Ihre Möbel mit. Alle zahlen nur ihren Anteil an der Fahrt. Das eignet sich für Einzelstücke, WG-Zimmer und kleine Wohnungen. Dafür sollten Sie beim Termin etwas flexibel sein.
@@ -213,10 +229,6 @@ Bei einer Beiladung nimmt ein Transporter, der ohnehin in Ihre Richtung fährt, 
 ### Was ist ein Kleinumzug?
 
 Bei einem Kleinumzug ziehen nur wenige Möbel und Kartons um, kein ganzer Haushalt. Beispiele sind ein einzelnes Sofa, ein WG-Zimmer, eine kleine Wohnung oder gebraucht gekaufte Möbel. Ein Sofa, ein Bett und sechs Kartons brauchen etwa 3,9 m³. Dafür ist ein eigener Transporter selten nötig.
-
-### Was macht Bundlemove?
-
-Bundlemove ist eine kostenlose Open-Source-App für kleine Möbeltransporte. Sie tragen ein, was wohin soll. Die App schätzt den Preis, findet Umzugsfirmen in Ihrer Nähe und schreibt die Anfrage, die Sie ihnen schicken. Mit einem Dienst findet sie auch andere Ladungen mit derselben Strecke und denselben Tagen und teilt das Angebot des Transporteurs fair auf.
 
 ### Was kostet eine Beiladung?
 
@@ -232,7 +244,7 @@ Ein Möbeltaxi fährt nur für Sie, meist innerhalb einer Stadt und zum Wunschte
 
 ### Sieht Bundlemove meinen Namen und meine Adresse?
 
-Nein. Name, Telefonnummer, E-Mail und Adressen liegen verschlüsselt und nur auf Ihrem Computer. Bundlemove erhält eine Zufallsnummer, die ersten drei Ziffern der Postleitzahlen, Stockwerke, Termine und die Möbelliste. Außerhalb Deutschlands ist es statt der Ziffern der Ort oder die nächste größere Stadt. Ihre Adresse schicken Sie dem Transporteur selbst, nachdem Sie ein Angebot angenommen haben.
+Nein. Name, Telefonnummer, E-Mail und Adressen liegen verschlüsselt und nur auf Ihrem Computer. Bundlemove und die Transporteure erhalten eine Zufallsnummer, den Ort, in Deutschland mit Postleitzahl, dazu Stockwerke, Termine und die Möbelliste. Die Postleitzahl braucht ein Transporteur für einen verlässlichen Preis. Ihre eigenen Notizen bleiben bei Ihnen. Ihre Adresse schicken Sie dem Transporteur selbst, nachdem Sie ein Angebot angenommen haben.
 
 ### Welche Sprachen spricht die App?
 
@@ -246,6 +258,10 @@ Gibt es 14 Tage vor dem Termin noch kein Angebot, informiert Sie Ihre App. Sie k
 
 Nein. Die App funktioniert ohne KI. Mit einem Claude- oder ChatGPT-Tarif können Sie Ihren Transport auch in Claude Code, Claude Desktop oder Codex beschreiben, und Bundlemove füllt daraus das Formular aus. Ein API-Schlüssel ist nicht nötig.
 
+### Darf ein Unternehmen Bundlemove nutzen?
+
+Nicht geschäftlich. Bundlemove ist für private und andere nicht kommerzielle Zwecke kostenlos, unter der Lizenz PolyForm Noncommercial 1.0.0. Den Quellcode kann jeder lesen. Umzugsunternehmen, die mit der Software arbeiten möchten, fragen bitte vorher unter info@bundlemove.com. Eine Anfrage von Bundlemove zu beantworten kostet Transporteure nichts.
+
 ### Geht das auch auf der Website von ChatGPT oder claude.ai?
 
 Noch nicht. Diese Websites erreichen keine App auf Ihrem eigenen Computer. Nutzen Sie Claude Code, Claude Desktop oder Codex oder einfach das Dashboard.
@@ -257,10 +273,6 @@ Das Transportunternehmen, mit dem Sie den Vertrag schließen. Bundlemove vermitt
 ### Wie viel kann ich mitgeben?
 
 Bundlemove ist für Ladungen bis etwa 15 m³ gedacht, also ungefähr den Inhalt einer kleinen Wohnung. Darüber ist ein eigener Transporter oft die bessere Wahl. Die App weist Sie darauf hin.
-
-### In welchen Ländern funktioniert Bundlemove?
-
-In jedem Land, solange ein Transporter von einem Ort zum anderen fahren kann. Fähren zählen mit: London nach Paris geht, Berlin nach New York nicht. Die App kennt rund 65.000 Orte und zeigt Strecken und Preise in den Einheiten und der Währung vor Ort. Für 30 Länder gibt es keine verlässlichen Zahlen, dort zeigt sie keinen Preis.
 <!-- /faq -->
 
 ## Mitmachen
@@ -273,4 +285,4 @@ Bundlemove vermittelt und ist kein Transportunternehmen. Den Vertrag schließen 
 
 Die Orte stammen von [GeoNames](https://www.geonames.org), die Preisniveaus von der [Weltbank](https://data.worldbank.org), beide unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) und für die App gekürzt. Die Umrisse der Länder kommen von [Natural Earth](https://www.naturalearthdata.com), die Transporteure von [OpenStreetMap](https://www.openstreetmap.org/copyright), © dessen Mitwirkende. Die Website findet die Stadt der Besucher mit [IP Geolocation by DB-IP](https://db-ip.com), CC BY 4.0.
 
-[AGPL-3.0](LICENSE): nutzen, ändern, weitergeben. Wer eine geänderte Fassung als Dienst anbietet, veröffentlicht auch die Änderungen.
+Der Quellcode ist einsehbar, und die nicht kommerzielle Nutzung ist kostenlos: [PolyForm Noncommercial 1.0.0](LICENSE). Für den eigenen Umzug, zum Lernen oder in einem gemeinnützigen Verein dürfen Sie Bundlemove nutzen, ändern und weitergeben. Kommerzielle Nutzung ist nicht erlaubt, zum Beispiel durch ein Umzugsunternehmen oder in einem bezahlten Dienst. Fragen dazu an info@bundlemove.com. Fassungen bis 0.1.6 bleiben unter der AGPL-3.0, und Daten anderer behalten ihre eigene Lizenz, siehe [NOTICE](NOTICE). Der Dienst unter api.bundlemove.com läuft mit einer erweiterten Fassung, die nicht öffentlich ist. Was er bekommt und damit macht, steht unter [Datenschutz](docs/datenschutz.md).

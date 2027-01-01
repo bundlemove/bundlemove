@@ -28,7 +28,7 @@ export const manifest = () => ({
 export const plain = (name, data) => (/\.(png|gz)$/.test(name) ? data : Buffer.from(data.toString('utf8').replaceAll('\r\n', '\n')));
 export function files() {
   const all = ['bin', 'reference', 'src', 'web'].flatMap((d) => fs.readdirSync(path.join(ROOT, d), { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => path.relative(ROOT, path.join(e.parentPath, e.name)).replaceAll('\\', '/')));
-  return [['manifest.json', Buffer.from(JSON.stringify(manifest(), null, 2))], ['icon.png', read('site/icon.png')], ...['LICENSE', 'package.json', ...all].sort().map((f) => [f, plain(f, read(f))])];
+  return [['manifest.json', Buffer.from(JSON.stringify(manifest(), null, 2))], ['icon.png', read('site/icon.png')], ...['LICENSE', 'NOTICE', 'TERMS.md', 'package.json', ...all].sort().map((f) => [f, plain(f, read(f))])];
 }
 /** A plain ZIP file, without compression and with a fixed date. */
 export function zip(entries) {

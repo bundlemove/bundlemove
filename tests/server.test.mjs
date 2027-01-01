@@ -85,7 +85,10 @@ test('from request to confirmed van, without personal details at the hub', async
   assert.equal(done.offer.contact.email, 'mover@example.com'); assert.match(done.handover.body, /Geheimgasse 7/); assert.deepEqual(done.handover_missing, []);
 
   const seen = onDisk(hub.home);
-  for (const c of ['Zitrone', 'Geheimgasse', 'Stillweg', '01701234567', 'zora@', '10437', '80331']) assert.ok(!seen.includes(c), `${c} reached the hub`);
+  for (const c of ['Zitrone', 'Geheimgasse', 'Stillweg', '01701234567', 'zora@']) assert.ok(!seen.includes(c), `${c} reached the hub`);
+  // Everybody has agreed: the service keeps the route, the days and the volume. What was written to movers is gone, except the confirmation that still has to go out.
+  const kept = (await hub.api('GET', '/requests')).requests.find((x) => x.id === one.id); assert.ok(kept.volume_m3 > 0); assert.deepEqual([kept.items, kept.boxes, kept.from.floor], [[], 0, null]);
+  const texts = (await hub.api('GET', '/messages')).list; assert.ok(texts.filter((x) => x.kind === 'request').every((x) => !x.body)); assert.ok(texts.find((x) => x.kind === 'confirm').body);
   assert.equal((await me.api('DELETE', `/moves/${one.id}`)).error, 'already_confirmed');
   assert.equal((await me.api('DELETE', `/moves/${one.id}?here=1`)).ok, true);
   assert.equal((await me.api('GET', `/moves/${one.id}`)).error, 'not_found');

@@ -1,6 +1,8 @@
 # Running a Bundlemove service
 
-A service, called a hub in the code, is the same app on a server. It collects anonymous requests, suggests bundles and passes offers back. The person running it asks the movers.
+You may run one for any purpose that is not commercial. For a commercial one, ask first at info@bundlemove.com, see the [license](../LICENSE). The service at api.bundlemove.com uses an extended version that is not in this repository. This page describes what you find here.
+
+A service, called a hub in the code, is the same app on a server. It collects requests without names, suggests bundles and passes offers back. The person running it asks the movers.
 
 ## Set it up
 
@@ -44,7 +46,7 @@ Your dashboard then shows the requests on the server under **Owner**. The key fo
 
 ## Check it
 
-Check it from outside: `curl https://hub.example.com/hub/v1/briefs/BM-AAAA-AAAA` should answer `{"error":"not_found"}`, and `https://hub.example.com/api/moves` should answer 404.
+Check it from outside: `curl https://hub.example.com/hub/v1/briefs/BM-AAAA-AAAA` should answer `{"error":"not_found"}`, and `https://hub.example.com/api/moves` should answer 404. `https://hub.example.com/hub/v1/health` answers `{"ok":true}` while everything works.
 
 ## The owner's side
 
@@ -55,7 +57,7 @@ Check it from outside: `curl https://hub.example.com/hub/v1/briefs/BM-AAAA-AAAA`
   <img src="images/requests-en-light.png" alt="All requests in one table with stage, days left and whether the person has been told">
 </picture>
 
-The code is public, so anyone can run a service of their own. They see the requests sent to theirs, never the ones sent to yours. Keep the link with your key to yourself: whoever has it, and access to the server, sees everything.
+The code of this version is public, so anyone can run a non-commercial service of their own. They see the requests sent to theirs, never the ones sent to yours. Keep the link with your key to yourself: whoever has it, and access to the server, sees everything.
 
 ## The daily work
 
@@ -71,7 +73,7 @@ Start with **Requests**. It lists everything with its deadline, 14 days before t
 3. Enter the quotes that come back and choose one. Each sender sees their share.
 4. If everyone accepts, the bundle is confirmed and a confirmation for the mover waits in the Outbox. If someone declines, the loads go back to waiting.
 
-Movers found on OpenStreetMap have not asked for your email. German law is strict about unsolicited advertising, to businesses as well (section 7 of the Act against Unfair Competition, UWG). Other countries have rules of their own. Get advice before writing to companies you have no contact with, or call or sign up partners first.
+Movers found on OpenStreetMap have not asked for your email. Many countries have strict rules about emails nobody asked for, to businesses as well. Get advice before writing to companies you have no contact with, or call or sign up partners first.
 
 ## An email for every new move
 
@@ -83,7 +85,7 @@ node bin/bundlemove.mjs alert you@example.com smtp.example.com
 
 It asks for the mailbox password without showing it, sends an example, and stores the password encrypted only if that worked. The connection is encrypted (port 465). `--lang=de`, `es`, `fr` or `ar` changes the language, `--to=` sends to another address, `--show` prints an example without sending anything, and `--off` ends the emails and deletes the password.
 
-Several moves within a minute come in one email. If the mail server cannot be reached, the service tries again every five minutes. The email holds the number, the two regions or towns, floors, dates, furniture, volume, guide price and deadline. The sender's note is left out. A copy stays in your mailbox even if the request is withdrawn, so delete the email then. Your mail provider processes the email for you: add it to your record of processing and your privacy notice.
+Several moves within a minute come in one email. If the mail server cannot be reached, the service tries again every five minutes. The email says how many moves are new and nothing about them, so that nothing about other people stays in your mailbox. The details are in your dashboard.
 
 With an agent connected to your mailbox, you don't have to type the prices in: ask it "Any answers about my vans?". It notes what the asked movers wrote, and you choose. It counts only requests marked as sent in the Outbox. Conditions in a mail, such as an extra charge for stairs, are told to you and not stored.
 
@@ -97,7 +99,7 @@ Without the switch, you bundle the loads and approve each request yourself. With
 - Each mover gets one email per van, and the service sends at most 50 a day. Movers marked "do not contact" get none.
 - It asks only movers in your list that have an email address. Look for them on the page **Movers** first.
 - If somebody declines or you undo a bundle, its loads wait for you and are not sent round again by themselves.
-- The senders' notes are left out, because nobody has read them first. They are in the dashboard; pass on what the mover has to know.
+- The senders' own notes never reach the service. The emails hold town, in Germany with the postal code, floors, dates and things.
 - Answers come to your mailbox. Enter the prices in the dashboard and choose one there.
 
 The email asks for a quote and nothing else. If a mover does not want such emails, mark it "do not contact".
@@ -113,10 +115,11 @@ All bodies are JSON. The sender's app makes a secret and sends only its SHA-256 
 | `POST /hub/v1/briefs/:id/answer` with `{accept}` | Accept or decline |
 | `DELETE /hub/v1/briefs/:id` | Withdraw |
 | `…/hub/v1/owner/…` | The owner's pages, only with the owner's key |
+| `GET /hub/v1/health` | `{"ok": true}` while the service can answer, for a program that watches it |
 | `GET /hub/v1/map` | For the map on the website: requests whose sender agreed to it, with region (Germany) or town (elsewhere, from 50,000 people), whole cubic metres, number of days and stage |
 
 Fields outside the allowlist in `readBrief` (`src/move.mjs`) never get stored. Each address may make 60 calls a minute and hand in 20 requests an hour. Any website may call the public part, so a form on your own site works. The owner's part answers no website.
 
 ## Before you open it to the public
 
-You need an imprint, a privacy notice, terms that say you only introduce people, and hosting in line with the GDPR. See [privacy](privacy.md). That includes a data processing agreement (Art. 28 GDPR) with your hosting company, a record of processing (Art. 30) and a plan for data breaches. Back up the folder `~/.bundlemove`, and keep the key somewhere else.
+You need an imprint, a privacy notice, terms that say you only introduce people, and hosting in line with data protection rules. See [privacy](privacy.md). That includes a data processing agreement with your hosting company, a record of processing and a plan for data breaches. The request to movers says that their contact details come from public sources. Back up the folder `~/.bundlemove`, and keep the key somewhere else.

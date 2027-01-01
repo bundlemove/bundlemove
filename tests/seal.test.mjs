@@ -28,8 +28,8 @@ test('nothing readable is left in the files, on either side', async () => {
     for (const side of [me, hub]) { const raw = rawDisk(side.home); assert.ok(raw.includes(m.id)); for (const w of words) assert.ok(!raw.includes(bytes(w)), `${w} is readable on disk`); }
     // The same words are found once decrypted, so the check above looks in the right place.
     for (const w of ['Zitrone', 'Geheimgasse', 'Wasserbett']) assert.ok(onDisk(me.home).includes(w), w);
-    for (const w of ['mover@example.com', 'Wasserbett', 'Vorsicht']) assert.ok(onDisk(hub.home).includes(w), w);
-    assert.ok(!onDisk(hub.home).includes('Zitrone'));
+    for (const w of ['mover@example.com', 'Vorsicht']) assert.ok(onDisk(hub.home).includes(w), w);
+    for (const w of ['Zitrone', 'Wasserbett']) assert.ok(!onDisk(hub.home).includes(w), `${w} reached the service`);
   } finally { await Promise.all([me.stop(), hub.stop()]); }
 });
 test('the key comes from the system, and data without its key stays closed', () => {

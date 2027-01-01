@@ -28,7 +28,7 @@ function parking(a, name) {
   const p = make('p'), link = make('a', t.park_link); link.href = t.park_to; p.append(link); return [...out, p];
 }
 async function show({ cc, town, part: area, at }) {
-  const name = town && nameOf(town, lang), exact = town && placeName(town, area, lang); root.dataset.town = town?.n || ''; root.dataset.part = area?.n || '';
+  const name = town && nameOf(town, lang), exact = town && placeName(town, area, lang); root.dataset.town = town?.n || ''; part.dataset.part = area?.n || '';
   for (const [e, was] of heads) e.textContent = town ? put(e.dataset.town === 'city' && cc !== 'DE' ? t.prices : t[e.dataset.town], ['h1', 'city'].includes(e.dataset.town) ? exact : name) : was;
   part.hidden = !town; if (!town) return;
   const rows = prices(await places(cc), at ? moved(town, at) : town, name) || [make('p', t.nofig)]; if (here().town !== town) return; $('#city .sub').hidden = rows.length === 1;

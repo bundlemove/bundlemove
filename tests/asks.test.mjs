@@ -25,7 +25,7 @@ test('finds movers near both towns, once each, and only those who can be reached
 test('the request holds the brief and no personal details, in the language movers there read', async () => {
   const m = moves.createMove(aMove({ from: { area: 'FR2996944', floor: 3, lift: 'none' }, to: { area: '80331', floor: 1, lift: 'small' }, note: 'Ruf an: 01701234567' })); putPrivate(m.id, { name: 'Zora Zitrone', from_street: 'Geheimgasse 7' });
   const s = asks.state(m.id, 'es'); assert.deepEqual(Object.keys(s.mails).sort(), ['de', 'en', 'es', 'fr']);
-  for (const [l, { subject, body }] of Object.entries(s.mails)) { assert.ok(subject.includes(m.id), l); for (const w of ['Zitrone', 'Geheimgasse', '01701234567', '80331', 'undefined', 'null', 'NaN']) assert.ok(!(subject + body).includes(w), `${l} ${w}`); }
+  for (const [l, { subject, body }] of Object.entries(s.mails)) { assert.ok(subject.includes(m.id), l); assert.ok(body.includes('80331'), l); for (const w of ['Zitrone', 'Geheimgasse', '01701234567', 'Ruf an', 'undefined', 'null', 'NaN']) assert.ok(!(subject + body).includes(w), `${l} ${w}`); }
   assert.match(s.mails.fr.body, /Lyon/); assert.match(s.mails.fr.body, /Bonjour/); assert.doesNotMatch(s.mails.en.body, /Bundlemove/);
 });
 test('asked, priced, chosen, undone, and gone with the move', async () => {

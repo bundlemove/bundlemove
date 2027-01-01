@@ -53,7 +53,7 @@ export async function work({ box = mailbox(), post = send, today = localDay() } 
         if (e.about !== 'later') throw e; // only this address has to wait, not the others
       }
     }
-    for (const [id, n] of done) { log('bundlemove', 'bucket_asked', id); await post(box, asked(bundle(id), n, box.lang)).catch(() => {}); }
+    for (const [id, n] of done) { log('bundlemove', 'bucket_asked', id); await post(box, asked(id, n, box.lang)).catch(() => {}); }
     return sent;
   } finally { busy = false; }
 }

@@ -84,7 +84,7 @@ test('a ready van goes to at most ten movers, once each, and the owner is told',
     for (let i = 1; i <= 12; i++) mover(i); mover(13, { no_contact: 1 }); mover(14, { email: '' }); mover(15, { email: 'ANFRAGE1@example.com' }); mover(16, { area: '80331', city: 'München' });
     const ids = post4(10); bundler.turn(true); assert.equal(await bundler.work(), 10);
     const got = to(m), asks = got.filter((x) => x !== 'owner@example.com'); assert.equal(asks.length, 10); assert.equal(new Set(asks.map((x) => x.toLowerCase())).size, 10); assert.ok(!asks.some((x) => /anfrage(13|14|16)@/.test(x))); assert.equal(got.at(-1), 'owner@example.com');
-    const mails = m.got.map(text); for (const x of mails.slice(0, 10)) { assert.match(x, /m³/); assert.ok(!/50667|10437|Wasserbett|geheim|undefined|NaN/.test(x)); }
+    const mails = m.got.map(text); for (const x of mails.slice(0, 10)) { assert.match(x, /m³/); assert.match(x, /50667/); assert.match(x, /10437/); assert.ok(!/Wasserbett|geheim|undefined|NaN/.test(x)); }
     assert.match(mails[10], /10 Transporteure/); assert.ok(!/anfrage\d/.test(mails[10]));
     assert.equal(await bundler.work(), 0); assert.equal(m.got.length, 11, 'nobody is asked twice'); assert.equal(ops.bundles()[0].status, 'asking');
     // The van falls apart. The same people are not sent round again without the owner.
@@ -119,7 +119,7 @@ test('not more than fifty emails leave in one day', async () => {
 });
 test('the notice to the owner reads well in every language', () => {
   clear(); post4(10); const v = findBundles(ops.briefs())[0], b = { ...v, id: 7 };
-  for (const l of ['en', 'de', 'es', 'fr', 'ar']) for (const n of [1, 4]) { const m = asked(b, n, l), s = m.subject + m.body; assert.ok(!/undefined|NaN|null|\{|Wasserbett/.test(s), s); assert.match(s, /7/); }
+  for (const l of ['en', 'de', 'es', 'fr', 'ar']) for (const n of [1, 4]) { const m = asked(b.id, n, l), s = m.subject + m.body; assert.ok(!/undefined|NaN|null|\{|Wasserbett/.test(s), s); assert.match(s, /7/); }
 });
 const use = async (name, args = {}) => { const r = (await handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } })).result; return r.isError ? { error: r.content[0].text } : JSON.parse(r.content[0].text); };
 /** A van movers have been asked about, the requests approved and marked as sent, except the last one. */

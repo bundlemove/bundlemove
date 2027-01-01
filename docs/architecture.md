@@ -6,7 +6,7 @@ One Node.js process, SQLite from Node itself, and a dashboard in plain HTML, CSS
 flowchart LR
   subgraph PC["Your computer"]
     D[Dashboard] --> S[Local server]
-    A[Claude or Codex] -->|MCP: fill in, estimate| M[(Moves, anonymous)]
+    A[Claude or Codex] -->|MCP: fill in, estimate| M[(Moves, without names)]
     S --> V[(Private vault)]
     S --> M
     A -.->|write only| V
@@ -30,11 +30,13 @@ flowchart LR
 | `src/match.mjs` | Which loads fit together, the order of stops, and the fair split |
 | `src/places.mjs`, `src/geo.mjs` | Towns, countries, distances, customs borders, and which town is coarse enough to send |
 | `src/moves.mjs` | Your own moves: draft, send, answer, delete, save to and load from a file |
+| `src/stop.mjs` | The person's own off switch: ends sending, talks, reading and sharing, and withdraws what a service has |
 | `src/asks.mjs` | Asking movers yourself, without a service: search, request, prices, comparison, choice |
+| `src/check.mjs` | The verdict on a mover, from facts with a page behind each, and the points for an offer |
 | `src/notice.mjs` | The 14-day rule, worked out the same way on both sides |
 | `src/hub.mjs` | Receiving requests, and calling a hub |
 | `src/operate.mjs` | Bundles, movers, requests, quotes |
-| `src/alert.mjs` | Emails the owner of a service when a move is posted, once `bundlemove alert` was run |
+| `src/alert.mjs` | Tells the owner of a service by email how many moves are new, without details, once `bundlemove alert` was run |
 | `src/bundler.mjs` | Asks movers by itself once a van is ready, if the owner switched that on |
 | `src/remote.mjs` | Lets the owner of a service on another computer see its requests at home, with a key of their own |
 | `bin/service.mjs` | The service alone, for a server or a web hosting plan: no dashboard, settings from the environment |
@@ -60,14 +62,16 @@ What each one hands to the next, the rules for full vans and a template for furt
 
 | Agent | What it does | What it cannot do |
 | --- | --- | --- |
-| `mover-finder` | Reads the list of companies and their websites, completes addresses, picks three to five | Write to anybody, or note answers |
-| `mover-sender` | Sends the agreed message to the agreed companies, by email or contact form, and notes who got it | Add companies, change the text, solve captchas, tick consent, note answers |
+| `mover-finder` | Reads the list of companies and their websites, completes addresses, contact forms, services and ratings, picks three to five | Write to anybody, or note answers |
+| `mover-evaluator` | Looks movers up in registers and on review pages, and notes whether they are real, licensed and insured | Set the verdict, write to anybody |
+| `mover-sender` | Sends the agreed message by email or contact form, and notes who got it | Add companies, change the text, solve captchas, tick consent, note answers |
 | `mover-reader` | Finds the answers in the mailbox and notes prices and refusals | Browse, add companies, note who was asked |
-| `mover-comparer` | Puts the prices side by side, with what is open and a draft that asks for a better price | Anything but look |
+| `mover-comparer` | Puts prices and ratings side by side, with what is open and a draft that asks for a better price. | Pick a mover, or send |
+| `mover-negotiator` | Asks each mover once for a better price, with the program's draft, in the same mail thread | Browse, change a draft, accept |
 | `mover-bundler` | Tells the owner of a service how full each van is and which one needs a look | Anything but look |
 | `van-reader` | Finds the answers about shared vans in the owner's mailbox and notes prices and refusals | Browse, choose a price, see a person's own moves |
 
-The finder reads the pages of strangers and gets no tool to send with. Both readers need a mail tool, which can often send as well, so there the rule never to send is an instruction and not a lock. The sender opens only the websites of agreed companies. Its limits beyond its tools are instructions too. So leave the question your app asks before it sends switched on. `tests/agent.test.mjs` checks this.
+The finder and the evaluator read the pages of strangers and get no tool to send with. Both readers and the negotiator need a mail tool, which can often send as well, so there the rule never to send is an instruction and not a lock. The sender opens only the websites of agreed companies. Its limits beyond its tools are instructions too. So leave the question your app asks before it sends switched on. `tests/agent.test.mjs` checks this.
 
 ## How loads are matched
 

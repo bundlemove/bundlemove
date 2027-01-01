@@ -5,6 +5,7 @@ import { all, one, run, now, log, tx } from './db.mjs';
 import { findBundles, planBundle, split } from './match.mjs';
 import { km, regionOf, isArea, findArea, countryAt, currency, talk } from './geo.mjs';
 import { settings } from './settings.mjs';
+import { slim } from './move.mjs';
 import { notice } from './notice.mjs';
 import { quoteRequest, confirmation } from './messages.mjs';
 
@@ -226,9 +227,15 @@ export function answerOffer(id, accept) {
       const full = bundle(found.id), q = full.quotes.find((x) => x.id === full.quote_id);
       const lang = talk(one('SELECT area FROM movers WHERE id=?', q.mover_id).area), { subject, body } = confirmation(full, q, lang);
       run('INSERT INTO messages (bundle_id,mover_id,kind,language,subject,body,status,created) VALUES (?,?,?,?,seal(?),seal(?),?,?)', found.id, q.mover_id, 'confirm', lang, subject, body, 'draft', now());
+      lighten(found.id, q.id);
       log('bundlemove', 'bundle_confirmed', found.id);
     }
   });
+}
+/** Everybody has agreed, so the list of things, the texts to movers and the other prices have done their work. */
+function lighten(id, chosen) {
+  for (const m of row(id).data.members) run('UPDATE briefs SET data=seal(?) WHERE id=?', JSON.stringify(slim(brief(m).data)), m);
+  run("UPDATE messages SET subject=seal(''), body=seal('') WHERE bundle_id=? AND kind='request'", id); run('DELETE FROM quotes WHERE bundle_id=? AND id<>?', id, chosen);
 }
 export function finish(id) {
   const b = row(id);
@@ -238,9 +245,11 @@ export function finish(id) {
 
 /** Quotes and requests go with their bundle (see the foreign keys in db.mjs). */
 export const eraseBundle = (id) => run('DELETE FROM bundles WHERE id=?', id);
-/** Data nobody needs any more goes 30 days after its last possible day. The log of what happened goes after 90 days. Runs at the start and once a day. */
+/** So many days after its last possible day a request is gone, with everything about it. */
+export const KEEP_DAYS = 7;
+/** Data nobody needs any more goes a week after its last possible day. The log of what happened goes after 30 days. Runs at the start and once a day. */
 export function purge(today = localDay()) {
-  const gone = (x) => (Date.parse(today) - Date.parse(x.date_to)) / 864e5 > 30, old = briefs().filter(gone);
-  tx(() => { for (const b of bundles().filter(gone)) eraseBundle(b.id); for (const b of old) run('DELETE FROM briefs WHERE id=?', b.id); run('DELETE FROM events WHERE at<?', `${addDays(today, -90)}T00:00:00.000Z`); });
+  const gone = (x) => (Date.parse(today) - Date.parse(x.date_to)) / 864e5 > KEEP_DAYS, old = briefs().filter(gone);
+  tx(() => { for (const b of bundles().filter(gone)) eraseBundle(b.id); for (const b of old) run('DELETE FROM briefs WHERE id=?', b.id); run('DELETE FROM events WHERE at<?', `${addDays(today, -30)}T00:00:00.000Z`); });
   return old.length;
 }

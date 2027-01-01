@@ -7,6 +7,7 @@ import path from 'node:path';
 import readline from 'node:readline';
 import { spawn } from 'node:child_process';
 import { handle, TOOLS } from '../src/mcp.mjs';
+import { FLAGS } from '../src/check.mjs';
 import * as moves from '../src/moves.mjs';
 import * as asks from '../src/asks.mjs';
 import { exportEvents } from '../src/moves.mjs';
@@ -42,7 +43,7 @@ test('from a complete move to noted prices, and the choice stays with the person
   assert.match((await call('show_moves', {})).moves[0].next, /find_movers/); await yes(m.id); assert.match((await call('show_moves', {})).moves[0].next, /has agreed/);
   const s = await call('find_movers', { id: m.id }); assert.equal(s.movers.length, 6);
   assert.deepEqual([...new Set(s.movers.map((x) => x.ask_by))].sort(), ['email', 'phone']); assert.ok(s.messages.de.subject.includes(m.id)); assert.match(s.how_to_ask[0], /send nothing/); assert.match(s.how_to_ask[1], /has said yes/);
-  for (const w of ['Zitrone', '01701234567', 'Geheimgasse', '10437', '80331']) assert.ok(!JSON.stringify(s).includes(w), w);
+  for (const w of ['Zitrone', '01701234567', 'Geheimgasse']) assert.ok(!JSON.stringify(s).includes(w), w);
   assert.equal((await call('find_movers', { id: m.id })).added, undefined, 'the second look only reads the list'); assert.equal((await call('find_movers', { id: m.id, search_again: true })).added, 0);
   const [a, b] = s.movers; const sent = await call('mark_asked', { id: m.id, movers: [a.mover, b.mover] }); assert.equal(sent.sent_to, 2); assert.ok(!JSON.stringify(sent).includes(a.name)); assert.ok(sent.next[0].includes(m.id));
   assert.match((await call('whats_next', {})).moves[0].next, /Sent to 2 movers, 0 have answered/); assert.ok((await call('find_movers', { id: m.id })).how_to_read_answers);
@@ -104,7 +105,7 @@ test('the agents for Claude Code know only tools that exist, and nobody has more
     const s = fs.readFileSync(path.join(dir, f), 'utf8'), head = /^---\n([\s\S]+?)\n---\n/.exec(s.replaceAll('\r', ''))[1], get = (k) => new RegExp(`^${k}: (.+)$`, 'm').exec(head)?.[1];
     assert.equal(get('name'), f.replace('.md', '')); assert.ok(get('description').length > 60); assert.doesNotMatch(s, /[–—]/);
     for (const t of `${get('tools') || ''}, ${get('disallowedTools') || ''}`.split(', ')) if (t.startsWith('mcp__bundlemove__')) assert.ok(TOOLS.some((x) => t === `mcp__bundlemove__${x.name}`), t);
-    for (const [, t] of s.matchAll(/`([a-z]+(?:_[a-z]+)+)`/g)) assert.ok(TOOLS.some((x) => x.name === t) || fields.includes(`${t}:`), t);
+    for (const [, t] of s.matchAll(/`([a-z]+(?:_[a-z]+)+)`/g)) assert.ok(TOOLS.some((x) => x.name === t) || fields.includes(`${t}:`) || FLAGS.includes(t), t);
   }
   // The sender needs the mail tool of whoever uses it, so it is told what it does not get.
   const held = /^disallowedTools: (.+)$/m.exec(fs.readFileSync(path.join(dir, 'mover-sender.md'), 'utf8'))[1].split(', '); for (const t of ['Bash', 'PowerShell', 'Write', 'Agent', 'mcp__bundlemove__note_yes', 'mcp__bundlemove__set_mailbox', 'mcp__bundlemove__note_reply', 'mcp__bundlemove__add_mover']) assert.ok(held.includes(t), t);
@@ -114,6 +115,9 @@ test('the agents for Claude Code know only tools that exist, and nobody has more
   const van = /^disallowedTools: (.+)$/m.exec(fs.readFileSync(path.join(dir, 'van-reader.md'), 'utf8'))[1].split(', '); for (const t of ['Bash', 'PowerShell', 'Write', 'WebFetch', 'Agent', 'mcp__claude-in-chrome__*', ...TOOLS.filter((x) => !x.readOnly && x.name !== 'note_van_reply').map((x) => `mcp__bundlemove__${x.name}`)]) assert.ok(van.includes(t), t); for (const l of [held, kept]) assert.ok(l.includes('mcp__bundlemove__note_van_reply'));
   assert.equal(/^tools: (.+)$/m.exec(fs.readFileSync(path.join(dir, 'mover-comparer.md'), 'utf8'))[1], 'mcp__bundlemove__compare_offers');
   assert.equal(/^tools: (.+)$/m.exec(fs.readFileSync(path.join(dir, 'mover-bundler.md'), 'utf8'))[1], 'mcp__bundlemove__show_buckets');
+  // Who reads strange pages has no mail tool, and who writes mails cannot browse.
+  assert.doesNotMatch(/^tools: (.+)$/m.exec(fs.readFileSync(path.join(dir, 'mover-evaluator.md'), 'utf8'))[1], /mark_asked|note_reply|note_sent|note_yes|mail|Bash|Write/i);
+  assert.match(/^disallowedTools: (.+)$/m.exec(fs.readFileSync(path.join(dir, 'mover-negotiator.md'), 'utf8'))[1], /WebFetch.*mark_asked/);
   assert.doesNotMatch(/^tools: (.+)$/m.exec(fs.readFileSync(path.join(dir, 'mover-finder.md'), 'utf8'))[1], /mark_asked|note_reply|note_yes|mail|Bash|Write/i);
 });
 test('works over the wire as an agent starts it, in the demo', async () => {

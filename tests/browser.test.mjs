@@ -46,7 +46,8 @@ test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
     await me.api('PUT', `/moves/${own[0].id}`, { private: { name: 'Zora Zitrone', phone: '0170 1234567', from_street: 'Geheimgasse 7' } });
     await click('#next'); await h1('exactly what leaves');
     const goes = await p.run("document.querySelector('.goes').innerText"), keep = await p.run("document.querySelector('.keep').innerText");
-    for (const c of ['Zora', 'Geheimgasse', '1234567', '10437']) { assert.ok(!goes.includes(c), `${c} would leave`); assert.ok(keep.includes(c), `${c} missing on the left: ${keep}`); }
+    assert.ok(goes.includes('10437') && !keep.includes('10437'), 'the postal code goes to movers, and the page must not say that it stays');
+    for (const c of ['Zora', 'Geheimgasse', '1234567']) { assert.ok(!goes.includes(c), `${c} would leave`); assert.ok(keep.includes(c), `${c} missing on the left: ${keep}`); }
     assert.match(goes, /11× Moving boxes/); assert.match(goes, /Bicycle/);
     await click('[data-via=hub]'); await p.until("document.querySelector('#toast').textContent.includes('tick both')");
     await click('#c1'); await click('#c2'); await click('[data-via=hub]'); await h1('Berlin – Munich');
@@ -75,7 +76,7 @@ test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
     await p.until("document.querySelector('a[href^=\"mailto:\"]')");
     const mail = decodeURIComponent(await p.run("document.querySelector('a[href^=\"mailto:\"]').href")); assert.match(mail, /mover@example.com/); assert.match(mail, /Geheimgasse 7/);
 
-    const seen = onDisk(hub.home); for (const c of ['Zitrone', 'Geheimgasse', 'Stillweg', '1234567', '10437', '80331']) assert.ok(!seen.includes(c), `${c} reached the hub`);
+    const seen = onDisk(hub.home); for (const c of ['Zitrone', 'Geheimgasse', 'Stillweg', '1234567']) assert.ok(!seen.includes(c), `${c} reached the hub`);
 
     // Clicking on while a slow page still loads must not bring the slow page back.
     await o.run("window.__f=fetch;window.fetch=async(u,x)=>{if(String(u).includes('overview'))await new Promise(r=>setTimeout(r,400));return window.__f(u,x)};location.hash='#today'");
@@ -123,12 +124,16 @@ test('demo: the customer starts empty, edits and deletes; only the owner sees th
     await set('[name=date_from]', soon(40)); await set('[name=date_to]', soon(44)); await click(p, '[data-step=boxes][data-by="1"]');
     // Straight to Today after the last click: it is already counted there.
     await p.run("location.hash='#today'"); await p.until("document.querySelector('main .van')"); assert.match(await text(p), /0\.1 m³ of 20 m³[\s\S]*Estimated price, shared\s+€/); await click(p, '[data-edit]'); await p.until("document.querySelector('form')");
+    // The permission is one click, and one click takes it back.
+    const draft = await p.run("document.querySelector('[data-edit]')?.dataset.edit || location.hash.split('/')[1]"); await p.run(`location.hash='#ask/${draft}'`); await p.until("document.querySelector('#permit')"); assert.match(await text(p), /I accept the outcome as it is/);
+    await click(p, '#permit'); await p.until("document.querySelector('main').innerText.includes('Allowed since')"); await click(p, '#permit'); await p.until("!document.querySelector('main').innerText.includes('Allowed since')");
+    await p.run("location.hash='#today'"); await click(p, '[data-edit]'); await p.until("document.querySelector('form')");
     const send = async () => { await p.until("document.querySelector('#next')"); await click(p, '#next'); await click(p, '#c1'); await click(p, '#c2'); await click(p, '[data-via]'); await p.until("document.querySelector('.track')"); };
     await send(); const id = await p.run("location.hash.split('/')[1]");
 
     await click(o, '[data-view=owner]'); await o.until("document.querySelector('nav a[href=\"#requests\"]')"); assert.equal(await nav(o), '#today #requests #bundles #movers #outbox');
     const requests = async () => { await o.run("location.hash='#today'"); await new Promise((r) => setTimeout(r, 200)); await click(o, 'nav a[href="#requests"]'); await o.until("document.querySelector('#rows tr')"); return o.run("document.querySelector('main').textContent"); };
-    const seen = await requests(); assert.ok(seen.includes(id)); assert.match(seen, /Bremen – Dresden/); assert.ok(!seen.includes('28195'));
+    const seen = await requests(); assert.ok(seen.includes(id)); assert.match(seen, /Bremen – Dresden/); assert.ok(seen.includes('28195'), 'movers need the postal code for a price');
 
     // Edit what was sent: it comes back, is changed, and goes out again. Then delete it.
     await p.run("location.hash='#today'"); await click(p, `[data-edit=${id}]`); await p.until("document.querySelector('form')"); assert.ok(!(await requests()).includes(id), 'taken back');

@@ -1,5 +1,51 @@
 # Changelog
 
+## 0.1.7, 1 January 2027
+
+The service can be watched:
+
+- `GET /hub/v1/health` says whether a service can answer. A scheduled check on GitHub asks the website and the service every 15 minutes and opens an issue if one of them is silent
+- The service at api.bundlemove.com keeps a step by step record of each request for its owner, encrypted and deleted together with the request. [docs/privacy.md](docs/privacy.md) says what is in it
+
+Movers are checked before anybody writes to them:
+
+- `mover-evaluator`, a new agent, looks movers up in public registers, on their websites and on review pages: is the company real, licensed and insured, and are there signs of a scam or a mere broker? The program works out the verdict from these facts (`note_mover_check`). A mover with a warning is never asked
+- `mover-finder` also notes whether a mover wants an email or its contact form, how people rate it, and what else it offers. Help with painting, cleaning the old flat and the kitchen can now be part of a request
+
+One permission instead of a yes for every message:
+
+- You can allow Bundlemove once to ask movers in your name for all your moves, and to ask each of them once for a better price. What you allow and what you accept stands in [TERMS.md](TERMS.md). You can take it back at any time. A yes for a single message still works
+- `mover-negotiator`, a new agent, asks for the better price. `compare_offers` puts price and rating together, with points out of 100
+
+What movers get, and what they don't:
+
+- Movers now get the town, in Germany with the full postal code, because the way and the price depend on it. Before, they got only the region. Name, street, house number, phone and email stay with you until you have accepted an offer
+- Your own notes no longer go along. They stay on your computer
+- The agents that read mail are stopped before they can send, move or delete any, if your app supports that (`scripts/read-only.mjs`, Claude Code)
+
+For every country:
+
+- The website and the READMEs say first what Bundlemove is and that it works in every country a van can drive in. They say what works today and what does not
+- A new page shows an example route, the distance and a rough price in local money for 215 countries and territories, in five languages
+- Messages to movers are requests for a quote and nothing else. Those of a service now say for whom it writes. A test checks all five languages for links and advertising
+
+Less data on the side of a service, and an off switch for you:
+
+- **Stop everything** on the page Today ends requests, talks about prices, the search for answers and shared vans with one press, withdraws what a service still has, and ends the permission. Your assistant can stop for you (`stop_everything`), but only you can switch on again, and then you are asked anew
+- The names you type for your own things no longer go to a service, only their size and number
+- A service deletes requests 7 days after their last possible day instead of 30, and the log after 30 days instead of 90. Once a transport is agreed, the list of things, the texts to movers and the other prices go at once
+- The owner's email about new moves says only how many there are
+- A load that fills a van on its own does not need a service: the app suggests asking movers with your own assistant. It also does when no shared van was found
+- Requests to movers say that their contact details come from public sources
+- Next to each check of a mover stands what it is worth: what public pages said on that day, and no promise
+
+License:
+
+- From this version on, Bundlemove is under the [PolyForm Noncommercial License 1.0.0](LICENSE): free for private and other non-commercial use, and the source can be read. Commercial use needs an agreement. Versions up to 0.1.6 stay under the AGPL-3.0. Data from others keeps its own license, see [NOTICE](NOTICE)
+- The service at api.bundlemove.com uses an extended version that is not in this repository. What it does with your data is in [Privacy](docs/privacy.md)
+
+For the owner of a service: requests now bring the postal code and no note. If yours runs on a server, update it too. It takes requests from older apps as before.
+
 ## 0.1.6, 1 January 2027
 
 - For the owner of a service: long trips come first when vans are filled, because movers want them. A van from Cologne to Berlin with space left now takes in people going from Cologne to Hanover, also if they had a small van of their own. From 300 km a van may hold up to 12 people with up to 4 stop areas

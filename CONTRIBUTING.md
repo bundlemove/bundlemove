@@ -26,4 +26,4 @@ Every text in the dashboard exists in all five languages, and the tests check it
 - Put real names, addresses or quotes with company names in issues, tests or pictures. Use invented people and `example.com`.
 - Report a weakness in a public issue. See [SECURITY.md](SECURITY.md).
 
-By contributing you agree that your work is published under the AGPL-3.0. Everyone here follows the [code of conduct](CODE_OF_CONDUCT.md).
+Bundlemove is under the [PolyForm Noncommercial License 1.0.0](LICENSE). By contributing you confirm that the work is yours, and you allow the owner of Bundlemove to publish it under this license and to use it in the Bundlemove service, which may be commercial. Everyone here follows the [code of conduct](CODE_OF_CONDUCT.md).

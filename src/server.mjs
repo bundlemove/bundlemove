@@ -9,12 +9,14 @@ import { settings } from './settings.mjs';
 import { all, one } from './db.mjs';
 import { readPrivate, putPrivate, forgetPrivate } from './vault.mjs';
 import { suggest, countries, zones, PRICE_YEAR } from './places.mjs';
-import { regionOf, countryAt, areaName, talk } from './geo.mjs';
+import { regionOf, countryAt, endName, talk } from './geo.mjs';
 import * as moves from './moves.mjs';
+import { toService } from './move.mjs';
 import * as ops from './operate.mjs';
 import * as asks from './asks.mjs';
+import * as off from './stop.mjs';
 import * as hub from './hub.mjs';
-import { ring, check, send as mail, saveMailbox, forgetMailbox, mailbox, example } from './alert.mjs';
+import { ring, check, send as mail, saveMailbox, forgetMailbox, mailbox } from './alert.mjs';
 import { handover, posted } from './messages.mjs';
 import { remote, ask } from './remote.mjs';
 import * as bundler from './bundler.mjs';
@@ -46,16 +48,17 @@ async function readJson(req, max = 200_000) {
 }
 
 const full = (m) => {
+  const shared = toService(m.brief); // what a service would get
   const priv = readPrivate(m.id), lang = m.move.language === 'en' ? 'en' : talk(m.move.from.area); // what movers there read, unless the person wrote in English
   const text = m.offer?.contact ? handover(m.id, m.move, priv, m.offer, lang) : null;
-  return { ...m, private: priv, handover: text, handover_missing: text ? ['name', 'phone', 'from_street', 'from_plz', 'from_city', 'to_street', 'to_plz', 'to_city'].filter((k) => !priv[k] && !(k.endsWith('_plz') && !countries[countryAt(m.move[k.split('_')[0]].area)].zip)) : [] };
+  return { ...m, shared, private: priv, handover: text, handover_missing: text ? ['name', 'phone', 'from_street', 'from_plz', 'from_city', 'to_street', 'to_plz', 'to_city'].filter((k) => !priv[k] && !(k.endsWith('_plz') && !countries[countryAt(m.move[k.split('_')[0]].area)].zip)) : [] };
 };
 /** Every place in an answer gets its name in the reader's language, its country and where it is on the map. */
 function named(v, lang) {
   if (Array.isArray(v)) return v.map((x) => named(x, lang));
   if (!v || typeof v !== 'object') return v;
   const o = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, named(x, lang)]));
-  if (o.area && typeof o.region === 'string' && regionOf(o.area)) { const r = regionOf(o.area); Object.assign(o, { region: areaName(o.area, lang), country: countryAt(o.area), at: [r.lat, r.lon] }); }
+  if (o.area && typeof o.region === 'string' && regionOf(o.area)) { const r = regionOf(o.area); Object.assign(o, { region: endName(o, lang), country: countryAt(o.area), at: [r.lat, r.lon] }); }
   return o;
 }
 /** Someone who typed only a German postal code still gets the town in the address. */
@@ -82,7 +85,7 @@ async function overview(owner, lang) {
   // A service that cannot be reached right now must not hide the person's own moves.
   const its = far ? await ask(far, 'GET', '/overview', { lang }).catch(() => ({ needs: [{ kind: 'service_down' }], pool: { open: 0, total: 0 }, saved_km: 0, events: [] })) : owner ? ownerPart() : { needs: [], pool: { open: 0, total: 0 }, saved_km: 0, events: [] };
   const events = all('SELECT * FROM events ORDER BY id DESC LIMIT 60').map(whose).filter((e) => !e.owner);
-  return { needs: [...needs, ...its.needs], moves: mine, pool: its.pool, saved_km: its.saved_km, events: [...events, ...its.events].sort((a, b) => b.at.localeCompare(a.at)) };
+  return { needs: [...needs, ...its.needs], moves: mine, stopped: off.state(), pool: its.pool, saved_km: its.saved_km, events: [...events, ...its.events].sort((a, b) => b.at.localeCompare(a.at)) };
 }
 const whose = (e) => ({ ...e, owner: !(moves.CUSTOMER_EVENTS.includes(e.kind) && ['you', 'agent'].includes(e.actor)) });
 /** What the owner sees on the first page, about everyone's requests. */
@@ -117,7 +120,7 @@ const routes = [
     let left;
     for (const { id } of moves.listMoves()) try { await moves.remove(id, { hereOnly: q.get('here') === '1' }); forgetPrivate(id); } catch (e) { left = e; }
     if (left) throw left;
-    moves.forgetEvents(); return { ok: true };
+    asks.setMandate(false); moves.forgetEvents(); return { ok: true };
   }],
   ['GET', '/export', () => ({ app: 'bundlemove', version: 1, exported: new Date().toISOString(), moves: moves.exportMoves().map((m) => ({ ...m, private: readPrivate(m.id), movers: asks.saved(m.id) })), events: moves.exportEvents() })],
   ['POST', '/import', (_, b) => {
@@ -143,6 +146,11 @@ const routes = [
   ['PUT', '/moves/:id/movers/:n', ([id, n], b, _, __, lang) => { asks.note(id, n, b); return asks.state(id, lang); }],
   ['DELETE', '/moves/:id/movers/:n', ([id, n], _, __, ___, lang) => { asks.drop(id, n); return asks.state(id, lang); }],
   ['POST', '/moves/:id/movers/:n/book', ([id, n]) => { asks.book(id, n); return full(moves.getMove(id)); }],
+  ['GET', '/mandate', () => ({ mandate: asks.mandate() })],
+  ['PUT', '/mandate', (_, b) => ({ mandate: asks.setMandate(b.on === true) })],
+  // The person's own off switch. On again only here, never by an agent.
+  ['GET', '/stop', () => ({ stopped: off.state() })],
+  ['PUT', '/stop', (_, b) => (b.on === true ? off.stop() : off.start())],
   ['GET', '/recipients', () => asks.recipients()],
   ['GET', '/requests', () => { return { requests: ops.requests(), van_m3: settings().van_m3 }; }],
   ['POST', '/requests/:id/tell', ([id]) => { ops.tellNow(id); return { ok: true }; }],
@@ -168,6 +176,8 @@ const routes = [
 ];
 const hubRoutes = [
   ['GET', '/map', () => hub.publicMap()],
+  // For a program that looks whether the service runs. It learns yes or no.
+  ['GET', '/health', () => { one('SELECT 1 x FROM briefs LIMIT 1'); return { ok: true }; }],
   ['POST', '/briefs', (_, b) => { const r = hub.receive(b); ring(); bundler.wake(); return r; }],
   ['GET', '/briefs/:id', ([id], _, __, s) => hub.progress(id, s)],
   ['POST', '/briefs/:id/answer', ([id], b, _, s) => hub.answer(id, s, b.accept === true)],
@@ -178,7 +188,7 @@ const farRoutes = [
   ['GET', '/overview', () => ownerPart()],
   ['GET', '/alert', () => ({ to: mailbox()?.to || '' })],
   // Stored only once an example has gone out.
-  ['PUT', '/alert', async (_, b) => { const box = check(b); await mail(box, posted([example()], box.lang)); saveMailbox(box); return { to: box.to }; }],
+  ['PUT', '/alert', async (_, b) => { const box = check(b); await mail(box, posted(1, box.lang)); saveMailbox(box); return { to: box.to }; }],
   ['DELETE', '/alert', () => { forgetMailbox(); return { to: '' }; }],
   ...routes.filter(([, p]) => OWNER_ONLY.test(p)),
 ];

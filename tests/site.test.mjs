@@ -2,7 +2,9 @@ import { ROOT, tmp } from './setup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { cleanMove, estimate as inApp } from '../src/move.mjs';
 import { findArea, areaOfCity, coarse } from '../src/geo.mjs';
@@ -23,7 +25,7 @@ const one = (s, re) => re.exec(s)?.[1];
 
 test('every page has its own title, description, language links and valid data for search engines', () => {
   const open = pages.filter((p) => !p.s.includes('content="noindex"')), titles = open.map((p) => one(p.s, /<title>(.+?)<\/title>/)), descs = open.map((p) => one(p.s, /name="description" content="(.+?)"/));
-  const n = (6 + guides.length + cities.length + ROUTES.length) * L.length; assert.equal(open.length, n); assert.equal(new Set(titles).size, n); assert.equal(new Set(descs).size, n);
+  const n = (7 + guides.length + cities.length + ROUTES.length) * L.length; assert.equal(open.length, n); assert.equal(new Set(titles).size, n); assert.equal(new Set(descs).size, n);
   for (const x of titles) assert.ok(x.length <= 65, x); for (const x of descs) assert.ok(x.length >= 90 && x.length <= 165, `${x.length} ${x}`);
   for (const { f, s } of open) {
     assert.equal(one(s, /rel="canonical" href="(.+?)"/), `https://bundlemove.com/${f.replace(/index\.html$/, '')}`, f);
@@ -67,12 +69,37 @@ test('the consent window switches nothing on by itself, and the accessibility me
     for (const [, k, n] of looks) assert.ok(n && n !== 'undefined', `${f} ${k}`);
   }
 });
-test('the Google tag waits for a yes to statistics, and refuses advertising', () => {
-  for (const { f, s } of pages) { if (/class="p-mine"/.test(s)) { assert.doesNotMatch(s, /google/, f); continue; } assert.match(s, /<html [^>]*data-tag="GTM-/, f); assert.doesNotMatch(s.replace(/<html [^>]+>/, ''), /GTM-|gtag\(/, f); assert.doesNotMatch(one(s, /content-security-policy" content="([^"]+)"/), /unsafe|doubleclick|google\.com\/ads/, f); }
+test('Google and Mouseflow wait for a yes to statistics, and advertising is refused', () => {
+  for (const { f, s } of pages) { if (/class="p-mine"/.test(s)) { assert.doesNotMatch(s, /google|mouseflow/, f); continue; } assert.match(s, /<html [^>]*data-tag="GTM-[^>]*data-flow="[0-9a-f-]{36}"/, f); assert.doesNotMatch(s, /cdn\.mouseflow|_mfq/, f); assert.doesNotMatch(s.replace(/<html [^>]+>/, ''), /GTM-|gtag\(/, f); assert.doesNotMatch(one(s, /content-security-policy" content="([^"]+)"/), /unsafe|doubleclick|google\.com\/ads/, f); }
   const files = fs.readdirSync(OUT).filter((f) => f.endsWith('.js')), js = (f) => fs.readFileSync(path.join(OUT, f), 'utf8');
-  assert.deepEqual(files.filter((f) => /googletagmanager|dataLayer/.test(js(f))), ['stats.js']); assert.deepEqual(files.filter((f) => /import\('\.\/stats\.js|from '\.\/stats\.js/.test(js(f))), ['consent.js']);
-  assert.match(js('consent.js'), /if \(said\?\.stats\) \{ if \(TAG && !counting\)[^\n]*stats\.js/); assert.match(js('stats.js'), /ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'/);
-  for (const l of L) { assert.match(texts[l].privacy_b, /Google Analytics/); assert.match(texts[l].ck_p, /Google Analytics/); }
+  assert.deepEqual(files.filter((f) => /googletagmanager|dataLayer|cdn\.mouseflow|_mfq/.test(js(f))), ['stats.js']); assert.deepEqual(files.filter((f) => /import\('\.\/stats\.js|from '\.\/stats\.js/.test(js(f))), ['consent.js']);
+  assert.match(js('stats.js'), /ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'/);
+  for (const l of L) { assert.match(texts[l].privacy_b, /Google Analytics/); assert.match(texts[l].ck_p, /Google Analytics/); for (const k of ['privacy_b', 'ck_p', 'ck_set_p']) assert.match(texts[l][k], /Mouseflow/, `${l} ${k}`); assert.match(JSON.stringify(texts[l].ck_cats), /mf_user/); assert.doesNotMatch(texts[l].privacy_b + texts[l].privacy_rq, /GDPR|DSGVO|RGPD|TDDDG|§/, l); }
+});
+test('what visitors enter and where they are is hidden from the recordings', () => {
+  const s = fs.readFileSync(path.join(OUT, 'index.html'), 'utf8'), hidden = (re) => assert.match(s, re);
+  hidden(/class="calc mf-masked mf-listen"/); hidden(/class="in mf-masked mf-listen" id="city"/); hidden(/<span class="mf-masked mf-listen" data-town="h1">/);
+  for (const { f, s: x } of pages) for (const m of x.matchAll(/class="(calc|tools|ticks|rq)[" ][^>]*/g)) assert.match(m[0], /mf-masked/, `${f}: ${m[0].slice(0, 60)}`);
+});
+test('the answer decides what loads, an answer from before Mouseflow is asked again, and a no cleans up', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bm-ck-')); fs.copyFileSync(path.join(OUT, 'consent.js'), path.join(dir, 'consent.mjs'));
+  fs.writeFileSync(path.join(dir, 'stats.js'), 'exports.start = (x) => globalThis.loaded.push(x); exports.watch = (x) => globalThis.loaded.push(x);');
+  const box = (o) => { const m = new Map(Object.entries(o)); return new Proxy({ getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }, { ownKeys: () => [...m.keys()], getOwnPropertyDescriptor: (_, k) => (m.has(k) ? { value: m.get(k), enumerable: true, configurable: true } : undefined) }); };
+  const today = new Date().toISOString().slice(0, 10); let n = 0;
+  const visit = async (answer) => {
+    const on = {}, el = (id) => ({ querySelectorAll: () => [], contains: () => false, addEventListener: (_, f) => { on[id] = f; }, showModal() {}, close() {}, hidden: id === 'ck' }), els = { '#ck': el('ck'), '#ck-box': el('ck-box'), '#ck-open': el('ck-open') }, gone = [];
+    Object.assign(globalThis, { loaded: [], reloads: 0, localStorage: box({ ...(answer ? { 'bundlemove-consent': JSON.stringify(answer) } : {}), mf_user: '1' }), sessionStorage: box({ mf_q: '1' }), location: { hostname: 'www.example.com', reload: () => { globalThis.reloads++; } }, window: {},
+      document: { documentElement: { dataset: { tag: 'GTM-X', flow: 'flow-1' } }, querySelector: (s) => els[s], activeElement: null, get cookie() { return '_ga=1; mf_user=1; other=1'; }, set cookie(v) { gone.push(v.split('=')[0]); } } });
+    await import(`${pathToFileURL(path.join(dir, 'consent.mjs'))}?${++n}`); await new Promise((r) => { setTimeout(r, 20); });
+    return { asked: !els['#ck'].hidden, gone, press: async (a) => { on.ck({ target: { closest: () => ({ dataset: { ck: a } }) } }); await new Promise((r) => { setTimeout(r, 20); }); } };
+  };
+  const was = Object.fromEntries(['localStorage', 'sessionStorage', 'location', 'window', 'document'].map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)]));
+  try {
+    let v = await visit(null); assert.deepEqual([v.asked, globalThis.loaded], [true, []]); await v.press('yes'); assert.deepEqual(globalThis.loaded, ['GTM-X', 'flow-1']);
+    await v.press('no'); assert.deepEqual([globalThis.reloads, [...new Set(v.gone)].sort(), globalThis.localStorage.getItem('mf_user'), globalThis.sessionStorage.getItem('mf_q')], [1, ['_ga', 'mf_user'], null, null]);
+    v = await visit({ day: today, use: true, look: true, stats: true }); assert.deepEqual([v.asked, globalThis.loaded], [true, ['GTM-X']], 'an old yes covers Google only'); await v.press('yes'); assert.deepEqual(globalThis.loaded, ['GTM-X', 'flow-1']);
+    v = await visit({ day: today, round: 2, stats: false }); assert.deepEqual([v.asked, globalThis.loaded], [false, []]);
+  } finally { for (const [k, d] of Object.entries(was)) if (d) Object.defineProperty(globalThis, k, d); else delete globalThis[k]; }
 });
 test('nothing on the website is loaded from another address without a yes', () => {
   for (const { f, s } of pages) assert.doesNotMatch(s, /<(?:script|img|iframe)[^>]+(?:src)="https?:|<link rel="(?:stylesheet|preload|preconnect)"[^>]+href="https?:/, f);
@@ -185,4 +212,14 @@ test('the icon for search results is square and in a format Google accepts', () 
   assert.deepEqual([ico.readUInt16LE(2), ico.readUInt16LE(4)], [1, 2]);
   for (const o of [6, 22]) { const at = ico.readUInt32LE(o + 12); assert.equal(ico[o], ico[o + 1]); assert.equal(ico.toString('latin1', at + 1, at + 4), 'PNG'); assert.equal(ico.readUInt32BE(at + 16), ico[o]); assert.equal(ico.readUInt32BE(at + 20), ico[o]); }
   for (const { f, s } of pages) assert.match(s, /<link rel="icon" href="\/favicon\.ico"/, f);
+});
+test('the website is about every country and says what works today, not what has not started', () => {
+  const late = /not started|not launched|does not exist yet|noch nicht gestartet|gibt es noch nicht|no ha empezado|aún no existe|no está en marcha|pas encore lancé|n’existe pas encore|no public service|todavía no hay un servicio|لا توجد بعد خدمة|لم تنطلق|لم تبدأ|غير موجودة بعد/i;
+  for (const { f, s } of pages) assert.doesNotMatch(s, late, f); assert.doesNotMatch(fs.readFileSync(path.join(OUT, 'llms.txt'), 'utf8'), late);
+  for (const l of L) {
+    const { f, s } = pages.find((p) => p.s.includes(`<html lang="${l}"`) && p.s.includes(texts[l].la_h1) && /<h1/.test(p.s) && one(p.s, /<h1[^>]*>([^<]+)/) === texts[l].la_h1), ids = [...s.matchAll(/<tr id="([a-z]{2})">/g)].map((m) => m[1]);
+    assert.ok(ids.length > 200, f); assert.equal(new Set(ids).size, ids.length); assert.ok(!/undefined|NaN|\{\w+\}/.test(one(s, /(<main[\s\S]*<\/main>)/)), f);
+    const have = new Set(ids); for (const cc of Object.keys(countries)) if (!have.has(cc.toLowerCase()) && fs.existsSync(path.join(OUT, `places/${cc.toLowerCase()}.json`))) { const list = read(`places/${cc.toLowerCase()}.json`).map(townOf); assert.equal(estimate(3, ...start(list, cc, world), world), null, `${cc} has a price and is missing`); }
+    const home = pages.find((p) => p.f === (l === 'en' ? 'index.html' : `${l}/index.html`)).s; for (const name of ['AU', 'EG', 'US'].map((cc) => new Intl.DisplayNames(l, { type: 'region' }).of(cc))) assert.ok(home.includes(name), `${l} home: ${name}`);
+  }
 });

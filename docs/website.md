@@ -78,9 +78,9 @@ The dashboard has the same languages (`web/i18n.js`, `web/lang/`). Messages to m
 
 ## What the browser may remember
 
-Without a yes, only the answer to the question is stored, with its date. Visitors choose by category: functions (country on the map, ticks and moving day of the checklist, closed language offer), display (accessibility menu) and statistics (Google Analytics). After twelve months we ask again. Functions and display are in `localStorage` and are never sent. Use `remember` and `recall` from `consent.js` for anything new, give it a category there, and add it to `ck_cats` and the privacy notice in every language.
+Without a yes, only the answer to the question is stored, with its date. Visitors choose by category: functions (country on the map, ticks and moving day of the checklist, closed language offer), display (accessibility menu) and statistics (Google Analytics and Mouseflow). After twelve months we ask again. Functions and display are in `localStorage` and are never sent. Use `remember` and `recall` from `consent.js` for anything new, give it a category there, and add it to `ck_cats` and the privacy notice in every language.
 
-The Google tag must not be pasted into the pages. German law asks for a yes before it loads (section 25 TDDDG), and the content security policy blocks inline scripts. `stats.js` loads it after a yes, with advertising refused; a no later deletes the `_ga` cookies and reloads the page. The policy allows Google's addresses for statistics only. The tag exists only in a build for the address in `site/config.mjs`, so `npm run site:view` and copies of this repository send nothing. A tag for advertising, or any new tag in the Tag Manager, first needs its own category, a line in `ck_cats` and in the privacy notice in every language. Google's own check of the tag may report it as missing, because it does not answer the question.
+The Google tag and the Mouseflow snippet must not be pasted into the pages. They may load only after a yes, and the content security policy blocks inline scripts. `stats.js` loads both after a yes, Google with advertising refused; a no later deletes the cookies `_ga` and `mf_` and reloads the page. The policy allows Google's addresses for statistics only, and Mouseflow's. What visitors enter, and the part that shows their district, carry the classes `mf-masked mf-listen` (`HIDE` in `scripts/build-site.mjs`) and are hidden in recordings: give them to every new field. When a yes covers somebody new, raise `ROUND` in `site/consent.js`, so that everybody is asked again. Both exist only in a build for the address in `site/config.mjs`, so `npm run site:view` and copies of this repository send nothing. A tag for advertising, or any new tag in the Tag Manager, first needs its own category, a line in `ck_cats` and in the privacy notice in every language. Google's own check of the tag may report it as missing, because it does not answer the question.
 
 ## Rules for texts
 
@@ -88,7 +88,7 @@ The Google tag must not be pasted into the pages. German law asks for a yes befo
 - Headings are the questions people type into a search engine. The answer comes first, details after.
 - Short sentences. No en or em dashes; write "bis", "nach", "to". `tests/site.test.mjs` checks this.
 - Every price, deadline and rule has a source at the end of the page. Open the source again before you change `CHECKED`.
-- No invented reviews, customers or numbers. The line above the moving list says that the trips are simulated. Keep it for as long as they are: invented requests shown as real ones would mislead people (section 5 UWG).
+- No invented reviews, customers or numbers. The line above the moving list says that the trips are simulated. Keep it for as long as they are: invented requests shown as real ones would mislead people.
 
 ## Real requests on the map
 
@@ -96,7 +96,7 @@ Set `hub` in `site/config.mjs` to the address of the running service. The calcul
 
 ## Before it goes online
 
-1. Fill in `legal` in `site/config.mjs` and have the imprint and privacy notice checked. The workflow stops while something is missing. With a service (`hub`), it also asks for the representative in the EU (Art. 27 GDPR, Art. 13 DSA), because the company is outside the EU.
+1. Fill in `legal` in `site/config.mjs` and have the imprint and privacy notice checked. The workflow stops while something is missing. With a service (`hub`), it also asks for the representative in the EU, because the company is outside the EU.
 2. Build the site with `node scripts/build-site.mjs --publish`. The result is in `_site/`. Nothing is published by a push alone.
 3. Upload it as described below.
 4. Register the domain in Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`.

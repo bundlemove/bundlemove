@@ -1,0 +1,16 @@
+Required Notice: Copyright Alden Peak Technologies SUARL (https://bundlemove.com)
+
+Bundlemove is licensed under the PolyForm Noncommercial License 1.0.0, see LICENSE
+or https://polyformproject.org/licenses/noncommercial/1.0.0
+Versions up to and including 0.1.6 were published under the AGPL-3.0 and stay under it.
+
+Data from others comes with the app and keeps its own license:
+
+- Towns and time zones: GeoNames (https://www.geonames.org), CC BY 4.0
+- Price levels and exchange rates: World Bank (https://data.worldbank.org), CC BY 4.0
+- Country outlines on the website: Natural Earth (https://www.naturalearthdata.com), public domain
+- Movers, roads and distances: OpenStreetMap contributors (https://www.openstreetmap.org/copyright), ODbL
+- Fonts on the website: see site/fonts/OFL.txt, SIL Open Font License 1.1
+- Towns of website visitors: IP Geolocation by DB-IP (https://db-ip.com), CC BY 4.0
+
+For commercial use, write to info@bundlemove.com.

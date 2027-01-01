@@ -35,7 +35,7 @@ function draw(r) {
       over || !waiting || r.notice || !r.by ? null : p(r.short ? say.wt_short : fill('wt_p', { day: day(r.by) })),
       el('div', { className: 'acts' }, btn(say.refresh, act('', load), false), over || !waiting || r.notice || r.short || !r.by ? null : btn(say.wt_cal, save))),
     card(say.save_h, p(say.save_p), el('div', { className: 'acts' }, btn(say.copy, act('', async () => { await navigator.clipboard.writeText(location.href); tell(say.copied); }), false), el('a', { className: 'btn small line', href: `mailto:?subject=${encodeURIComponent(`Bundlemove ${id}`)}&body=${encodeURIComponent(location.href)}` }, say.self))),
-    card(say.what_h, el('ul', {}, el('li', {}, floor(b.from)), el('li', {}, floor(b.to)), ...b.items.map((i) => el('li', {}, `${i.qty} × ${items[i.id] || i.name}`)), b.boxes ? el('li', {}, `${b.boxes} × ${say.box}`) : null),
+    card(say.what_h, el('ul', {}, el('li', {}, floor(b.from)), el('li', {}, floor(b.to)), ...b.items.map((i) => el('li', {}, `${i.qty} × ${items[i.id] || i.name || `${i.w} × ${i.d} × ${i.h} cm`}`)), b.boxes ? el('li', {}, `${b.boxes} × ${say.box}`) : null),
       ['accepted', 'confirmed', 'done'].includes(r.status) ? null : el('div', { className: 'acts' }, btn(say.del, act(say.del_sure, async () => { await call('DELETE', `/briefs/${id}`, { secret }); history.replaceState(null, '', location.pathname); main.replaceChildren(p(say.deleted, 'note'), again()); })))));
 }
 async function load() {

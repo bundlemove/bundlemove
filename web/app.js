@@ -56,7 +56,7 @@ const offered = (o) => cash(o.cents / 100, o.cur, true);
 const nr = (n, d = 1) => new Intl.NumberFormat(loc(), { maximumFractionDigits: d }).format(n);
 const day = (d, o = { day: 'numeric', month: 'short' }) => (d ? new Intl.DateTimeFormat(loc(), { ...o, timeZone: 'UTC' }).format(new Date(d)) : '');
 const span = (a, b) => (!a ? '–' : a === b ? day(a) : `${day(a)} – ${day(b)}`);
-const itemName = (i) => (i.id ? itemIn(cat.items.find((x) => x.id === i.id)) : i.name);
+const itemName = (i) => (i.id ? itemIn(cat.items.find((x) => x.id === i.id)) : (i.name || t('own_thing')) + (!i.name && i.w && i.d && i.h ? ` (${i.w} × ${i.d} × ${i.h} cm)` : ''));
 const place = (e) => e.region || '?';
 const route = (m) => { const two = m.from.country && m.to.country && m.from.country !== m.to.country, at = (e) => place(e) + (two ? ` (${e.country})` : ''); return `${at(m.from)} – ${at(m.to)}`; };
 const german = (e) => !e.country || e.country === 'DE';
@@ -68,7 +68,7 @@ const american = (cc) => ['US', 'CA'].includes(cc);
 const floorText = (n, cc) => (n === null ? '' : n < 0 ? t('fl_b') : n === 0 ? t(american(cc) ? 'fl_us' : 'fl_0') : n >= 6 && !american(cc) ? t('fl_6') : n >= 6 ? t('fl_us6') : t('fl_n', { n: american(cc) ? n + 1 : n }));
 const onlyDE = (s, cc) => (cc === 'DE' ? s : s.replace(/ \([^()]*(Vorderhaus|Hinterhaus|Seitenflügel|Halteverbot)[^()]*\)/, '')); // the German words help only in Germany
 const comma = () => (getLang() === 'ar' ? '، ' : ', ');
-const endText = (e) => [german(e) ? `${e.area.padEnd(5, 'x')} ${e.region}` : `${e.region}, ${land(e.country)}`, floorText(e.floor, e.country), e.building && onlyDE(t(`b_${e.building}`), e.country), e.lift !== 'unknown' && (e.lift === 'none' ? t('lift_none') : `${t('lift')}: ${t(`lift_${e.lift}`)}`), e.carry_m && `${e.carry_m} ${getLang() === 'ar' ? 'م' : 'm'}`, e.parking && onlyDE(t('parking'), e.country)].filter(Boolean).join(comma());
+const endText = (e) => [german(e) ? (e.area.length === 5 ? (e.town ? `${e.area} ${e.region}` : `${e.area} (${t('region_of', { x: e.region })})`) : e.town ? e.region : `${e.area.padEnd(5, 'x')} ${e.region}`) : `${e.region}, ${land(e.country)}`, floorText(e.floor, e.country), e.building && onlyDE(t(`b_${e.building}`), e.country), e.lift !== 'unknown' && (e.lift === 'none' ? t('lift_none') : `${t('lift')}: ${t(`lift_${e.lift}`)}`), e.carry_m && `${e.carry_m} ${getLang() === 'ar' ? 'م' : 'm'}`, e.parking && onlyDE(t('parking'), e.country)].filter(Boolean).join(comma());
 const loadText = (m) => [...m.items.map((i) => `${i.qty}× ${itemName(i)}`), m.boxes && `${m.boxes}× ${t('boxes')}`, m.small && `${m.small}× ${t('small')}`].filter(Boolean).join(comma());
 const extraText = (m) => [...m.special.map((s) => t(`sp_${s}`)), ...m.services.map((s) => t(`sv_${s}`)), m.stops && `${m.stops}× ${t('stops')}`, m.slot !== 'any' && t(`slot_${m.slot}`)].filter(Boolean).join(comma());
 
@@ -120,6 +120,11 @@ function frame(active, n = {}) {
 const show = (h, bind) => { main.innerHTML = put(h); bind?.(); };
 const head = (h, p, right) => html`<div class="head"><div><h1>${h}</h1>${p ? html`<p>${p}</p>` : ''}</div>${right || ''}</div>`;
 
+// ---- what is known about a mover
+const chk = (p) => html`<span class="pill ${{ ok: 'ok', unclear: 'wait', warning: 'late' }[p?.verdict] || ''}">${t(`chk_${p?.verdict || 'none'}`)}</span>`;
+const starsOf = (p) => (p?.stars ? t('stars', { s: nr(p.stars), n: nr(p.reviews, 0), x: p.reviews_from }) : '');
+const known = (p) => html`${p?.stars ? html`<div class="soft small">${starsOf(p)}</div>` : ''}${p?.flags?.length ? html`<div class="small">${p.flags.map((f) => t(`f_${f}`)).join(comma())}</div>` : ''}${p?.services?.length ? html`<div class="soft small">${t('also', { x: p.services.map((s) => t(`sv_${s}`)).join(comma()) })}</div>` : ''}${p?.day ? html`<div class="soft small">${['company', 'licence', 'insurance'].map((k) => `${t(`chk_${k}`)}: ${t(`v_${p[k] || 'not_found'}`)}`).join(' · ')}${p.insured_up_to ? ` (${p.insured_up_to})` : ''}<br>${t('chk_on', { day: day(p.day) })}${(p.sources || []).map((s, i) => html` <a href="${s}" target="_blank" rel="noopener noreferrer">${i + 1}</a>`)}<br>${t('chk_note')}</div>` : ''}`;
+
 // ---- today
 const needText = (x) => { const v = { route: x.move && route(x.move.move), n: x.count, k: x.answered, km: dist(x.saved || 0), id: x.id }; return t(x.count === 1 && TEXT[`n_${x.kind}1`] ? `n_${x.kind}1` : `n_${x.kind}`, v); };
 const needLink = (x) => ({ finish: `#move/${x.id}`, send: `#send/${x.id}`, replies: `#ask/${x.id}`, sent: `#ask/${x.id}`, offers: `#ask/${x.id}`, offer: `#move/${x.id}`, handover: `#move/${x.id}`, notfound: `#move/${x.id}`, past: `#move/${x.id}`, deadline: '#requests/soon', bundles: '#bundles', approve: '#outbox', mail: '#outbox', quotes: `#bundle/${x.id}`, service_down: '#today' }[x.kind]);
@@ -128,19 +133,23 @@ async function today() {
   o.needs = o.needs.filter((x) => OWNER_NEEDS.includes(x.kind) === owner);
   o.events = o.events.filter((e) => e.owner === owner);
   frame('today', { needs: o.needs.length });
-  if (!o.moves.length && !owner) { return show(html`${head(t('hello_h'), t('hello_p'))}<div class="card empty"><h2>${t('first_h')}</h2><p>${t('first_p')}</p><a class="btn main gap" href="#new">${t('nav_new')}</a></div>${dataCard(false)}`, bindData); }
-  show(html`${head(o.needs.length === 0 ? t('today_quiet') : o.needs.length === 1 ? t('today_need1') : t('today_needs', { n: o.needs.length }), '', owner ? html`<a class="btn main" href="#requests">${t('rq_h')}</a>` : html`<a class="btn main" href="#new">${t('nav_new')}</a>`)}
+  if (!o.moves.length && !owner) { show(html`${stoppedCard(o.stopped)}${head(t('hello_h'), t('hello_p'))}<div class="card empty"><h2>${t('first_h')}</h2><p>${t('first_p')}</p><a class="btn main gap" href="#new">${t('nav_new')}</a></div>${dataCard(false)}`, bindData); return bindStop(); }
+  show(html`${owner ? '' : stoppedCard(o.stopped)}${head(o.needs.length === 0 ? t('today_quiet') : o.needs.length === 1 ? t('today_need1') : t('today_needs', { n: o.needs.length }), '', owner ? html`<a class="btn main" href="#requests">${t('rq_h')}</a>` : html`<a class="btn main" href="#new">${t('nav_new')}</a>`)}
   <div class="cols"><div class="stack">
     ${o.needs.length ? html`<section class="card"><h2>${t('needs_h')}</h2><ul class="list gap">${o.needs.map((x, i) => html`<li><b>${needText(x)}</b><a class="btn sm ${i ? '' : 'main'}" href="${needLink(x)}">${t('open')}</a></li>`)}</ul></section>` : ''}
     ${o.moves.length && !owner ? html`<h2>${t('moves_h')}</h2>${o.moves.map((m) => html`<section class="card"><div class="between wrap"><div><a href="#move/${m.id}"><b>${m.move.from.region || m.move.to.region ? route(m.move) : t('nav_new')}</b></a><div class="soft small">${span(m.move.date_from, m.move.date_to)}${m.offer ? ` · ${offered(m.offer)}` : ''}</div></div><div class="row">${pill(m.status)}${canEdit(m) ? html`<button class="btn sm" data-edit="${m.id}">${t('edit')}</button>` : ''}<button class="btn sm quiet danger" data-del="${m.id}">${t('del')}</button></div></div>${m.offer ? '' : summary(m)}</section>`)}` : ''}
   </div><aside class="stack">
     ${owner ? html`<section class="card"><div class="big">${o.pool.open}</div><div class="soft">${t('stat_open')}</div><div class="big gap">${dist(o.saved_km)}</div><div class="soft">${t('stat_saved')}</div></section>` : ''}
     <section class="card"><h2>${t('events_h')}</h2><ul class="list gap small">${o.events.slice(0, 7).map((e) => html`<li><span>${t(`ev_${e.kind}`)}</span><span class="soft">${new Intl.DateTimeFormat(loc(), { day: 'numeric', month: 'short' }).format(new Date(e.at))}</span></li>`)}</ul></section>
-    ${owner ? '' : dataCard(true)}
-  </aside></div>`, bindData);
+    ${owner ? '' : html`${dataCard(true)}${o.stopped ? '' : stopCard()}`}
+  </aside></div>`, bindData); bindStop();
   on('[data-edit]', 'click', (_, b) => editMove(o.moves.find((m) => m.id === b.dataset.edit), b));
   on('[data-del]', 'click', (_, b) => deleteMove(b.dataset.del, b));
 }
+/** The person's own off switch, and what it says afterwards. */
+const stopCard = () => html`<section class="card" id="stop"><h2>${t('stop_h')}</h2><p class="soft small gap">${t('stop_p')}</p><button class="btn danger gap" data-stop="1">${t('stop_do')}</button></section>`;
+const stoppedCard = (s) => (s ? html`<section class="card alert" id="stopped" role="status"><h2>${t('stopped_h')}</h2><p class="gap">${t('stopped_p', { day: day(s.at.slice(0, 10)) })}</p><p class="gap">${s.sent ? t('stopped_sent', { n: s.sent }) : t('stopped_none')}</p>${s.left.length ? html`<p class="note warn gap">${t('stopped_left', { x: s.left.join(comma()) })}</p>` : ''}<p class="soft small gap">${t('stop_again_p')}</p><button class="btn gap" data-stop="">${t('stop_again')}</button></section>` : '');
+const bindStop = () => on('[data-stop]', 'click', (_, b) => busy(b, async () => { await api('PUT', '/stop', { on: !!b.dataset.stop }); await go(); }));
 /** Take everything along, bring it back, or wipe it. The browser saves the file; nothing is sent anywhere. */
 const dataCard = (some) => html`<section class="card" id="data"><h2>${t('data_h')}</h2><p class="soft small gap">${t(some ? 'data_p' : 'data_p0')}</p><div class="row gap">${some ? html`<button class="btn sm" id="out">${t('data_save')}</button>` : ''}<button class="btn sm" id="in">${t('data_load')}</button><input type="file" id="file" accept=".json,application/json" aria-label="${t('data_load')}" hidden>${some ? html`<button class="btn sm quiet danger" id="wipe">${t('data_del')}</button>` : ''}</div>${some ? html`<details class="gap" id="who"><summary>${t('r_h')}</summary><div class="small gap"></div></details>` : ''}</section>`;
 function bindData() {
@@ -233,7 +242,7 @@ function draft(m) {
   show(html`${back('#today', t('back'))}${head(t(started ? 'edit_h' : 'nav_new'), started ? '' : t('new_p'))}<form class="stack" autocomplete="off"><div class="half">${end('from', t('from_h'))}${end('to', t('to_h'))}</div>
     <section class="card"><h2>${t('when_h')}</h2><div class="grid four gap">${field(t('date_from'), html`<input type="date" name="date_from" min="${cat.today}" value="${mv.date_from}">`)}${field(t('date_to'), html`<input type="date" name="date_to" min="${cat.today}" value="${mv.date_to}">`)}${field(t('slot'), sel('slot', mv.slot, ['any', 'morning', 'midday', 'evening'].map((v) => [v, t(`slot_${v}`)])))}${field(t('stops'), sel('stops', mv.stops, [0, 1, 2, 3].map((n) => [n, n])))}</div><p class="soft small gap">${t('when_hint')}</p></section>
     <section class="card"><h2>${t('what_h')}</h2><div class="add gap">${field(t('add_item'), html`<input id="add" placeholder="${t('add_ph')}" autocomplete="off">`)}<div class="opts" id="opts" hidden></div><div class="unseen" id="hits" role="status"></div></div><ul class="list gap" id="items"></ul><h3 class="gap">${t('special_h')}</h3><div class="gap">${chips(t('special_h'), 'special', ['over80', 'piano', 'sbs_fridge', 'glass'].map((v) => [v, t(`sp_${v}`)]), mv.special)}</div></section>
-    <section class="card"><h2>${t('extra_h')}</h2><div class="gap">${chips(t('extra_h'), 'services', ['pack', 'unpack', 'dismantle', 'reassemble', 'storage', 'disposal'].map((v) => [v, t(`sv_${v}`)]), mv.services)}</div><div class="gap">${field(html`${t('note')} <small>${t('note_hint')}</small>`, html`<textarea name="note" rows="2" maxlength="500">${mv.note}</textarea>`)}</div></section></form>
+    <section class="card"><h2>${t('extra_h')}</h2><div class="gap">${chips(t('extra_h'), 'services', ['pack', 'unpack', 'dismantle', 'reassemble', 'storage', 'disposal', 'paint', 'clean', 'kitchen'].map((v) => [v, t(`sv_${v}`)]), mv.services)}</div><div class="gap">${field(html`${t('note')} <small>${t('note_hint')}</small>`, html`<textarea name="note" rows="2" maxlength="500">${mv.note}</textarea>`)}</div></section></form>
     <p class="soft small gap">${t('src_places')}</p><div id="gaps" class="note warn gap" role="status" hidden></div><div class="row gap"><button class="btn main" id="next">${t('check_send')}</button><button class="btn quiet danger" id="del" ${started ? '' : raw('hidden')}>${t('del_move')}</button></div>`);
   $('#next').onclick = (e) => busy(e.target, async () => { await flush(); if (timer === -1) return; if (m.missing.length) { gaps(); mark(); where(m.missing[0]).focus(); } else location.hash = `#send/${m.id}`; });
   $('#del').onclick = (e) => deleteMove(m.id, e.target);
@@ -280,7 +289,7 @@ function draft(m) {
   for (const s of ['from', 'to']) {
     const el = $(`[data-end=${s}] [name=area]`), list = $(`#towns-${s}`); let asked = 0;
     const shut = () => { list.hidden = true; el.setAttribute('aria-expanded', 'false'); };
-    const take = (b) => { el.value = b.dataset.name; mv[s].area = b.dataset.area; priv = { ...priv, [`${s}_plz`]: '', [`${s}_city`]: b.dataset.name }; shut(); push(); el.focus(); };
+    const take = (b) => { el.value = b.dataset.name; mv[s].area = b.dataset.area; mv[s].town = ''; priv = { ...priv, [`${s}_plz`]: '', [`${s}_city`]: b.dataset.name }; shut(); push(); el.focus(); };
     el.addEventListener('input', async () => {
       const q = el.value.trim(), n = ++asked; if (q.length < 2 || /^\d+$/.test(q)) return shut();
       const hits = await api('GET', `/places?${new URLSearchParams({ q, country: mv[s].country, lang: getLang() })}`).catch(() => []);
@@ -298,10 +307,10 @@ function draft(m) {
     const el = e.target, s = el.closest('[data-end]')?.dataset.end;
     if (!el.name) return;
     if (s) {
-      if (el.name === 'area') { const v = el.value.trim(), plz = mv[s].country === 'DE' && /^\d{5}$/.test(v); mv[s].area = v; priv = { ...priv, [`${s}_plz`]: plz ? v : '', [`${s}_city`]: plz ? '' : v }; }
+      if (el.name === 'area') { const v = el.value.trim(), plz = mv[s].country === 'DE' && /^\d{5}$/.test(v); mv[s].area = v; mv[s].town = ''; priv = { ...priv, [`${s}_plz`]: plz ? v : '', [`${s}_city`]: plz ? '' : v }; }
       else if (el.name === 'country') {
         // Another country, another town. The delivery follows the pick-up until it has a town of its own.
-        const change = (side) => { const box = $(`[data-end=${side}]`), a = $('[name=area]', box); mv[side].country = el.value; $('[name=country]', box).value = el.value; mv[side].area = a.value = ''; priv = { ...priv, [`${side}_plz`]: '', [`${side}_city`]: '' }; $('[data-town]', box).textContent = townLabel(el.value); $('[name=floor]', box).outerHTML = put(sel('floor', mv[side].floor, floors(el.value))); $('[name=building]', box).outerHTML = put(sel('building', mv[side].building, builds(el.value))); $('[data-park]', box).textContent = onlyDE(t('parking'), el.value); };
+        const change = (side) => { const box = $(`[data-end=${side}]`), a = $('[name=area]', box); mv[side].country = el.value; $('[name=country]', box).value = el.value; mv[side].area = mv[side].town = a.value = ''; priv = { ...priv, [`${side}_plz`]: '', [`${side}_city`]: '' }; $('[data-town]', box).textContent = townLabel(el.value); $('[name=floor]', box).outerHTML = put(sel('floor', mv[side].floor, floors(el.value))); $('[name=building]', box).outerHTML = put(sel('building', mv[side].building, builds(el.value))); $('[data-park]', box).textContent = onlyDE(t('parking'), el.value); };
         change(s); if (s === 'from') { settle(el.value); if (!mv.to.area) change('to'); }
       }
       else mv[s][el.name] = el.type === 'checkbox' ? el.checked : el.name === 'floor' ? (el.value === '' ? null : Number(el.value)) : el.name === 'carry_m' ? Number(el.value) || 0 : el.value;
@@ -313,17 +322,17 @@ function draft(m) {
 }
 
 // ---- what leaves this computer
-const briefList = (b) => html`<dl class="kv"><dt>${t('b_id')}</dt><dd><b class="num">${b.id}</b></dd><dt>${t('b_from')}</dt><dd>${endText(b.from)}</dd><dt>${t('b_to')}</dt><dd>${endText(b.to)}</dd><dt>${t('b_when')}</dt><dd>${span(b.date_from, b.date_to)}</dd><dt>${t('b_what')}</dt><dd>${loadText(b)}</dd><dt>${t('b_vol')}</dt><dd>${vol(b.volume_m3)}</dd>${b.customs ? html`<dt>${t('b_customs')}</dt><dd>${t('b_customs_y')}</dd>` : ''}${extraText(b) ? html`<dt>${t('b_extra')}</dt><dd>${extraText(b)}</dd>` : ''}${b.note ? html`<dt>${t('b_note')}</dt><dd>${b.note}</dd>` : ''}</dl>`;
+const briefList = (b) => html`<dl class="kv"><dt>${t('b_id')}</dt><dd><b class="num">${b.id}</b></dd><dt>${t('b_from')}</dt><dd>${endText(b.from)}</dd><dt>${t('b_to')}</dt><dd>${endText(b.to)}</dd><dt>${t('b_when')}</dt><dd>${span(b.date_from, b.date_to)}</dd><dt>${t('b_what')}</dt><dd>${loadText(b)}</dd><dt>${t('b_vol')}</dt><dd>${vol(b.volume_m3)}</dd>${b.customs ? html`<dt>${t('b_customs')}</dt><dd>${t('b_customs_y')}</dd>` : ''}${extraText(b) ? html`<dt>${t('b_extra')}</dt><dd>${extraText(b)}</dd>` : ''}</dl>`;
 async function sendPage(id) {
   const m = await api('GET', `/moves/${id}`);
   if (m.status !== 'draft') { location.replace(`#move/${id}`); return; }
   if (m.missing.length) { location.replace(`#move/${id}`); return; }
   if (!conf.hub_url && !conf.pool) { location.replace(`#ask/${id}`); return; } // no service: the person asks movers themselves
-  frame('today');
-  const p = m.private, empty = html`<span class="soft">${t('p_notyet')}</span>`, addr = (s) => [p[`${s}_street`], [p[`${s}_plz`], p[`${s}_city`]].filter(Boolean).join(' ')].filter(Boolean).join(comma()) || empty;
+  frame('today'); const { stopped } = await api('GET', '/stop'); if (stopped) { show(html`${back(`#move/${id}`, t('back'))}${stoppedCard(stopped)}`); return bindStop(); }
+  const p = m.private, empty = html`<span class="soft">${t('p_notyet')}</span>`, addr = (s) => [p[`${s}_street`], p[`${s}_plz`] !== m.brief[s].area && p[`${s}_plz`]].filter(Boolean).join(comma()) || empty; // the town goes out, and in Germany its postal code
   show(html`${back(`#move/${id}`, t('back'))}${head(t('send_h'))}
     <div class="half"><section class="card keep"><h2>${t('keep_h')}</h2><p class="soft small gap">${t('keep_p')}</p><dl class="kv gap"><dt>${t('p_name')}</dt><dd>${p.name || empty}</dd><dt>${t('p_phone')}</dt><dd>${p.phone ? html`<bdi dir="ltr">${p.phone}</bdi>` : empty}</dd><dt>${t('p_email')}</dt><dd>${p.email || empty}</dd><dt>${t('p_from')}</dt><dd>${addr('from')}</dd><dt>${t('p_to')}</dt><dd>${addr('to')}</dd></dl></section>
-    <section class="card goes"><h2>${t('goes_h')}</h2><p class="soft small gap">${t('goes_p')}</p><div class="gap">${briefList(m.brief)}</div></section></div>
+    <section class="card goes"><h2>${t('goes_h')}</h2><p class="soft small gap">${t('goes_p')}</p><div class="gap">${briefList(m.shared)}</div>${m.brief.items.some((i) => !i.id) ? html`<p class="soft small gap">${t('goes_own')}</p>` : ''}</section></div>${m.brief.volume_m3 >= conf.van_m3 ? html`<section class="card keep"><p>${t('send_full')}</p><a class="btn main gap" href="#ask/${id}">${t('a_self')}</a></section>` : ''}
     <section class="card"><label class="check"><input type="checkbox" id="c1"><span>${t('c_share')}</span></label><label class="check"><input type="checkbox" id="c2"><span>${t('c_broker')}</span></label>${conf.hub_url ? html`<label class="check"><input type="checkbox" id="c3"><span>${t('c_map')}</span></label>` : ''}
     ${daysTo(m.move.date_from) < 14 ? html`<p class="note warn gap">${t('wt_short')}</p>` : ''}<div class="row gap">${conf.hub_url ? html`<button class="btn main" data-via="hub">${t('send_hub')}</button>` : ''}${conf.pool ? html`<button class="btn ${conf.hub_url ? '' : 'main'}" data-via="self">${t(conf.demo && !conf.hub_url ? 'send_hub' : 'send_self')}</button>` : ''}<a class="btn" href="#ask/${id}">${t('a_self')}</a></div></section>`);
   on('[data-via]', 'click', (_, b) => busy(b, async () => {
@@ -335,21 +344,22 @@ async function sendPage(id) {
 // ---- asking movers yourself: no service needed, every message goes out from the person's own mailbox
 const chosen = { id: '', ticked: new Set(), lang: {} }, AT_ONCE = 10, SHOWN = 8;
 async function askPage(id, s) {
-  s ||= await api('GET', `/moves/${id}/movers`);
+  s ||= await api('GET', `/moves/${id}/movers`); const { stopped } = await api('GET', '/stop'); // then only the answers are shown
   if (s.status !== 'draft') { location.replace(`#move/${id}`); return; }
   if (chosen.id !== id) Object.assign(chosen, { id, ticked: new Set(), lang: {}, hand: false });
   frame('today');
   const again = (n) => askPage(id, n), url = `/moves/${id}/movers`, e = s.estimate, of = (st) => s.movers.filter((m) => m.status === st && (st === 'quoted' || st === 'found' || !m.by_agent)), found = of('found');
   // What the agent has sent shows as a number. The person meets a mover once there is an offer.
   const by = s.movers.filter((m) => m.by_agent && m.status !== 'found'), box = s.mailbox, agent = by.length ? html`<section class="card keep"><h2>${t('s_h', { n: by.length, k: by.filter((m) => m.status !== 'asked').length })}</h2><p class="gap">${t('s_p')}</p>${by.some((m) => m.old) ? html`<p class="note warn gap">${t('s_old')}</p>` : ''}</section>`
-    : box ? html`<section class="card keep"><h2>${t('b_ok_h', { box: t(`box_${box}`) })}</h2><p class="gap">${t(s.agreed ? 'b_yes' : 'b_ok_p', { n: s.most })}</p></section>` : html`<section class="card alert"><h2>${t('b_h')}</h2><p class="gap">${t('b_p')}</p></section>`;
+    : stopped ? '' : box ? html`<section class="card keep"><h2>${t('b_ok_h', { box: t(`box_${box}`) })}</h2><p class="gap">${t(s.agreed ? 'b_yes' : 'b_ok_p', { n: s.most })}</p></section>` : html`<section class="card alert"><h2>${t('b_h')}</h2><p class="gap">${t('b_p')}</p></section>`;
   for (const n of chosen.ticked) if (!found.some((m) => m.id === n && m.email)) chosen.ticked.delete(n);
   const two = place(s.move.from) !== place(s.move.to), towns = new Intl.ListFormat(loc(), { type: 'conjunction' }).format(two ? [place(s.move.from), place(s.move.to)] : [place(s.move.from)]);
   const reach = (m) => html`${m.phone ? html`<a href="tel:${m.phone.replace(/[^+\d]/g, '')}"><bdi dir="ltr">${m.phone}</bdi></a>` : ''}${m.phone && (m.website || m.email) ? ' · ' : ''}${m.website ? html`<a href="${m.website}" target="_blank" rel="noopener noreferrer">${t('m_web')}</a>` : ''}${m.website && m.email ? ' · ' : ''}${m.email ? html`<bdi dir="ltr">${m.email}</bdi>` : ''}`;
-  const who = (m) => html`<b>${m.name}</b><div class="soft small">${m.km === null ? '' : `${t('a_km', { km: dist(m.km), town: m.town })} · `}${reach(m)}</div>`;
+  const about = (m) => (m.profile?.day || m.profile?.stars || m.profile?.services?.length || m.profile?.flags?.length ? html`<div>${chk(m.profile)}</div>${known(m.profile)}` : '');
+  const who = (m) => html`<b>${m.name}</b><div class="soft small">${m.km === null ? '' : `${t('a_km', { km: dist(m.km), town: m.town })} · `}${reach(m)}</div>${about(m)}`;
   const quote = (m) => html`<details><summary>${t(m.cents ? 'edit' : 'a_price')}</summary><form class="grid gap" data-quote="${m.id}">${field(t('q_total', { cur: s.cur }), html`<input name="amount" type="number" min="0.01" step="0.01" required value="${m.cents ? m.cents / 100 : ''}">`)}${field(t('q_day'), html`<input name="day" type="date" required min="${cat.today}" value="${m.day || s.move.date_from}">`)}<label class="check all"><input type="checkbox" name="insured" ${m.insured ? raw('checked') : ''}><span>${t('q_ins')}</span></label><div class="all"><button class="btn main">${t('save')}</button></div></form></details>`;
   const set = (m, st, key) => html`<button class="btn sm" data-set="${st}" data-n="${m.id}">${t(key)}</button>`, gone = (m) => html`<button class="btn sm quiet danger" data-drop="${m.id}" aria-label="${t('remove')}: ${m.name}">${t('remove')}</button>`;
-  const row = (m) => html`<li><div>${m.email ? html`<label class="check"><input type="checkbox" data-tick="${m.id}" ${chosen.ticked.has(m.id) ? raw('checked') : ''}><span><b>${m.name}</b></span></label><div class="soft small">${m.km === null ? '' : `${t('a_km', { km: dist(m.km), town: m.town })} · `}${reach(m)}</div>` : who(m)}</div><div class="row end">${m.email ? '' : set(m, 'asked', 'a_mark')}${gone(m)}</div></li>`;
+  const row = (m) => html`<li><div>${m.email ? html`<label class="check"><input type="checkbox" data-tick="${m.id}" ${chosen.ticked.has(m.id) ? raw('checked') : ''}><span><b>${m.name}</b></span></label><div class="soft small">${m.km === null ? '' : `${t('a_km', { km: dist(m.km), town: m.town })} · `}${reach(m)}</div>${about(m)}` : who(m)}</div><div class="row end">${m.email ? '' : set(m, 'asked', 'a_mark')}${gone(m)}</div></li>`;
   const side = (k) => { const list = found.filter((m) => m.side === k); if (!list.length) return ''; const l = (chosen.lang[k] ||= list[0].lang), mail = s.mails[l];
     return html`<section class="card" data-side="${k}"><h2>${t('a_near', { town: list[0].town })}</h2><ul class="list gap">${list.slice(0, SHOWN).map(row)}</ul>${list.length > SHOWN ? html`<details><summary>${t('a_more', { n: list.length - SHOWN })}</summary><ul class="list gap">${list.slice(SHOWN).map(row)}</ul></details>` : ''}
       ${list.some((m) => m.email) ? html`<div class="row gap"><button class="btn main" data-mail="${k}"></button></div><p class="soft small gap">${t('a_bcc', { n: AT_ONCE })}</p>` : ''}
@@ -357,13 +367,14 @@ async function askPage(id, s) {
   const hand = () => html`<section class="card"><button class="btn ${found.length ? '' : 'main'}" id="search">${t('a_find', { x: towns })}</button><p class="soft small gap">${t('a_osm')}</p><p class="note gap" id="nobody" hidden>${t('a_none')}</p></section>
     ${side('from')}${side('to')}
     <section class="card"><details><summary>${t('m_add')}</summary><form class="grid gap" id="add-own">${field(t('m_name'), html`<input name="name" required maxlength="120">`)}${field(t('p_email'), html`<input name="email" type="email">`)}${field(t('p_phone'), html`<input name="phone">`)}${field(t('m_web'), html`<input name="website">`)}<div class="all"><button class="btn main">${t('save')}</button></div></form></details></section>`;
-  show(html`${back(`#move/${id}`, t('edit_move'))}${head(t('a_h'), t(by.length || box ? 'a_p2' : 'a_p'))}<div class="cols"><div class="stack">
-    ${of('quoted').length ? html`<section class="card goes"><h2>${t('a_quotes')}</h2><ul class="list gap">${of('quoted').map((m) => html`<li><div><div class="big">${cash(m.cents / 100, s.cur, true)}</div>${who(m)}<p class="small">${day(m.day, { weekday: 'long', day: 'numeric', month: 'long' })} · ${t(m.insured ? 'insured_y' : 'insured_n')}</p>${quote(m)}</div><div class="row end"><button class="btn main" data-book="${m.id}">${t('a_book')}</button>${set(m, 'no', 'a_no')}</div></li>`)}</ul></section>` : ''}
+  show(html`${back(`#move/${id}`, t('edit_move'))}${stoppedCard(stopped)}${head(t('a_h'), t(by.length || box ? 'a_p2' : 'a_p'))}<div class="cols"><div class="stack">
+    ${of('quoted').length ? html`<section class="card goes"><h2>${t('a_quotes')}</h2><ul class="list gap">${of('quoted').map((m) => html`<li><div><div class="big">${cash(m.cents / 100, s.cur, true)}</div>${who(m)}<p class="small">${day(m.day, { weekday: 'long', day: 'numeric', month: 'long' })} · ${t(m.insured ? 'insured_y' : 'insured_n')}${m.haggled ? ` · ${t('talked')}` : ''}</p>${quote(m)}</div><div class="row end"><button class="btn main" data-book="${m.id}">${t('a_book')}</button>${set(m, 'no', 'a_no')}</div></li>`)}</ul></section>` : ''}
     ${agent}
     ${of('asked').length ? html`<section class="card"><h2>${t('a_asked')}</h2><ul class="list gap">${of('asked').map((m) => html`<li><div>${who(m)}${quote(m)}</div><div class="row end">${set(m, 'no', 'a_no')}${set(m, 'found', 'a_undo')}</div></li>`)}</ul></section>` : ''}
-    ${by.length || box ? html`<details id="hand" ${chosen.hand ? raw('open') : ''}><summary>${t('s_hand')}</summary><div class="stack gap">${hand()}</div></details>` : html`<h2>${t('s_hand_h')}</h2>${hand()}`}
+    ${stopped ? '' : by.length || box ? html`<details id="hand" ${chosen.hand ? raw('open') : ''}><summary>${t('s_hand')}</summary><div class="stack gap">${hand()}</div></details>` : html`<h2>${t('s_hand_h')}</h2>${hand()}`}
     ${of('no').length ? html`<section class="card"><details><summary>${t('a_nos', { n: of('no').length })}</summary><ul class="list gap">${of('no').map((m) => html`<li><div>${who(m)}</div><div class="row end">${set(m, 'asked', 'a_back')}${gone(m)}</div></li>`)}</ul></details></section>` : ''}
-  </div><aside class="stack">${e ? html`<section class="card"><h2>${t('est_h')}</h2><div class="big">${cash(e.low, e.cur)} – ${cash(e.high, e.cur)}</div><p class="soft small">${t('est_own', { eur: cash(e.dedicated, e.cur) })}<br>${e.rough ? t('est_rough', { y: cat.price_year }) : t('est_note')}</p></section>` : ''}<section class="card"><p class="small">${t('a_check')}</p><p class="soft small gap">${t('osm')}</p></section></aside></div>`);
+  </div><aside class="stack">${stopped ? '' : permitCard(s)}${e ? html`<section class="card"><h2>${t('est_h')}</h2><div class="big">${cash(e.low, e.cur)} – ${cash(e.high, e.cur)}</div><p class="soft small">${t('est_own', { eur: cash(e.dedicated, e.cur) })}<br>${e.rough ? t('est_rough', { y: cat.price_year }) : t('est_note')}</p></section>` : ''}<section class="card"><p class="small">${t('a_check')}</p><p class="soft small gap">${t('osm')}</p></section></aside></div>`);
+  bindStop(); if ($('#permit')) $('#permit').onclick = (ev) => busy(ev.target, async () => { await api('PUT', '/mandate', { on: !s.mandate }); await askPage(id); });
   if ($('#hand')) $('#hand').ontoggle = (ev) => { chosen.hand = ev.target.open; };
   const picked = (k) => found.filter((m) => m.side === k && chosen.ticked.has(m.id));
   const count = () => main.querySelectorAll('[data-mail]').forEach((b) => { const n = picked(b.dataset.mail).length; b.disabled = !n || n > AT_ONCE; b.textContent = n === 1 ? t('a_mail1') : t('a_mail', { n }); });
@@ -380,6 +391,7 @@ async function askPage(id, s) {
   on('[data-drop]', 'click', (_, b) => busy(b, async () => again(await api('DELETE', `${url}/${b.dataset.drop}`))));
   on('[data-quote]', 'submit', (ev, f) => { ev.preventDefault(); busy(ev.submitter, async () => { again(await api('PUT', `${url}/${f.dataset.quote}`, { status: 'quoted', amount: f.amount.value, day: f.day.value, insured: f.insured.checked })); toast(t('saved')); }); });
   on('[data-book]', 'click', (_, b) => { const m = s.movers.find((x) => x.id === Number(b.dataset.book)); if (confirm(t('a_sure', { name: m.name, eur: cash(m.cents / 100, s.cur, true) }))) busy(b, async () => { await api('POST', `${url}/${m.id}/book`, {}); location.hash = `#move/${id}`; }); });
+  if (stopped) return;
   $('#add-own').onsubmit = (ev) => { ev.preventDefault(); busy(ev.submitter, async () => again(await api('POST', url, Object.fromEntries(new FormData(ev.target))))); };
   $('#search').onclick = (ev) => busy(ev.target, async () => {
     const n = await api('POST', `${url}/find`, {}), old = new Set(s.movers.map((m) => m.id));
@@ -388,6 +400,9 @@ async function askPage(id, s) {
     await again(n); toast(t('found', { n: n.added })); if (!n.movers.length) $('#nobody').hidden = false;
   });
 }
+
+/** The standing permission. The words are the same as in TERMS.md. */
+const permitCard = (s) => html`<section class="card"><div class="between wrap"><h2>${t('permit_h')}</h2>${s.mandate ? html`<span class="pill ok">${t('permit_is', { day: day(s.mandate.at.slice(0, 10)) })}</span>` : ''}</div><details class="gap" ${s.mandate ? '' : raw('open')}><summary>${t('text')}</summary><p class="small gap">${t('permit_p', { n: s.most })}</p><p class="small gap">${t('permit_p2')}</p></details><button class="btn ${s.mandate ? '' : 'main'} gap" id="permit">${t(s.mandate ? 'permit_off' : 'permit_on')}</button></section>`;
 
 // ---- a sent move
 async function movePage(id) {
@@ -398,7 +413,8 @@ async function movePage(id) {
   show(html`${back('#today', t('back'))}${head(route(m.move), html`<bdi>${m.id}</bdi> · ${span(m.move.date_from, m.move.date_to)}`, html`<div class="row"><button class="btn" id="print">${t('print')}</button>${m.via === 'own' ? '' : html`<button class="btn" id="ref">${t('refresh')}</button>`}</div>`)}
   <div class="cols"><div class="stack">${m.via === 'own' ? html`<section class="card">${m.status === 'done' ? html`<p>${t('ex_done')}</p>` : html`<p>${t('a_ex')}</p><button class="btn gap" id="unbook">${t('a_unbook')}</button>`}</section>` : html`<section class="card"><h2>${t('track_h')}</h2><ol class="track gap">${steps.map((s, i) => html`<li class="${i <= at ? 'on' : ''}" ${i === at ? raw('aria-current="step"') : ''}>${t(`st_${s}`)}</li>`)}</ol>${TEXT[`ex_${m.status}`] && !(m.past && m.status !== 'done') ? html`<p class="gap">${t(`ex_${m.status}`)}</p>` : ''}</section>`}
   ${m.via === 'self' && !conf.demo && m.status === 'open' ? html`<section class="card"><p>${t('self_p')}</p><a class="btn gap" href="#requests">${t('self_go')}</a></section>` : ''}${noticeCard(m)}
-  ${o ? html`<section class="card goes"><h2>${t('offer_h')}</h2><div class="big gap">${offered(o)}</div><p>${t('offer_by', { mover: o.mover, city: o.city, day: day(o.day, { weekday: 'long', day: 'numeric', month: 'long' }) }).replace(/([,،])\s*[,،]/, '$1')}</p>${m.via === 'own' ? '' : html`<p class="soft">${o.loads > 1 ? t('offer_loads', { n: o.loads }) : t('offer_solo')}</p>`}<p class="note ${o.insured ? '' : 'warn'} gap">${t(o.insured ? 'insured_y' : 'insured_n')}</p>${o.note ? html`<p class="gap">${o.note}</p>` : ''}${m.status === 'offered' ? html`<div class="row gap"><button class="btn main" id="yes">${t('accept')}</button><button class="btn" id="no">${t('decline')}</button></div>` : ''}</section>` : ''}
+  ${m.words?.length ? html`<section class="card alert"><h2>${t('words_h')}</h2>${m.words.map((w) => html`<blockquote class="gap" dir="auto">${w.text}</blockquote>`)}<p class="soft small gap">${t('words_p')}</p></section>` : ''}
+  ${o ? html`<section class="card goes"><h2>${t('offer_h')}</h2><div class="big gap">${offered(o)}</div><p>${t('offer_by', { mover: o.mover, city: o.city, day: day(o.day, { weekday: 'long', day: 'numeric', month: 'long' }) }).replace(/([,،])\s*[,،]/, '$1')}</p>${o.stars ? html`<p>${starsOf(o)}</p>` : ''}${m.via === 'own' ? '' : html`<p class="soft">${o.loads > 1 ? t('offer_loads', { n: o.loads }) : t('offer_solo')}</p>`}<p class="note ${o.insured ? '' : 'warn'} gap">${t(o.insured ? 'insured_y' : 'insured_n')}</p>${o.note ? html`<p class="gap">${o.note}</p>` : ''}${m.status === 'offered' ? html`<div class="row gap"><button class="btn main" id="yes">${t('accept')}</button><button class="btn" id="no">${t('decline')}</button></div>` : ''}</section>` : ''}
   ${m.handover && m.status !== 'done' ? html`<section class="card keep"><h2>${t('hand_h', { mover: o.mover })}</h2>${m.handed ? html`<p class="note gap">${t('hand_done')}</p>` : ''}<p class="soft gap">${t('hand_p')}</p><p class="gap">${t('hand_contact', { x: [o.contact.email, o.contact.phone, o.contact.website].filter(Boolean).join(', ') || '–' })}</p><form class="grid gap" id="priv">${field(t('p_name'), html`<input name="name" autocomplete="name" value="${m.private.name}">`)}${field(t('p_phone'), html`<input name="phone" autocomplete="tel" value="${m.private.phone}">`)}${['from', 'to'].map((s) => html`<h3 class="all">${t(`p_${s}`)}</h3>${field(t('p_street'), html`<input name="${s}_street" value="${m.private[`${s}_street`]}">`)}${field(t('p_extra'), html`<input name="${s}_extra" value="${m.private[`${s}_extra`]}">`)}${field(t('p_plz'), html`<input name="${s}_plz" value="${m.private[`${s}_plz`]}">`)}${field(t('p_city'), html`<input name="${s}_city" value="${m.private[`${s}_city`]}">`)}`)}<div class="all"><button class="btn">${t('save')}</button></div></form>
     ${m.handover_missing.length ? html`<p class="note warn gap">${t('hand_miss')} ${m.handover_missing.map((k) => (/^(from|to)_/.test(k) ? `${t(`p_${k.split('_')[0]}`)}: ${t(`p_${k.split('_')[1]}`)}` : t(`p_${k}`))).join(' · ')}</p>` : html`<pre class="mail gap" dir="auto">${m.handover.body}</pre><div class="row gap">${o.contact.email ? html`<a class="btn main" href="${mailto(o.contact.email, m.handover.subject, m.handover.body)}">${t('hand_mail')}</a>` : html`<span>${t('hand_nomail', { phone: o.contact.phone || o.contact.website })}</span>`}<button class="btn" id="cp">${t('copy')}</button>${m.handed ? '' : html`<button class="btn" id="handed">${t('mark_sent')}</button>`}</div>`}</section>` : ''}
   </div><aside><section class="card">${van([{ m3: m.brief.volume_m3 }], conf.van_m3)}<div class="gap">${briefList(m.brief)}</div></section>${canEdit(m) ? html`<button class="btn wide gap" id="edit">${t('edit_move')}</button>` : ''}<button class="btn wide gap" id="again">${t('copy_move')}</button><button class="btn quiet danger wide gap" id="del">${t('del_move')}</button></aside></div>`);
@@ -422,13 +438,14 @@ function noticeCard(m) {
   const n = m.notice;
   if (!['open', 'bundled'].includes(m.status) || !n) return '';
   if (m.past) return html`<section class="card alert"><h2>${t('past_h')}</h2><p class="gap">${t('past_p')}</p><button class="btn main gap" id="reopen">${t('nf_dates')}</button></section>`;
-  if (n.due && !n.acked) return html`<section class="card alert"><h2>${t('nf_h')}</h2><p class="gap">${t('nf_p', { day: longDay(m.move.date_from) })}</p><ul class="list gap"><li><div><b>${t('nf_dates_p')}</b></div><button class="btn main" id="reopen">${t('nf_dates')}</button></li>${m.estimate ? html`<li><div><b>${t('nf_own', { eur: cash(m.estimate.dedicated, m.estimate.cur) })}</b></div></li>` : ''}<li><div><b>${t('ex_open')}</b></div><button class="btn" id="keep">${t('nf_keep')}</button></li></ul></section>`;
+  if (n.due && !n.acked) return html`<section class="card alert"><h2>${t('nf_h')}</h2><p class="gap">${t('nf_p', { day: longDay(m.move.date_from) })}</p><ul class="list gap"><li><div><b>${t('nf_dates_p')}</b></div><button class="btn main" id="reopen">${t('nf_dates')}</button></li>${m.estimate ? html`<li><div><b>${t('nf_own', { eur: cash(m.estimate.dedicated, m.estimate.cur) })}</b></div></li>` : ''}<li><div><b>${t('nf_ask_p')}</b></div><button class="btn" id="selfask">${t('a_self')}</button></li><li><div><b>${t('ex_open')}</b></div><button class="btn" id="keep">${t('nf_keep')}</button></li></ul></section>`;
   if (n.due) return html`<section class="card"><p>${t('nf_kept')}</p><button class="btn gap" id="reopen">${t('nf_dates')}</button></section>`;
   return html`<section class="card"><p>${n.short ? t('wt_short') : html`<b>${t('wt_p', { day: longDay(n.day) })}</b>`}</p><p class="soft small gap">${t('wt_note')}</p><div class="row gap">${n.short ? '' : html`<button class="btn" id="cal">${t('wt_cal')}</button>`}${canPush() && Notification.permission !== 'granted' ? html`<button class="btn" id="push">${t('wt_push')}</button>` : ''}</div>${canPush() && Notification.permission === 'granted' ? html`<p class="small gap">${t('wt_push_ok')}</p>` : ''}</section>`;
 }
 function bindNotice(m) {
   const act = (id, fn) => { const b = $(id); if (b) b.onclick = () => busy(b, fn); };
   act('#keep', async () => { await api('POST', `/moves/${m.id}/keep`, {}); await movePage(m.id); });
+  act('#selfask', async () => { if (!confirm(t('nf_self_sure'))) return; await api('POST', `/moves/${m.id}/reopen`, {}); goTo(`#ask/${m.id}`); });
   if ($('#reopen')) $('#reopen').onclick = (e) => editMove(m, e.target);
   act('#push', async () => { if (await Notification.requestPermission() === 'granted') await movePage(m.id); else toast(t('wt_push_no')); });
   act('#cal', () => saveFile(`bundlemove-${m.id}.ics`, 'text/calendar', calendar(m)));
@@ -460,8 +477,8 @@ const GROUPS = { all: () => true, soon: (r) => r.notice.soon && !r.expired, told
 /** The list as a file for Excel or LibreOffice. Other people wrote parts of it, so nothing in it may start a formula. */
 function table(rows) {
   const cell = (v) => `"${String(v ?? '').replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
-  const lines = rows.map((r) => [r.id, r.from.region, r.to.region, r.date_from, r.date_to, nr(r.volume_m3), r.expired ? t('rq_expired') : r.status === 'open' ? t('rq_waiting') : t(`st_${r.status}`), ['open', 'bundled'].includes(r.status) && !r.expired ? r.notice.day : '', loadText(r), extraText(r), r.note, r.offer ? nr(r.offer.cents / 100, 2) : '']);
-  return `\ufeff${[[t('rq_req'), t('b_from'), t('b_to'), t('date_from'), t('date_to'), `${t('b_vol')} (m³)`, t('rq_stage'), t('rq_notice'), t('b_what'), t('b_extra'), t('b_note'), 'EUR'], ...lines].map((l) => l.map(cell).join(';')).join('\r\n')}\r\n`;
+  const lines = rows.map((r) => [r.id, r.from.region, r.to.region, r.date_from, r.date_to, nr(r.volume_m3), r.expired ? t('rq_expired') : r.status === 'open' ? t('rq_waiting') : t(`st_${r.status}`), ['open', 'bundled'].includes(r.status) && !r.expired ? r.notice.day : '', loadText(r), extraText(r), r.offer ? nr(r.offer.cents / 100, 2) : '']);
+  return `\ufeff${[[t('rq_req'), t('b_from'), t('b_to'), t('date_from'), t('date_to'), `${t('b_vol')} (m³)`, t('rq_stage'), t('rq_notice'), t('b_what'), t('b_extra'), 'EUR'], ...lines].map((l) => l.map(cell).join(';')).join('\r\n')}\r\n`;
 }
 async function requestsPage(group) {
   const { requests } = await api('GET', '/requests');
@@ -549,10 +566,11 @@ async function outboxPage(editing) {
 }
 
 /** Windows cuts off long mail links, and Arabic makes them long. Then the text goes to the clipboard and only the rest into the link. */
+const openMail = (href) => { const a = document.createElement('a'); a.href = href; a.dataset.asis = ''; document.body.append(a); a.click(); a.remove(); };
 document.addEventListener('click', (e) => {
-  const a = e.target.closest?.('a[href^="mailto:"]'); if (!a || a.href.length <= 1900) return;
+  const a = e.target.closest?.('a[href^="mailto:"]'); if (!a || 'asis' in a.dataset || a.href.length <= 1900) return;
   e.preventDefault(); const full = a.href, short = full.replace(/([?&])body=[^&]*&?/, '$1').replace(/[?&]$/, ''), text = decodeURIComponent(/[?&]body=([^&]*)/.exec(full)[1]);
-  navigator.clipboard.writeText(text.replace(/\r/g, '')).then(() => { toast(t('a_pasted'), 12_000); location.href = short; }, () => { location.href = full; });
+  navigator.clipboard.writeText(text.replace(/\r/g, '')).then(() => { toast(t('a_pasted'), 12_000); openMail(short); }, () => openMail(full));
 });
 
 // ---- go
@@ -567,7 +585,7 @@ async function draw() {
     if (!cat) { cat = await api('GET', '/catalog'); settle(); } conf ??= await api('GET', '/settings'); unlocked = true;
     const [page, id] = location.hash.slice(1).split('/');
     if (!conf.operator) view = 'customer'; else if (SIDE[page] && SIDE[page] !== view) setView(SIDE[page]);
-    await ({ new: fresh, requests: () => requestsPage(id), move: () => movePage(id), send: () => sendPage(id), ask: () => askPage(id), bundles: bundlesPage, bundle: () => bundlePage(id), movers: () => moversPage(), outbox: () => outboxPage()}[page] || today)();
+    await ({ new: fresh, requests: () => requestsPage(id), move: () => movePage(id), send: () => sendPage(id), ask: () => askPage(id), bundles: bundlesPage, bundle: () => bundlePage(id), movers: () => moversPage(), outbox: () => outboxPage() }[page] || today)();
     document.title = `${$('h1')?.textContent || ''} · Bundlemove`;
   } catch (e) { if (e.message === 'locked') return locked(); fail(e); if (e.message === 'not_found' && location.hash !== '#today') location.replace('#today'); }
 }

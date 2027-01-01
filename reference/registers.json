@@ -1,0 +1,24 @@
+{
+ "note": "Public places where anybody can look up whether a mover is a real company. Pages change; checked on the day given.",
+ "checked": "2027-01-01",
+ "registers": [
+  { "countries": ["DE"], "name": "BALM, Unternehmenssuche", "url": "https://www.balm.bund.de/DE/Service/Unternehmenssuche/suche_node.html", "shows": "transport licence, by company name with postcode or town. Vans up to 3.5 t need no licence, so nothing found proves nothing" },
+  { "countries": ["DE"], "name": "Handelsregister", "url": "https://www.handelsregister.de/rp_web/welcome.xhtml", "shows": "registered companies. Sole traders are often not in it" },
+  { "countries": ["AT"], "name": "Verkehrsunternehmensregister", "url": "https://vur.bmvit.gv.at/", "shows": "transport licence and number of vehicles, by name" },
+  { "countries": ["FR"], "name": "Annuaire des Entreprises", "url": "https://annuaire-entreprises.data.gouv.fr/", "shows": "legal data of companies, by name" },
+  { "countries": ["NL"], "name": "NIWO", "url": "https://www.niwo.nl/nl/zoek-vergunninghouders", "shows": "transport licence, by KVK or NIWO number" },
+  { "countries": ["IT"], "name": "Portale dell'Automobilista", "url": "https://www.ilportaledellautomobilista.it/web/portale-automobilista/ricerca-imprese-trasporto-merci", "shows": "licensed goods carriers" },
+  { "countries": ["PL"], "name": "KREPTD", "url": "https://www.kreptd.gitd.gov.pl/", "shows": "transport licence, by name, town or tax number" },
+  { "eu": true, "name": "European e-Justice, find a company", "url": "https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu_en", "shows": "registered companies in the European Union" },
+  { "eu": true, "name": "VIES", "url": "https://ec.europa.eu/taxation_customs/vies/", "shows": "whether a VAT number is valid" },
+  { "countries": ["GB"], "name": "Companies House", "url": "https://find-and-update.company-information.service.gov.uk/", "shows": "registered companies, by name" },
+  { "countries": ["GB"], "name": "Find vehicle operators", "url": "https://www.gov.uk/find-vehicle-operators", "shows": "licence for lorries over 3.5 t" },
+  { "countries": ["GB"], "name": "British Association of Removers", "url": "https://bar.co.uk/", "shows": "members, by company name" },
+  { "countries": ["US"], "name": "FMCSA Motus", "url": "https://motus.dot.gov/public/search", "shows": "USDOT number and registration of movers between states" },
+  { "countries": ["CA"], "name": "Canadian Association of Movers", "url": "https://mover.net/member-directory", "shows": "members, by name" },
+  { "countries": ["CA"], "name": "Corporations Canada", "url": "https://ised-isde.canada.ca/cc/lgcy/fdrlCrpSrch.html", "shows": "federal companies. Provincial ones are not in it" },
+  { "countries": ["AU"], "name": "AFRA", "url": "https://afra.com.au/moving/find-a-removalist/", "shows": "member removalists, by suburb or postcode" },
+  { "countries": ["AU"], "name": "ABN Lookup", "url": "https://abr.business.gov.au/", "shows": "whether a business number is active" },
+  { "countries": ["CH"], "name": "Zefix", "url": "https://www.zefix.ch/en/search/entity/welcome", "shows": "registered companies, by name" }
+ ]
+}

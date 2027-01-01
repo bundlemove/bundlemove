@@ -7,7 +7,7 @@ import { extractPrivate, scrub } from '../src/scrub.mjs';
 const today = '2026-12-29';
 test('German dictation fills the form', () => {
   const { move, private: p } = understand('Ich bin Anna Beispiel, 0151 23456789. Ein Sofa, zwei Schreibtische und zehn Kartons aus der Musterstraße 12, 10437 Berlin, dritter Stock ohne Aufzug, nach München, erster Stock mit kleinem Aufzug. Irgendwann zwischen dem 15. und 19. Januar.', { today });
-  assert.equal(move.from.area, '104'); assert.equal(move.from.floor, 3); assert.equal(move.from.lift, 'none');
+  assert.equal(move.from.area, '10437'); assert.equal(move.from.floor, 3); assert.equal(move.from.lift, 'none');
   assert.equal(move.to.region, 'München'); assert.equal(move.to.floor, 1); assert.equal(move.to.lift, 'small');
   assert.equal(move.date_from, '2027-01-15'); assert.equal(move.date_to, '2027-01-19'); assert.equal(move.boxes, 10);
   assert.deepEqual(move.items.map((i) => i.qty).sort(), [1, 2]);

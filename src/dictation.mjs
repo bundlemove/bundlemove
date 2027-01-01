@@ -2,7 +2,7 @@
 // form. Rules only, German and English, towns all over the world, no network, no AI.
 import { catalog, cities, localDay, addDays, isDate } from './core.mjs';
 import { cleanMove, missing } from './move.mjs';
-import { regionOf, areaOf, countryAt } from './geo.mjs';
+import { regionOf, areaOf, countryAt, townOf } from './geo.mjs';
 import { named, countryOf, plain } from './places.mjs';
 import { extractPrivate } from './scrub.mjs';
 
@@ -125,7 +125,7 @@ export function understand(input, { today = localDay() } = {}) {
 
   const p = places(text);
   for (const side of ['from', 'to']) if (p[side]) {
-    move[side].area = p[side].area;
+    move[side].area = p[side].area; const town = townOf(p[side].city, p[side].area); if (town) move[side].town = town;
     if (p[side].plz) priv[`${side}_plz`] = p[side].plz;
     priv[`${side}_city`] = p[side].city || regionOf(p[side].area).name;
   }
@@ -200,6 +200,9 @@ export function understand(input, { today = localDay() } = {}) {
   flag('aufbauen|zusammenbauen|montage|wieder aufgebaut|reassembl(?:e|ed|y)|put (?:it |them )?back together', move.services, 'reassemble');
   flag('einlagern|einlagerung|zwischenlagern|storage', move.services, 'storage');
   flag('entsorgen|entsorgung|sperrmüll|dispos(?:e|al)', move.services, 'disposal');
+  flag('streichen|malerarbeiten|renovieren|repaint|paint (?:the|my|our)|decorating', move.services, 'paint');
+  flag('endreinigung|wohnungsreinigung|putzen|clean(?:ing)? (?:the|my|our|of)|end[- ]of[- ]tenancy', move.services, 'clean');
+  flag('küche (?:ab|auf|ein)bauen|küchenmontage|(?:fit|install|take down) (?:the|a|my|our) kitchen', move.services, 'kitchen');
   move.language = /\b(?:ich|und|nach|der|die|das|mit|ein|eine)\b/i.test(text) ? 'de' : 'en';
 
   const clean = cleanMove(move);

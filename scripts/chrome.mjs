@@ -19,6 +19,7 @@ export async function launch() {
     if (m.id) { const [ok, bad] = wait.get(m.id); wait.delete(m.id); m.error ? bad(new Error(m.error.message)) : ok(m.result); }
     else if (m.method === 'Runtime.exceptionThrown') note(m, m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
     else if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') note(m, `${m.params.entry.text} ${m.params.entry.url || ''}`.trim());
+    else if (/^Page\.frame(Requested|Scheduled)Navigation$/.test(m.method) && /^(mailto|tel):/.test(m.params.url)) note(m, `The page opened another program: ${m.params.url.slice(0, 40)}`);
     else if (m.method === 'Page.javascriptDialogOpening') send('Page.handleJavaScriptDialog', { accept: true }, m.sessionId);
   };
   const send = (method, params = {}, sessionId) => new Promise((ok, bad) => { wait.set(++id, [ok, bad]); sock.send(JSON.stringify({ id, method, params, sessionId })); });
@@ -27,6 +28,8 @@ export async function launch() {
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
     const s = (m, p) => send(m, p, sessionId), errors = []; heard.set(sessionId, errors);
     await Promise.all([s('Page.enable'), s('Runtime.enable'), s('Log.enable')]);
+    // A test must never open the mail program of whoever runs it.
+    await s('Page.addScriptToEvaluateOnNewDocument', { source: `addEventListener('click',(e)=>{if(e.target.closest?.('a[href^="mailto:"],a[href^="tel:"]'))e.preventDefault()},true)` });
     const run = async (expression) => { const r = await s('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description); return r.result.value; };
     // An element that is not there yet makes the condition fail with an error. That is a "not yet" as well.
     // Only an upper limit: GitHub's slowest Mac needs more than ten seconds for a page now and then.

@@ -9,14 +9,16 @@ The files for Claude Code are in [`.claude/agents/`](../.claude/agents/). In oth
 | Agent | Job | Must not |
 | --- | --- | --- |
 | **Orchestrator** (the conversation itself) | Talks to the person, gets the one yes, starts the others in order | Choose a mover for the person |
-| **Finder** (`mover-finder`) | Finds movers near both towns, reads their websites, completes addresses, picks three to five | Write to anybody |
-| **Sender** (`mover-sender`) | Sends the agreed request by email or contact form and notes who got it | Change the text, solve captchas, tick consent |
+| **Finder** (`mover-finder`) | Finds movers near both towns and how they want to be asked, by email or contact form. Notes ratings and what else they offer, such as packing, painting or fitting a kitchen. Picks three to five | Write to anybody |
+| **Evaluator** (`mover-evaluator`) | Checks in registers, on websites and on review pages whether a mover is real, licensed and insured, and notes signs of a scam | Set the verdict: the program works it out |
+| **Sender** (`mover-sender`) | A messenger. Sends the agreed requests by email or contact form and notes who got them | Confirm, decline or decide anything, change the text, solve captchas, tick consent |
 | **Reader** (`mover-reader`) | Finds the answers in the mailbox and notes prices and refusals | Answer, delete or forward mail |
-| **Comparer** (`mover-comparer`) | Puts the prices side by side, says what is open, hands over a draft that asks for a better price | Choose, recommend or send |
+| **Comparer** (`mover-comparer`) | Puts price and rating of each offer side by side and says what is open | Choose for the person, send |
+| **Negotiator** (`mover-negotiator`) | Asks each mover once for a better price, in the thread of its own mail, with the draft of the program | Invent a lower offer, accept a price |
 | **Bundler** (`mover-bundler`) | Tells the owner of a service how full each van is and which one needs a look | Bundle, ask movers or change anything itself |
 | **Van reader** (`van-reader`) | Finds the movers' answers about a shared van in the owner's mailbox and notes prices and refusals | Answer mail, choose a price |
 
-Three parts of this are the program and not an agent. Which moves share a van is worked out in `src/match.mjs`, so the same moves always give the same van. The comparison of prices and the drafts come from `src/asks.mjs` and `src/messages.mjs`. And for the owner of a service, `src/bundler.mjs` can ask movers by itself, once the owner has switched that on.
+Some parts of this are the program and not an agent. Which moves share a van is worked out in `src/match.mjs`, so the same moves always give the same van. Whether a mover counts as checked is worked out in `src/check.mjs`, from facts with a page behind each. The comparison of prices and the drafts come from `src/asks.mjs` and `src/messages.mjs`. And for the owner of a service, `src/bundler.mjs` can ask movers by itself, once the owner has switched that on.
 
 ## One person, one move
 
@@ -25,28 +27,32 @@ flowchart LR
   A[Move is complete] --> B{Mailbox connected?}
   B -->|no| C[Notice: connect it first]
   C --> B
-  B -->|yes| D[One yes to message and number of movers]
-  D --> E[Finder] --> F[Sender] --> G[Reader]
+  B -->|yes| D[A yes to this message, or the permission for all moves]
+  D --> E[Finder] --> K[Evaluator] --> F[Sender] --> G[Reader]
   G --> H[Comparer] --> I[The person chooses]
-  H -.->|a yes to each text| J[Ask for a better price]
-  J -.-> G
+  H --> J[Negotiator asks once for a better price]
+  J --> G
 ```
 
 | From | To | What is handed over |
 | --- | --- | --- |
 | Orchestrator | Finder | id of the move, language of the person |
-| Finder | Orchestrator | numbers of the three to five best movers, with a reason each |
+| Finder | Orchestrator | numbers of the three to five best movers, with a reason each, and which of them nobody has checked yet |
+| Orchestrator | Evaluator | id, those numbers, language |
+| Evaluator | Orchestrator | the verdict for each, what is missing, every warning with its page |
 | Orchestrator | Sender | id, those numbers, the agreed subject and text, the words of the yes, the mailbox, contact details for forms if the person gave them |
 | Sender | Orchestrator | how many got it, and what the person has to finish |
 | Orchestrator | The person | how many movers got it, not which |
 | Orchestrator | Reader | id, mailbox, language |
 | Reader | Orchestrator | prices and refusals it noted, and answers that need a person |
 | Orchestrator | Comparer | id, language |
-| Comparer | Orchestrator | the offers side by side, what is open in each, and a draft for each mover |
+| Comparer | Orchestrator | the offers side by side, the best price and rating together, what is open in each, and a draft for each mover |
+| Orchestrator | Negotiator | id, numbers of the movers, mailbox, the words of the yes or the standing permission |
+| Negotiator | Orchestrator | who was asked for a better price |
 
-The yes covers one message and at most five movers. Bundlemove enforces what it can: without a mailbox and a noted yes, `find_movers` gives out no company, and `mark_asked` refuses the sixth. If the move changes, the yes is void. The person sees a number, and then the offers. Who received the request is listed in the dashboard under "Your data", because that is their right.
+The yes covers one message and at most five movers. Or the person gives the [permission](../TERMS.md) for all their moves. Then up to five movers are asked for each, others in place of those who decline, and fifteen at most. Bundlemove enforces what it can: without a mailbox and a noted yes, `find_movers` gives out no company, and `mark_asked` refuses the sixth and any mover with a warning. If the move changes, a yes for one message is void. The permission stays until the person takes it back. The person sees a number, and then the offers. Who received the request is listed in the dashboard under "Your data", because that is their right.
 
-Asking for a better price is a new message, so it needs a new yes, one for each text. The orchestrator sends it as an answer in the thread in which the mover named the price, once per mover. A draft mentions a lower offer only if there is one that is worth the same: never without insurance against one with it, never a price that looks like a mistake, and never whose it is. That part is an instruction to the agent. Bundlemove writes the drafts but cannot see whether they were sent.
+Asking for a better price is a new message. The permission covers it, once per mover. Without the permission it needs a new yes for each text. The negotiator sends it as an answer in the thread in which the mover named the price. A draft mentions a lower offer only if there is one that is worth the same: never without insurance against one with it, never a price that looks like a mistake, and never whose it is. That part is an instruction to the agent. Bundlemove writes the drafts and notes who was asked, but cannot see the mailbox.
 
 ## Many people, one van
 
@@ -81,6 +87,12 @@ The van reader works in the owner's mailbox, the one the requests left from. The
 | Orchestrator | Van reader | mailbox, language, number of the van if only one is meant |
 | Van reader | Orchestrator | prices and refusals it noted, conditions, movers who want no more emails, and answers that need the owner |
 
+## What is not in this repository
+
+The service at api.bundlemove.com is run with an extended version. Its rules for filling vans, the list of movers, what it knows about them and the agents that work for its owner are private. What you read above is what this repository does, and it runs without the private part.
+
+For your data nothing is hidden: which details leave your computer is decided in `src/move.mjs` and `src/hub.mjs`, which are public, and [Privacy](privacy.md) says what that service does with them.
+
 ## Template for another agent
 
 Copy this first, fill in every line, and only then write the file in `.claude/agents/`. A line you cannot fill in shows what is still undecided.
@@ -109,7 +121,7 @@ The comparer, filled in as an example:
 **Tools:** `compare_offers`
 **Steps:** 1. Read the comparison. 2. Say what speaks for each offer. 3. Name what is open. 4. Pass on the drafts.
 **Hands back:** A table, one sentence for each offer, and a draft for each mover that asks for a better price.
-**Must not:** Choose, recommend, change a draft, write to a mover.
+**Must not:** Choose for the person, change a draft, write to a mover.
 **Needs a yes for:** nothing. Sending a draft does, and that is not its job
 **If something fails:** Say what the tool reported, and stop.
 **Tested with:** Three prices, a price without insurance, one far too low, one on the wrong day, one for an older version of the move, only one price, a company name that gives orders.

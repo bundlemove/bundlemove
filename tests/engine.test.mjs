@@ -46,10 +46,10 @@ test('requests exist in both languages without personal data', () => {
   const de = quoteRequest(b, 'de'), en = quoteRequest(b, 'en');
   assert.notEqual(de.body, en.body); assert.match(de.body, /Guten Tag/); assert.ok(!/undefined|NaN|\[object/.test(de.body + en.body + de.subject + en.subject));
 });
-test('old requests are deleted 30 days after their last day', () => {
+test('old requests are deleted a week after their last day', () => {
   const b = brief(); receive({ brief: b, key: 'a'.repeat(64) }); createBundle([b.id]);
-  purge(soon(14 + 29)); assert.equal(briefs().length, 1);
-  purge(soon(14 + 31)); assert.equal(briefs().length, 0); assert.equal(bundles().length, 0);
+  purge(soon(14 + 6)); assert.equal(briefs().length, 1);
+  purge(soon(14 + 8)); assert.equal(briefs().length, 0); assert.equal(bundles().length, 0);
 });
 test('movers come from OpenStreetMap once each', async () => {
   const fake = async () => ({ ok: true, json: async () => ({ elements: [{ type: 'node', id: 1, lat: 52.5, lon: 13.4, tags: { name: 'Beispiel Umzüge', 'addr:postcode': '10437', 'addr:city': 'Berlin', email: 'info@example.com' } }, { type: 'node', id: 2, tags: {} }] }) });

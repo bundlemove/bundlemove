@@ -9,7 +9,8 @@ import { findBundles, planBundle, split } from '../src/match.mjs';
 import { newMoveId } from '../src/core.mjs';
 import { understand } from '../src/dictation.mjs';
 import { scrub } from '../src/scrub.mjs';
-import { quoteRequest, handover } from '../src/messages.mjs';
+import { quoteRequest, ownRequest, handover } from '../src/messages.mjs';
+import { run } from '../src/db.mjs';
 import { saveMover, movers, createBundle, askMovers, addQuote, chooseQuote, bundle, messages, brief as stored } from '../src/operate.mjs';
 import { receive, publicMap } from '../src/hub.mjs';
 import { handle } from '../src/mcp.mjs';
@@ -27,10 +28,13 @@ test('places are found the way people write them', () => {
   assert.notEqual(findArea('Springfield, IL'), findArea('Springfield, MO'));
   assert.equal(areaName(findArea('Tunis'), 'ar'), 'تونس العاصمة'); assert.equal(suggest('mun', { country: 'DE', lang: 'fr' })[0].name, 'Munich');
 });
-test('a small town leaves as the next larger one, a German one as three digits', () => {
+test('a mover reads the town itself, passers-by only the next larger one or three digits', () => {
   const small = towns().find((p) => p.cc === 'FR' && p.name === 'Marly-le-Roi'), a = coarse(small.area);
   assert.notEqual(a, small.area); assert.ok(towns().find((p) => p.area === a).pop >= 50_000); assert.equal(coarse(a), a); assert.equal(coarse('10437'), '104');
-  assert.ok(!JSON.stringify(toBrief(newMoveId(), move('Marly-le-Roi, France', 'Lyon'))).includes('Marly'));
+  const b = toBrief(newMoveId(), move('Marly-le-Roi, France', 'Lyon')); assert.equal(b.from.region, 'Marly-le-Roi'); receive({ brief: b, key: 'c'.repeat(64), map: true }); assert.ok(!JSON.stringify(publicMap()).includes('Marly')); assert.equal(publicMap().requests.length, 1);
+  const k = toBrief(newMoveId(), cleanMove(aMove({ from: { area: '15711 Königs Wusterhausen', floor: 1, lift: 'none' } }))); assert.match(ownRequest(k, 'de').body, /15711 Königs Wusterhausen/); receive({ brief: k, key: 'd'.repeat(64), map: true }); assert.ok(!/15711|Wusterhausen/.test(JSON.stringify(publicMap())));
+  // A code alone names only the region, because that is all the app knows about it.
+  assert.match(ownRequest(toBrief(newMoveId(), cleanMove(aMove({ from: { area: '15711', floor: 1, lift: 'none' } }))), 'en').body, /15711 \(area of Frankfurt \(Oder\)\)/); run('DELETE FROM briefs');
 });
 test('prices come in local money, and only where there are figures', () => {
   for (const [a, b, cur] of [['Lyon', 'Paris', 'EUR'], ['London', 'Leeds', 'GBP'], ['Chicago', 'Austin', 'USD'], ['Tunis', 'Sousse', 'TND'], ['Tokyo', 'Osaka', 'JPY'], ['Berlin', 'Tunis', 'EUR'], ['Sofia', 'Varna', 'EUR']]) {

@@ -1,14 +1,15 @@
 // The move itself. `cleanMove` is the only way data gets in and `toBrief` the
 // only way it gets out: both are allowlists, so a field nobody listed is dropped.
 import { AppError, catalog, itemById, pricing, round, isDate, daysBetween, localDay, MOVE_ID } from './core.mjs';
-import { regionOf, tripKm, coarse, findArea, drivable, customs, currency, priceFactor, countryAt } from './geo.mjs';
+import { regionOf, tripKm, areaOf, townOf, findArea, drivable, customs, currency, priceFactor, countryAt } from './geo.mjs';
+import { town as place, label } from './places.mjs';
 import { scrub } from './scrub.mjs';
 
 export const BUILDINGS = ['front', 'back', 'side', 'house'];
 export const LIFTS = ['unknown', 'none', 'small', 'medium', 'large'];
 export const SLOTS = ['any', 'morning', 'midday', 'evening'];
 export const SPECIAL = ['over80', 'piano', 'sbs_fridge', 'glass'];
-export const SERVICES = ['pack', 'unpack', 'dismantle', 'reassemble', 'storage', 'disposal'];
+export const SERVICES = ['pack', 'unpack', 'dismantle', 'reassemble', 'storage', 'disposal', 'paint', 'clean', 'kitchen'];
 export const LANGUAGES = ['de', 'en', 'ar', 'es', 'fr'];
 export const MAX_WINDOW_DAYS = 14;
 /** So far ahead a move can be planned. Without a limit, a request for the year 9999 would never be deleted. */
@@ -23,10 +24,12 @@ const text = (v, max) => scrub(String(plain(v)).slice(0, max * 4).replace(/[\u00
 function cleanEnd(input) {
   const e = dict(input);
   // `country` only helps to read what was typed; the area itself says which country it is in.
-  const area = coarse(findArea(e.area, { country: e.country }));
+  const found = findArea(e.area, { country: e.country }), area = /^DE\d/.test(found) ? areaOf(place(found)) : found;
+  const town = townOf(/^DE\d/.test(found) ? found : e.area, area) || townOf(e.town, area);
   return {
     area,
-    region: area ? regionOf(area).name : '',
+    ...(town ? { town } : {}),
+    region: town ? label(place(town), 'de') : area ? regionOf(area).name : '',
     floor: e.floor === null || e.floor === undefined || e.floor === '' ? null : Math.max(-1, Math.min(6, Math.trunc(Number(plain(e.floor))) || 0)),
     building: pick(e.building, BUILDINGS, ''),
     lift: pick(e.lift, LIFTS, 'unknown'),
@@ -119,11 +122,16 @@ export function missing(m, today = localDay()) {
   return out;
 }
 
-/** The anonymous brief: everything Bundlemove or a mover gets before you accept an offer. */
+/** The brief without a name: everything Bundlemove or a mover gets before you accept an offer. The town and, in Germany, its postal code are in it, because no mover can name a price that holds without them. Your own note stays here. */
 export function toBrief(id, move) {
-  const m = cleanMove(move);
+  const { note, ...m } = cleanMove(move);
   return { v: 1, id, ...m, volume_m3: volume(m), distance_km: tripKm(m.from.area, m.to.area), ...(m.from.area && m.to.area && customs(m.from.area, m.to.area) ? { customs: true } : {}) };
 }
+
+/** What a service gets: the same, without the words somebody typed for their own things. They are the only free text left, and a name could stand in them. Size and number stay. */
+export const toService = (b) => ({ ...b, items: b.items.map((i) => (i.id ? i : { ...i, name: '' })) });
+/** What a service keeps once everybody has agreed: route, days, volume and the number. The mover has the list, and the person has the mover. */
+export const slim = (b) => ({ ...b, ...Object.fromEntries(['from', 'to'].map((s) => [s, { area: b[s].area, ...(b[s].town ? { town: b[s].town } : {}), region: b[s].region, floor: null, building: '', lift: 'unknown', carry_m: 0, parking: false }])), stops: 0, slot: 'any', items: [], boxes: 0, small: 0, special: [], services: [] });
 
 export function readBrief(b) {
   if (!b || typeof b !== 'object' || b.v !== 1 || !MOVE_ID.test(b.id || '')) throw new AppError('bad_brief');
