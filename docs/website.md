@@ -105,6 +105,7 @@ Set `hub` in `site/config.mjs` to the address of the running service. The calcul
 
 **The folder `public_html` of bundlemove.com also holds `hub`, a separate WordPress site (hub.bundlemove.com), and `blog`. Both must stay.**
 
+- Compare the MCP badge (`mcp_badge` in `site/text.mjs` and `site/lang/`) with the listing at https://mcprush.com/to/bundlemove-mcp. The rating in it is text and does not change by itself
 - Add the files from `_site/` to `public_html` and overwrite only files with the same name. In hPanel, use the File Manager. With the Hostinger connector for Claude, use an upload address and send the files one by one.
 - Do not use anything that replaces the whole folder: a static site deploy from an archive, `hostinger up`, or Advanced, GIT with the folder `public_html`. It could delete `hub`.
 - Pages that no longer exist in `_site/` stay online until someone deletes them by hand. Never delete `hub` or `blog` while doing so.
