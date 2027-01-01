@@ -61,7 +61,7 @@ DB-IP publishes a new table every month. Download the City Lite CSV from https:/
 
 `site/routes.mjs` lists the routes with a page of their own. We chose the ones people search for most, such as "umzug berlin hamburg". Both directions share one page, because the facts are the same. `routePage` in `scripts/build-site.mjs` writes it in five languages.
 
-- Prices are those of the calculator, and the page says that they are guide figures. The app shows only what movers have named, so never write that it estimates or calculates a price. The road distance is a little different from the one in the calculator, and the page says so.
+- Prices are those of the calculator, and every page says so in the notice `est_p` above them: a rough estimate that can be wrong, and each mover sets its own price. A page with a new calculated price needs that notice; `tests/site.test.mjs` checks it. The app shows only what movers have named, so never write that it estimates or calculates a price. The road distance is a little different from the one in the calculator, and the page says so.
 - Distances, times and cities on the way come from OpenStreetMap, routed by the public OSRM server. The licence (ODbL) asks for the credit in the sources of the page. `node scripts/roads.mjs --all` asks for everything again, one request a second.
 - Both cities need a line in `site/cities.json`: the page compares their fees and deadlines.
 - Do not add routes by the dozen. A page needs a route people look for.

@@ -11,11 +11,11 @@ export const text = {
   desc: "Bundlemove est une application gratuite pour les petits déménagements dans tous les pays. Elle trouve des déménageurs près de chez vous et rédige la demande.",
   skip: "Aller au contenu",
   nav_how: "Comment ça marche",
-  nav_price: "Calculer le prix",
+  nav_price: "Estimer le prix",
   nav_guides: "Guides",
   h1: "Petit déménagement ? Des devis en direct des déménageurs proches.",
   lead: "Bundlemove est une application gratuite pour les petits déménagements, dans tous les pays où un fourgon peut rouler. Elle trouve des déménageurs près de chez vous et rédige la demande. Vous l’envoyez, parlez directement avec les entreprises et décidez vous-même. La demande ne vous engage à rien.",
-  cta: "Calculer le prix",
+  cta: "Estimer le prix",
   cta2: "L’appli sur GitHub",
   map_label: "Carte",
   map_alt: "Carte animée : plusieurs petits déménagements partagent un fourgon",
@@ -70,8 +70,10 @@ export const text = {
   terms: "Conditions d’utilisation",
   terms_b: "## Ce que fait Bundlemove\n\nBundlemove met en relation des personnes qui ont peu de meubles et des déménageurs. Nous cherchons des déménagements au trajet similaire, demandons un prix à des entreprises et le partageons. Bundlemove n’est pas une entreprise de déménagement et ne transporte rien. Le service est exploité par {{firm}} ; les coordonnées figurent dans les [mentions légales](page:imprint).\n\n## Demande et offre\n\nLa demande est gratuite et ne vous engage à rien. Vous pouvez la supprimer tant que vous n’avez pas accepté d’offre. Nous ne pouvons pas promettre qu’un fourgon sera trouvé.\n\nL’offre indique l’entreprise, le jour et votre part du prix. Dès que tous les participants ont accepté, le trajet est confirmé. Vous concluez le contrat de transport avec l’entreprise, qui est aussi responsable du transport.\n\n## Ce que vous pouvez demander\n\nN’indiquez que vos propres affaires ou celles que l’on vous a chargé de transporter. Les informations doivent être exactes. Nous supprimons les demandes inventées et celles qui portent sur des marchandises interdites ou dangereuses. Une personne en décide, pas un programme. Si vous contestez une suppression, écrivez à {{email}}.\n\n## Vos droits\n\nVos droits légaux de consommateur restent inchangés. Le traitement des données est décrit dans la [politique de confidentialité](page:privacy).",
   privacy_rq: "## Demandes de transport\n\nLorsque vous envoyez une demande depuis le site ou l’application, notre service enregistre un numéro aléatoire, les deux lieux, les étages, les ascenseurs, les jours possibles, la liste des meubles, les particularités et la langue. Les noms que vous saisissez pour vos propres affaires ne parviennent pas au service. L’application envoie la ville, en Allemagne avec le code postal. Le formulaire de ce site n’envoie en Allemagne que les trois premiers chiffres du code postal ; ailleurs, la ville ou la ville suivante d’au moins 50 000 habitants. Votre nom, votre téléphone, votre e-mail et votre adresse n’en font pas partie. Les informations sont chiffrées sur un serveur de notre hébergeur.\n\nNous transmettons ces informations à des entreprises de déménagement pour qu’elles puissent faire une offre. Un e-mail nous indique combien de demandes sont nouvelles, sans rien dire d’elles. Dès qu’un transport est convenu, nous supprimons la liste des meubles, les étages et les particularités. Une demande n’apparaît sur la carte que si vous l’avez accepté.\n\nLa base juridique est votre consentement. Vous le retirez en supprimant la demande. Si le transport est déjà fermement convenu, écrivez-nous pour cela. Sinon, nous supprimons les demandes 7 jours après leur dernier jour possible. Pendant un an, nous ne gardons que des chiffres sur les trajets terminés, sans numéro de demande, ville ni nom.\n\nContre les abus, le service compte les appels par adresse IP, pendant une heure au plus et uniquement en mémoire vive. La base juridique est notre intérêt légitime à protéger le service.\n\n",
+  est_tag: "Estimation approximative, peut être fausse",
+  est_p: "**Estimation approximative.** Nous calculons ces chiffres à partir du volume et de la distance, et ils peuvent être faux. Chaque déménageur fixe son propre prix. Seul compte le prix qu’un déménageur vous donne.",
   calc_h: "Combien coûtera votre transport ?",
-  calc_p: 'Choisissez le pays, les villes et les meubles. Le calculateur affiche le volume et un prix indicatif en monnaie locale. [[Ce que vous saisissez ne quitte pas votre navigateur.||Ce que vous saisissez ne quitte votre navigateur que lorsque vous envoyez une demande.]]',
+  calc_p: 'Choisissez le pays, les villes et les meubles. Le calculateur affiche le volume et un prix estimé en monnaie locale. [[Ce que vous saisissez ne quitte pas votre navigateur.||Ce que vous saisissez ne quitte votre navigateur que lorsque vous envoyez une demande.]]',
   c_from: "De",
   c_to: "À",
   c_boxes: "Cartons de déménagement",
@@ -96,7 +98,7 @@ export const text = {
   less: "Moins",
   more: "Plus",
   calc_title: 'Calculateur de volume et prix de déménagement | Bundlemove',
-  calc_desc: 'Calculez votre volume de déménagement en m³ et le coût du transport : choisissez pays, villes et meubles, voyez un prix indicatif. Sans inscription.',
+  calc_desc: 'Calculez votre volume de déménagement en m³ et le coût du transport : choisissez pays, villes et meubles, voyez un prix estimé. Sans inscription.',
   calc_h1: "Calculateur de déménagement : volume et prix",
   calc_more: `## Comment calculer le volume d’un déménagement ?
 
@@ -104,13 +106,13 @@ Pour calculer le volume d’un déménagement, multipliez la longueur, la largeu
 
 ## Comment fonctionne le calculateur ?
 
-Chaque meuble a un volume fixe en mètres cubes. Les valeurs s’inspirent des listes d’inventaire des déménageurs allemands. S’y ajoute la distance entre les deux villes. Le prix indicatif de votre part résulte des deux.
+Chaque meuble a un volume fixe en mètres cubes. Les valeurs s’inspirent des listes d’inventaire des déménageurs allemands. S’y ajoute la distance entre les deux villes. Le prix estimé de votre part résulte des deux.
 
 {{volumes}}
 
 ## D’où viennent les prix ?
 
-Pour l’Allemagne, nous utilisons nos propres prix indicatifs. Pour les autres pays, nous les convertissons avec le niveau de prix et le taux de change que donne la [Banque mondiale](https://data.worldbank.org/indicator/PA.NUS.PPP) pour {{year}}. C’est un calcul approximatif, pas un prix de marché. Voici le résultat pour quelques trajets :
+Pour l’Allemagne, nous utilisons nos propres prix estimés. Pour les autres pays, nous les convertissons avec le niveau de prix et le taux de change que donne la [Banque mondiale](https://data.worldbank.org/indicator/PA.NUS.PPP) pour {{year}}. C’est un calcul approximatif, pas un prix de marché. Voici le résultat pour quelques trajets :
 
 {{world}}
 
@@ -145,7 +147,7 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   guides_desc: 'Des guides vérifiés, avec leurs sources : le déménagement groupé selon les pays, la douane, le réfrigérateur, le lave-linge et déménager en Allemagne.',
   guides_p: "Prix, délais et règles, avec leurs sources. Tout a été vérifié le {{checked}}.",
   faq_h: "Questions fréquentes",
-  end_h: "Calculez le prix de votre part",
+  end_h: "Estimez le prix de votre part",
   end_p: "Le calculateur ne demande ni inscription ni adresse e-mail.",
   day_h: "Quand déménagez-vous ?",
   day_list: ["Le préavis doit être chez le bailleur, le bail se termine le {d}","Demander le stationnement réservé","Demander la réexpédition du courrier","Dernier jour pour signaler les dommages visibles","Dernier jour pour signaler les dommages cachés","Dernier jour pour l’Anmeldung"],
@@ -210,7 +212,6 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   t_calc: "Combien coûtera votre transport depuis {town} ?",
   t_h: "Déménager à {town} : prix et stationnement",
   t_h_all: "Déménager à {town} : prix",
-  t_p: "Prix indicatifs pour votre part d’un fourgon partagé, calculés avec la formule de prix de Bundlemove.",
   t_park: "Réserver le stationnement (Halteverbot) à {town}",
   t_other: "Nous n’avons pas vérifié le tarif à {town}. Le service compétent est la Straßenverkehrsbehörde.",
   // Pages for single cities (site/cities.json) and the page on how it works.
@@ -219,24 +220,24 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   how_desc: "Partager un camion : indiquez meubles et jours, vérifiez ce qui est transmis, acceptez votre part. Avec les règles pour le trajet, le prix et les données.",
   how_h1: "Comment partager un camion avec Bundlemove",
   how_link: "Voir les règles pour le trajet, le prix et les données",
-  how_more: "## Quand deux déménagements vont-ils ensemble ?\n\nL’appli vérifie trois points :\n\n- **Jours :** Au moins un jour convient à tous. Vous pouvez indiquer une période de 14 jours au plus. Plus il y a de jours possibles, plus vous avez de chances.\n- **Place :** Tous les meubles tiennent en même temps dans le camion. Bundlemove compte 20 m³ et douze déménagements au plus par trajet si tout le monde habite à proximité, sinon six.\n- **Trajet :** Chaque déménagement ajouté économise au moins 35 pour cent des kilomètres qu’il ferait seul.\n\n## Comment le prix est-il partagé ?\n\nLe transporteur donne un prix pour tout le trajet. Bundlemove le répartit selon ce que chaque déménagement coûterait à peu près seul. Si vous avez plus de meubles ou allez plus loin, vous payez plus.\n\nUn exemple : seuls, trois déménagements coûteraient 300, 200 et 100 euros. Le transporteur demande 420 euros pour le trajet commun. Les trois paient alors 210, 140 et 70 euros.\n\n## Que savent les autres de vous ?\n\nVotre nom, votre téléphone, votre adresse mail et votre adresse restent sur votre ordinateur. Les transporteurs voient seulement la ville, en Allemagne avec le code postal, l’étage, les jours, la liste des meubles et l’aide souhaitée. Vous envoyez votre adresse quand tout le monde a dit oui. Les détails sont dans la [politique de confidentialité](page:privacy).\n\n## Que se passe-t-il si personne ne convient ?\n\nSi aucun camion n’est trouvé 14 jours avant la date prévue, l’appli vous prévient. Vous pouvez encore demander un [groupage](guide:teilen) à une entreprise de déménagement.\n\n## Qu’est-ce qui marche déjà ?\n\n[[Avec l’appli, vous pouvez demander des devis à des déménageurs près de chez vous, dans tous les pays. Réunir les chargements de plusieurs personnes n’est pas encore possible. Sur ce site, vous pouvez||Vous pouvez envoyer votre demande directement dans le calculateur, même sur un téléphone. Vous pouvez aussi]] [calculer votre prix](page:calc) et consulter les [prix par pays](page:lands).",
+  how_more: "## Quand deux déménagements vont-ils ensemble ?\n\nL’appli vérifie trois points :\n\n- **Jours :** Au moins un jour convient à tous. Vous pouvez indiquer une période de 14 jours au plus. Plus il y a de jours possibles, plus vous avez de chances.\n- **Place :** Tous les meubles tiennent en même temps dans le camion. Bundlemove compte 20 m³ et douze déménagements au plus par trajet si tout le monde habite à proximité, sinon six.\n- **Trajet :** Chaque déménagement ajouté économise au moins 35 pour cent des kilomètres qu’il ferait seul.\n\n## Comment le prix est-il partagé ?\n\nLe transporteur donne un prix pour tout le trajet. Bundlemove le répartit selon ce que chaque déménagement coûterait à peu près seul. Si vous avez plus de meubles ou allez plus loin, vous payez plus.\n\nUn exemple : seuls, trois déménagements coûteraient 300, 200 et 100 euros. Le transporteur demande 420 euros pour le trajet commun. Les trois paient alors 210, 140 et 70 euros.\n\n## Que savent les autres de vous ?\n\nVotre nom, votre téléphone, votre adresse mail et votre adresse restent sur votre ordinateur. Les transporteurs voient seulement la ville, en Allemagne avec le code postal, l’étage, les jours, la liste des meubles et l’aide souhaitée. Vous envoyez votre adresse quand tout le monde a dit oui. Les détails sont dans la [politique de confidentialité](page:privacy).\n\n## Que se passe-t-il si personne ne convient ?\n\nSi aucun camion n’est trouvé 14 jours avant la date prévue, l’appli vous prévient. Vous pouvez encore demander un [groupage](guide:teilen) à une entreprise de déménagement.\n\n## Qu’est-ce qui marche déjà ?\n\n[[Avec l’appli, vous pouvez demander des devis à des déménageurs près de chez vous, dans tous les pays. Réunir les chargements de plusieurs personnes n’est pas encore possible. Sur ce site, vous pouvez||Vous pouvez envoyer votre demande directement dans le calculateur, même sur un téléphone. Vous pouvez aussi]] [estimer votre prix](page:calc) et consulter les [prix par pays](page:lands).",
   ci_title: "Déménager dans les villes allemandes : tarifs et délais",
   ci_desc: "Prix d’une zone de stationnement interdit pour déménager dans {n} villes allemandes, délais de demande et enlèvement des encombrants. Avec les sources.",
   ci_h1: "Petit déménagement dans les villes allemandes : tarifs et délais",
   ci_lead: "Données de {n} villes allemandes, tirées des sites des villes et de leurs services de collecte. Vérifié le {{checked}}.",
   ci_t: ["Ville","Zone de stationnement interdit","Demande","Encombrants"],
-  ci_more: "Votre ville n’est pas dans la liste ? Nous ne citons que les villes dont nous avons pu vérifier les données. Le [calculateur](page:calc) donne un prix indicatif pour tout autre lieu. La demande est expliquée dans [zone de Halteverbot](guide:halteverbot).",
+  ci_more: "Votre ville n’est pas dans la liste ? Nous ne citons que les villes dont nous avons pu vérifier les données. Le [calculateur](page:calc) donne un prix estimé pour tout autre lieu. La demande est expliquée dans [zone de Halteverbot](guide:halteverbot).",
   cy_title: "Petit déménagement à {c} : environ {p}",
-  cy_desc: "Quelques meubles à {c} : prix pour 3 et 5 m³ en camion partagé, zone de stationnement interdit, encombrants et zone à faibles émissions. Avec sources.",
+  cy_desc: "Quelques meubles à {c} : prix estimés pour 3 et 5 m³ en camion partagé, zone de stationnement interdit, encombrants et zone à faibles émissions. Avec sources.",
   cy_h1: "Petit déménagement à {c} : partagez le camion et les frais",
-  cy_answer: "Pour 3 m³ de meubles, votre part d’un camion partagé à {c} est d’environ {near}. De {c} à {b}, comptez environ {far}. Ce sont des repères tirés de notre formule, pas des offres.",
+  cy_answer: "Pour 3 m³ de meubles, votre part d’un camion partagé à {c} est d’environ {near}. De {c} à {b}, comptez environ {far}. Ce sont des estimations approximatives, qui peuvent être fausses. Chaque déménageur fixe son propre prix.",
   cy_dist: "Distance et durée",
   cy_answer2: "Tarif de la ville pour la zone de Halteverbot : {fee}.",
   cy_map: "Trajets au départ de {c} dans le tableau des prix",
   cy_price_h: "Combien coûte un petit déménagement à {c} ?",
   cy_price: "Les colonnes 3 et 5 m³ montrent votre part du camion partagé. La dernière indique à partir de combien coûte à peu près un camion pour vous seul avec 5 m³.",
   cy_own: "Camion seul, 5 m³",
-  cy_calc: "Calculer le prix pour vos meubles",
+  cy_calc: "Estimer le prix pour vos meubles",
   cy_park_h: "Combien coûte une zone de Halteverbot à {c} ?",
   cy_park: "Pour que le camion puisse s’arrêter devant la porte, la ville autorise sur demande une zone de stationnement interdit. Les panneaux et leur pose coûtent en général en plus.",
   cy_facts: ["Tarif de la ville","Demande","Poser les panneaux","Demande en ligne"],
@@ -261,12 +262,12 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   cy_all: "Comparer toutes les villes",
   cy_src: ["{c} : zone de Halteverbot","{c} : encombrants","{c} : zone à faibles émissions"],
   ro_title: "Déménagement {a} {b} : 3 m³ pour environ {p}",
-  ro_desc: "Déménagement entre {a} et {b} : prix indicatifs pour 3, 5 et 10 m³ en camion partagé, {km} de route, durée et stationnement dans les deux villes.",
+  ro_desc: "Déménagement entre {a} et {b} : prix estimés pour 3, 5 et 10 m³ en camion partagé, {km} de route, durée et stationnement dans les deux villes.",
   ro_h1: "Déménagement de {a} à {b} : prix et trajet",
-  ro_answer: "Dans un camion partagé, le déménagement de {a} à {b} coûte environ {p3} pour 3 m³ de meubles et environ {p5} pour 5 m³. Un camion pour vous seul commence à environ {own} pour 5 m³. Le trajet fait {km}. Ce sont des repères tirés de notre formule, pas des offres.",
+  ro_answer: "Dans un camion partagé, le déménagement de {a} à {b} coûte environ {p3} pour 3 m³ de meubles et environ {p5} pour 5 m³. Un camion pour vous seul commence à environ {own} pour 5 m³. Le trajet fait {km}. Ce sont des estimations approximatives, qui peuvent être fausses. Chaque déménageur fixe son propre prix.",
   ro_map: "Le trajet entre {a} et {b}",
   ro_price_h: "Combien coûte un déménagement de {a} à {b} ?",
-  ro_price: "Dans l’autre sens, de {b} à {a}, les mêmes repères s’appliquent.",
+  ro_price: "Dans l’autre sens, de {b} à {a}, les mêmes estimations s’appliquent.",
   ro_t: ["Volume","Part d’un camion partagé","Camion seul à partir d’environ"],
   ro_way_h: "Quelle est la distance de {a} à {b} ?",
   ro_facts: ["Distance par la route","Durée en voiture, sans bouchons ni pauses","Plus longues autoroutes du trajet"],
@@ -293,7 +294,7 @@ C’est un ordre de grandeur. Le transporteur fixe le prix définitif. Celui-ci 
   la_lead: "Bundlemove fonctionne dans tous les pays où un fourgon peut aller d’un lieu à l’autre. Pour {n} pays et territoires, le tableau montre à peu près ce que coûte votre part pour 3 m³. C’est la place d’un canapé et de douze cartons.",
   la_more: `## D’où viennent ces chiffres ?
 
-Nous utilisons notre formule de prix avec le niveau de prix et le taux de change de la Banque mondiale pour {y}. Ce sont des valeurs approximatives, ni des offres ni des prix de marché vérifiés. Chaque trajet va de la plus grande ville de notre liste à la suivante qui est assez loin pour que le partage d’un fourgon soit intéressant. Dans les petits pays, il est plus court. Un ferry entre des îles coûte en plus. Nous n’avons comparé nos prix indicatifs à des prix publiés que pour l’Allemagne.
+Nous utilisons notre formule de prix avec le niveau de prix et le taux de change de la Banque mondiale pour {y}. Ce sont des valeurs approximatives, ni des offres ni des prix de marché vérifiés. Chaque trajet va de la plus grande ville de notre liste à la suivante qui est assez loin pour que le partage d’un fourgon soit intéressant. Dans les petits pays, il est plus court. Un ferry entre des îles coûte en plus. Nous n’avons comparé nos prix estimés à des prix publiés que pour l’Allemagne.
 
 ## Comment obtenir un prix pour votre trajet ?
 
@@ -303,10 +304,10 @@ Choisissez le pays et les villes dans le [calculateur](page:calc). Un prix ferme
 
 Pour ces pays et territoires, il n’y a pas de chiffres fiables pour calculer : {none}. Vous pouvez quand même y écrire des demandes.`,
   la_country: "Pays",
-  la_share: "Votre part pour 3 m³",
+  la_share: "Votre part pour 3 m³, estimée",
   la_home: "Petits déménagements dans tous les pays",
   la_p: "Bundlemove est fait pour le monde entier. Ces exemples montrent à peu près ce que coûte votre part pour 3 m³.",
-  la_all: "Voir les prix de {n} pays et territoires",
+  la_all: "Voir les prix estimés de {n} pays et territoires",
   cy_link: "Tarifs et délais dans {n} villes allemandes",
   t_more: "Tout sur le déménagement à {town}",
   g_alts: ["Un camion avec les meubles de plusieurs clients va de maison en maison","Un canapé, une lampe et un camion en partie chargé","Un camion avec des meubles devant une barrière de douane","Un camion avec de la place pour un lave-linge et des cartons","Trois colonnes comparent un camion, un canapé et des cartons","Une maison, un camion et une calculatrice","Une maison, un camion et un décompte avec des pièces en euros","Une liste avec des cases cochées à côté de cartons","Deux panneaux d’arrêt interdit gardent une place pour un camion","Un piano sanglé sur un chariot entre un camion et un escalier","Un lave-linge sur un chariot","Un réfrigérateur debout à côté d’un camion","Une maison et un formulaire signé","Trois devis côte à côte"],
@@ -337,7 +338,7 @@ Pas encore possible : réunir votre chargement avec d’autres, utiliser l’app
   a_reset: "Réinitialiser",
   about: "À propos de Bundlemove et contact",
   about_d: "Qui exploite Bundlemove, comment nous vérifions les prix et les faits de nos guides, comment signaler une erreur et comment nous écrire par e-mail.",
-  about_b: "## Qui exploite Bundlemove ?\n\nBundlemove est exploité par {{firm}} à Monastir, en Tunisie. Les informations complètes figurent dans les [mentions légales](page:imprint). Chacun peut lire le code de l’application sur [GitHub]({{gh}}), et l’usage non commercial est gratuit.\n\n## À qui s’adresse Bundlemove ?\n\nBundlemove s’adresse à ceux qui transportent quelques meubles et n’ont pas besoin d’un véhicule entier. L’application fonctionne dans tous les pays où un fourgon peut rouler. Elle calcule le volume et le prix, trouve des déménageurs près de chez vous et rédige la demande. Bundlemove n’est pas une entreprise de déménagement. [[Vous concluez le contrat directement avec l’entreprise que vous choisissez.||Nous mettons en relation les clients et les déménageurs.]]\n\n## D’où viennent nos prix et nos informations ?\n\n- **Guides :** les sources figurent à la fin de chaque guide et le jour de la dernière vérification au début.\n- **Prix en Allemagne :** nous comparons nos prix indicatifs à ceux publiés par des entreprises et des portails.\n- **Prix dans les autres pays :** ce sont des calculs approximatifs avec les niveaux de prix de la Banque mondiale. Nous les indiquons comme approximatifs.\n- **Devis :** seule une entreprise de déménagement peut vous donner un prix ferme.\n\n## Avez-vous trouvé une erreur ?\n\nÉcrivez à {{email}} en indiquant la page et une source. Nous vérifions et corrigeons la page. Vous pouvez aussi la signaler sur [GitHub]({{gh}}/issues).\n\n## Comment nous contacter ?\n\nEnvoyez un e-mail à {{email}}. Merci de ne pas nous envoyer votre adresse ni votre liste de meubles. Nous ne pouvons pas organiser de déménagement par e-mail.",
+  about_b: "## Qui exploite Bundlemove ?\n\nBundlemove est exploité par {{firm}} à Monastir, en Tunisie. Les informations complètes figurent dans les [mentions légales](page:imprint). Chacun peut lire le code de l’application sur [GitHub]({{gh}}), et l’usage non commercial est gratuit.\n\n## À qui s’adresse Bundlemove ?\n\nBundlemove s’adresse à ceux qui transportent quelques meubles et n’ont pas besoin d’un véhicule entier. L’application fonctionne dans tous les pays où un fourgon peut rouler. Elle calcule le volume, trouve des déménageurs près de chez vous et rédige la demande. Bundlemove n’est pas une entreprise de déménagement. [[Vous concluez le contrat directement avec l’entreprise que vous choisissez.||Nous mettons en relation les clients et les déménageurs.]]\n\n## D’où viennent nos prix et nos informations ?\n\n- **Guides :** les sources figurent à la fin de chaque guide et le jour de la dernière vérification au début.\n- **Prix en Allemagne :** nous comparons nos prix estimés à ceux publiés par des entreprises et des portails.\n- **Prix dans les autres pays :** ce sont des calculs approximatifs avec les niveaux de prix de la Banque mondiale. Nous les indiquons comme approximatifs.\n- **Devis :** seule une entreprise de déménagement peut vous donner un prix ferme.\n\n## Avez-vous trouvé une erreur ?\n\nÉcrivez à {{email}} en indiquant la page et une source. Nous vérifions et corrigeons la page. Vous pouvez aussi la signaler sur [GitHub]({{gh}}/issues).\n\n## Comment nous contacter ?\n\nEnvoyez un e-mail à {{email}}. Merci de ne pas nous envoyer votre adresse ni votre liste de meubles. Nous ne pouvons pas organiser de déménagement par e-mail.",
   access: "Déclaration d’accessibilité",
   i_rep: "Représentée par",
   i_reg: "Registre national des entreprises, Tunisie (RNE)",
@@ -540,7 +541,7 @@ Dans l’UE et au Royaume-Uni, l’alcool, le tabac et les véhicules commerciau
 L’exonération vaut pour la personne qui déménage. Si plusieurs personnes partagent un véhicule, demandez à l’entreprise quels documents il lui faut pour votre part. Le reste est expliqué dans [Déménagement groupé](guide:teilen).
 ` },
 beiladung: { slug: 'beiladung-transport-groupe-allemagne', title: 'Beiladung : le déménagement groupé en Allemagne expliqué', short: 'La Beiladung expliquée', desc: 'Avec la Beiladung, vos meubles partagent un fourgon qui va déjà dans votre direction. Prix, place nécessaire et règles allemandes en cas de dommage.',
-  answer: 'La Beiladung est le nom allemand du transport groupé. Vos meubles voyagent dans un fourgon qui va déjà dans votre direction, et vous ne payez que la place utilisée. En Allemagne, le prix indicatif pour 3 à 5 m³ est d’environ {{range}} selon le trajet.',
+  answer: 'La Beiladung est le nom allemand du transport groupé. Vos meubles voyagent dans un fourgon qui va déjà dans votre direction, et vous ne payez que la place utilisée. En Allemagne, le prix estimé pour 3 à 5 m³ est d’environ {{range}} selon le trajet.',
   faq: [['Que veut dire Beiladung ?', 'Vos meubles ou vos cartons voyagent en plus d’un autre chargement. Le fourgon roule de toute façon, la place libre coûte donc moins cher qu’un trajet rien que pour vous.'], ['Combien de temps faut-il pour trouver un fourgon ?', 'Cela dépend des fourgons qui passent sur votre trajet. Si un seul jour vous convient, il est plus difficile de trouver. Proposer plusieurs jours aide beaucoup.'], ['Mes meubles sont-ils assurés ?', 'Pour un déménagement, la loi rend le transporteur responsable jusqu’à 620 € par mètre cube de volume de chargement. D’autres limites valent pour un meuble acheté seul. Pour les objets de valeur, vous pouvez convenir d’une responsabilité plus élevée ou d’une assurance.']],
   body: `
 ## Comment fonctionne la Beiladung ?
@@ -556,7 +557,7 @@ En général, le client principal décide du jour et du trajet. Vous vous adapte
 
 ## Combien coûte une Beiladung ?
 
-Le volume et la distance déterminent le prix. Voici des prix indicatifs pour votre part d’un fourgon partagé, calculés avec la formule de l’appli Bundlemove.
+Le volume et la distance déterminent le prix. Voici des prix estimés pour votre part d’un fourgon partagé, calculés avec la formule de ce site.
 
 {{prices}}
 
@@ -607,11 +608,11 @@ L’entreprise doit informer les particuliers de sa responsabilité à la conclu
 
 moebeltransport: { slug: 'transport-meubles-allemagne-prix', title: 'Transport de meubles en Allemagne : les prix comparés', short: 'Transport de meubles : les prix comparés', desc: 'Transporter un canapé ou quelques meubles en Allemagne : fourgon partagé, Möbeltaxi, location ou déménageurs, avec les prix et les points à surveiller.',
   answer: 'Pour un court trajet en ville, un Möbeltaxi (fourgon avec chauffeur) ou un fourgon de location est en général le plus simple. Sur les longs trajets, partager un fourgon (Beiladung) coûte souvent moins cher, car vous ne payez pas tout le trajet. Une entreprise de déménagement est utile quand tout doit arriver à un jour fixe.',
-  faq: [['Combien coûte le transport d’un canapé en Allemagne ?', 'Un canapé trois places occupe environ 1,8 m³. Pour un trajet partagé, le prix indicatif de Bundlemove commence à 150 €. Pour de petites courses en ville, des Möbeltaxis annoncent des prix à partir de 29 ou 39 €. L’annonce ne dit pas ce qui est compris. Le prix final dépend de la distance, du temps et de l’aide au portage.'], ['Quel permis faut-il pour un camion de déménagement en Allemagne ?', 'Le permis B permet de conduire des véhicules jusqu’à 3,5 tonnes de masse maximale autorisée. Jusqu’à 7,5 tonnes, il faut le permis C1.'], ['Qu’est-ce qu’un Möbeltaxi ?', 'Un fourgon avec chauffeur que vous réservez pour un trajet, le plus souvent dans une même ville et à l’heure de votre choix.']],
+  faq: [['Combien coûte le transport d’un canapé en Allemagne ?', 'Un canapé trois places occupe environ 1,8 m³. Pour un trajet partagé, le prix estimé de Bundlemove commence à 150 €. Pour de petites courses en ville, des Möbeltaxis annoncent des prix à partir de 29 ou 39 €. L’annonce ne dit pas ce qui est compris. Le prix final dépend de la distance, du temps et de l’aide au portage.'], ['Quel permis faut-il pour un camion de déménagement en Allemagne ?', 'Le permis B permet de conduire des véhicules jusqu’à 3,5 tonnes de masse maximale autorisée. Jusqu’à 7,5 tonnes, il faut le permis C1.'], ['Qu’est-ce qu’un Möbeltaxi ?', 'Un fourgon avec chauffeur que vous réservez pour un trajet, le plus souvent dans une même ville et à l’heure de votre choix.']],
   body: `
 ## Combien coûte un transport de meubles en Allemagne ?
 
-Un transport de meubles en Allemagne coûte à partir d’environ 150 € pour votre part d’un fourgon sur un long trajet. Pour de courtes courses en ville, des Möbeltaxis annoncent des prix à partir de 29 € à Berlin et 39 € à Hambourg, sans dire ce qui est compris. Un déménagement avec service complet coûte 820 à 1 560 € pour environ 30 m².
+D’après notre estimation approximative, un transport de meubles en Allemagne coûte à partir d’environ 150 € pour votre part d’un fourgon sur un long trajet. Pour de courtes courses en ville, des Möbeltaxis annoncent des prix à partir de 29 € à Berlin et 39 € à Hambourg, sans dire ce qui est compris. Un déménagement avec service complet coûte 820 à 1 560 € pour environ 30 m².
 
 ## Quatre solutions comparées
 
@@ -621,7 +622,7 @@ Un transport de meubles en Allemagne coûte à partir d’environ 150 € pour v
 | Date | vous êtes flexible | à votre choix | à votre choix | date fixe |
 | Qui porte ? | selon accord | selon accord | vous et vos amis | l’entreprise |
 | Prix | votre part du trajet | selon le temps et la distance | location, kilomètres, carburant, caution | prix fixe après une visite ou une liste |
-| Exemple | à partir d’environ 150 € | publicité à partir de 29 € à Berlin, 39 € à Hambourg | selon le loueur | 820 à 1 560 € pour environ 30 m² |
+| Exemple | estimé à partir d’environ 150 € | publicité à partir de 29 € à Berlin, 39 € à Hambourg | selon le loueur | 820 à 1 560 € pour environ 30 m² |
 
 Les chiffres viennent de la formule de prix de Bundlemove, des sites des deux Möbeltaxis et d’ImmoScout24. Un prix « à partir de » correspond à la plus petite prestation. Comptez davantage s’il y a des escaliers ou une longue distance jusqu’au fourgon.
 

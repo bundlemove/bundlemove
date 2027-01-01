@@ -11,10 +11,10 @@ export const CITIES = {
 export const text = {
   title: "Mudanza: presupuestos de empresas cercanas, gratis | Bundlemove",
   desc: "Bundlemove es una aplicación gratuita para mudanzas pequeñas en todos los países. Busca empresas cercanas y redacta la solicitud para comparar presupuestos.",
-  skip: 'Ir al contenido', nav_how: 'Cómo funciona', nav_price: 'Calcular precio', nav_guides: 'Guías',
+  skip: 'Ir al contenido', nav_how: 'Cómo funciona', nav_price: 'Estimar precio', nav_guides: 'Guías',
   h1: "¿Mudanza pequeña? Presupuestos directos de empresas cercanas.",
   lead: "Bundlemove es una aplicación gratuita para mudanzas pequeñas, en todos los países por los que puede circular una furgoneta. Busca empresas de mudanzas cercanas y redacta la solicitud. Usted la envía, habla directamente con las empresas y decide. La solicitud no le compromete a nada.",
-  cta: 'Calcular precio', cta2: 'App en GitHub',
+  cta: 'Estimar precio', cta2: 'App en GitHub',
   map_label: 'Mapa', map_alt: 'Mapa animado: varias mudanzas pequeñas comparten una furgoneta',
   s_find: '{n} mudanzas pequeñas, una ruta parecida', s_bundle: 'Una furgoneta para las {n}', s_drive: 'En la furgoneta: {m} de {cap}', s_saved: '{km} menos de recorrido', s_done: 'Todos los muebles han llegado',
   board_h: 'Mudanzas que encajan entre sí',
@@ -56,7 +56,9 @@ export const text = {
   terms: "Condiciones de uso",
   terms_b: "## Qué hace Bundlemove\n\nBundlemove pone en contacto a personas con pocos muebles y empresas de mudanzas. Buscamos mudanzas con una ruta parecida, pedimos un precio a las empresas y lo repartimos. Bundlemove no es una empresa de mudanzas y no transporta nada. Lo gestiona {{firm}}; los datos están en el [aviso legal](page:imprint).\n\n## Solicitud y oferta\n\nLa solicitud es gratuita y no le compromete a nada. Puede borrarla hasta que acepte una oferta. No podemos prometer que se encuentre una furgoneta.\n\nLa oferta indica la empresa, el día y su parte del precio. Cuando todos los participantes han aceptado, el viaje queda confirmado. El contrato de transporte lo firma usted con la empresa, que también responde del transporte.\n\n## Qué puede solicitar\n\nIndique solo cosas suyas o que le hayan encargado trasladar. Los datos deben ser ciertos. Borramos las solicitudes inventadas y las de mercancías prohibidas o peligrosas. Lo decide una persona, no un programa. Si no está de acuerdo con un borrado, escriba a {{email}}.\n\n## Sus derechos\n\nSus derechos legales como consumidor no cambian. Cómo tratamos los datos se explica en la [política de privacidad](page:privacy).",
   privacy_rq: "## Solicitudes de transporte\n\nCuando envía una solicitud desde el sitio web o la aplicación, nuestro servicio guarda un número aleatorio, los dos lugares, los pisos, los ascensores, los días posibles, la lista de muebles, lo especial y el idioma. Los nombres que escribe para sus propias cosas no llegan al servicio. La aplicación envía la localidad, en Alemania con el código postal. El formulario de este sitio web envía en Alemania solo las tres primeras cifras del código postal; en otros países, la localidad o la siguiente ciudad de al menos 50.000 habitantes. No incluye su nombre, teléfono, correo ni dirección. Los datos están cifrados en un servidor de nuestro proveedor de alojamiento.\n\nTransmitimos estos datos a empresas de mudanzas para que puedan hacer una oferta. Un correo nos dice cuántas solicitudes nuevas hay, sin nada sobre ellas. Cuando un transporte queda acordado, borramos la lista de muebles, los pisos y lo especial. Una solicitud solo aparece en el mapa si usted lo ha aceptado.\n\nLa base jurídica es su consentimiento. Lo retira borrando la solicitud. Si el transporte ya está acordado en firme, escríbanos para ello. En los demás casos borramos las solicitudes 7 días después del último día posible. Durante un año guardamos solo cifras de los viajes terminados, sin número de solicitud, localidad ni nombre.\n\nPara evitar abusos, el servicio cuenta las consultas por dirección IP, durante una hora como máximo y solo en la memoria de trabajo. La base jurídica es nuestro interés legítimo en proteger el servicio.\n\n",
-  calc_h: '¿Cuánto costará su transporte?', calc_p: 'Elija país, localidades y muebles. La calculadora muestra el volumen y un precio orientativo en la moneda local. [[Lo que introduce no sale de su navegador.||Lo que introduce solo sale de su navegador cuando envía una solicitud.]]',
+  est_tag: "Estimación aproximada, puede estar equivocada",
+  est_p: "**Estimación aproximada.** Calculamos estas cifras según el volumen y la distancia, y pueden estar equivocadas. Cada empresa de mudanzas pone su propio precio. Solo cuenta el precio que le dé una empresa.",
+  calc_h: '¿Cuánto costará su transporte?', calc_p: 'Elija país, localidades y muebles. La calculadora muestra el volumen y un precio estimado en la moneda local. [[Lo que introduce no sale de su navegador.||Lo que introduce solo sale de su navegador cuando envía una solicitud.]]',
   c_from: 'Desde', c_to: 'Hasta', c_boxes: 'Cajas de mudanza', c_vol: 'Volumen', c_km: 'Distancia', c_share: 'Su parte en una furgoneta compartida', c_own: 'Furgoneta solo para usted, desde unos', c_none: 'Elija al menos un mueble o una caja.', c_large: 'A partir de unos {v} suele convenir más una furgoneta solo para usted.', c_note: 'Estimación según volumen y distancia, no es una oferta. Las escaleras, el montaje y la reserva de aparcamiento se pagan aparte.', c_country: 'País',
   c_town: 'Localidad',
   c_rough: "Cálculo aproximado con los niveles de precios del Banco Mundial de {y}, no es una oferta ni un precio de mercado comprobado. Las escaleras y el montaje se pagan aparte.",
@@ -68,20 +70,20 @@ export const text = {
   g_de: 'Mudarse dentro de Alemania',
   g_all: 'Ver todas las guías',
   c_all: 'Mostrar todos los muebles', less: 'Menos', more: 'Más',
-  calc_title: 'Calculadora de mudanza: volumen y precio | Bundlemove', calc_desc: 'Calcule el volumen de su mudanza en metros cúbicos y el precio del transporte: elija país, localidades y muebles y vea un precio orientativo. Sin registro.', calc_h1: 'Calculadora de mudanza: volumen y precio',
+  calc_title: 'Calculadora de mudanza: volumen y precio | Bundlemove', calc_desc: 'Calcule el volumen de su mudanza en metros cúbicos y el precio del transporte: elija país, localidades y muebles y vea un precio estimado. Sin registro.', calc_h1: 'Calculadora de mudanza: volumen y precio',
   calc_more: `## ¿Cómo se calcula el volumen y el precio de una mudanza?
 
 Para calcular el volumen de una mudanza, multiplique el largo, el ancho y el alto de cada mueble en metros y súmelo todo. Un sofá de tres plazas ocupa unos 1,8 m³ y una caja 0,1 m³. Un sofá y seis cajas suman, por tanto, 2,4 m³. El precio depende de este volumen, de la distancia y de si comparte el vehículo. La calculadora hace las cuentas por usted.
 
 ## ¿Cómo funciona la calculadora?
 
-Cada mueble tiene un volumen fijo en metros cúbicos. Los valores se basan en las listas de inventario que usan las empresas de mudanzas alemanas. A eso se suma la distancia entre las dos localidades. De ambos datos sale el precio orientativo de su parte.
+Cada mueble tiene un volumen fijo en metros cúbicos. Los valores se basan en las listas de inventario que usan las empresas de mudanzas alemanas. A eso se suma la distancia entre las dos localidades. De ambos datos sale el precio estimado de su parte.
 
 {{volumes}}
 
 ## ¿De dónde salen los precios?
 
-Para Alemania usamos nuestros propios precios orientativos. Para los demás países los convertimos con el nivel de precios y el tipo de cambio que da el [Banco Mundial](https://data.worldbank.org/indicator/PA.NUS.PPP) para {{year}}. Es un cálculo aproximado, no un precio de mercado. Este es el resultado en algunas rutas:
+Para Alemania usamos nuestros propios precios estimados. Para los demás países los convertimos con el nivel de precios y el tipo de cambio que da el [Banco Mundial](https://data.worldbank.org/indicator/PA.NUS.PPP) para {{year}}. Es un cálculo aproximado, no un precio de mercado. Este es el resultado en algunas rutas:
 
 {{world}}
 
@@ -110,7 +112,7 @@ Sirve como orientación. El precio definitivo lo fija el transportista. También
   ai_warn: 'Lo que escribe en el chat llega al proveedor del asistente. No ponga ahí su nombre ni su dirección. Bundlemove no los necesita.',
   guides_h: 'Guías de mudanza y transporte de muebles', guides_title: 'Guías de mudanza: precios, aduana y más | Bundlemove', guides_desc: 'Guías comprobadas y con fuentes: la mudanza compartida en cada país, la aduana al mudarse al extranjero, frigorífico, lavadora y mudarse dentro de Alemania.', guides_p: 'Precios, plazos y normas, siempre con su fuente. Todo comprobado el {{checked}}.',
   faq_h: 'Preguntas frecuentes',
-  end_h: 'Calcule cuánto costaría su parte', end_p: 'Para usar la calculadora no hace falta registrarse ni dar un correo electrónico.',
+  end_h: 'Estime cuánto costaría su parte', end_p: 'Para usar la calculadora no hace falta registrarse ni dar un correo electrónico.',
   day_h: "¿Cuándo se muda?",
   day_list: ["La rescisión debe estar en manos del casero, el contrato termina el {d}","Solicitar la zona de Halteverbot","Encargar el reenvío del correo","Último día para comunicar daños visibles","Último día para comunicar daños ocultos","Último día para empadronarse"],
   day_when: ["Rescisión hasta el {a}","del {a} al {b}","desde el {a}","{a}","{a}","Empadronamiento hasta el {a}"],
@@ -228,7 +230,6 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   t_calc: "¿Cuánto costará su transporte desde {town}?",
   t_h: "Mudanza en {town}: precios y aparcamiento",
   t_h_all: "Mudanza en {town}: precios",
-  t_p: "Valores orientativos de su parte en una furgoneta compartida, calculados con la fórmula de precios de Bundlemove.",
   t_park: "Reservar aparcamiento (Halteverbot) en {town}",
   t_other: "No hemos comprobado la tasa de {town}. Es competente la autoridad de tráfico (Straßenverkehrsbehörde).",
   // Pages for single cities (site/cities.json) and the page on how it works.
@@ -237,24 +238,24 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   how_desc: "Cómo compartir una furgoneta: introduzca muebles y días, compruebe qué se comparte y acepte su parte. Con las reglas sobre ruta, precio y datos.",
   how_h1: "Cómo compartir una furgoneta con Bundlemove",
   how_link: "Ver las reglas sobre ruta, precio y datos",
-  how_more: "## ¿Cuándo encajan dos mudanzas?\n\nLa app comprueba tres cosas:\n\n- **Días:** Al menos un día les va bien a todos. Puede indicar un periodo de hasta 14 días. Cuantos más días sean posibles, más fácil es que alguien encaje.\n- **Espacio:** Todos los muebles caben a la vez en la furgoneta. Bundlemove calcula con 20 m³ y como máximo doce mudanzas por viaje si todos viven cerca, y seis en los demás casos.\n- **Ruta:** Cada mudanza que se suma ahorra al menos el 35 por ciento de los kilómetros que necesitaría por su cuenta.\n\n## ¿Cómo se reparte el precio?\n\nEl transportista da un precio por todo el viaje. Bundlemove lo reparte según lo que costaría aproximadamente cada mudanza por separado. Quien lleva más muebles o va más lejos paga más.\n\nUn ejemplo: por separado, tres mudanzas costarían 300, 200 y 100 euros. El transportista pide 420 euros por el viaje conjunto. Entonces pagan 210, 140 y 70 euros.\n\n## ¿Qué saben los demás de usted?\n\nSu nombre, teléfono, correo y dirección se quedan en su ordenador. Los transportistas solo ven la localidad, en Alemania con el código postal, el piso, los días, la lista de muebles y la ayuda que desea. Usted envía su dirección cuando todos han aceptado. Los detalles están en la [información de privacidad](page:privacy).\n\n## ¿Qué pasa si no encaja nadie?\n\nSi 14 días antes de la fecha no se ha encontrado furgoneta, la app le avisa. Entonces todavía puede pedir una [carga compartida](guide:teilen) a una empresa de mudanzas.\n\n## ¿Qué funciona hoy?\n\n[[Con la aplicación puede pedir presupuesto a empresas cercanas en todos los países. Juntar cargas de distintas personas todavía no es posible. En este sitio web puede||Puede enviar su solicitud directamente en la calculadora, también desde el móvil. Además puede]] [calcular su precio](page:calc) y consultar los [precios por país](page:lands).",
+  how_more: "## ¿Cuándo encajan dos mudanzas?\n\nLa app comprueba tres cosas:\n\n- **Días:** Al menos un día les va bien a todos. Puede indicar un periodo de hasta 14 días. Cuantos más días sean posibles, más fácil es que alguien encaje.\n- **Espacio:** Todos los muebles caben a la vez en la furgoneta. Bundlemove calcula con 20 m³ y como máximo doce mudanzas por viaje si todos viven cerca, y seis en los demás casos.\n- **Ruta:** Cada mudanza que se suma ahorra al menos el 35 por ciento de los kilómetros que necesitaría por su cuenta.\n\n## ¿Cómo se reparte el precio?\n\nEl transportista da un precio por todo el viaje. Bundlemove lo reparte según lo que costaría aproximadamente cada mudanza por separado. Quien lleva más muebles o va más lejos paga más.\n\nUn ejemplo: por separado, tres mudanzas costarían 300, 200 y 100 euros. El transportista pide 420 euros por el viaje conjunto. Entonces pagan 210, 140 y 70 euros.\n\n## ¿Qué saben los demás de usted?\n\nSu nombre, teléfono, correo y dirección se quedan en su ordenador. Los transportistas solo ven la localidad, en Alemania con el código postal, el piso, los días, la lista de muebles y la ayuda que desea. Usted envía su dirección cuando todos han aceptado. Los detalles están en la [información de privacidad](page:privacy).\n\n## ¿Qué pasa si no encaja nadie?\n\nSi 14 días antes de la fecha no se ha encontrado furgoneta, la app le avisa. Entonces todavía puede pedir una [carga compartida](guide:teilen) a una empresa de mudanzas.\n\n## ¿Qué funciona hoy?\n\n[[Con la aplicación puede pedir presupuesto a empresas cercanas en todos los países. Juntar cargas de distintas personas todavía no es posible. En este sitio web puede||Puede enviar su solicitud directamente en la calculadora, también desde el móvil. Además puede]] [estimar su precio](page:calc) y consultar los [precios por país](page:lands).",
   ci_title: "Mudanza en ciudades alemanas: tasas de aparcamiento y precios",
   ci_desc: "Cuánto cuesta la zona de prohibido parar para una mudanza en {n} ciudades alemanas, cuándo solicitarla y qué cuesta retirar muebles viejos. Con fuentes.",
   ci_h1: "Mudanzas pequeñas en ciudades alemanas: tasas y plazos",
   ci_lead: "Datos de {n} ciudades alemanas, tomados de las páginas de las ciudades y de sus servicios de recogida. Comprobado el {{checked}}.",
   ci_t: ["Ciudad","Zona de prohibido parar","Solicitud","Muebles viejos"],
-  ci_more: "¿No aparece su ciudad? Solo incluimos ciudades cuyos datos pudimos comprobar. La [calculadora](page:calc) muestra un precio orientativo para cualquier otro lugar. Cómo se solicita la zona se explica en [zona de Halteverbot](guide:halteverbot).",
+  ci_more: "¿No aparece su ciudad? Solo incluimos ciudades cuyos datos pudimos comprobar. La [calculadora](page:calc) muestra un precio estimado para cualquier otro lugar. Cómo se solicita la zona se explica en [zona de Halteverbot](guide:halteverbot).",
   cy_title: "Mudanza pequeña en {c}: su parte, unos {p}",
-  cy_desc: "Pocos muebles en {c}: precios para 3 y 5 m³ en furgoneta compartida, zona de prohibido parar, muebles viejos y zona de bajas emisiones. Con fuentes.",
+  cy_desc: "Pocos muebles en {c}: precios estimados para 3 y 5 m³ en furgoneta compartida, zona de prohibido parar, muebles viejos y zona de bajas emisiones. Con fuentes.",
   cy_h1: "Mudanza pequeña en {c}: comparta furgoneta y gastos",
-  cy_answer: "Para 3 m³ de muebles, su parte en una furgoneta compartida dentro de {c} es de unos {near}. De {c} a {b} son unos {far}. Son valores orientativos de nuestra fórmula, no ofertas.",
+  cy_answer: "Para 3 m³ de muebles, su parte en una furgoneta compartida dentro de {c} es de unos {near}. De {c} a {b} son unos {far}. Son estimaciones aproximadas y pueden estar equivocadas. Cada empresa pone su propio precio.",
   cy_dist: "Distancia y duración",
   cy_answer2: "Tasa de la ciudad por la zona de Halteverbot: {fee}.",
   cy_map: "Rutas desde {c} de la tabla de precios",
   cy_price_h: "¿Cuánto cuesta una mudanza pequeña en {c}?",
   cy_price: "Las columnas de 3 y 5 m³ muestran su parte en la furgoneta compartida. La última indica desde cuánto cuesta aproximadamente una furgoneta solo para usted con 5 m³.",
   cy_own: "Furgoneta propia, 5 m³",
-  cy_calc: "Calcular el precio de sus muebles",
+  cy_calc: "Estimar el precio de sus muebles",
   cy_park_h: "¿Cuánto cuesta una zona de Halteverbot en {c}?",
   cy_park: "Para que la furgoneta pueda parar ante la puerta, la ciudad autoriza una zona de prohibido parar si se solicita. Las señales y su colocación suelen pagarse aparte.",
   cy_facts: ["Tasa de la ciudad","Solicitud","Colocar las señales","Solicitud por internet"],
@@ -279,12 +280,12 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   cy_all: "Comparar todas las ciudades",
   cy_src: ["{c}: zona de Halteverbot","{c}: muebles viejos","{c}: zona de bajas emisiones"],
   ro_title: "Mudanza de {a} a {b}: 3 m³ por unos {p}",
-  ro_desc: "Mudanza entre {a} y {b}: precios orientativos para 3, 5 y 10 m³ en furgoneta compartida, {km} de ruta, duración y permisos en ambas ciudades.",
+  ro_desc: "Mudanza entre {a} y {b}: precios estimados para 3, 5 y 10 m³ en furgoneta compartida, {km} de ruta, duración y permisos en ambas ciudades.",
   ro_h1: "Mudanza de {a} a {b}: precio y ruta",
-  ro_answer: "En una furgoneta compartida, la mudanza de {a} a {b} cuesta unos {p3} para 3 m³ de muebles y unos {p5} para 5 m³. Una furgoneta solo para usted empieza en unos {own} con 5 m³. La ruta tiene {km}. Son valores orientativos de nuestra fórmula, no ofertas.",
+  ro_answer: "En una furgoneta compartida, la mudanza de {a} a {b} cuesta unos {p3} para 3 m³ de muebles y unos {p5} para 5 m³. Una furgoneta solo para usted empieza en unos {own} con 5 m³. La ruta tiene {km}. Son estimaciones aproximadas y pueden estar equivocadas. Cada empresa pone su propio precio.",
   ro_map: "La ruta entre {a} y {b}",
   ro_price_h: "¿Cuánto cuesta una mudanza de {a} a {b}?",
-  ro_price: "En sentido contrario, de {b} a {a}, valen los mismos precios orientativos.",
+  ro_price: "En sentido contrario, de {b} a {a}, valen los mismos precios estimados.",
   ro_t: ["Volumen","Parte en furgoneta compartida","Furgoneta propia desde unos"],
   ro_way_h: "¿Qué distancia hay de {a} a {b}?",
   ro_facts: ["Distancia por carretera","Tiempo en coche, sin atascos ni pausas","Autopistas más largas de la ruta"],
@@ -311,7 +312,7 @@ Usted tiene derecho de acceso, rectificación, supresión, limitación del trata
   la_lead: "Bundlemove funciona en todos los países donde una furgoneta puede ir de un lugar a otro. La tabla muestra para {n} países y territorios cuánto cuesta más o menos su parte con 3 m³. Es el espacio de un sofá y doce cajas.",
   la_more: `## ¿De dónde salen estas cifras?
 
-Usamos nuestra fórmula de precios con el nivel de precios y el tipo de cambio que da el Banco Mundial para {y}. Son cifras aproximadas, no ofertas ni precios de mercado comprobados. Cada ruta va de la localidad más grande de nuestra lista a la siguiente que está lo bastante lejos para que compartir furgoneta compense. En los países pequeños es más corta. El ferri entre islas se paga aparte. Solo en Alemania hemos comparado nuestros precios orientativos con precios publicados.
+Usamos nuestra fórmula de precios con el nivel de precios y el tipo de cambio que da el Banco Mundial para {y}. Son cifras aproximadas, no ofertas ni precios de mercado comprobados. Cada ruta va de la localidad más grande de nuestra lista a la siguiente que está lo bastante lejos para que compartir furgoneta compense. En los países pequeños es más corta. El ferri entre islas se paga aparte. Solo en Alemania hemos comparado nuestros precios estimados con precios publicados.
 
 ## ¿Cómo obtiene un precio para su ruta?
 
@@ -321,10 +322,10 @@ Elija el país y las localidades en la [calculadora](page:calc). El precio vincu
 
 Para estos países y territorios no hay cifras fiables con las que calcular: {none}. Aun así, puede escribir solicitudes allí.`,
   la_country: "País",
-  la_share: "Su parte con 3 m³",
+  la_share: "Su parte con 3 m³, estimada",
   la_home: "Mudanzas pequeñas en todos los países",
   la_p: "Bundlemove está hecho para todo el mundo. Estos ejemplos muestran más o menos cuánto cuesta su parte con 3 m³.",
-  la_all: "Ver precios de {n} países y territorios",
+  la_all: "Ver precios estimados de {n} países y territorios",
   cy_link: "Tasas y plazos en {n} ciudades alemanas",
   t_more: "Todo sobre la mudanza en {town}",
   g_alts: ["Una furgoneta con muebles de varios clientes va de casa en casa","Un sofá, una lámpara y una furgoneta medio cargada","Una furgoneta con muebles ante una barrera de aduana","Una furgoneta con sitio para una lavadora y cajas","Tres columnas comparan una furgoneta, un sofá y cajas","Una casa, una furgoneta y una calculadora","Una casa, una furgoneta y una cuenta con monedas de euro","Una lista con marcas junto a cajas de mudanza","Dos señales de prohibido parar guardan sitio para una furgoneta","Un piano sujeto con correas sobre una plataforma, entre una furgoneta y una escalera","Una lavadora sobre una carretilla","Un frigorífico de pie junto a una furgoneta","Una casa y un formulario firmado","Tres presupuestos uno junto a otro"],
@@ -355,7 +356,7 @@ Todavía no es posible juntar su carga con la de otras personas, usar la aplicac
   a_reset: 'Restablecer',
   about: "Sobre Bundlemove y contacto",
   about_d: "Quién gestiona Bundlemove, cómo comprobamos los precios y datos de las guías, cómo avisar de un error y cómo escribirnos por correo electrónico.",
-  about_b: "## ¿Quién gestiona Bundlemove?\n\nBundlemove es un proyecto de {{firm}}, de Monastir, Túnez. Los datos completos de la empresa están en el [aviso legal](page:imprint). Cualquiera puede leer el código de la aplicación en [GitHub]({{gh}}), y el uso no comercial es gratuito.\n\n## ¿Para quién es Bundlemove?\n\nBundlemove es para quien traslada pocos muebles y no necesita una furgoneta entera. La aplicación funciona en todos los países por los que puede circular una furgoneta. Calcula el volumen y el precio, busca empresas cercanas y redacta la solicitud. Bundlemove no es una empresa de mudanzas. [[El contrato lo firma directamente con la empresa que elija.||Ponemos en contacto a clientes y empresas de mudanzas.]]\n\n## ¿De dónde salen nuestros precios y datos?\n\n- **Guías:** al final de cada guía están las fuentes y al principio, el día de la última comprobación.\n- **Precios en Alemania:** comparamos nuestros precios orientativos con los que han publicado empresas y portales.\n- **Precios en otros países:** son cálculos aproximados con los niveles de precios del Banco Mundial. Los marcamos como aproximados.\n- **Presupuestos:** solo una empresa de mudanzas puede darle un precio vinculante.\n\n## ¿Ha encontrado un error?\n\nEscriba a {{email}} e indique la página y una fuente. Lo comprobamos y corregimos la página. También puede avisarnos en [GitHub]({{gh}}/issues).\n\n## ¿Cómo puede contactar con nosotros?\n\nEnvíe un correo a {{email}}. Por favor, no nos mande su dirección ni su lista de muebles. No podemos organizar mudanzas por correo.",
+  about_b: "## ¿Quién gestiona Bundlemove?\n\nBundlemove es un proyecto de {{firm}}, de Monastir, Túnez. Los datos completos de la empresa están en el [aviso legal](page:imprint). Cualquiera puede leer el código de la aplicación en [GitHub]({{gh}}), y el uso no comercial es gratuito.\n\n## ¿Para quién es Bundlemove?\n\nBundlemove es para quien traslada pocos muebles y no necesita una furgoneta entera. La aplicación funciona en todos los países por los que puede circular una furgoneta. Calcula el volumen, busca empresas cercanas y redacta la solicitud. Bundlemove no es una empresa de mudanzas. [[El contrato lo firma directamente con la empresa que elija.||Ponemos en contacto a clientes y empresas de mudanzas.]]\n\n## ¿De dónde salen nuestros precios y datos?\n\n- **Guías:** al final de cada guía están las fuentes y al principio, el día de la última comprobación.\n- **Precios en Alemania:** comparamos nuestros precios estimados con los que han publicado empresas y portales.\n- **Precios en otros países:** son cálculos aproximados con los niveles de precios del Banco Mundial. Los marcamos como aproximados.\n- **Presupuestos:** solo una empresa de mudanzas puede darle un precio vinculante.\n\n## ¿Ha encontrado un error?\n\nEscriba a {{email}} e indique la página y una fuente. Lo comprobamos y corregimos la página. También puede avisarnos en [GitHub]({{gh}}/issues).\n\n## ¿Cómo puede contactar con nosotros?\n\nEnvíe un correo a {{email}}. Por favor, no nos mande su dirección ni su lista de muebles. No podemos organizar mudanzas por correo.",
   access: 'Declaración de accesibilidad',
   i_rep: 'Representada por',
   i_reg: 'Registro mercantil de Túnez (RNE)',
@@ -594,7 +595,7 @@ Por lo general, el cliente principal decide el día y la ruta. Usted se adapta, 
 
 ## ¿Cuánto cuesta?
 
-El volumen y la distancia determinan el precio. Estos son precios orientativos por su parte de una furgoneta compartida, calculados con la fórmula de la app de Bundlemove.
+El volumen y la distancia determinan el precio. Estos son precios estimados por su parte de una furgoneta compartida, calculados con la fórmula de este sitio web.
 
 {{prices}}
 
@@ -645,11 +646,11 @@ La empresa debe informar a los consumidores de su responsabilidad al celebrar el
 
 moebeltransport: { slug: 'transporte-de-muebles-alemania', title: 'Transporte de muebles en Alemania: precio de cada opción', short: 'Transporte de muebles: precios', desc: '¿Quiere transportar un sofá o unos pocos muebles en Alemania? Furgoneta compartida, taxi de muebles, alquiler y empresa de mudanzas, con precios y consejos.',
   answer: 'Para un trayecto corto dentro de la ciudad, lo más sencillo suele ser un taxi de muebles (Möbeltaxi) o una furgoneta de alquiler. En rutas más largas, compartir furgoneta (Beiladung) suele salir más barato, porque no paga todo el viaje. Una empresa de mudanzas conviene cuando todo tiene que llegar un día fijo.',
-  faq: [['¿Cuánto cuesta transportar un sofá en Alemania?', 'Un sofá de tres plazas ocupa unos 1,8 m³. En un viaje compartido, el precio orientativo de Bundlemove empieza en 150 €. Los taxis de muebles anuncian precios desde 29 o 39 € en la ciudad. El anuncio no dice qué incluyen. El precio final depende de la distancia, el tiempo y los ayudantes.'], ['¿Qué permiso de conducir necesito para una furgoneta de mudanza en Alemania?', 'Con el permiso de clase B puede conducir vehículos de hasta 3,5 toneladas de masa máxima autorizada. Para vehículos de hasta 7,5 toneladas necesita la clase C1.'], ['¿Qué es un Möbeltaxi?', 'Una furgoneta con conductor que se reserva para un viaje, normalmente dentro de una ciudad y a la hora que usted elija.']],
+  faq: [['¿Cuánto cuesta transportar un sofá en Alemania?', 'Un sofá de tres plazas ocupa unos 1,8 m³. En un viaje compartido, el precio estimado de Bundlemove empieza en 150 €. Los taxis de muebles anuncian precios desde 29 o 39 € en la ciudad. El anuncio no dice qué incluyen. El precio final depende de la distancia, el tiempo y los ayudantes.'], ['¿Qué permiso de conducir necesito para una furgoneta de mudanza en Alemania?', 'Con el permiso de clase B puede conducir vehículos de hasta 3,5 toneladas de masa máxima autorizada. Para vehículos de hasta 7,5 toneladas necesita la clase C1.'], ['¿Qué es un Möbeltaxi?', 'Una furgoneta con conductor que se reserva para un viaje, normalmente dentro de una ciudad y a la hora que usted elija.']],
   body: `
 ## ¿Cuánto cuesta el transporte de muebles en Alemania?
 
-El transporte de muebles en Alemania cuesta desde unos 150 € por su parte de una furgoneta en una ruta larga. Para trayectos cortos en la ciudad, los taxis de muebles anuncian precios desde 29 € en Berlín y 39 € en Hamburgo, sin decir qué incluyen. Una mudanza con servicio completo cuesta de 820 a 1.560 € para unos 30 m².
+Según nuestra estimación aproximada, el transporte de muebles en Alemania cuesta desde unos 150 € por su parte de una furgoneta en una ruta larga. Para trayectos cortos en la ciudad, los taxis de muebles anuncian precios desde 29 € en Berlín y 39 € en Hamburgo, sin decir qué incluyen. Una mudanza con servicio completo cuesta de 820 a 1.560 € para unos 30 m².
 
 ## Comparación de cuatro opciones
 
@@ -659,7 +660,7 @@ El transporte de muebles en Alemania cuesta desde unos 150 € por su parte de u
 | Fecha | usted es flexible | la que usted elija | la que usted elija | fecha fija |
 | ¿Quién carga? | según lo acordado | según lo acordado | usted y sus ayudantes | la empresa |
 | Precio | su parte del viaje | según tiempo y distancia | alquiler, kilómetros, combustible, fianza | precio fijo tras una visita o una lista |
-| Ejemplo | desde unos 150 € | anunciado desde 29 € en Berlín y 39 € en Hamburgo | según la empresa de alquiler | de 820 a 1.560 € para unos 30 m² |
+| Ejemplo | estimado desde unos 150 € | anunciado desde 29 € en Berlín y 39 € en Hamburgo | según la empresa de alquiler | de 820 a 1.560 € para unos 30 m² |
 
 Las cifras proceden de la fórmula de precios de Bundlemove, de las páginas web de los dos taxis de muebles y de ImmoScout24. Un precio «desde» se refiere al encargo más pequeño. Cuente con pagar más si hay escaleras o un trayecto largo hasta la furgoneta.
 

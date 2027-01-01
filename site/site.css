@@ -97,7 +97,7 @@ fieldset{border:0;padding:0;margin:1.4rem 0 0;min-width:0}legend{font:700 1.25re
 .qty{display:flex;align-items:center;flex:none}.qty output{width:2.2rem;text-align:center;font-variant-numeric:tabular-nums}
 .qty button{width:2.5rem;height:2.5rem;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);font:600 1.2rem/1 Barlow,Plex,sans-serif;cursor:pointer}
 .qty button:hover:enabled{border-color:var(--coral);background:var(--tint)}.qty button:disabled{opacity:.4;cursor:default}
-.big{margin:0}.big span{display:block}.big strong{display:block;font:700 clamp(2rem,3.4vw,2.8rem)/1.15 Sign,Plex,sans-serif}
+.big{margin:0}.big span{display:block}.big em{display:inline-block;margin-top:.5rem;padding:.15rem .7rem;border-radius:6px;background:var(--amber);color:#26123c;font-style:normal;font-weight:700;font-size:1rem}.est{color:inherit}.big strong{display:block;font:700 clamp(2rem,3.4vw,2.8rem)/1.15 Sign,Plex,sans-serif}
 .calc dl{margin:1.2rem 0}.calc dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:1px solid var(--rule);padding:.45rem 0}.calc dd{margin:0;font-weight:600}
 .hint:empty{display:none}.hint{font-weight:600}
 

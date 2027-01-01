@@ -1,5 +1,9 @@
 # Changelog
 
+## Website, 1 January 2027
+
+- Every price the website calculates is marked as a rough estimate that can be wrong, at the calculator and above every table. Each mover sets its own price
+
 ## 0.1.10, 1 January 2027
 
 Every price now comes from a mover:

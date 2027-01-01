@@ -224,3 +224,15 @@ test('the website is about every country and says what works today, not what has
     const home = pages.find((p) => p.f === (l === 'en' ? 'index.html' : `${l}/index.html`)).s; for (const name of ['AU', 'EG', 'US'].map((cc) => new Intl.DisplayNames(l, { type: 'region' }).of(cc))) assert.ok(home.includes(name), `${l} home: ${name}`);
   }
 });
+
+test('every price the website calculates is marked as a rough estimate that can be wrong, in every language', () => {
+  const say = { en: 'they can be wrong', de: 'sie können falsch sein', es: 'pueden estar equivocadas', fr: 'ils peuvent être faux', ar: 'وقد تكون خاطئة' };
+  const pages = files.filter((f) => f.endsWith('.html')); let n = 0;
+  for (const f of pages) {
+    const s = fs.readFileSync(path.join(OUT, f), 'utf8'), l = s.match(/<html[^>]* lang="(\w+)"/)[1];
+    if (!/class="calc |class="(city|route)|<th scope="col">3 |tr id="[a-z]{2}"/.test(s.replace(/<script[\s\S]*?<\/script>/g, ''))) continue;
+    n++; assert.match(s, /<p class="note( est)?"><strong>/, f); assert.ok(s.includes(say[l]), `${f}: no notice`);
+  }
+  assert.ok(n > 150, `only ${n} pages`);
+  for (const f of pages.filter((x) => /"calc /.test(fs.readFileSync(path.join(OUT, x), 'utf8')))) assert.match(fs.readFileSync(path.join(OUT, f), 'utf8'), /data-o="share">[^<]+<\/strong><em>[^<]+<\/em>/, f);
+});

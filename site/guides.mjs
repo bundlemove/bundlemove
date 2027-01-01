@@ -478,7 +478,7 @@ The exemption applies to the person who is moving. If several people share a van
 ` } },
 { id: 'beiladung', sources: src('umz', 'umzk', 'mfz', 'hgb451e', 'hgb451f', 'hgb451g'),
   de: { slug: 'beiladung', title: 'Beiladung: Was ist das und was kostet sie? Mit Preistabelle', short: 'Beiladung einfach erklärt', desc: 'Was ist eine Beiladung, was kostet sie und wann lohnt sie sich? Mit Preistabelle für sieben Strecken, Volumen typischer Möbel und den Regeln zur Haftung.',
-    answer: 'Bei einer Beiladung fahren Ihre Möbel in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist. Sie zahlen nur für den Platz, den Sie brauchen. Innerhalb Deutschlands liegt der Richtwert für 3 bis 5 m³ je nach Strecke bei etwa {{range}}.',
+    answer: 'Bei einer Beiladung fahren Ihre Möbel in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist. Sie zahlen nur für den Platz, den Sie brauchen. Innerhalb Deutschlands liegt der Schätzwert für 3 bis 5 m³ je nach Strecke bei etwa {{range}}.',
     faq: [['Was bedeutet Beiladung?', 'Beiladung heißt, dass Möbel oder Kartons zusätzlich zu einer anderen Ladung mitfahren. Der Transporter ist sowieso unterwegs, deshalb kostet der freie Platz weniger als eine eigene Fahrt.'], ['Wie lange dauert eine Beiladung?', 'Das hängt davon ab, wann ein passender Transporter fährt. Wer nur einen einzigen Tag nennen kann, findet seltener etwas. Mehrere mögliche Tage helfen sehr.'], ['Ist eine Beiladung versichert?', 'Bei einem Umzug haftet der Transporteur gesetzlich mit bis zu 620 Euro je Kubikmeter Laderaum. Für ein einzeln gekauftes Möbelstück gelten andere Grenzen. Für wertvolle Stücke können Sie eine höhere Haftung oder eine Versicherung vereinbaren.']],
     body: `
 ## Wie funktioniert eine Beiladung?
@@ -494,7 +494,7 @@ Der Hauptkunde bestimmt in der Regel Tag und Strecke. Sie richten sich danach. D
 
 ## Was kostet eine Beiladung?
 
-Volumen und Strecke entscheiden. Diese Tabelle zeigt Richtwerte für den Anteil an einem geteilten Transporter. Berechnet sind sie mit der Formel der Bundlemove App.
+Volumen und Strecke entscheiden. Diese Tabelle zeigt Schätzwerte für den Anteil an einem geteilten Transporter. Berechnet sind sie mit der Formel dieser Website.
 
 {{prices}}
 
@@ -559,7 +559,7 @@ The main customer usually decides the day and the route. You fit in around that,
 
 ## What does it cost?
 
-Volume and distance decide the price. These are guide figures for your share of a van, worked out with the formula in the Bundlemove app.
+Volume and distance decide the price. These are rough estimates for your share of a van, worked out with the formula of this website.
 
 {{prices}}
 
@@ -611,11 +611,11 @@ The company has to tell private customers about its liability when the contract 
 { id: 'moebeltransport', sources: src('is24', 'mtb', 'mth', 'mfz', 'fev6', 'stvo22'),
   de: { slug: 'moebeltransport-kosten', title: 'Möbeltransport: Kosten von Beiladung, Möbeltaxi und Mietwagen', short: 'Möbeltransport: Kosten im Vergleich', desc: 'Sofa, Schrank oder WG-Zimmer transportieren lassen: Vier Wege im Vergleich, mit Preisen, Vor- und Nachteilen und einer Empfehlung für jede Strecke.',
     answer: 'Für kurze Wege in der Stadt ist ein Möbeltaxi oder ein gemieteter Transporter meist am einfachsten. Für längere Strecken ist eine Beiladung oft günstiger, weil Sie nicht für die ganze Fahrt zahlen. Eine Umzugsfirma lohnt sich, wenn alles an einem festen Tag fertig sein muss.',
-    faq: [['Was kostet es, ein Sofa transportieren zu lassen?', 'Ein Dreisitzer braucht etwa 1,8 m³. Bei einer geteilten Fahrt liegt der Richtwert von Bundlemove bei mindestens 150 Euro. Für einzelne Fahrten in der Stadt werben Möbeltaxis mit Preisen ab 29 oder 39 Euro. Was dafür enthalten ist, steht in der Werbung nicht. Der Endpreis hängt von Strecke, Zeit und Helfern ab.'], ['Welchen Führerschein brauche ich für einen Umzugswagen?', 'Mit Klasse B dürfen Sie Fahrzeuge bis 3,5 Tonnen zulässige Gesamtmasse fahren. Für Wagen bis 7,5 Tonnen brauchen Sie Klasse C1.'], ['Was ist günstiger, Möbeltaxi oder Beiladung?', 'In der Stadt meist das Möbeltaxi, zwischen zwei Städten meist die Beiladung. Entscheidend ist, ob Sie beim Termin flexibel sind.']],
+    faq: [['Was kostet es, ein Sofa transportieren zu lassen?', 'Ein Dreisitzer braucht etwa 1,8 m³. Bei einer geteilten Fahrt liegt der Schätzwert von Bundlemove bei mindestens 150 Euro. Für einzelne Fahrten in der Stadt werben Möbeltaxis mit Preisen ab 29 oder 39 Euro. Was dafür enthalten ist, steht in der Werbung nicht. Der Endpreis hängt von Strecke, Zeit und Helfern ab.'], ['Welchen Führerschein brauche ich für einen Umzugswagen?', 'Mit Klasse B dürfen Sie Fahrzeuge bis 3,5 Tonnen zulässige Gesamtmasse fahren. Für Wagen bis 7,5 Tonnen brauchen Sie Klasse C1.'], ['Was ist günstiger, Möbeltaxi oder Beiladung?', 'In der Stadt meist das Möbeltaxi, zwischen zwei Städten meist die Beiladung. Entscheidend ist, ob Sie beim Termin flexibel sind.']],
     body: `
 ## Was kostet ein Möbeltransport?
 
-Ein Möbeltransport kostet als Beiladung ab etwa 150 Euro. Möbeltaxis werben für kurze Fahrten in der Stadt mit Preisen ab 29 Euro in Berlin und ab 39 Euro in Hamburg, ohne die Leistung dafür zu nennen. Ein Umzug mit vollem Service kostet für etwa 30 m² 820 bis 1.560 Euro.
+Ein Möbeltransport kostet als Beiladung nach unserer groben Schätzung ab etwa 150 Euro. Möbeltaxis werben für kurze Fahrten in der Stadt mit Preisen ab 29 Euro in Berlin und ab 39 Euro in Hamburg, ohne die Leistung dafür zu nennen. Ein Umzug mit vollem Service kostet für etwa 30 m² 820 bis 1.560 Euro.
 
 ## Vier Wege im Vergleich
 
@@ -625,7 +625,7 @@ Ein Möbeltransport kostet als Beiladung ab etwa 150 Euro. Möbeltaxis werben f�
 | Termin | Sie sind flexibel | Wunschtermin | Wunschtermin | fester Termin |
 | Wer trägt? | nach Absprache | nach Absprache | Sie und Ihre Helfer | die Firma |
 | Preis | Anteil an der Fahrt | nach Zeit und Strecke | Miete, Kilometer, Kraftstoff, Kaution | Festpreis nach Besichtigung oder Liste |
-| Preisbeispiel | ab etwa 150 Euro | Werbung ab 29 Euro in Berlin, ab 39 Euro in Hamburg | je nach Vermieter | 820 bis 1.560 Euro für etwa 30 m² |
+| Preisbeispiel | geschätzt ab etwa 150 Euro | Werbung ab 29 Euro in Berlin, ab 39 Euro in Hamburg | je nach Vermieter | 820 bis 1.560 Euro für etwa 30 m² |
 
 Die Zahlen stammen aus der Preisformel von Bundlemove, von den Websites der beiden Möbeltaxis und von ImmoScout24. Preise mit „ab“ gelten für den kleinsten Auftrag. Rechnen Sie bei Treppen und langen Wegen mit mehr.
 
@@ -658,11 +658,11 @@ Eine Firma kommt mit eigenem Team und bringt alles an einem Tag ans Ziel. ImmoSc
 ` },
   en: { slug: 'furniture-transport-germany', title: 'Furniture transport in Germany: what each option costs', short: 'Furniture transport costs', desc: 'Moving a sofa or a few pieces of furniture within Germany? Shared van, furniture taxi, rental van and movers compared, with prices and what to watch for.',
     answer: 'For a short trip across town, a furniture taxi (Möbeltaxi) or a rental van is usually easiest. For longer routes, sharing a van (Beiladung) is often cheaper, because you don\'t pay for the whole trip. A moving company makes sense when everything has to arrive on a fixed day.',
-    faq: [['How much does it cost to move a sofa in Germany?', 'A three-seater takes about 1.8 m³. For a shared trip, Bundlemove\'s guide price starts at €150. Furniture taxis advertise prices from €29 or €39 in town. The adverts don\'t say what is included. The final price depends on distance, time and helpers.'], ['Which licence do I need for a moving van in Germany?', 'A class B licence covers vehicles up to 3.5 tonnes maximum authorised mass. For vans up to 7.5 tonnes you need class C1.'], ['What is a Möbeltaxi?', 'A van with a driver that you book for one trip, usually within a city and at a time you choose.']],
+    faq: [['How much does it cost to move a sofa in Germany?', 'A three-seater takes about 1.8 m³. For a shared trip, Bundlemove\'s rough estimate starts at €150. Furniture taxis advertise prices from €29 or €39 in town. The adverts don\'t say what is included. The final price depends on distance, time and helpers.'], ['Which licence do I need for a moving van in Germany?', 'A class B licence covers vehicles up to 3.5 tonnes maximum authorised mass. For vans up to 7.5 tonnes you need class C1.'], ['What is a Möbeltaxi?', 'A van with a driver that you book for one trip, usually within a city and at a time you choose.']],
     body: `
 ## How much does furniture transport in Germany cost?
 
-Furniture transport within Germany starts at about €150 for your share of a van on a longer route. Furniture taxis advertise short trips in town from €29 in Berlin and €39 in Hamburg, without saying what that covers. A full-service move of a flat of about 30 m² costs €820 to €1,560.
+By our rough estimate, furniture transport within Germany starts at about €150 for your share of a van on a longer route. Furniture taxis advertise short trips in town from €29 in Berlin and €39 in Hamburg, without saying what that covers. A full-service move of a flat of about 30 m² costs €820 to €1,560.
 
 ## Four options compared
 
@@ -672,7 +672,7 @@ Furniture transport within Germany starts at about €150 for your share of a va
 | Date | you are flexible | you choose | you choose | fixed date |
 | Who carries? | as agreed | as agreed | you and your friends | the company |
 | Price | your share of the trip | by time and distance | rent, kilometres, fuel, deposit | fixed price after a visit or a list |
-| Example | from about €150 | advertised from €29 in Berlin, €39 in Hamburg | depends on the rental company | €820 to €1,560 for about 30 m² |
+| Example | our estimate: from about €150 | advertised from €29 in Berlin, €39 in Hamburg | depends on the rental company | €820 to €1,560 for about 30 m² |
 
 The figures come from Bundlemove's price formula, the websites of the two furniture taxis and ImmoScout24. A "from" price is for the smallest job. Expect more for stairs and long walks to the van.
 
