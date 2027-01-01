@@ -39,5 +39,9 @@
   { "lang": "de", "question": "umzugsunternehmen in der nähe", "page": "/de/", "volume": 8100 },
   { "lang": "de", "question": "kleiner umzug kosten", "page": "/de/ratgeber/was-kostet-ein-umzug/", "volume": 90 },
   { "lang": "en", "question": "get moving quotes", "page": "/guides/how-to-get-moving-quotes/", "volume": 210 },
-  { "lang": "en", "question": "small movers", "page": "/", "volume": 1000 }
+  { "lang": "en", "question": "small movers", "page": "/", "volume": 1000 },
+  { "lang": "de", "question": "umzug ohne führerschein", "page": "/de/tagebuch/umzug-ohne-fuehrerschein/", "volume": 10 },
+  { "lang": "de", "question": "umzug ohne auto", "page": "/de/tagebuch/umzug-ohne-fuehrerschein/", "volume": 30 },
+  { "lang": "de", "question": "umzug von berlin nach köln", "page": "/de/tagebuch/von-berlin-nach-koeln-zusammen/", "volume": 10 },
+  { "lang": "de", "question": "beiladung berlin köln", "page": "/de/tagebuch/von-berlin-nach-koeln-zusammen/", "volume": 20 }
 ]

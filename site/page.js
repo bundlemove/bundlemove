@@ -13,6 +13,7 @@ if ($('#scene')) import('./map.js');
 
 if ($('.calc')) import('./calc.js');
 if ($('#mine')) import('./mine.js');
+if ($('.journey')) import('./journey.js');
 if ($('#town-words')) import('./city.js');
 
 // ---- checklist: the reader's own dates, next to the headings, as a list and for the calendar

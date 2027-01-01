@@ -14,6 +14,7 @@ import { estimate, townOf, start, writer, drivable } from '../site/estimate.js';
 import { invent, saved } from '../site/trips.js';
 import { L, LANG, texts, guides, faq } from '../site/langs.mjs';
 import { cities } from '../site/cities.mjs';
+import { posts } from '../site/posts.mjs';
 import { ROUTES, pair } from '../site/routes.mjs';
 import { check } from '../scripts/check-lang.mjs';
 
@@ -26,7 +27,7 @@ const one = (s, re) => re.exec(s)?.[1];
 
 test('every page has its own title, description, language links and valid data for search engines', () => {
   const open = pages.filter((p) => !p.s.includes('content="noindex"')), titles = open.map((p) => one(p.s, /<title>(.+?)<\/title>/)), descs = open.map((p) => one(p.s, /name="description" content="(.+?)"/));
-  const n = (7 + guides.length + cities.length + ROUTES.length) * L.length; assert.equal(open.length, n); assert.equal(new Set(titles).size, n); assert.equal(new Set(descs).size, n);
+  const n = (8 + posts.length + guides.length + cities.length + ROUTES.length) * L.length; assert.equal(open.length, n); assert.equal(new Set(titles).size, n); assert.equal(new Set(descs).size, n);
   for (const x of titles) assert.ok(x.length <= 65, x); for (const x of descs) assert.ok(x.length >= 90 && x.length <= 165, `${x.length} ${x}`);
   for (const { f, s } of open) {
     assert.equal(one(s, /rel="canonical" href="(.+?)"/), `https://bundlemove.com/${f.replace(/index\.html$/, '')}`, f);
@@ -60,7 +61,7 @@ test('the moving list shows trips without prices and says that they are simulate
 });
 test('every page asks before it remembers settings, with two equal buttons, and has the display panel', () => {
   for (const { f, s } of pages) { const [a, b] = [...s.matchAll(/<button type="button" class="([^"]+)" data-ck="(?:yes|no)">/g)].map((m) => m[1]); assert.ok(a && a === b, f); assert.match(s, /id="ck-open"/); assert.match(s, /id="ease"/); }
-  for (const f of ['page.js', 'map.js', 'early.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'where.js', 'city.js', 'calc.js', 'dates.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8'), /setItem|document\.cookie|sessionStorage/, f);
+  for (const f of ['page.js', 'map.js', 'early.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'where.js', 'city.js', 'calc.js', 'dates.js', 'journey.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8'), /setItem|document\.cookie|sessionStorage/, f);
 });
 test('the consent window switches nothing on by itself, and the accessibility menu names every button', () => {
   for (const { f, s } of pages) {
@@ -104,7 +105,7 @@ test('the answer decides what loads, an answer from before Mouseflow is asked ag
 });
 test('nothing on the website is loaded from another address without a yes', () => {
   for (const { f, s } of pages) assert.doesNotMatch(s, /<(?:script|img|iframe)[^>]+(?:src)="https?:|<link rel="(?:stylesheet|preload|preconnect)"[^>]+href="https?:/, f);
-  for (const f of ['site.css', 'page.js', 'map.js', 'consent.js', 'ease.js', 'early.js', 'estimate.js', 'trips.js', 'visitor.js', 'where.js', 'city.js', 'calc.js', 'dates.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8').replaceAll('http://www.w3.org/2000/svg', ''), /https?:/, f);
+  for (const f of ['site.css', 'page.js', 'map.js', 'consent.js', 'ease.js', 'early.js', 'estimate.js', 'trips.js', 'visitor.js', 'where.js', 'city.js', 'calc.js', 'dates.js', 'journey.js']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8').replaceAll('http://www.w3.org/2000/svg', ''), /https?:/, f);
 });
 const read = (f) => JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')), world = read('world.json');
 const town = (cc, name) => { const t = read(`places/${cc.toLowerCase()}.json`).map(townOf).find((x) => x.n === name); return { ...t, cc }; };

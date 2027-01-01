@@ -204,7 +204,7 @@ footer button{background:none;border:0;padding:0;color:#fff;font:inherit;cursor:
 }
 @media (max-width:48rem){
   body{font-size:1.0625rem}
-  .top nav{order:3;width:100%;margin:0;justify-content:space-between;gap:1rem}.top .git{margin-inline-start:auto}
+  
   .hero .in,.two,.calc,.steps li,.steps li:nth-child(even){grid-template-columns:minmax(0,1fr)}
   .steps li:nth-child(even) picture{order:0}
   .map svg{height:auto;max-height:70vh}.place text{font-size:36px}
@@ -228,3 +228,12 @@ footer button{background:none;border:0;padding:0;color:#fff;font:inherit;cursor:
 .rq .tick{display:flex;gap:.8rem;align-items:flex-start;margin-top:1rem;font-weight:400;max-width:46rem}.rq .tick input{flex:none;width:1.4rem;height:1.4rem;margin:.15rem 0 0;accent-color:var(--coral)}.rq .btn{margin-top:.6rem}.calc-out .btn{margin-top:1.2rem;width:100%}
 .rq-card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1.6rem;margin-top:1.2rem;max-width:52rem}.rq-card h2{margin-top:0;font-size:1.5rem}.rq-price{font:700 2.6rem/1.1 Sign,Plex,sans-serif}.rq-card .btn.line:hover{color:var(--link)}.rq-card .acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
 .rq-steps{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:1rem 0}.rq-steps li{border:1px solid var(--rule);border-radius:99px;padding:.3rem .9rem;color:var(--soft)}.rq-steps .on{border-color:var(--coral);color:var(--ink)}.rq-steps [aria-current]{background:var(--coral);color:#1b1230;font-weight:600}
+
+/* The picture of the day (journey.js): words on top, below them a drawing made of dots. */
+.journey{background:#24103c;color:#fff;overflow:clip;margin-top:clamp(2.5rem,6vw,4.5rem)}.journey .in{padding-block:clamp(2rem,5vw,3.5rem) 0}.journey .when{color:#fbbd23;font-weight:600;margin:0 0 .6rem}.journey h2{font-size:clamp(2.1rem,5.2vw,4rem)}.journey h2 span{display:inline-block}.journey .lead{color:#e7dcf4;margin:1rem 0 1.4rem}.journey .go{display:flex;flex-wrap:wrap;gap:.8rem;margin:0}
+.journey canvas{display:block;width:100%;height:clamp(20rem,40vw,34rem);margin-top:1rem}
+.post .head{padding-bottom:.6rem}.post .prose{font-size:1.25rem}.post .prose p{margin:1rem 0}.post+.journey{margin-top:1.5rem}.journey+.post{padding-top:2.5rem}
+.strip{list-style:none;padding:0;margin:2.5rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,17rem),1fr));gap:1.6rem 1.2rem}.strip figure{margin:0}.strip img{display:block;width:100%;height:auto;border-radius:8px}.strip figcaption{color:inherit;font-weight:600;line-height:1.35;margin-top:.5rem}
+/* Five links in the head: a line of their own as soon as they no longer fit beside the name. */
+@media (max-width:60rem){.top nav{order:3;width:100%;margin:0;justify-content:space-between;flex-wrap:wrap;gap:.3rem 1rem}.top nav a{white-space:nowrap}.top .git{margin-inline-start:auto}}
+@media (max-width:30rem){.top nav{gap:.2rem .5rem;font-size:.92rem}}

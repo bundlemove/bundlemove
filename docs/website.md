@@ -9,6 +9,8 @@ The source is in `site/`, the builder is `scripts/build-site.mjs`. `npm run site
 | `site/langs.mjs` | Addresses, number formats and small words of every language |
 | `site/guides.mjs` | The guides, with sources and the date they were checked |
 | `site/cities.json`, `site/cities.mjs` | Parking zone, bulky waste and low emission zone of German cities, each with its source and a quote, and the words for them |
+| `site/posts.mjs` | The owner's own blog in five languages, and the lines for the picture of the day |
+| `site/journey-art.mjs`, `site/journey.js` | The 14 drawings, and the script that turns the one of the day into dots. `npm run journey` draws them into `docs/images/journey-*.png` |
 | `docs/images/guide-*.png` | The pictures of the guides, drawn by `npm run pictures` |
 | `site/config.mjs` | Address, imprint, address of the service |
 | `site/map.js`, `site/trips.js` | The animated map and the moving list, and the trips simulated for each country |
@@ -65,6 +67,12 @@ DB-IP publishes a new table every month. Download the City Lite CSV from https:/
 - Distances, times and cities on the way come from OpenStreetMap, routed by the public OSRM server. The licence (ODbL) asks for the credit in the sources of the page. `node scripts/roads.mjs --all` asks for everything again, one request a second.
 - Both cities need a line in `site/cities.json`: the page compares their fees and deadlines.
 - Do not add routes by the dozen. A page needs a route people look for.
+
+## The blog
+
+The blog is at `/journal/` (`/de/tagebuch/` and so on), because the folder `blog` on the server belongs to something else. It tells one real move, the owner's own, from Berlin to Cologne. Only the owner can say what happened: never invent an experience, a date or a number for it. Every price links to its page.
+
+The picture of the day is the same for everybody and changes at midnight in Berlin. After 14 days it starts again. It stands on the blog, on the pages for Berlin and for the route from Berlin to Cologne, and on the start page for visitors whose town is Berlin. "Save this picture" makes an image of 1080 by 1350 in the browser; nothing is sent.
 
 ## Languages
 

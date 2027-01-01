@@ -204,7 +204,7 @@ La calculadora carga de nuestro servidor la lista de localidades del país elegi
 
 {{requests}}## Si nos escribe
 
-Usamos su correo electrónico solo para responder a su consulta. La base jurídica es nuestro interés legítimo en responderle, o un contrato por el que usted pregunta. Lo borramos cuando todo está resuelto y ninguna ley nos obliga a conservarlo.
+Usamos su correo electrónico solo para responder a su consulta. La base jurídica es nuestro interés legítimo en responderle, o un contrato por el que usted pregunta. Lo borramos cuando todo está resuelto y ninguna ley nos obliga a conservarlo. Si nos escribe porque quiere compartir la mudanza de Berlín a Colonia, usamos sus datos solo para ver si encaja y para organizar la furgoneta. Le preguntamos antes de dar algo a una empresa de mudanzas.
 
 ## La aplicación
 

@@ -18,6 +18,7 @@
     "bundle": "node scripts/bundle.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "site": "node scripts/build-site.mjs",
+    "journey": "node scripts/journey.mjs",
     "pictures": "node scripts/pictures.mjs",
     "site:view": "node scripts/serve-site.mjs",
     "seo:key": "node scripts/seo/key.mjs",
