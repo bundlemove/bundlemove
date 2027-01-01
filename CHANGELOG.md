@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.10, 1 January 2027
+
+Every price now comes from a mover:
+
+- The app no longer calculates prices. Until now it showed an estimate before anybody had been asked, and that looked like an offer. Now it shows only what movers have answered, with the name of the mover and the day
+- The page "Ask movers for a price" has a field for your email address. It goes into the request, so movers know where to answer. It is stored encrypted on your computer, and nobody is written to without it
+- The list of movers says that nobody on it has been asked yet
+- A price stands apart as doubtful if it is less than half of what the other movers ask, no longer against an estimate
+- The tool `estimate_price` for agents is gone. Agents are told to name no price of their own
+- [TERMS.md](TERMS.md) says that movers get your email address. So the app asks for your permission once more
+
+Adding furniture is easier:
+
+- Typing "moving box", "10 boxes" or "Kartons" in the furniture field now counts up the moving boxes, and other words such as "couch" find the right piece. Before, they became a thing of your own
+- After you choose a piece of furniture, the list stays shut, so you see what you added
+
 ## 0.1.9, 1 January 2027
 
 - Each tool for your agent now says in its first sentence what it saves. Directories such as mcprush show only that sentence

@@ -24,9 +24,9 @@ Bundlemove es una aplicación gratuita para transportar pocos muebles en cualqui
 
 ## Cómo funciona
 
-1. **Rellene el formulario.** Indique la recogida, la entrega, los días y los muebles. Verá cuánto espacio ocupan y un precio orientativo.
+1. **Rellene el formulario.** Indique la recogida, la entrega, los días y los muebles. Verá cuánto espacio ocupan.
 2. **Revise qué se comparte.** Su nombre, teléfono y dirección se quedan cifrados en su ordenador. Los transportistas ven un número aleatorio, la localidad (en Alemania con el código postal), los pisos, las fechas y la lista de cosas.
-3. **Pregunte a transportistas de la zona.** La aplicación los busca en OpenStreetMap y prepara el mensaje. Usted anota los precios que recibe y elige. En algunos países hay pocas empresas registradas o ninguna, pero siempre puede añadir una.
+3. **Pregunte a transportistas de la zona.** La aplicación los busca en OpenStreetMap y prepara el mensaje, con el correo electrónico al que deben responder. Usted anota los precios que recibe y elige. En algunos países hay pocas empresas registradas o ninguna, pero siempre puede añadir una.
 4. **Con un servicio, acepte su parte o rechácela.** El transportista da un precio por toda la furgoneta y cada carga paga lo que le corresponde. Usted envía su dirección solo cuando todos han aceptado.
 
 Si 14 días antes de la fecha no hay ninguna oferta, la aplicación le avisa. Para eso tiene que estar abierta.
@@ -61,7 +61,7 @@ Bundlemove escribe a transportistas en su nombre. Si lo usa para buscar uno, da 
 ## Conviene saber
 
 - Una furgoneta tiene que poder ir de la recogida a la entrega. Los transbordadores cuentan.
-- Los precios son estimaciones en moneda local según el volumen y la distancia, no ofertas. Fuera de Alemania son un cálculo aproximado con cifras del Banco Mundial. Hay una [tabla de 215 países y territorios](https://bundlemove.com/es/paises/).
+- La aplicación no calcula precios. Un precio aparece solo cuando un transportista lo ha dado.
 - Está pensada para cargas de hasta unos 15 m³.
 - Bundlemove pone en contacto a personas y transportistas. No es una empresa de mudanzas: el contrato se firma con el transportista.
 - Los mensajes a los transportistas se escriben en el idioma del país si es uno de los cinco de la app, y si no, en inglés.

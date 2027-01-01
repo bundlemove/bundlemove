@@ -49,7 +49,7 @@ test('what the agent hears goes to the vault and is not repeated back', () => {
 });
 test('the agent has no tool to send, accept or approve', () => {
   const names = handle({ jsonrpc: '2.0', id: 1, method: 'tools/list' }).result.tools.map((t) => t.name);
-  assert.deepEqual(names, ['start_move', 'update_move', 'show_moves', 'estimate_price', 'find_movers', 'add_mover', 'set_mailbox', 'note_yes', 'note_mover_check', 'note_haggled', 'mark_asked', 'note_reply', 'compare_offers', 'stop_everything', 'whats_next']);
+  assert.deepEqual(names, ['start_move', 'update_move', 'show_moves', 'find_movers', 'add_mover', 'set_mailbox', 'note_yes', 'note_mover_check', 'note_haggled', 'mark_asked', 'note_reply', 'compare_offers', 'stop_everything', 'whats_next']);
   // The owner of a service gets three more. Two only look, and one notes what a mover answered.
   saveSettings({ operator: true }); const own = handle({ jsonrpc: '2.0', id: 1, method: 'tools/list' }).result.tools.map((t) => t.name); saveSettings({ operator: false }); assert.deepEqual(own, [...names, 'show_buckets', 'show_van_requests', 'note_van_reply']);
   assert.ok(!/import[^;]*\b(send|answer|chooseQuote|moveMessage|book)\b[^;]*from/.test(src('mcp.mjs')));

@@ -1,6 +1,7 @@
 {
  "note": "Loading volumes in m3, rounded, in the range German removal inventories (Umzugsgutliste) use. Edit freely.",
  "box_m3": 0.1,
+ "box_syn": ["moving box", "moving boxes", "cardboard box", "cardboard boxes", "boxes", "umzugskarton", "umzugskartons", "umzugskiste", "umzugskisten", "karton", "kartons", "kiste", "kisten", "cajas", "caja de mudanza", "cajas de mudanza", "cartons", "carton de déménagement", "cartons de déménagement", "كرتونة", "كرتونة نقل", "كراتين", "كراتين النقل", "صندوق", "صناديق"],
  "small_m3": 0.15,
  "rooms": {
   "living": [

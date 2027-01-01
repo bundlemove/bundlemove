@@ -9,7 +9,7 @@ export const TEXT = {
   new_p: 'Vos réponses sont enregistrées au fur et à mesure. Rien n’est envoyé sans votre accord.', del: 'Supprimer', edit_move: 'Modifier ce transport',
   hello_h: 'Quelques meubles à transporter ? Partagez le fourgon.',
   hello_p: 'Indiquez ce qui doit aller où. Bundlemove cherche d’autres personnes sur le même trajet pour que vous partagiez les frais.',
-  hello_own: 'Indiquez ce qui doit aller où. Vous recevez une estimation, trouvez des déménageurs près de chez vous et leur demandez un prix. Votre demande précise que partager le camion avec d’autres chargements vous convient.',
+  hello_own: 'Indiquez ce qui doit aller où. Vous trouvez des déménageurs près de chez vous, leur demandez un prix et comparez leurs réponses. Votre demande précise que partager le camion avec d’autres chargements vous convient.',
   today_needs: '{n} choses à faire', today_need1: 'Une chose à faire', today_quiet: 'Rien à faire pour le moment',
   needs_h: 'À faire', moves_h: 'Vos transports', events_h: 'Ce qui s’est passé',
   n_finish: '{route} : il manque {n} réponses', n_notfound: 'Pas encore de fourgon pour {route}. Décidez de la suite.', n_deadline: '{n} demandes ont besoin d’une offre dans les 7 jours', n_deadline1: 'Une demande a besoin d’une offre dans les 7 jours',
@@ -24,7 +24,7 @@ export const TEXT = {
   what_h: 'Quoi', add_item: 'Ajouter un meuble', add_ph: 'Canapé, bureau, vélo …', add_own: 'Ajouter « {q} » comme objet personnalisé', own_dims: 'Largeur × profondeur × hauteur en cm', w: 'Largeur', d: 'Profondeur', h: 'Hauteur', boxes: 'Cartons de déménagement', small: 'Petits objets de moins de 20 kg', less: 'Un de moins : {x}', more: 'Un de plus : {x}',
   special_h: 'Quelque chose de particulier ?', sp_over80: 'Objet de plus de 80 kg', sp_piano: 'Piano', sp_sbs_fridge: 'Réfrigérateur américain', sp_glass: 'Meubles en verre',
   extra_h: 'Aide souhaitée', sv_pack: 'Remplir les cartons', sv_unpack: 'Vider les cartons', sv_dismantle: 'Démonter les meubles', sv_reassemble: 'Remonter les meubles', sv_storage: 'Stockage', sv_disposal: 'Mise au rebut', note: 'Vos notes', note_hint: 'Elles restent sur cet ordinateur. Les déménageurs ne les voient pas.', region_of: 'région de {x}',
-  est_h: 'Prix estimé, fourgon partagé', est_own: 'Un fourgon pour vous seul : à partir d’environ {eur}', est_note: 'Prix indicatif, pas une offre.', est_none: 'S’affiche dès que le trajet et les objets sont connus.', est_large: 'Au-delà de {v}, un fourgon à vous seul est souvent préférable.', vol: '{v} sur {max} dans le fourgon',
+  est_large: 'Au-delà de {v}, un fourgon à vous seul est souvent préférable.', vol: '{v} sur {max} dans le fourgon',
   miss_h: 'Il manque encore', miss_from_area: 'Le lieu d’enlèvement', miss_to_area: 'La destination', miss_date: 'Les jours qui vous conviennent', miss_date_past: 'Une date qui n’est pas passée', miss_date_long: 'Une période de 14 jours au maximum', miss_date_far: 'Une date dans les douze prochains mois', miss_items: 'Ce que vous transportez', miss_from_floor: 'L’étage à l’enlèvement', miss_to_floor: 'L’étage à la livraison', miss_from_lift: 'L’ascenseur à l’enlèvement', miss_to_lift: 'L’ascenseur à la livraison',
   check_send: 'Continuer', del_move: 'Supprimer ce transport', del_sure: 'Supprimer ce transport et tout ce qui est enregistré à son sujet ? Si la demande a été envoyée, elle sera aussi retirée.', del_here: 'La demande n’a pas pu être retirée : {why} Tout supprimer quand même sur cet ordinateur ?', deleted: 'Supprimé',
   send_h: 'Voyez exactement ce qui quitte cet ordinateur', keep_h: 'Reste sur cet ordinateur', keep_p: 'Vous donnez vous-même ces informations au transporteur, une fois l’offre acceptée.', goes_h: 'Transmis à Bundlemove et aux transporteurs', goes_p: 'Un numéro aléatoire à la place de votre nom. Il ne sert qu’à ce transport et n’est lié à aucun compte.',
@@ -41,7 +41,7 @@ export const TEXT = {
   rf_all: 'Toutes', rf_soon: 'À décider sous 7 jours', rf_told: 'Aucun fourgon trouvé', rf_waiting: 'En attente', rf_offered: 'Offre envoyée', rf_confirmed: 'Confirmées', rf_past: 'Passées',
   rq_find: 'Chercher un numéro ou un lieu', rq_req: 'Demande', rq_dates: 'Dates', rq_stage: 'État', rq_notice: 'Avis des 14 jours', rq_details: 'Détails', rq_fits: 'Convient à un regroupement', rq_bundle: 'Regroupement {id}', rq_expired: 'Date dépassée', rq_waiting: 'En attente d’un fourgon',
   nt_by: 'Offre nécessaire avant le {day}', nt_left: 'encore {n} jours', nt_left1: 'encore 1 jour', nt_got: 'Informée dans l’application', nt_not: 'Pas encore jointe', nt_short: 'Reçue moins de 14 jours avant', nt_none: 'Pas nécessaire', tell: 'Informer maintenant', tell_sure: 'Informer maintenant cette personne qu’aucun fourgon n’a été trouvé ?', told_ok: 'L’application l’affichera à sa prochaine vérification',
-  nf_h: 'Pas encore de fourgon', nf_p: 'Votre transport est prévu le {day}. Il n’y a toujours pas d’offre, prévoyez donc une solution. Vos possibilités :', nf_dates: 'Changer les dates et renvoyer', nf_keep: 'Continuer à chercher', nf_own: 'Réserver un fourgon pour vous seul. Prix indicatif : à partir d’environ {eur}.', nf_dates_p: 'Avec plus de jours possibles, il est plus facile de partager un fourgon.', nf_kept: 'Pas encore de fourgon. La recherche continue et toute offre s’affichera ici.', nf_sure: 'Reprendre la demande pour la modifier ? Vous pourrez la renvoyer juste après.',
+  nf_h: 'Pas encore de fourgon', nf_p: 'Votre transport est prévu le {day}. Il n’y a toujours pas d’offre, prévoyez donc une solution. Vos possibilités :', nf_dates: 'Changer les dates et renvoyer', nf_keep: 'Continuer à chercher', nf_own: 'Réserver un fourgon pour vous seul. Demandez un prix à deux ou trois déménageurs.', nf_dates_p: 'Avec plus de jours possibles, il est plus facile de partager un fourgon.', nf_kept: 'Pas encore de fourgon. La recherche continue et toute offre s’affichera ici.', nf_sure: 'Reprendre la demande pour la modifier ? Vous pourrez la renvoyer juste après.',
   wt_p: 'S’il n’y a pas d’offre d’ici le {day}, vous l’apprendrez ici.', wt_short: 'Votre transport a lieu dans moins de 14 jours. Prévoyez une autre solution au cas où aucun fourgon ne serait trouvé.', wt_note: 'Bundlemove ne connaît ni votre e-mail ni votre numéro de téléphone. L’application doit être ouverte pour vous informer. Le plus sûr est donc un rappel dans votre agenda.', wt_cal: 'Ajouter un rappel à l’agenda', wt_push: 'Me prévenir sur cet ordinateur', wt_push_ok: 'Les notifications sont actives tant que Bundlemove est ouvert dans le navigateur', wt_push_no: 'Le navigateur bloque les notifications de cette page.',
   cal_title: 'Bundlemove : y a-t-il un fourgon pour {route} ?', cal_text: 'Lancer Bundlemove et consulter le transport {id}. S’il n’y a pas encore d’offre, changer les dates ou réserver un autre fourgon.',
   auto_h: 'Interroger les transporteurs automatiquement', auto_p: 'Dès qu’un fourgon est assez plein ou que le temps presse, la demande part par e-mail à 10 transporteurs au maximum près du trajet. Elle ne contient ni nom ni adresse. Vous recevez un e-mail à chaque fois.', auto_from: 'Envoi depuis {box}.', auto_box: 'Configurez d’abord votre messagerie. Lancez cette commande sur votre ordinateur :', auto_on: 'Activer', auto_off: 'Désactiver', auto_is: 'Activé', auto_sure: 'Désormais, les demandes partent aux transporteurs sans vous consulter avant. Activer ?', bk_full: 'Rempli à {n} %', bk_areas: 'Zones d’arrêt : {n}', bk_r_full: 'Prêt : assez plein', bk_r_date: 'Prêt : le temps presse', bk_open: 'Accepte d’autres chargements jusqu’au {day}', bk_movers: 'Déménageurs vérifiés et assurés à proximité : {n}', bk_hand: 'Ce trajet a déjà été annulé une fois. Il attend donc votre décision.', out_auto: 'Part automatiquement', ev_auto_on: 'Demandes automatiques activées', ev_auto_off: 'Demandes automatiques désactivées', ev_bucket_asked: 'Transporteurs interrogés automatiquement', e_no_mailbox: 'Configurez d’abord votre messagerie.',
@@ -53,6 +53,7 @@ export const TEXT = {
   movers_h: 'Transporteurs', movers_p: 'Cherchez gratuitement dans OpenStreetMap ou ajoutez ceux que vous connaissez. Vérifiez vous-même l’autorisation et l’assurance avant de cocher les cases.', find_near: 'Chercher des entreprises de déménagement près de', find: 'Chercher', found: '{n} nouveaux transporteurs ajoutés', m_add: 'Ajouter un transporteur', m_name: 'Entreprise', m_cap: 'Volume du fourgon en m³', m_lic: 'Autorisation vérifiée', m_ins: 'Assurance vérifiée', m_no: 'Ne pas contacter', m_web: 'Site web', osm: 'Données cartographiques © contributeurs OpenStreetMap', movers_none: 'Aucun transporteur pour l’instant',
   outbox_h: 'Boîte d’envoi', outbox_p: 'Relisez, validez, puis envoyez depuis votre propre messagerie.', outbox_none: 'Rien en attente', ms_draft: 'En attente de votre validation', ms_approved: 'Validé, pas encore envoyé', ms_sent: 'Envoyé', ms_rejected: 'Écarté', approve: 'Valider', reject: 'Écarter', mail_open: 'Ouvrir dans la messagerie', mark_sent: 'Je l’ai envoyé', no_mail: 'Pas d’e-mail. Essayez {x}', subject: 'Objet', text: 'Texte',
   a_self: 'Contacter moi-même les transporteurs',
+  pr_h: 'Prix des déménageurs', pr_none: 'Aucun pour l’instant. Un prix n’apparaît ici que lorsqu’un déménageur l’a indiqué.', re_h: 'Où les déménageurs doivent-ils répondre ?', re_p: 'Les déménageurs envoient leurs prix par e-mail. Votre adresse figure dans la demande. Elle est enregistrée chiffrée sur cet ordinateur, et seuls les déménageurs à qui vous écrivez la voient.', re_f: 'Votre adresse e-mail', re_ok: 'Figure dans la demande', re_need: 'Indiquez d’abord votre adresse e-mail, pour que les déménageurs sachent où répondre.', re_auto: 'Si Claude envoie la demande, les réponses arrivent dans la messagerie que vous avez connectée à Claude.', a_notyet: 'Trouvés dans OpenStreetMap ou ajoutés par vous. Personne dans cette liste n’a encore été contacté, et personne n’a indiqué de prix.',
   w_self_h: 'L’envoyer vous-même', w_self_p: 'Cherchez des déménageurs, cochez ceux qui vous plaisent et envoyez la demande depuis votre propre messagerie. Rien d’autre n’est nécessaire.', w_auto_h: 'Laisser Claude s’en charger', w_auto_p: 'Claude cherche et vérifie les déménageurs, envoie votre demande, rassemble les réponses et compare les prix. C’est vous qui choisissez l’offre.', w_sent_h: 'Avez-vous envoyé l’e-mail ?', w_sent_p: 'Cliquez d’abord sur Envoyer dans votre messagerie. Si aucune fenêtre ne s’est ouverte, copiez le texte ci-dessous et envoyez-le vous-même. Les déménageurs ne comptent comme contactés qu’après votre oui ici.', w_sent_y: 'Oui, envoyé', w_sent_n: 'Pas envoyé',
   a_h: 'Demander un prix aux transporteurs',
   a_p: 'Trouvez des entreprises de déménagement près de chez vous et envoyez-leur votre demande. Elle part de votre propre messagerie et les réponses vous reviennent.',
@@ -102,8 +103,7 @@ export const TEXT = {
   fl_us6: '7e étage ou plus',
   no_road: 'Aucun fourgon ne peut relier ces deux lieux. Un tel déménagement se fait par bateau ou par avion, ce que Bundlemove n’organise pas.',
   miss_no_road: 'Deux lieux qu’un fourgon peut relier',
-  est_rough: "Un calcul approximatif avec les niveaux de prix de la Banque mondiale pour {y}, ni une offre ni un prix de marché vérifié.",
-  est_nofig: 'Pour ce pays, il n’existe pas de chiffres fiables pour calculer. Demandez un prix à deux ou trois transporteurs.',
+
   customs: 'Ce transport franchit une frontière douanière. Les effets personnels entrent souvent sans droits, mais il faut des documents. Renseignez-vous auprès de la douane du pays où vous emménagez.',
   b_customs: 'Douane',
   b_customs_y: 'franchit une frontière douanière',
@@ -112,7 +112,7 @@ export const TEXT = {
   sv_clean: 'Nettoyer l’ancien logement',
   sv_kitchen: 'Démonter et poser la cuisine',
   permit_h: 'Consulter des déménageurs en mon nom',
-  permit_p: 'J’autorise Bundlemove et mon assistant à demander des devis en mon nom pour chaque déménagement que je complète ici : à {n} déménageurs au plus par déménagement, à d’autres à la place de ceux qui refusent, et à chacun une fois un meilleur prix. Les déménageurs reçoivent la ville, en Allemagne avec son code postal, les étages, les jours, les objets et le volume. Ils ne reçoivent ni mon nom, ni ma rue, ni mon numéro de téléphone.',
+  permit_p: 'J’autorise Bundlemove et mon assistant à demander des devis en mon nom pour chaque déménagement que je complète ici : à {n} déménageurs au plus par déménagement, à d’autres à la place de ceux qui refusent, et à chacun une fois un meilleur prix. Les déménageurs reçoivent la ville, en Allemagne avec son code postal, les étages, les jours, les objets, le volume et mon adresse e-mail, pour pouvoir répondre. Ils ne reçoivent ni mon nom, ni ma rue, ni mon numéro de téléphone.',
   permit_p2: 'Je décide moi-même de chaque offre. Ce qu’un déménageur dit de lui-même, par exemple qu’il est assuré, relève de sa responsabilité, et une entreprise réelle est crue sur parole. Personne ne me promet un prix, un déménageur ou un bon résultat, et j’accepte le résultat tel qu’il est. Je peux retirer cette autorisation ici à tout moment.',
   permit_on: 'J’autorise',
   permit_off: 'Retirer l’autorisation',
@@ -137,81 +137,81 @@ export const TEXT = {
   f_bad_reports: 'plusieurs plaintes graves',
   stars: '{s} étoiles sur 5, {n} avis ({x})',
   also: 'Propose aussi : {x}',
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   talked: 'meilleur prix demandé',
   words_h: 'Un message d’un déménageur',
   words_p: 'Voici un court résumé. Bundlemove ne fait que le transmettre, sans l’avoir vérifié. Pour répondre, modifiez votre demande et renvoyez-la. Ne payez jamais avant le trajet.',
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   stop_h: 'Tout arrêter',
   stop_p: 'Un clic, et plus rien ne part pour vous : ni demandes aux transporteurs, ni négociation de prix, ni recherche de réponses, ni trajet partagé. Les demandes auprès d’un service sont retirées et votre autorisation prend fin.',
   stop_do: 'Tout arrêter maintenant',
@@ -234,15 +234,15 @@ export const TEXT = {
   ev_mandate_off: 'Autorisation retirée',
   ev_own_checked: 'Un déménageur a été vérifié',
   ev_own_haggled: 'Meilleur prix demandé',
-  
+
   ev_message_sent: 'Demandes envoyées',
-  
-  
-  
-  
-  
-  
-  
+
+
+
+
+
+
+
   e_bad_rating: 'Une note demande 1 à 5 étoiles, le nombre d’avis et la source.',
 };
 export const ITEMS = {

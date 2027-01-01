@@ -8,7 +8,7 @@ import { AppError, ROOT, catalog, ensureHome, sameSecret, sha256, localDay } fro
 import { settings } from './settings.mjs';
 import { all, one } from './db.mjs';
 import { readPrivate, putPrivate, forgetPrivate } from './vault.mjs';
-import { suggest, countries, zones, PRICE_YEAR } from './places.mjs';
+import { suggest, countries, zones } from './places.mjs';
 import { regionOf, countryAt, endName, talk } from './geo.mjs';
 import * as moves from './moves.mjs';
 import { toService } from './move.mjs';
@@ -17,7 +17,7 @@ import * as asks from './asks.mjs';
 import * as off from './stop.mjs';
 import * as hub from './hub.mjs';
 import { ring, check, send as mail, saveMailbox, forgetMailbox, mailbox } from './alert.mjs';
-import { handover, posted } from './messages.mjs';
+import { handover, posted, answerTo } from './messages.mjs';
 import { remote, ask } from './remote.mjs';
 import * as bundler from './bundler.mjs';
 
@@ -47,11 +47,15 @@ async function readJson(req, max = 200_000) {
   throw new AppError('bad_request');
 }
 
+/** What movers have named for a draft. There is no other price in the app. */
+const priced = (m) => (m.status === 'draft' && !m.missing.length ? { prices: asks.prices(m.id) } : {});
+/** The list of movers for the page. The person's own address goes into the request here, and only here: an agent sends from the mailbox it is connected to. */
+const asking = (id, lang) => { const s = asks.state(id, lang), typed = readPrivate(id).email, email = asks.mailOk(typed) ? typed : ''; return { ...s, email, mails: Object.fromEntries(Object.entries(s.mails).map(([l, m]) => [l, answerTo(m, email, l)])) }; };
 const full = (m) => {
   const shared = toService(m.brief); // what a service would get
   const priv = readPrivate(m.id), lang = m.move.language === 'en' ? 'en' : talk(m.move.from.area); // what movers there read, unless the person wrote in English
   const text = m.offer?.contact ? handover(m.id, m.move, priv, m.offer, lang) : null;
-  return { ...m, shared, private: priv, handover: text, handover_missing: text ? ['name', 'phone', 'from_street', 'from_plz', 'from_city', 'to_street', 'to_plz', 'to_city'].filter((k) => !priv[k] && !(k.endsWith('_plz') && !countries[countryAt(m.move[k.split('_')[0]].area)].zip)) : [] };
+  return { ...m, shared, ...priced(m), private: priv, handover: text, handover_missing: text ? ['name', 'phone', 'from_street', 'from_plz', 'from_city', 'to_street', 'to_plz', 'to_city'].filter((k) => !priv[k] && !(k.endsWith('_plz') && !countries[countryAt(m.move[k.split('_')[0]].area)].zip)) : [] };
 };
 /** Every place in an answer gets its name in the reader's language, its country and where it is on the map. */
 function named(v, lang) {
@@ -85,7 +89,7 @@ async function overview(owner, lang) {
   // A service that cannot be reached right now must not hide the person's own moves.
   const its = far ? await ask(far, 'GET', '/overview', { lang }).catch(() => ({ needs: [{ kind: 'service_down' }], pool: { open: 0, total: 0 }, saved_km: 0, events: [] })) : owner ? ownerPart() : { needs: [], pool: { open: 0, total: 0 }, saved_km: 0, events: [] };
   const events = all('SELECT * FROM events ORDER BY id DESC LIMIT 60').map(whose).filter((e) => !e.owner);
-  return { needs: [...needs, ...its.needs], moves: mine, stopped: off.state(), pool: its.pool, saved_km: its.saved_km, events: [...events, ...its.events].sort((a, b) => b.at.localeCompare(a.at)) };
+  return { needs: [...needs, ...its.needs], moves: mine.map((m) => ({ ...m, ...priced(m) })), stopped: off.state(), pool: its.pool, saved_km: its.saved_km, events: [...events, ...its.events].sort((a, b) => b.at.localeCompare(a.at)) };
 }
 const whose = (e) => ({ ...e, owner: !(moves.CUSTOMER_EVENTS.includes(e.kind) && ['you', 'agent'].includes(e.actor)) });
 /** What the owner sees on the first page, about everyone's requests. */
@@ -109,7 +113,7 @@ function ownerPart() {
 const OWNER_ONLY = /^\/(requests|replies|bundles|bundler|quotes|movers|messages)(\/|$)/;
 const routes = [
   ['GET', '/overview', (_, __, ___, owner, lang) => overview(owner, lang)],
-  ['GET', '/catalog', () => ({ rooms: catalog.rooms, items: catalog.items.map(({ syn, ...i }) => i), box_m3: catalog.box_m3, small_m3: catalog.small_m3, today: localDay(), countries, zones, price_year: PRICE_YEAR })],
+  ['GET', '/catalog', () => ({ rooms: catalog.rooms, items: catalog.items, box_syn: catalog.box_syn, box_m3: catalog.box_m3, small_m3: catalog.small_m3, today: localDay(), countries, zones })],
   ['GET', '/places', (_, __, q) => suggest(q.get('q')?.slice(0, 80), { country: q.get('country') || '', lang: q.get('lang') || 'en' })],
   ['GET', '/settings', (_, __, ___, owner) => publicSettings(owner)],
   ['GET', '/blank', () => full(moves.blank())],
@@ -139,12 +143,12 @@ const routes = [
   ['POST', '/moves/:id/copy', ([id]) => { const m = moves.copyMove(id); putPrivate(m.id, readPrivate(id)); return full(m); }],
   ['POST', '/moves/:id/reopen', async ([id]) => full(await moves.reopen(id))],
   // The movers the person asks themselves, for this one move.
-  ['GET', '/moves/:id/movers', ([id], _, __, ___, lang) => asks.state(id, lang)],
-  ['POST', '/moves/:id/movers', ([id], b, _, __, lang) => { asks.addOwn(id, b); return asks.state(id, lang); }],
-  ['POST', '/moves/:id/movers/find', async ([id], _, __, ___, lang) => { const { added } = await asks.find(id, demo ? asks.invented : undefined); return { ...asks.state(id, lang), added }; }],
-  ['POST', '/moves/:id/movers/asked', ([id], b, _, __, lang) => { asks.markAsked(id, b.ids); return asks.state(id, lang); }],
-  ['PUT', '/moves/:id/movers/:n', ([id, n], b, _, __, lang) => { asks.note(id, n, b); return asks.state(id, lang); }],
-  ['DELETE', '/moves/:id/movers/:n', ([id, n], _, __, ___, lang) => { asks.drop(id, n); return asks.state(id, lang); }],
+  ['GET', '/moves/:id/movers', ([id], _, __, ___, lang) => asking(id, lang)],
+  ['POST', '/moves/:id/movers', ([id], b, _, __, lang) => { asks.addOwn(id, b); return asking(id, lang); }],
+  ['POST', '/moves/:id/movers/find', async ([id], _, __, ___, lang) => { const { added } = await asks.find(id, demo ? asks.invented : undefined); return { ...asking(id, lang), added }; }],
+  ['POST', '/moves/:id/movers/asked', ([id], b, _, __, lang) => { asks.markAsked(id, b.ids); return asking(id, lang); }],
+  ['PUT', '/moves/:id/movers/:n', ([id, n], b, _, __, lang) => { asks.note(id, n, b); return asking(id, lang); }],
+  ['DELETE', '/moves/:id/movers/:n', ([id, n], _, __, ___, lang) => { asks.drop(id, n); return asking(id, lang); }],
   ['POST', '/moves/:id/movers/:n/book', ([id, n]) => { asks.book(id, n); return full(moves.getMove(id)); }],
   ['GET', '/mandate', () => ({ mandate: asks.mandate() })],
   ['PUT', '/mandate', (_, b) => ({ mandate: asks.setMandate(b.on === true) })],

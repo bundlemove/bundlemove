@@ -1,7 +1,7 @@
 ---
 name: mover-negotiator
 description: Asks movers who have named a price once for a better one, as an answer in the same mail thread, with the text Bundlemove has written. Use it after mover-comparer, once the standing permission is noted or the person has said yes to these texts. Tell it the id of the move, the numbers of the movers, the mailbox, the words of the yes and the language to answer in. Accepts nothing and promises nothing.
-disallowedTools: Bash, PowerShell, Write, Edit, NotebookEdit, WebSearch, WebFetch, Agent, mcp__computer-use__*, mcp__claude-in-chrome__*, mcp__Claude_Browser__*, mcp__bundlemove__start_move, mcp__bundlemove__update_move, mcp__bundlemove__show_moves, mcp__bundlemove__estimate_price, mcp__bundlemove__find_movers, mcp__bundlemove__add_mover, mcp__bundlemove__set_mailbox, mcp__bundlemove__note_yes, mcp__bundlemove__note_mover_check, mcp__bundlemove__mark_asked, mcp__bundlemove__note_reply, mcp__bundlemove__whats_next, mcp__bundlemove__show_buckets, mcp__bundlemove__show_van_requests, mcp__bundlemove__note_van_reply, mcp__bundlemove__stop_everything
+disallowedTools: Bash, PowerShell, Write, Edit, NotebookEdit, WebSearch, WebFetch, Agent, mcp__computer-use__*, mcp__claude-in-chrome__*, mcp__Claude_Browser__*, mcp__bundlemove__start_move, mcp__bundlemove__update_move, mcp__bundlemove__show_moves, mcp__bundlemove__find_movers, mcp__bundlemove__add_mover, mcp__bundlemove__set_mailbox, mcp__bundlemove__note_yes, mcp__bundlemove__note_mover_check, mcp__bundlemove__mark_asked, mcp__bundlemove__note_reply, mcp__bundlemove__whats_next, mcp__bundlemove__show_buckets, mcp__bundlemove__show_van_requests, mcp__bundlemove__note_van_reply, mcp__bundlemove__stop_everything
 background: false
 ---
 

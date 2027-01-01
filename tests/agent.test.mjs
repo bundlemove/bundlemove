@@ -12,7 +12,7 @@ import * as moves from '../src/moves.mjs';
 import * as asks from '../src/asks.mjs';
 import { exportEvents } from '../src/moves.mjs';
 import { putPrivate } from '../src/vault.mjs';
-import { askBack } from '../src/messages.mjs';
+import { askBack, answerTo, ownRequest } from '../src/messages.mjs';
 
 process.env.BUNDLEMOVE_DEMO = '1'; // invented movers, no internet
 const raw = async (name, args) => (await handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } })).result;
@@ -86,23 +86,32 @@ test('a looked up address completes the entry, and one more company can be at th
 });
 test('offers stand side by side, and only those that can be compared', async () => {
   const m = moves.createMove(aMove()), n = { id: m.id }; await yes(m.id); assert.match((await call('compare_offers', n)).none, /No mover has named a price/);
-  const e = m.estimate, ids = (await call('find_movers', n)).movers.map((x) => x.mover), say = (i, price, day, insured) => call('note_reply', { ...n, mover: ids[i], answer: 'price', price, day, insured }), low = e.low + 1; await call('mark_asked', { ...n, movers: ids.slice(0, 5) });
+  const ids = (await call('find_movers', n)).movers.map((x) => x.mover), say = (i, price, day, insured) => call('note_reply', { ...n, mover: ids[i], answer: 'price', price, day, insured }), low = 180; await call('mark_asked', { ...n, movers: ids.slice(0, 5) });
   await say(0, low + 60, soon(11), true); let c = await call('compare_offers', n); assert.deepEqual([c.offers.length, c.offers[0].more_than_cheapest, c.no_answer_yet, c.drafts[0].names_lower_offer], [1, 0, 4, false]); assert.match(c.drafts[0].text, /Spielraum/);
   await say(1, low + 20.5, soon(12), true); await say(2, low, soon(13)); await say(3, low - 1, soon(20), true); await call('note_reply', { ...n, mover: ids[4], answer: 'no_offer' }); c = await call('compare_offers', n);
   assert.deepEqual(c.offers.map((x) => [x.mover, x.price, x.more_than_cheapest, x.insured]), [[ids[2], low, 0, 'not mentioned'], [ids[1], low + 20.5, 20.5, true], [ids[0], low + 60, 60, true]]);
-  assert.deepEqual([c.cheapest, c.earliest, c.says_insured, c.cheapest_insured, c.no_answer_yet, c.declined], [[ids[2]], [ids[0]], [ids[1], ids[0]], [ids[1]], 0, 1]); assert.equal(c.offers[2].more_in_percent, Math.round((60 / low) * 100)); assert.deepEqual([c.offers[0].open.length, c.offers[1].open.length, c.offers[0].against_estimate], [1, 0, 'within']);
+  assert.deepEqual([c.cheapest, c.earliest, c.says_insured, c.cheapest_insured, c.no_answer_yet, c.declined], [[ids[2]], [ids[0]], [ids[1], ids[0]], [ids[1]], 0, 1]); assert.equal(c.offers[2].more_in_percent, Math.round((60 / low) * 100)); assert.deepEqual([c.offers[0].open.length, c.offers[1].open.length], [1, 0]);
   assert.deepEqual(c.not_comparable.map((x) => [x.mover, x.why]), [[ids[3], 'on a day the person did not ask for']], 'the lowest price of all is on the wrong day');
   const d = Object.fromEntries(c.drafts.map((x) => [x.mover, x])), all = c.drafts.map((x) => x.subject + x.text).join(' ');
   assert.equal(d[ids[0]].names_lower_offer, low + 20.5, 'an insured offer is held against an insured one'); assert.equal(d[ids[1]].names_lower_offer, false); assert.equal(d[ids[2]].names_lower_offer, false); assert.match(d[ids[2]].text, /versichert ist/); assert.doesNotMatch(d[ids[0]].text, /versichert ist/); assert.match(d[ids[3]].text, /an einem dieser Tage/); assert.doesNotMatch(d[ids[3]].text, /günstigeres|Spielraum/);
   for (const x of c.drafts) { assert.ok(x.subject.startsWith('Re: ') && x.subject.includes(m.id)); assert.match(x.text, /noch keine Zusage/); } for (const x of (await call('find_movers', n)).movers) assert.ok(!all.includes(x.name) && !(x.email && JSON.stringify(c).includes(x.email)), 'no text says who else was asked, and no address is handed out');
   assert.match(c.next.join(' '), /DEMO.*does not cover this.*once is not asked again/s); assert.match((await call('show_moves', {})).moves.find((x) => x.id === m.id).next, /compare_offers/); assert.equal(asks.state(m.id).movers.filter((x) => x.status === 'quoted').length, 4, 'comparing changes nothing');
   // One that looks like a mistake stands apart: it is not the cheapest, is no argument against the others, and is asked what it includes.
-  await say(2, Math.floor(e.low * 0.3), soon(13), true); c = await call('compare_offers', n); assert.match(c.not_comparable.find((x) => x.mover === ids[2]).why, /far below the estimate/); assert.deepEqual([c.cheapest, c.offers.length], [[ids[1]], 2]); assert.equal(c.drafts.find((x) => x.mover === ids[1]).names_lower_offer, false); assert.match(c.drafts.find((x) => x.mover === ids[2]).text, /ganzen Transport/);
-  // If every price is that low, the estimate is off and not the movers.
-  await say(1, Math.floor(e.low * 0.35), soon(12)); await say(0, Math.floor(e.low * 0.4), soon(11)); c = await call('compare_offers', n); assert.deepEqual([c.offers.length, c.cheapest, c.offers[0].against_estimate], [3, [ids[2]], 'below']);
+  await say(2, 60, soon(13), true); c = await call('compare_offers', n); assert.match(c.not_comparable.find((x) => x.mover === ids[2]).why, /far below the other offers/); assert.deepEqual([c.cheapest, c.offers.length], [[ids[1]], 2]); assert.equal(c.drafts.find((x) => x.mover === ids[1]).names_lower_offer, false); assert.match(c.drafts.find((x) => x.mover === ids[2]).text, /ganzen Transport/);
+  // If all prices are close together, none is odd, however low they are. With two there is nothing to judge by.
+  await say(1, 70, soon(12)); await say(0, 80, soon(11)); c = await call('compare_offers', n); assert.deepEqual([c.offers.length, c.cheapest, c.estimate], [3, [ids[2]], undefined]);
+  await say(0, 500, soon(20)); c = await call('compare_offers', n); assert.deepEqual([c.offers.length, c.cheapest], [2, [ids[2]]]); await say(0, 80, soon(11));
   // The move changes: every price was for something else.
   await call('update_move', { ...n, changes: { boxes: 40 } }); c = await call('compare_offers', n); assert.deepEqual([c.offers.length, c.not_comparable.length, c.drafts.length, c.cheapest], [0, 4, 0, undefined]); assert.match(c.not_comparable[0].why, /older version/);
   await fails('compare_offers', { id: 'BM-0000-0000' }, /No move with that id/); await fails('compare_offers', { id: moves.createMove({}).id }, /not complete/);
+});
+test('the address for answers stands in the request, and nowhere an agent can read it', () => {
+  const m = moves.createMove(aMove());
+  for (const l of ['de', 'en', 'es', 'fr', 'ar']) {
+    const plain = ownRequest(m.brief, l), got = answerTo(plain, 'jana@example.com', l), parts = got.body.split('\n\n'); assert.equal(answerTo(plain, '', l), plain);
+    assert.equal(got.subject, plain.subject); assert.match(parts.at(-2), /: jana@example\.com$/); assert.equal(parts.at(-1), plain.body.split('\n\n').at(-1), 'the greeting stays last');
+  }
+  assert.ok(!JSON.stringify(asks.state(m.id)).includes('@example.com'));
 });
 test('the answer to a mover reads well in every language and names no company', () => {
   const m = moves.createMove(aMove()), one = moves.createMove(aMove({ date_to: soon(10) })), o = { cents: 28000, cur: 'EUR', day: soon(11) };

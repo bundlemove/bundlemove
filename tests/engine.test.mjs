@@ -1,7 +1,9 @@
-import { aMove, soon } from './setup.mjs';
+import { ROOT, aMove, soon } from './setup.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanMove, estimate, toBrief, missing } from '../src/move.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { cleanMove, toBrief, missing } from '../src/move.mjs';
 import { findBundles, planBundle, split, peakLoad } from '../src/match.mjs';
 import { newMoveId, MOVE_ID, regions, catalog } from '../src/core.mjs';
 import { searchMovers, movers, purge, briefs, createBundle, bundles } from '../src/operate.mjs';
@@ -27,9 +29,10 @@ test('every load is picked up before it is dropped off', () => {
 test('shares add up to the cent', () => {
   for (const cents of [1, 100, 49999, 33333]) { const l = [brief(), brief({ boxes: 1 }), brief({ boxes: 9 })]; const s = split(cents, l); assert.equal(Object.values(s).reduce((a, b) => a + b, 0), cents); }
 });
-test('estimates rise with volume and an own van costs more', () => {
-  const s = estimate(cleanMove(aMove())), l = estimate(cleanMove(aMove({ boxes: 40 })));
-  assert.ok(l.low > s.low && s.low < s.high && s.dedicated > s.mid);
+test('the app calculates no price anywhere', async () => {
+  const app = await import('../src/move.mjs'), moves = await import('../src/moves.mjs'); assert.equal(app.estimate, undefined);
+  for (const m of [moves.createMove(aMove()), moves.blank()]) assert.doesNotMatch(JSON.stringify(m), /estimate|dedicated|"(?:low|high)"/);
+  for (const d of ['src', 'web', 'bin']) for (const f of fs.readdirSync(path.join(ROOT, d), { recursive: true }).filter((x) => /\.(mjs|js)$/.test(x))) assert.doesNotMatch(fs.readFileSync(path.join(ROOT, d, f), 'utf8'), /\bestimate|priceFactor\((?!a, b\) \{)/i, f);
 });
 test('dates are checked', () => {
   assert.ok(missing(cleanMove(aMove({ date_from: '2020-01-01', date_to: '2020-01-02' }))).includes('date_past'));

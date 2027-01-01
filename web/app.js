@@ -196,11 +196,11 @@ const field = (label, input, cls = '') => html`<label class="f ${cls}"><span>${l
 const chips = (label, name, list, chosen, type = 'checkbox') => html`<div class="chips" role="group" aria-label="${label}">${list.map(([v, l]) => html`<label><input type="${type}" name="${name}" value="${v}" ${chosen.includes(v) ? raw('checked') : ''}><span>${l}</span></label>`)}</div>`;
 const stepper = (key, label, n) => html`<div class="step"><button type="button" data-step="${key}" data-by="-1" aria-label="${t('less', { x: label })}">−</button><input type="number" min="0" max="${key === 'boxes' || key === 'small' ? 200 : 99}" data-qty="${key}" aria-label="${label}" value="${n}"><button type="button" data-step="${key}" data-by="1" aria-label="${t('more', { x: label })}">+</button></div>`;
 
-/** On the Today page: how full the van gets, the estimate, and what is still missing. */
+/** On the Today page: how full the van gets, what movers have named, and what is still missing. */
 function summary(m) {
-  const e = m.estimate;
+  const got = m.prices || [];
   return html`<div class="half gap"><div>${van([{ m3: m.brief.volume_m3 }].filter((x) => x.m3), conf.van_m3)}<p class="small soft num">${t('vol', { v: vol(m.brief.volume_m3), max: vol(conf.van_m3) })}${m.brief.distance_km ? ` · ${dist(m.brief.distance_km)}` : ''}</p></div>
-    <div><h3>${t('est_h')}</h3>${e ? html`<div class="big">${cash(e.low, e.cur)} – ${cash(e.high, e.cur)}</div><p class="soft small">${t('est_own', { eur: cash(e.dedicated, e.cur) })}<br>${e.rough ? t('est_rough', { y: cat.price_year }) : t('est_note')}</p>${e.large ? html`<p class="note warn gap">${t('est_large', { v: vol(15) })}</p>` : ''}` : html`<p class="soft">${t(m.brief.distance_km && m.brief.volume_m3 && !m.missing.includes('no_road') ? 'est_nofig' : 'est_none')}</p>`}${m.brief.customs && !m.missing.includes('no_road') ? html`<p class="note gap">${t('customs')}</p>` : ''}
+    <div><h3>${t('pr_h')}</h3>${got.length ? html`<ul class="list" data-prices>${got.map((x) => html`<li><b>${cash(x.cents / 100, x.cur, true)}</b><span class="soft small">${x.name} · ${day(x.day)}</span></li>`)}</ul><a class="btn sm gap" href="#ask/${m.id}">${t('open')}</a>` : html`<p class="soft">${t('pr_none')}</p>`}${m.brief.volume_m3 > 15 ? html`<p class="note warn gap">${t('est_large', { v: vol(15) })}</p>` : ''}${m.brief.customs && !m.missing.includes('no_road') ? html`<p class="note gap">${t('customs')}</p>` : ''}
     ${m.status === 'draft' && m.missing.length ? missingList(m) : ''}</div></div>`;
 }
 const missKey = (k) => t(`miss_${k.replace('.', '_')}`);
@@ -266,17 +266,26 @@ function draft(m) {
     on('[data-dim]', 'input', (_, el) => { mv.items[el.dataset.dim][el.dataset.k] = Number(el.value) || 0; push(); });
   };
   items();
-  const add = $('#add'), opts = $('#opts');
-  const pick = (item) => { const same = item.id && mv.items.find((i) => i.id === item.id); if (same) same.qty++; else mv.items.push(item); add.value = ''; opts.hidden = true; items(); push(); add.focus(); };
+  const add = $('#add'), opts = $('#opts'); let quiet = false;
+  // After a choice the list stays shut, so that the new line below the field can be seen.
+  const added = (name, n) => { add.value = ''; items(); push(); quiet = true; add.focus(); quiet = false; opts.hidden = true; $('#hits').textContent = `${n}× ${name}`; };
+  const pick = (item) => { let it = item.id && mv.items.find((i) => i.id === item.id); if (it) it.qty++; else mv.items.push(it = item); added(itemName(it), it.qty); };
+  const count = (k, n) => { mv[k] = Math.min(200, mv[k] + n); added(t(k), mv[k]); };
   const suggest = () => {
-    const q = add.value.trim().toLowerCase();
-    const hits = cat.items.filter((i) => !q || [i.en, i.de, itemIn(i)].some((n) => n.toLowerCase().includes(q))).slice(0, q ? 8 : 60);
-    opts.innerHTML = put(html`${hits.map((i) => html`<button type="button" data-id="${i.id}"><span>${itemIn(i)}</span><span class="soft num">${vol(i.m3, 2)}</span></button>`)}${q ? html`<button type="button" data-own>${t('add_own', { q: add.value.trim() })}</button>` : ''}`);
-    opts.hidden = false; $('#hits').textContent = t('hits', { n: hits.length });
+    if (quiet) return;
+    const q = add.value.trim().toLowerCase(), named = (i) => [i.en, i.de, itemIn(i)].some((n) => n.toLowerCase().includes(q)), starts = (words, s) => words.some((w) => ` ${w.toLowerCase()}`.includes(` ${s}`));
+    // The very word first ("couch" is the sofa, not the Couchtisch), then names, then other words for a thing.
+    const rank = (i) => (i.syn.includes(q) ? 0 : named(i) ? 1 : starts(i.syn, q) ? 2 : 3);
+    const hits = q ? cat.items.filter((i) => rank(i) < 3).sort((a, b) => rank(a) - rank(b)).slice(0, 8) : cat.items;
+    // Boxes and small things have a counter of their own. "10 boxes" adds ten.
+    const [, n, rest] = q.match(/^(\d+)\s*[x×]?\s*(.+)$/) || [, 1, q], own = rest.length > 1 ? [['boxes', [t('boxes'), ...cat.box_syn]], ['small', [t('small')]]].filter(([, words]) => starts(words, rest)) : [];
+    opts.innerHTML = put(html`${own.map(([k]) => html`<button type="button" data-count="${k}"><span>${t(k)}</span><span class="soft num">${Number(n) || 1}×</span></button>`)}${hits.map((i) => html`<button type="button" data-id="${i.id}"><span>${itemIn(i)}</span><span class="soft num">${vol(i.m3, 2)}</span></button>`)}${q ? html`<button type="button" data-own>${t('add_own', { q: add.value.trim() })}</button>` : ''}`);
+    opts.hidden = false; $('#hits').textContent = t('hits', { n: own.length + hits.length });
+    on('[data-count]', 'click', (_, b) => count(b.dataset.count, Number(n) || 1), opts);
     on('[data-id]', 'click', (_, b) => pick({ id: b.dataset.id, qty: 1 }), opts); on('[data-own]', 'click', () => pick({ name: add.value.trim(), qty: 1, w: 0, d: 0, h: 0 }), opts);
   };
-  add.oninput = add.onfocus = suggest;
-  add.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('button', opts)?.click(); } if (e.key === 'ArrowDown') { e.preventDefault(); $('button', opts)?.focus(); } if (e.key === 'Escape') opts.hidden = true; };
+  add.oninput = add.onfocus = add.onclick = suggest;
+  add.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); if (opts.hidden) suggest(); else if (add.value.trim()) $('button', opts)?.click(); } if (e.key === 'ArrowDown') { e.preventDefault(); if (opts.hidden) suggest(); $('button', opts)?.focus(); } if (e.key === 'Escape') opts.hidden = true; };
   opts.onkeydown = (e) => {
     const b = document.activeElement;
     if (e.key === 'ArrowDown') { e.preventDefault(); b.nextElementSibling?.focus(); }
@@ -348,7 +357,7 @@ async function askPage(id, s) {
   if (s.status !== 'draft') { location.replace(`#move/${id}`); return; }
   if (chosen.id !== id) Object.assign(chosen, { id, ticked: new Set(), lang: {}, wrote: {}, hand: false });
   frame('today');
-  const again = (n) => askPage(id, n), url = `/moves/${id}/movers`, e = s.estimate, of = (st) => s.movers.filter((m) => m.status === st && (st === 'quoted' || st === 'found' || !m.by_agent)), found = of('found');
+  const again = (n) => askPage(id, n), url = `/moves/${id}/movers`, of = (st) => s.movers.filter((m) => m.status === st && (st === 'quoted' || st === 'found' || !m.by_agent)), found = of('found');
   // What the agent has sent shows as a number. The person meets a mover once there is an offer.
   const by = s.movers.filter((m) => m.by_agent && m.status !== 'found'), box = s.mailbox, agent = by.length ? html`<section class="card keep"><h2>${t('s_h', { n: by.length, k: by.filter((m) => m.status !== 'asked').length })}</h2><p class="gap">${t('s_p')}</p>${by.some((m) => m.old) ? html`<p class="note warn gap">${t('s_old')}</p>` : ''}</section>`
     : stopped ? '' : box ? html`<section class="card keep"><h2>${t('b_ok_h', { box: t(`box_${box}`) })}</h2><p class="gap">${t(s.agreed ? 'b_yes' : 'b_ok_p', { n: s.most })}</p></section>` : '';
@@ -362,30 +371,35 @@ async function askPage(id, s) {
   const row = (m) => html`<li><div>${m.email ? html`<label class="check"><input type="checkbox" data-tick="${m.id}" ${chosen.ticked.has(m.id) ? raw('checked') : ''}><span><b>${m.name}</b></span></label><div class="soft small">${m.km === null ? '' : `${t('a_km', { km: dist(m.km), town: m.town })} · `}${reach(m)}</div>${about(m)}` : who(m)}</div><div class="row end">${m.email ? '' : set(m, 'asked', 'a_mark')}${gone(m)}</div></li>`;
   const wrote = (k) => (chosen.wrote[k] || []).filter((n) => found.some((m) => m.id === n));
   const side = (k) => { const list = found.filter((m) => m.side === k); if (!list.length) return ''; const l = (chosen.lang[k] ||= list[0].lang), mail = s.mails[l];
-    return html`<section class="card" data-side="${k}"><h2>${t('a_near', { town: list[0].town })}</h2><ul class="list gap">${list.slice(0, SHOWN).map(row)}</ul>${list.length > SHOWN ? html`<details><summary>${t('a_more', { n: list.length - SHOWN })}</summary><ul class="list gap">${list.slice(SHOWN).map(row)}</ul></details>` : ''}
+    return html`<section class="card" data-side="${k}"><h2>${t('a_near', { town: list[0].town })}</h2><p class="soft small gap">${t('a_notyet')}</p><ul class="list gap">${list.slice(0, SHOWN).map(row)}</ul>${list.length > SHOWN ? html`<details><summary>${t('a_more', { n: list.length - SHOWN })}</summary><ul class="list gap">${list.slice(SHOWN).map(row)}</ul></details>` : ''}
       ${list.some((m) => m.email) ? html`<div class="row gap"><button class="btn main" data-mail="${k}"></button></div><p class="soft small gap">${t('a_bcc', { n: AT_ONCE })}</p>` : ''}
       ${wrote(k).length ? html`<div class="note warn gap" role="group" aria-label="${t('w_sent_h')}"><b>${t('w_sent_h')}</b><p>${t('w_sent_p')}</p><div class="row gap"><button class="btn main" data-sent="${k}">${t('w_sent_y')}</button><button class="btn" data-unsent="${k}">${t('w_sent_n')}</button></div></div>` : ''}
       <details class="gap"><summary>${t('a_text')}</summary><div class="row gap">${field(t('a_lang'), sel('lang', l, Object.keys(s.mails).map((x) => [x, LANGS[x][0]])))}<button class="btn" data-copy="${l}">${t('copy')}</button></div><p class="gap"><b dir="auto">${mail.subject}</b></p><pre class="mail gap" dir="auto">${mail.body}</pre></details></section>`; };
   const search = html`<button class="btn ${found.length ? '' : 'main'}" id="search">${t('a_find', { x: towns })}</button><p class="soft small gap">${t('a_osm')}</p><p class="note gap" id="nobody" hidden>${t('a_none')}</p>`, alone = by.length || box;
   // Two ways, side by side: nobody needs an assistant, and nobody has to do it by hand.
+  const mailCard = stopped ? '' : html`<section class="card" id="reply"><h2>${t('re_h')}</h2><p class="soft small gap">${t('re_p')}</p><form class="gap" id="reply-form">${field(t('re_f'), html`<input name="email" type="email" autocomplete="email" required maxlength="200" pattern="[^\\s@]+@[^\\s@]+\\.[^\\s@]+" value="${s.email || ''}">`)}<div class="row gap"><button class="btn ${s.email ? '' : 'main'}">${t('save')}</button>${s.email ? html`<span class="pill ok" id="reply-ok">${t('re_ok')}</span>` : ''}</div></form><p class="soft small gap">${t('re_auto')}</p></section>`;
   const ways = html`<div class="half"><section class="card goes" id="self"><h2>${t('w_self_h')}</h2><p class="gap">${t('w_self_p')}</p><div class="gap">${search}</div></section><section class="card keep" id="auto"><h2>${t('w_auto_h')}</h2><p class="gap">${t('w_auto_p')}</p><p class="gap">${t('b_p')}</p></section></div>`;
   const hand = () => html`${alone ? html`<section class="card">${search}</section>` : ways}
     ${side('from')}${side('to')}
     <section class="card"><details><summary>${t('m_add')}</summary><form class="grid gap" id="add-own">${field(t('m_name'), html`<input name="name" required maxlength="120">`)}${field(t('p_email'), html`<input name="email" type="email">`)}${field(t('p_phone'), html`<input name="phone">`)}${field(t('m_web'), html`<input name="website">`)}<div class="all"><button class="btn main">${t('save')}</button></div></form></details></section>`;
   show(html`${back(`#move/${id}`, t('edit_move'))}${stoppedCard(stopped)}${head(t('a_h'), t(by.length || box ? 'a_p2' : 'a_p'))}<div class="cols"><div class="stack">
     ${of('quoted').length ? html`<section class="card goes"><h2>${t('a_quotes')}</h2><ul class="list gap">${of('quoted').map((m) => html`<li><div><div class="big">${cash(m.cents / 100, s.cur, true)}</div>${who(m)}<p class="small">${day(m.day, { weekday: 'long', day: 'numeric', month: 'long' })} · ${t(m.insured ? 'insured_y' : 'insured_n')}${m.haggled ? ` · ${t('talked')}` : ''}</p>${quote(m)}</div><div class="row end"><button class="btn main" data-book="${m.id}">${t('a_book')}</button>${set(m, 'no', 'a_no')}</div></li>`)}</ul></section>` : ''}
+    ${mailCard}
     ${agent}
     ${of('asked').length ? html`<section class="card"><h2>${t('a_asked')}</h2><ul class="list gap">${of('asked').map((m) => html`<li><div>${who(m)}${quote(m)}</div><div class="row end">${set(m, 'no', 'a_no')}${set(m, 'found', 'a_undo')}</div></li>`)}</ul></section>` : ''}
     ${stopped ? '' : alone ? html`<details id="hand" ${chosen.hand ? raw('open') : ''}><summary>${t('s_hand')}</summary><div class="stack gap">${hand()}</div></details>` : hand()}
     ${of('no').length ? html`<section class="card"><details><summary>${t('a_nos', { n: of('no').length })}</summary><ul class="list gap">${of('no').map((m) => html`<li><div>${who(m)}</div><div class="row end">${set(m, 'asked', 'a_back')}${gone(m)}</div></li>`)}</ul></details></section>` : ''}
-  </div><aside class="stack">${stopped ? '' : permitCard(s)}${e ? html`<section class="card"><h2>${t('est_h')}</h2><div class="big">${cash(e.low, e.cur)} – ${cash(e.high, e.cur)}</div><p class="soft small">${t('est_own', { eur: cash(e.dedicated, e.cur) })}<br>${e.rough ? t('est_rough', { y: cat.price_year }) : t('est_note')}</p></section>` : ''}<section class="card"><p class="small">${t('a_check')}</p><p class="soft small gap">${t('osm')}</p></section></aside></div>`);
+  </div><aside class="stack">${stopped ? '' : permitCard(s)}<section class="card"><p class="small">${t('a_check')}</p><p class="soft small gap">${t('osm')}</p></section></aside></div>`);
   bindStop(); if ($('#permit')) $('#permit').onclick = (ev) => busy(ev.target, async () => { await api('PUT', '/mandate', { on: !s.mandate }); await askPage(id); });
   if ($('#hand')) $('#hand').ontoggle = (ev) => { chosen.hand = ev.target.open; };
   const picked = (k) => found.filter((m) => m.side === k && chosen.ticked.has(m.id));
   const count = () => main.querySelectorAll('[data-mail]').forEach((b) => { const n = picked(b.dataset.mail).length; b.disabled = !n || n > AT_ONCE; b.textContent = n === 1 ? t('a_mail1') : t('a_mail', { n }); });
   count();
   on('[data-tick]', 'change', (ev, x) => { chosen.ticked[ev.target.checked ? 'add' : 'delete'](Number(x.dataset.tick)); count(); });
+  if ($('#reply-form')) $('#reply-form').onsubmit = (ev) => { ev.preventDefault(); busy(ev.submitter, async () => { await api('PUT', `/moves/${id}`, { private: { email: ev.target.email.value.trim() } }); await askPage(id); toast(t('saved')); }); };
   on('[data-mail]', 'click', (_, b) => {
+    // Without an address for answers nobody is written to: a price would find no way back.
+    if (!s.email) { toast(t('re_need')); const el = $('#reply-form [name=email]'); el.setAttribute('aria-invalid', 'true'); el.scrollIntoView({ block: 'center' }); el.focus(); return; }
     const k = b.dataset.mail, list = picked(k), mail = s.mails[chosen.lang[k]], one = list.length === 1;
     const a = document.createElement('a'); a.href = mailto(one ? list[0].email : '', mail.subject, mail.body) + (one ? '' : `&bcc=${list.map((m) => encodeURIComponent(m.email)).join(',')}`); document.body.append(a); a.click(); a.remove();
     // Opening the mail app sends nothing yet, so the person says whether it went out.
@@ -446,7 +460,7 @@ function noticeCard(m) {
   const n = m.notice;
   if (!['open', 'bundled'].includes(m.status) || !n) return '';
   if (m.past) return html`<section class="card alert"><h2>${t('past_h')}</h2><p class="gap">${t('past_p')}</p><button class="btn main gap" id="reopen">${t('nf_dates')}</button></section>`;
-  if (n.due && !n.acked) return html`<section class="card alert"><h2>${t('nf_h')}</h2><p class="gap">${t('nf_p', { day: longDay(m.move.date_from) })}</p><ul class="list gap"><li><div><b>${t('nf_dates_p')}</b></div><button class="btn main" id="reopen">${t('nf_dates')}</button></li>${m.estimate ? html`<li><div><b>${t('nf_own', { eur: cash(m.estimate.dedicated, m.estimate.cur) })}</b></div></li>` : ''}<li><div><b>${t('nf_ask_p')}</b></div><button class="btn" id="selfask">${t('a_self')}</button></li><li><div><b>${t('ex_open')}</b></div><button class="btn" id="keep">${t('nf_keep')}</button></li></ul></section>`;
+  if (n.due && !n.acked) return html`<section class="card alert"><h2>${t('nf_h')}</h2><p class="gap">${t('nf_p', { day: longDay(m.move.date_from) })}</p><ul class="list gap"><li><div><b>${t('nf_dates_p')}</b></div><button class="btn main" id="reopen">${t('nf_dates')}</button></li><li><div><b>${t('nf_own')}</b></div></li><li><div><b>${t('nf_ask_p')}</b></div><button class="btn" id="selfask">${t('a_self')}</button></li><li><div><b>${t('ex_open')}</b></div><button class="btn" id="keep">${t('nf_keep')}</button></li></ul></section>`;
   if (n.due) return html`<section class="card"><p>${t('nf_kept')}</p><button class="btn gap" id="reopen">${t('nf_dates')}</button></section>`;
   return html`<section class="card"><p>${n.short ? t('wt_short') : html`<b>${t('wt_p', { day: longDay(n.day) })}</b>`}</p><p class="soft small gap">${t('wt_note')}</p><div class="row gap">${n.short ? '' : html`<button class="btn" id="cal">${t('wt_cal')}</button>`}${canPush() && Notification.permission !== 'granted' ? html`<button class="btn" id="push">${t('wt_push')}</button>` : ''}</div>${canPush() && Notification.permission === 'granted' ? html`<p class="small gap">${t('wt_push_ok')}</p>` : ''}</section>`;
 }

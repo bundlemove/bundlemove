@@ -4,7 +4,7 @@
 
 Bundlemove writes to moving companies for you. For that it needs your permission. If you use Bundlemove to look for movers, this is what you agree to. It counts from the moment you press **I allow this** in the dashboard, say yes to your assistant, or tick the boxes before you send a request to a service. Running the software alone does not give it, because nobody can agree to something they have not seen.
 
-**Version 2.** If the text changes, your permission ends and you are asked again.
+**Version 3.** If the text changes, your permission ends and you are asked again.
 
 ## What you allow
 
@@ -15,7 +15,7 @@ Bundlemove writes to moving companies for you. For that it needs your permission
 
 ## What movers get
 
-The town, in Germany with its postal code, the floors, lifts and the way to the van, the days, the things, the help you want and the **volume**. A mover cannot name a price that holds without them. **Not** your name, your street, your house number, your phone number or your own notes. An email from your own mailbox shows your email address and the name set there. You send your address yourself, after you have accepted an offer.
+The town, in Germany with its postal code, the floors, lifts and the way to the van, the days, the things, the help you want and the **volume**. A mover cannot name a price that holds without them. **Not** your name, your street, your house number, your phone number or your own notes. If you or your assistant write to them, they also get **your email address**, so that they can answer. An email from your own mailbox shows the name set there as well. You send your address yourself, after you have accepted an offer.
 
 ## What stays with you
 
@@ -45,7 +45,7 @@ People give this permission to **you**. Tell them who you are, and have the text
 
 Bundlemove schreibt für Sie an Umzugsfirmen. Dafür braucht es Ihre Erlaubnis. Wenn Sie mit Bundlemove Transporteure suchen, stimmen Sie Folgendem zu. Es gilt ab dem Moment, in dem Sie im Dashboard auf **Ich erlaube das** klicken, Ihrem Assistenten Ja sagen oder vor dem Senden an einen Dienst die Häkchen setzen. Die Software nur zu starten reicht nicht, denn niemand kann etwas zustimmen, das er nicht gesehen hat.
 
-**Fassung 2.** Ändert sich der Text, endet Ihre Erlaubnis, und Sie werden neu gefragt.
+**Fassung 3.** Ändert sich der Text, endet Ihre Erlaubnis, und Sie werden neu gefragt.
 
 ## Was Sie erlauben
 
@@ -56,7 +56,7 @@ Bundlemove schreibt für Sie an Umzugsfirmen. Dafür braucht es Ihre Erlaubnis. 
 
 ## Was Transporteure bekommen
 
-Den Ort, in Deutschland mit Postleitzahl, die Stockwerke, Aufzüge und den Weg zum Fahrzeug, die Tage, die Sachen, die gewünschte Hilfe und das **Volumen**. Ohne das kann kein Transporteur einen verlässlichen Preis nennen. **Nicht** Ihren Namen, Ihre Straße, Ihre Hausnummer, Ihre Telefonnummer oder Ihre eigenen Notizen. Eine E-Mail aus Ihrem eigenen Postfach zeigt Ihre E-Mail-Adresse und den dort eingestellten Namen. Ihre Adresse schicken Sie selbst, nachdem Sie ein Angebot angenommen haben.
+Den Ort, in Deutschland mit Postleitzahl, die Stockwerke, Aufzüge und den Weg zum Fahrzeug, die Tage, die Sachen, die gewünschte Hilfe und das **Volumen**. Ohne das kann kein Transporteur einen verlässlichen Preis nennen. **Nicht** Ihren Namen, Ihre Straße, Ihre Hausnummer, Ihre Telefonnummer oder Ihre eigenen Notizen. Schreiben Sie oder Ihr Assistent ihnen, bekommen sie auch **Ihre E-Mail-Adresse**, damit sie antworten können. Eine E-Mail aus Ihrem eigenen Postfach zeigt auch den dort eingestellten Namen. Ihre Adresse schicken Sie selbst, nachdem Sie ein Angebot angenommen haben.
 
 ## Was bei Ihnen bleibt
 

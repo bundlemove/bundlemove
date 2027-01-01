@@ -41,6 +41,13 @@ test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
     await type('[name=date_from]', soon(20)); await type('[name=date_to]', soon(24)); await type('[data-end=to] [name=lift]', 'small');
     await click('[data-step=boxes][data-by="1"]');
     await type('#add', 'bicyc'); await click('#opts [data-id]');
+    // The list shuts after a choice, and boxes land in their own counter, not as a thing of one's own.
+    assert.ok(await p.run("document.querySelector('#opts').hidden && document.activeElement.id === 'add'"), 'the new line stays in sight');
+    const enter = (s) => type('#add', s).then(() => p.run("document.querySelector('#add').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))"));
+    const boxes = () => p.run("document.querySelector('[data-qty=boxes]').value"), things = () => p.run("document.querySelectorAll('#items [data-dim]').length + '/' + document.querySelectorAll('#items li').length");
+    const was = await things(); await enter('moving box'); assert.equal(await boxes(), '12'); await enter('3 Kartons'); assert.equal(await boxes(), '15'); assert.equal(await things(), was);
+    await enter('couch'); assert.equal(await things(), was, 'another word for the sofa counts as the sofa');
+    await type('[data-qty=boxes]', '11'); await click('[data-step="0"][data-by="-1"]');
     await p.until("document.querySelector('#next').classList.contains('main')"); await new Promise((r) => setTimeout(r, 500));
     const own = (await me.api('GET', '/moves')).list; assert.equal(own.length, 1, 'one form, one move'); assert.equal(await p.run('location.hash'), `#move/${own[0].id}`);
     await me.api('PUT', `/moves/${own[0].id}`, { private: { name: 'Zora Zitrone', phone: '0170 1234567', from_street: 'Geheimgasse 7' } });
@@ -123,7 +130,7 @@ test('demo: the customer starts empty, edits and deletes; only the owner sees th
     for (const s of ['from', 'to']) { await set(`[data-end=${s}] [name=area]`, s === 'from' ? '28195' : 'Dresden'); await set(`[data-end=${s}] [name=floor]`, '0'); }
     await set('[name=date_from]', soon(40)); await set('[name=date_to]', soon(44)); await click(p, '[data-step=boxes][data-by="1"]');
     // Straight to Today after the last click: it is already counted there.
-    await p.run("location.hash='#today'"); await p.until("document.querySelector('main .van')"); assert.match(await text(p), /0\.1 m³ of 20 m³[\s\S]*Estimated price, shared\s+€/); await click(p, '[data-edit]'); await p.until("document.querySelector('form')");
+    await p.run("location.hash='#today'"); await p.until("document.querySelector('main .van')"); assert.match(await text(p), /0\.1 m³ of 20 m³[\s\S]*Prices from movers\s+None yet/); await click(p, '[data-edit]'); await p.until("document.querySelector('form')");
     // The permission is one click, and one click takes it back.
     const draft = await p.run("document.querySelector('[data-edit]')?.dataset.edit || location.hash.split('/')[1]"); await p.run(`location.hash='#ask/${draft}'`); await p.until("document.querySelector('#permit')"); assert.match(await text(p), /I accept the outcome as it is/);
     await click(p, '#permit'); await p.until("document.querySelector('main').innerText.includes('Allowed since')"); await click(p, '#permit'); await p.until("!document.querySelector('main').innerText.includes('Allowed since')");
@@ -166,13 +173,18 @@ test('without a service: ask movers, note a price, choose one', { skip: !chrome 
     await p.run(`location.hash='#send/${m.id}'`); await p.until("location.hash.startsWith('#ask/')&&document.querySelectorAll('[data-tick]').length===2");
     assert.equal(await p.run("document.querySelector('[data-mail]').disabled"), true, 'nobody is ticked for the person');
     await p.run("document.querySelectorAll('[data-tick]').forEach((x)=>x.click())"); assert.match(await p.run("document.querySelector('[data-mail]').textContent"), /2 movers/);
+    // No price before an answer, and nobody is written to without an address for answers.
+    assert.doesNotMatch(await p.run("document.querySelector('main').innerText"), /TND|estimate/i); assert.match(await p.run("document.querySelector('main').innerText"), /Nobody here has been asked/);
+    await p.run("document.querySelector('[data-mail]').click()"); await wait(); assert.deepEqual(await p.run('mails'), []); assert.equal(await p.run("document.activeElement.name+document.activeElement.getAttribute('aria-invalid')"), 'emailtrue');
+    await p.run("(()=>{const f=document.querySelector('#reply-form');f.email.value='jana@example.com';f.requestSubmit()})()"); await p.until("document.querySelector('#reply-ok')"); assert.match(await p.run("document.querySelector('pre.mail').textContent"), /jana@example\.com/);
+    assert.equal(await p.run("document.querySelectorAll('[data-tick]:checked').length"), 2, 'the choice stays');
     await p.run("document.querySelector('[data-mail]').click()"); await p.until("document.querySelector('[data-sent]')");
     assert.deepEqual((await me.api('GET', url)).movers.map((x) => x.status), ['found', 'found'], 'opening the mail app sends nothing');
     await p.run("document.querySelector('[data-unsent]').click()"); await p.until("!document.querySelector('[data-sent]')"); assert.equal(await p.run("document.querySelectorAll('[data-tick]:checked').length"), 2, 'the choice stays');
     await p.run("document.querySelector('[data-mail]').click()"); await p.until("document.querySelector('[data-sent]')"); await p.run("document.querySelector('[data-sent]').click()"); await p.until("document.querySelectorAll('[data-quote]').length===2");
     const [link] = await p.run('mails'); assert.match(link, /^mailto:\?/); assert.match(decodeURIComponent(link), /bcc=movers1@example\.com,movers2@example\.com/);
     // An Arabic text is too long for a mail link on Windows: it goes to the clipboard instead.
-    assert.ok(link.length > 1900); assert.match(await p.run('window.clip'), /مرحبًا/);
+    assert.ok(link.length > 1900); assert.match(await p.run('window.clip'), /مرحبًا[\s\S]*jana@example\.com/);
     assert.equal(await p.run('document.documentElement.scrollWidth<=innerWidth'), true, 'fits a phone');
     await p.run("(()=>{const f=document.querySelector('[data-quote]');f.amount.value='150';f.requestSubmit()})()"); await p.until("document.querySelector('[data-book]')"); await p.run("document.querySelector('[data-book]').click()"); await p.until("document.querySelector('#priv')&&document.querySelector('#unbook')");
     assert.equal((await me.api('GET', `/moves/${m.id}`)).status, 'confirmed'); assert.deepEqual(p.errors.filter((e) => !/Failed to load resource/.test(e)), []);

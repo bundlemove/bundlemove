@@ -24,9 +24,9 @@ Bundlemove est une application gratuite pour transporter quelques meubles dans t
 
 ## Comment ça marche
 
-1. **Remplissez le formulaire.** Indiquez l’enlèvement, la livraison, les jours et les meubles. Vous voyez la place nécessaire et un prix indicatif.
+1. **Remplissez le formulaire.** Indiquez l’enlèvement, la livraison, les jours et les meubles. Vous voyez la place nécessaire.
 2. **Vérifiez ce qui est partagé.** Votre nom, votre téléphone et votre adresse restent chiffrés sur votre ordinateur. Les transporteurs voient un numéro aléatoire, la ville (en Allemagne avec le code postal), les étages, les dates et la liste des affaires.
-3. **Contactez des transporteurs proches.** L’application les cherche dans OpenStreetMap et prépare le message. Vous notez les prix reçus et vous choisissez. Dans certains pays, peu d’entreprises y figurent, voire aucune, mais vous pouvez toujours en ajouter une.
+3. **Contactez des transporteurs proches.** L’application les cherche dans OpenStreetMap et prépare le message, avec l’adresse e-mail à laquelle ils doivent répondre. Vous notez les prix reçus et vous choisissez. Dans certains pays, peu d’entreprises y figurent, voire aucune, mais vous pouvez toujours en ajouter une.
 4. **Avec un service, acceptez votre part ou refusez.** Le transporteur donne un prix pour tout le fourgon, et chaque chargement paie sa part. Vous n’envoyez votre adresse que lorsque tout le monde a accepté.
 
 S’il n’y a aucune offre 14 jours avant la date prévue, l’application vous prévient. Pour cela, elle doit être ouverte.
@@ -61,7 +61,7 @@ Bundlemove écrit aux déménageurs en votre nom. Si vous l’utilisez pour en c
 ## Bon à savoir
 
 - Un fourgon doit pouvoir rouler du lieu d’enlèvement au lieu de livraison. Les ferrys comptent.
-- Les prix sont des estimations en monnaie locale selon le volume et la distance, pas des offres. Hors d’Allemagne, c’est un calcul approximatif avec les chiffres de la Banque mondiale. Un [tableau de 215 pays et territoires](https://bundlemove.com/fr/pays/) est en ligne.
+- L’application ne calcule aucun prix. Un prix n’apparaît que lorsqu’un déménageur l’a indiqué.
 - L’application est prévue pour des chargements jusqu’à environ 15 m³.
 - Bundlemove met en relation des particuliers et des transporteurs. Ce n’est pas une entreprise de déménagement : vous passez le contrat avec le transporteur.
 - Les messages aux transporteurs sont rédigés dans la langue du pays si elle fait partie des cinq de l’appli, sinon en anglais.

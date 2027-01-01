@@ -20,7 +20,7 @@ Fill in what goes where. Bundlemove finds movers near you and writes the request
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/today-en-dark.png">
-  <img src="docs/images/today-en-light.png" alt="The start page: your moves with the space they take, a price estimate, and buttons to edit and delete">
+  <img src="docs/images/today-en-light.png" alt="The start page: your moves with the space they take, the prices movers have named, and buttons to edit and delete">
 </picture>
 
 **Try it in one line.** You need [Node.js](https://nodejs.org) 22.13 or newer and Git:
@@ -45,7 +45,7 @@ The app finds your country, shows prices in local money, and uses miles and cubi
 
 ### 1. Fill in your move
 
-Pick-up, delivery, days, furniture and boxes, and any help you would like. **Today** then shows how much of a van it fills, a price estimate and what is still missing. You can edit or delete a request later, even after sending it, as long as there is no offer yet.
+Pick-up, delivery, days, furniture and boxes, and any help you would like. **Today** then shows how much of a van it fills, what is still missing and, later, the prices movers have named. You can edit or delete a request later, even after sending it, as long as there is no offer yet.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/check-en-dark.png">
@@ -63,7 +63,7 @@ Name, phone number and addresses stay with you, stored encrypted. Movers see a r
 
 ### 3. Ask movers near you
 
-The app looks up moving companies near both towns in OpenStreetMap. Tick up to ten and your mail app opens with the finished request, in the language of the mover's country. Note the prices you get back, compare them with the estimate and choose one. Only then do you send your address.
+The app looks up moving companies near both towns in OpenStreetMap. Nobody has been asked at that point, so there is no price yet. Enter the email address where movers should answer: it goes into the request. Then tick up to ten and your mail app opens with the finished request, in the language of the mover's country. Note the prices you get back, compare them and choose one. Only then do you send your home address.
 
 How many companies turn up depends on the place. In December 2026, OpenStreetMap listed 36 within 35 km of Berlin, 16 around Munich, 9 around Hamburg and none around Tunis. You can always add a mover yourself. An agent such as Claude also searches Google or Bing, for at least ten different companies.
 
@@ -133,46 +133,11 @@ If you change the move, a yes for one message no longer counts and your agent as
 
 You choose the mover yourself, in the dashboard. Without a connected mailbox, you send the requests from there too. Bundlemove itself sends nothing and never sees your mailbox.
 
-Your agent can also start a move, add details and estimate a price. It cannot accept an offer. What you say in the chat goes to the company behind your agent, for example Anthropic or OpenAI, so leave out your name and address there. Bundlemove does not need them.
+Your agent can also start a move and add details. It calculates no price, because a price is only what a mover has answered. It cannot accept an offer. What you say in the chat goes to the company behind your agent, for example Anthropic or OpenAI, so leave out your name and address there. Bundlemove does not need them.
 
 ## What it costs
 
-The app is free. For the transport, these are guide figures for your share of a van.
-
-### In Germany
-
-<!-- prices -->
-| Route | 3 m³ | 5 m³ | 10 m³ |
-| --- | --- | --- | --- |
-| Within Berlin | €150 to 170 | €150 to 175 | €225 to 285 |
-| Berlin to Hamburg | €170 to 215 | €225 to 285 | €360 to 455 |
-| Berlin to Munich | €195 to 250 | €270 to 340 | €450 to 570 |
-| Cologne to Berlin | €195 to 245 | €265 to 335 | €440 to 560 |
-| Berlin to Leipzig | €150 to 175 | €185 to 235 | €300 to 385 |
-| Hamburg to Frankfurt | €185 to 235 | €250 to 315 | €410 to 520 |
-| Stuttgart to Munich | €150 to 195 | €200 to 255 | €325 to 410 |
-<!-- /prices -->
-
-### In other countries
-
-Here the app calculates roughly, with the price level and exchange rate the World Bank gives for the country. These are not checked market prices. The website has a [table of 215 countries and territories](https://bundlemove.com/countries/). For your own route, use the [moving calculator](https://bundlemove.com/moving-calculator/).
-
-<!-- world -->
-| Route | Distance | 3 m³ | 5 m³ |
-| --- | --- | --- | --- |
-| London to Manchester | 192 miles | £145 to £230 | £180 to £305 |
-| New York City to Boston | 224 miles | US$210 to US$350 | US$280 to US$465 |
-| Paris to Lyon | 464 km | €150 to €250 | €200 to €335 |
-| Madrid to Barcelona | 595 km | €135 to €225 | €185 to €305 |
-| Mexico City to Guadalajara | 545 km | MX$2,400 to MX$4,000 | MX$3,200 to MX$5,400 |
-| Cairo to Alexandria | 212 km | EGP 1,600 to EGP 2,250 | EGP 1,800 to EGP 3,000 |
-| Riyadh to Jeddah | 1,001 km | SAR 490 to SAR 820 | SAR 690 to SAR 1,160 |
-| Casablanca to Marrakesh | 260 km | MAD 840 to MAD 1,260 | MAD 1,000 to MAD 1,660 |
-| Tunis to Sfax | 280 km | TND 195 to TND 300 | TND 240 to TND 395 |
-| Sydney to Melbourne | 842 km | A$370 to A$610 | A$520 to A$860 |
-<!-- /world -->
-
-All of them are estimated from volume and distance and are not offers.
+The app is free. What the transport costs, only a mover can tell you, so the app shows no price of its own. It asks movers near you and puts their answers side by side. You pay the mover you choose, and nothing to Bundlemove.
 
 ## When it fits
 
@@ -199,7 +164,7 @@ Nobody outside the project has audited it yet. [Privacy](docs/privacy.md) descri
 - **Write to movers without an agent.** On its own, the app prepares the message, you send it and you enter the prices you get. An agent connected to your mailbox, such as Claude Code, does that after your yes.
 - **Know every mover.** It finds the ones listed in OpenStreetMap, and an agent those that Google or Bing show. An agent can also look up whether they are real and insured, but only on public pages. That is no guarantee. If a real company says it is insured, Bundlemove takes its word for it, and the company is responsible for that. You can ask it for the papers.
 - **Understand free text in every language.** The form has five languages. It understands descriptions in your own words in German and English. An agent translates other languages for it.
-- **Name a checked price outside Germany.** The figures there are calculated, and for 30 countries there are none.
+- **Tell you a price before a mover has answered.** It does not guess one.
 - **Look up streets or postal codes outside Germany.** There it knows towns, by name.
 - **Run on a phone or in the ChatGPT and claude.ai websites.** It needs a computer with Node.js.
 - **Tell you anything while it is closed.** It cannot email you.
@@ -214,7 +179,7 @@ The app reports nothing, so we don't know who uses it. If you do, [tell us](http
 <!-- faq -->
 ### What is Bundlemove?
 
-Bundlemove is a free app for small moves, in every country a van can drive in. You fill in what goes where. The app estimates the price, finds moving companies near you and writes the request that you send them. Bundlemove is not a moving company. You make the contract directly with the mover you choose.
+Bundlemove is a free app for small moves, in every country a van can drive in. You fill in what goes where. The app finds moving companies near you, writes the request that you send them and puts their prices side by side. Bundlemove is not a moving company. You make the contract directly with the mover you choose.
 
 ### Can I use Bundlemove today?
 
@@ -222,7 +187,7 @@ Yes. With the app on your computer, you can ask movers near you for quotes today
 
 ### In which countries does Bundlemove work?
 
-In every country, as long as a van can drive from one place to the other. Ferries are included, so London to Paris works and Berlin to New York does not. The app knows about 65,000 towns and shows distances and prices in local units and money. For 30 countries there are no reliable figures, so the app shows no price there.
+In every country, as long as a van can drive from one place to the other. Ferries are included, so London to Paris works and Berlin to New York does not. The app knows about 65,000 towns and shows distances in local units. Movers name their prices in the money of the country.
 
 ### What is a shared moving van?
 
@@ -234,7 +199,7 @@ A small move is a move of a few pieces of furniture and boxes instead of a whole
 
 ### How much does a shared furniture transport cost?
 
-It depends on the country, the volume and the distance. In Germany, 3 to 5 m³ of furniture cost about €150 to €175 within a city and about €195 to €340 between Berlin and Munich. For other countries, the app and the calculator give a rough figure in local money. These are estimates, not offers. The mover sets the final price.
+Only a mover can tell you. It depends on the country, the volume, the distance, the floors and the day. Bundlemove calculates no price. It asks movers near you, and every price you see is one that a mover has named. Ask two or three, and compare.
 
 ### What is the cheapest way to move a few pieces of furniture?
 
@@ -246,7 +211,7 @@ A man and van drives only for you, usually within one city and at a time you cho
 
 ### Does Bundlemove see my name and address?
 
-No. Your name, phone number, email and addresses are stored encrypted, and only on your computer. Bundlemove and the movers receive a random number, the town, floors, dates and the list of things. In Germany the postal code goes along, because a mover needs it for a price that holds. Your own notes stay with you. You send your address to the mover yourself after you accept an offer.
+No. Your name, phone number, email and addresses are stored encrypted, and only on your computer. Bundlemove and the movers receive a random number, the town, floors, dates and the list of things. In Germany the postal code goes along, because a mover needs it for a price that holds. When you ask movers yourself, they also get your email address, so that they can answer. Your own notes stay with you. You send your home address to the mover yourself after you accept an offer.
 
 ### Which languages does the app speak?
 

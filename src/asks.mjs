@@ -9,7 +9,7 @@ import { away } from './places.mjs';
 import { ownRequest, askBack } from './messages.mjs';
 import { getMove } from './moves.mjs';
 
-const mailOk = (v) => /^[^\s@,;?&<>"]+@[^\s@,;?&<>"]+\.[^\s@,;?&<>"]+$/.test(v);
+export const mailOk = (v) => /^[^\s@,;?&<>"]+@[^\s@,;?&<>"]+\.[^\s@,;?&<>"]+$/.test(v);
 const STATES = ['found', 'asked', 'quoted', 'no'];
 const FIELDS = 'id,side,name,email,phone,website,km,status,cents,day,insured,source,yes,profile,haggled';
 
@@ -62,6 +62,8 @@ const count = (id) => one('SELECT count(*) n FROM asks WHERE move_id=?', id).n;
 /** How many have been asked and have not answered or been given up yet. */
 export const waiting = (id) => one("SELECT count(*) n FROM asks WHERE move_id=? AND status IN ('asked','quoted')", id).n;
 
+/** The prices movers have named for this move, lowest first. */
+export const prices = (id) => all("SELECT name,cents,day FROM asks WHERE move_id=? AND status='quoted' ORDER BY cents, id", id).map((r) => ({ ...r, cur: currency(getMove(id).move.from.area) }));
 /** How many movers are at which stage. */
 export const tally = (id) => Object.fromEntries(all('SELECT status, count(*) n FROM asks WHERE move_id=? GROUP BY status', id).map((r) => [r.status, r.n]));
 
@@ -72,7 +74,7 @@ const print = (m) => sha256(['from', 'to'].map((s) => { const { subject, body } 
 /** With the standing permission: whoever declines is replaced, but never more than this many movers for one move. */
 export const MOST_EVER = 15;
 /** Which text the person agreed to. A new text needs a new yes. The text itself is TERMS.md, and `permit_p` on the page. */
-export const TERMS = 2;
+export const TERMS = 3;
 /** The standing permission: movers may be asked in the person's name for every move they complete, and asked for a better price. { at }, or null. */
 export const mandate = () => { const m = fact('mandate'); return m?.terms === TERMS ? { at: m.at } : null; };
 export function setMandate(on, actor = 'you') {
@@ -107,17 +109,17 @@ export function state(id, tongue = 'en') {
   const mark = print(m), movers = all(`SELECT ${FIELDS} FROM asks WHERE move_id=?`, id).map((a) => ({ ...a, insured: covered(a.insured, a.profile ? JSON.parse(a.profile) : null), profile: facts(a.profile ? JSON.parse(a.profile) : null), by_agent: !!a.yes, old: !!a.yes && a.yes.split(' ')[1] !== mark, yes: undefined, lang: lang[a.side], town: areaName(m.move[a.side].area, tongue) }))
     .sort((a, b) => rank[a.status] - rank[b.status] || (a.cents ?? 0) - (b.cents ?? 0) || (a.status === 'found' ? better(a, b) : 0) || !!b.email - !!a.email || (a.km ?? 0) - (b.km ?? 0) || a.id - b.id);
   const mails = Object.fromEntries([...new Set([lang.from, lang.to, 'en', tongue])].map((l) => [l, ownRequest(m.brief, l)]));
-  return { id, status: m.status, move: m.move, estimate: m.estimate, cur: currency(m.move.from.area), movers, mails, mailbox: settings().mailbox, agreed: agreed(id), most: MOST, mandate: mandate() };
+  return { id, status: m.status, move: m.move, cur: currency(m.move.from.area), movers, mails, mailbox: settings().mailbox, agreed: agreed(id), most: MOST, mandate: mandate() };
 }
-/** The prices side by side. Only offers for this version of the move, on a day the person wanted, compete with each other. A price far below the estimate stands apart until the mover has said what it includes, unless all of them are that low: then the estimate is off. No AI does these sums, and nothing here chooses. */
+/** The prices side by side. Only offers for this version of the move, on a day the person wanted, compete with each other. Less than half of the middle price of three or more stands apart until the mover has said what it includes. No AI does these sums, and nothing here chooses. */
 export function compare(id) {
-  ready(id); const s = state(id), { date_from, date_to } = s.move, e = s.estimate?.cur === s.cur ? s.estimate : null, quoted = s.movers.filter((m) => m.status === 'quoted').sort((a, b) => a.cents - b.cents || a.day.localeCompare(b.day) || a.id - b.id);
-  const off = (m) => m.day < date_from || m.day > date_to, fit = quoted.filter((m) => !m.old && !off(m)), tiny = (m) => !!e && m.cents < e.low * 60, odd = fit.length > 1 && fit.every(tiny) ? [] : fit.filter(tiny), fair = fit.filter((m) => !odd.includes(m)), low = fair[0]?.cents, ids = (list) => list.map((m) => m.id), first = fair.map((m) => m.day).sort()[0], safe = fair.filter((m) => m.insured);
-  const offers = fair.map((m) => ({ ...m, more: m.cents - low, percent: Math.round((m.cents / low - 1) * 100), estimate: !e ? '' : m.cents < e.low * 100 ? 'below' : m.cents > e.high * 100 ? 'above' : 'within' }));
+  ready(id); const s = state(id), { date_from, date_to } = s.move, quoted = s.movers.filter((m) => m.status === 'quoted').sort((a, b) => a.cents - b.cents || a.day.localeCompare(b.day) || a.id - b.id);
+  const off = (m) => m.day < date_from || m.day > date_to, fit = quoted.filter((m) => !m.old && !off(m)), middle = fit.length > 2 ? fit[Math.floor(fit.length / 2)].cents : 0, odd = fit.filter((m) => m.cents * 2 < middle), fair = fit.filter((m) => !odd.includes(m)), low = fair[0]?.cents, ids = (list) => list.map((m) => m.id), first = fair.map((m) => m.day).sort()[0], safe = fair.filter((m) => m.insured);
+  const offers = fair.map((m) => ({ ...m, more: m.cents - low, percent: Math.round((m.cents / low - 1) * 100) }));
   const ranked = order(offers), points = new Map(ranked.map((m) => [m.id, m.points]));
   // A lower offer is held against a mover only if it is worth the same: an insured load is not compared with one nobody insures. A price that stands apart is no argument either.
   const back = quoted.filter((m) => !m.old && !m.haggled).map((m) => { const lower = off(m) || odd.includes(m) ? 0 : offers.find((x) => x.cents < m.cents && (x.insured || !m.insured))?.cents || 0; return { id: m.id, name: m.name, lang: m.lang, lower, ...askBack(getMove(id).brief, { cents: m.cents, cur: s.cur, day: m.day, lower, off: off(m), odd: odd.includes(m), insured: m.insured }, m.lang) }; });
-  return { id, cur: s.cur, date_from, date_to, estimate: s.estimate, offers: offers.map((m) => ({ ...m, points: points.get(m.id) })), best: ranked[0] && verdict(ranked[0].profile) !== 'warning' ? ranked[0].id : null, mandate: mandate(), talked: quoted.filter((m) => m.haggled).map((m) => m.id), apart: quoted.filter((m) => !fair.includes(m)).map((m) => ({ ...m, why: m.old ? 'old' : off(m) ? 'day' : 'odd' })), cheapest: ids(fair.filter((m) => m.cents === low)), earliest: ids(fair.filter((m) => m.day === first)), insured: ids(safe), cheapest_insured: ids(safe.filter((m) => m.cents === safe[0].cents)), back, waiting: s.movers.filter((m) => m.status === 'asked').length, declined: s.movers.filter((m) => m.status === 'no').length };
+  return { id, cur: s.cur, date_from, date_to, offers: offers.map((m) => ({ ...m, points: points.get(m.id) })), best: ranked[0] && verdict(ranked[0].profile) !== 'warning' ? ranked[0].id : null, mandate: mandate(), talked: quoted.filter((m) => m.haggled).map((m) => m.id), apart: quoted.filter((m) => !fair.includes(m)).map((m) => ({ ...m, why: m.old ? 'old' : off(m) ? 'day' : 'odd' })), cheapest: ids(fair.filter((m) => m.cents === low)), earliest: ids(fair.filter((m) => m.day === first)), insured: ids(safe), cheapest_insured: ids(safe.filter((m) => m.cents === safe[0].cents)), back, waiting: s.movers.filter((m) => m.status === 'asked').length, declined: s.movers.filter((m) => m.status === 'no').length };
 }
 /** Somebody the person knows themselves, or found. The same name again completes the entry that is there. */
 export function addOwn(id, input) {

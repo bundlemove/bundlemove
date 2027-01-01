@@ -6,7 +6,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { cleanMove, estimate as inApp } from '../src/move.mjs';
+import { cleanMove } from '../src/move.mjs';
+import { estimate as inPages } from '../site/guide-price.mjs';
 import { findArea, areaOfCity, coarse } from '../src/geo.mjs';
 import { countries } from '../src/places.mjs';
 import { estimate, townOf, start, writer, drivable } from '../site/estimate.js';
@@ -107,9 +108,9 @@ test('nothing on the website is loaded from another address without a yes', () =
 });
 const read = (f) => JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')), world = read('world.json');
 const town = (cc, name) => { const t = read(`places/${cc.toLowerCase()}.json`).map(townOf).find((x) => x.n === name); return { ...t, cc }; };
-test('the calculator on the website and the app give the same price, in every kind of country', () => {
+test('the calculator in the browser and the finished pages give the same price, in every kind of country', () => {
   for (const [ca, a, cb, b, boxes] of [['DE', 'Berlin', 'DE', 'Munich', 6], ['DE', 'Berlin', 'DE', 'Berlin', 40], ['DE', 'Hamburg', 'FR', 'Paris', 90], ['US', 'Chicago', 'US', 'Austin', 33], ['GB', 'London', 'GB', 'Leeds', 12], ['JP', 'Tokyo', 'JP', 'Osaka', 200], ['TN', 'Tunis', 'TN', 'Sousse', 25], ['DE', 'Berlin', 'US', 'New York City', 10], ['VE', 'Caracas', 'VE', 'Maracaibo', 10], ['CH', 'Zürich', 'IT', 'Milan', 8]]) {
-    const m = cleanMove({ from: { area: findArea(a, { country: ca }) }, to: { area: findArea(b, { country: cb }) }, boxes }), app = inApp(m), web = estimate(boxes / 10, town(ca, a), town(cb, b), world);
+    const m = cleanMove({ from: { area: findArea(a, { country: ca }) }, to: { area: findArea(b, { country: cb }) }, boxes }), app = inPages(m), web = estimate(boxes / 10, town(ca, a), town(cb, b), world);
     assert.deepEqual(web && [web.km, web.cur, web.low, web.high, web.own], app && [app.km, app.cur, app.low, app.high, app.dedicated], `${a} ${b}`);
   }
 });
@@ -156,14 +157,14 @@ test('every city page shows its own prices, fee and sources, in every language, 
   for (const { f, s } of own) { assert.doesNotMatch(s.replace(/<script[\s\S]*?<\/script>/g, ''), /undefined|NaN|\{\w+\}|null/, f); assert.equal([...s.matchAll(/<tr><th scope="row">/g)].length, 6, f); assert.ok([...s.matchAll(/<li><a href="https:/g)].length >= 2, f); assert.match(s, /<svg viewBox/, f); }
   for (const l of L) { const s = pages.find((p) => p.f === `${LANG[l].cities}index.html`).s; assert.equal([...s.matchAll(/<tr><th scope="row"><a /g)].length, cities.length, l); }
 });
-test('every route page names the road, the prices of the app and the facts of both cities, in every language', () => {
+test('every route page names the road, the guide prices and the facts of both cities, in every language', () => {
   const roads = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/roads.json'), 'utf8')), own = pages.filter((p) => /class="in guide route"/.test(p.s)); assert.equal(own.length, ROUTES.length * L.length);
   for (const { f, s } of own) { assert.doesNotMatch(s.replace(/<script[\s\S]*?<\/script>/g, ''), /undefined|NaN|\{\w+\}|null|data-h="[^"]*</, f); assert.ok([...s.matchAll(/<tr><th scope="row">/g)].length >= 7, f); assert.match(s, /openstreetmap\.org\/copyright/, f); assert.match(s, /class="road"/, f); }
   for (const [a, b] of ROUTES) {
-    const r = roads[pair(a, b)], e = inApp(cleanMove({ from: { area: areaOfCity(a) }, to: { area: areaOfCity(b) }, boxes: 30 })), s = own.find((p) => p.f.startsWith('de/') && p.s.includes(`<h1>Umzug von ${a} nach ${b}:`)).s;
+    const r = roads[pair(a, b)], e = inPages(cleanMove({ from: { area: areaOfCity(a) }, to: { area: areaOfCity(b) }, boxes: 30 })), s = own.find((p) => p.f.startsWith('de/') && p.s.includes(`<h1>Umzug von ${a} nach ${b}:`)).s;
     assert.ok(r.km > 50 && r.min > 30 && r.roads.length && r.line.length > 10, `${a} ${b}`); assert.match(s, new RegExp(`<title>[^<]*etwa ${e.low} bis ${e.high} €</title>`)); assert.ok(s.includes(`<dd>${r.km} km</dd>`), a + b);
   }
-  // The road is never shorter than the straight line, and the app's estimate is close to it.
+  // The road is never shorter than the straight line, and the calculator's figure is close to it.
   for (const [k, r] of Object.entries(roads)) { const [a, b] = [r.line[0], r.line.at(-1)], crow = Math.hypot((a[0] - b[0]) * 111.2, (a[1] - b[1]) * 111.2 * Math.cos((a[0] * Math.PI) / 180)); assert.ok(r.km > crow && r.km < crow * 1.7, `${k} ${r.km} ${crow}`); }
 });
 test('the website does not go online without an imprint', async () => {

@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.bundlemove/bundlemove",
   "title": "Bundlemove",
-  "description": "Plan a small move, estimate the price and share a van. Name and address stay on your computer.",
-  "version": "0.1.9",
+  "description": "Plan a small move, ask movers near you and compare their prices. Name and street stay with you.",
+  "version": "0.1.10",
   "websiteUrl": "https://bundlemove.com/",
   "icons": [
     {
@@ -21,8 +21,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/bundlemove/bundlemove/releases/download/v0.1.9/bundlemove.mcpb",
-      "fileSha256": "e1a56bb2fa36fd054ad98395372a039b12144c8400ad2aa06e8b47b6f9ac1ee7",
+      "identifier": "https://github.com/bundlemove/bundlemove/releases/download/v0.1.10/bundlemove.mcpb",
+      "fileSha256": "f3aff930fa9544d7fc59eadff962b474bbaf3d37a953aef37429433a318dceb9",
       "transport": {
         "type": "stdio"
       }

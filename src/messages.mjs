@@ -95,6 +95,9 @@ export function ownRequest(b, lang) {
   return mail(T[l].own({ id: b.id, one, m3: m3(b.volume_m3, l, a), km: way(tripKm(a, b.to.area), l, a), customs: b.customs, cur: cur === 'EUR' ? '' : ` (${cur})`, route: `${endName(b.from, l)} – ${endName(b.to, l)}`,
     days: one ? day(b.date_from, l) : `${day(b.date_from, l)} ${w.until} ${day(b.date_to, l)}`, load: `${w.from}: ${d.from}\n${w.to}: ${d.to}\n${d.things}${d.extra ? `\n${w.extra}: ${d.extra}` : ''}` }));
 }
+const ANSWER = { de: 'Bitte antworten Sie an', en: 'Please send your answer to', es: 'Envíen su respuesta, por favor, a', fr: 'Merci d’envoyer votre réponse à', ar: 'يرجى إرسال الرد إلى' };
+/** Puts the person's address for answers above the greeting. Without one the message stays as it is. */
+export const answerTo = (m, email, lang) => { if (!email) return m; const at = m.body.lastIndexOf('\n\n'), l = known(lang); return { ...m, body: `${m.body.slice(0, at)}\n\n${ANSWER[l]}${l === 'fr' ? ' ' : ''}: ${email}${m.body.slice(at)}` }; };
 /** Back to a mover who named a price: thanks, and what is still open. Every sentence has to be true, so another offer is mentioned only if there is one, and never whose it is. */
 const BACK = {
   de: { hello: 'Guten Tag,', thanks: (p, d) => `vielen Dank für Ihr Angebot über ${p} für den ${d}.`, lower: (p) => `Mir liegt ein günstigeres Angebot über ${p} vor. Können Sie mir beim Preis entgegenkommen?`, room: 'Haben Sie beim Preis noch Spielraum?', whole: 'Bitte bestätigen Sie mir, dass der Preis für den ganzen Transport mit allen genannten Sachen gilt, inkl. MwSt. Kommt noch etwas hinzu?', days: (a, b) => `Beim Tag bin ich vom ${a} bis zum ${b} flexibel, falls das hilft.`,

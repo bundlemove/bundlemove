@@ -6,7 +6,7 @@ One Node.js process, SQLite from Node itself, and a dashboard in plain HTML, CSS
 flowchart LR
   subgraph PC["Your computer"]
     D[Dashboard] --> S[Local server]
-    A[Claude or Codex] -->|MCP: fill in, estimate| M[(Moves, without names)]
+    A[Claude or Codex] -->|MCP: fill in, look up| M[(Moves, without names)]
     S --> V[(Private vault)]
     S --> M
     A -.->|write only| V
@@ -24,7 +24,7 @@ flowchart LR
 | --- | --- |
 | `src/dictation.mjs` | Turns what you tell your agent, in German or English, into a move, by rules, on this computer |
 | `src/scrub.mjs` | Finds and removes names, streets, phone numbers, emails and links |
-| `src/move.mjs` | The allowlist for a move, volume, price estimate, open questions, and `toBrief`, the only thing that is ever sent |
+| `src/move.mjs` | The allowlist for a move, volume, open questions, and `toBrief`, the only thing that is ever sent |
 | `src/vault.mjs` | The private vault in its own file |
 | `src/seal.mjs` | Encrypts what is stored, and gets the key from the system's own key store |
 | `src/match.mjs` | Which loads fit together, the order of stops, and the fair split |
@@ -44,7 +44,7 @@ flowchart LR
 | `src/server.mjs` | The dashboard's API and the hub's public API |
 | `src/mcp.mjs` | Tools for your agent |
 | `web/` | The dashboard. English and German texts are in `web/i18n.js`, Arabic, Spanish and French in `web/lang/` |
-| `reference/` | Towns and countries, German postal areas, furniture volumes, guide prices |
+| `reference/` | Towns and countries, German postal areas, furniture volumes, figures for sharing a bill |
 
 ## Decisions worth knowing
 

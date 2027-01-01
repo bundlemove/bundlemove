@@ -12,7 +12,7 @@ export const TEXT = {
   new_p: ['Your entries are saved as you go. Nothing is sent until you say so.', 'Ihre Angaben werden laufend gespeichert. Abgeschickt wird erst, wenn Sie es sagen.'], del: ['Delete', 'Löschen'], edit_move: ['Edit this move', 'Transport bearbeiten'],
   hello_h: ['Moving a few things? Share the van.', 'Nur ein paar Möbel? Teilen Sie sich den Transporter.'],
   hello_p: ['Fill in what goes where. Bundlemove looks for others going the same way, so you split the cost of the trip.', 'Tragen Sie ein, was wohin soll. Bundlemove sucht andere mit derselben Strecke, damit Sie sich die Fahrt teilen.'],
-  hello_own: ['Fill in what goes where. You get an estimate, find movers near you and ask them for a price. Your request says that sharing the van with other loads is fine.', 'Tragen Sie ein, was wohin soll. Sie bekommen eine Schätzung, finden Transporteure in Ihrer Nähe und fragen sie nach dem Preis. In Ihrer Anfrage steht, dass eine Beiladung für Sie passt.'],
+  hello_own: ['Fill in what goes where. You find movers near you, ask them for a price and compare their answers. Your request says that sharing the van with other loads is fine.', 'Tragen Sie ein, was wohin soll. Sie finden Transporteure in Ihrer Nähe, fragen sie nach dem Preis und vergleichen die Antworten. In Ihrer Anfrage steht, dass eine Beiladung für Sie passt.'],
   today_needs: ['{n} things need you', '{n} Dinge warten auf Sie'], today_need1: ['One thing needs you', 'Eine Sache wartet auf Sie'], today_quiet: ['Nothing needs you right now', 'Gerade gibt es nichts zu tun'],
   needs_h: ['Needs you', 'Wartet auf Sie'], moves_h: ['Your moves', 'Ihre Transporte'], events_h: ['What happened', 'Was passiert ist'],
   n_finish: ['{route}: {n} answers missing', '{route}: noch {n} Angaben offen'], n_notfound: ['No van yet for {route}. Please decide what to do.', 'Noch kein Transporter für {route}. Bitte entscheiden Sie, wie es weitergeht.'], n_deadline: ['{n} requests need an offer within 7 days', '{n} Anfragen brauchen in den nächsten 7 Tagen ein Angebot'], n_deadline1: ['One request needs an offer within 7 days', 'Eine Anfrage braucht in den nächsten 7 Tagen ein Angebot'],
@@ -28,7 +28,7 @@ export const TEXT = {
   what_h: ['What', 'Was'], add_item: ['Add furniture', 'Möbel hinzufügen'], add_ph: ['Sofa, desk, bicycle …', 'Sofa, Schreibtisch, Fahrrad …'], add_own: ['Add "{q}" as my own item', '„{q}“ als eigenes Stück hinzufügen'], own_dims: ['Width × depth × height in cm', 'Breite × Tiefe × Höhe in cm'], w: ['Width', 'Breite'], d: ['Depth', 'Tiefe'], h: ['Height', 'Höhe'], boxes: ['Moving boxes', 'Umzugskartons'], small: ['Small items under 20 kg', 'Kleinteile unter 20 kg'], less: ['One less: {x}', 'Eins weniger: {x}'], more: ['One more: {x}', 'Eins mehr: {x}'],
   special_h: ['Anything special?', 'Etwas Besonderes dabei?'], sp_over80: ['Single item over 80 kg', 'Einzelstück über 80 kg'], sp_piano: ['Piano', 'Klavier'], sp_sbs_fridge: ['Side-by-side fridge', 'Side-by-Side-Kühlschrank'], sp_glass: ['Glass furniture', 'Glasmöbel'],
   extra_h: ['Help you would like', 'Gewünschte Hilfe'], sv_pack: ['Pack boxes', 'Kartons packen'], sv_unpack: ['Unpack boxes', 'Kartons auspacken'], sv_dismantle: ['Take furniture apart', 'Möbel abbauen'], sv_reassemble: ['Put furniture together', 'Möbel aufbauen'], sv_storage: ['Storage', 'Lagerung'], sv_disposal: ['Disposal', 'Entsorgung'], note: ['Your own notes', 'Eigene Notizen'], note_hint: ['They stay on this computer. Movers do not see them.', 'Sie bleiben auf diesem Computer. Transporteure sehen sie nicht.'], region_of: ['area of {x}', 'Region {x}'],
-  est_h: ['Estimated price, shared', 'Geschätzter Preis, geteilt'], est_own: ['A van just for you: from about {eur}', 'Transporter nur für Sie: ab etwa {eur}'], est_note: ['A guide figure, not an offer.', 'Ein Richtwert, kein Angebot.'], est_none: ['Appears once we know the route and the items.', 'Erscheint, sobald Strecke und Möbel feststehen.'], est_large: ['Over {v} your own van is often the better choice.', 'Ab {v} ist ein eigener Transporter oft die bessere Wahl.'], vol: ['{v} of {max} in the van', '{v} von {max} im Transporter'],
+  est_large: ['Over {v} your own van is often the better choice.', 'Ab {v} ist ein eigener Transporter oft die bessere Wahl.'], vol: ['{v} of {max} in the van', '{v} von {max} im Transporter'],
   miss_h: ['Still missing', 'Fehlt noch'], miss_from_area: ['Where it is picked up', 'Wo abgeholt wird'], miss_to_area: ['Where it goes', 'Wohin es geht'], miss_date: ['Which days suit you', 'Welche Tage passen'], miss_date_past: ['A date that isn\'t in the past', 'Ein Datum, das nicht vorbei ist'], miss_date_long: ['A window of 14 days at most', 'Ein Zeitraum von höchstens 14 Tagen'], miss_date_far: ['A date within the next twelve months', 'Ein Datum innerhalb der nächsten zwölf Monate'], miss_items: ['What you are moving', 'Was transportiert wird'], miss_from_floor: ['Floor at pick-up', 'Stockwerk bei der Abholung'], miss_to_floor: ['Floor at delivery', 'Stockwerk bei der Lieferung'], miss_from_lift: ['Lift at pick-up', 'Aufzug bei der Abholung'], miss_to_lift: ['Lift at delivery', 'Aufzug bei der Lieferung'],
   check_send: ['Continue', 'Weiter'], del_move: ['Delete this move', 'Transport löschen'], del_sure: ['Delete this move and everything stored about it? If it was sent, it is withdrawn too.', 'Diesen Transport und alles, was dazu gespeichert ist, löschen? Falls er abgeschickt war, wird er auch zurückgezogen.'], del_here: ['It could not be withdrawn: {why} Delete everything on this computer anyway?', 'Zurückziehen war nicht möglich: {why} Trotzdem alles auf diesem Computer löschen?'], deleted: ['Deleted', 'Gelöscht'],
   send_h: ['See exactly what leaves this computer', 'Sehen Sie genau, was diesen Computer verlässt'], keep_h: ['Stays on this computer', 'Bleibt auf diesem Computer'], keep_p: ['You give these to the mover yourself, once you have accepted an offer.', 'Das geben Sie dem Transporteur selbst, sobald Sie ein Angebot angenommen haben.'], goes_h: ['Goes to Bundlemove and movers', 'Geht an Bundlemove und Transporteure'], goes_p: ['A random number instead of your name. It is made for this move only and tied to no account.', 'Eine Zufallsnummer statt Ihres Namens. Sie gilt nur für diesen Transport und gehört zu keinem Konto.'],
@@ -45,7 +45,7 @@ export const TEXT = {
   rf_all: ['All', 'Alle'], rf_soon: ['Decide within 7 days', 'In 7 Tagen fällig'], rf_told: ['No van found', 'Nichts gefunden'], rf_waiting: ['Waiting', 'Warten'], rf_offered: ['Offer out', 'Angebot liegt vor'], rf_confirmed: ['Confirmed', 'Bestätigt'], rf_past: ['Past', 'Vorbei'],
   rq_find: ['Search number or place', 'Nummer oder Ort suchen'], rq_req: ['Request', 'Anfrage'], rq_dates: ['Move', 'Termin'], rq_stage: ['Stage', 'Stand'], rq_notice: ['14-day notice', '14-Tage-Nachricht'], rq_details: ['Details', 'Details'], rq_fits: ['Fits a bundle', 'Passt in ein Bündel'], rq_bundle: ['Bundle {id}', 'Bündel {id}'], rq_expired: ['Date has passed', 'Termin vorbei'], rq_waiting: ['Waiting for a van', 'Wartet auf Transporter'],
   nt_by: ['Offer needed by {day}', 'Angebot nötig bis {day}'], nt_left: ['{n} days left', 'noch {n} Tage'], nt_left1: ['1 day left', 'noch 1 Tag'], nt_got: ['Told in their app', 'In der App informiert'], nt_not: ['Not reached yet', 'Noch nicht erreicht'], nt_short: ['Came in less than 14 days ahead', 'Kam weniger als 14 Tage vorher'], nt_none: ['Not needed', 'Nicht nötig'], tell: ['Tell them now', 'Jetzt informieren'], tell_sure: ['Tell this person now that no van has been found?', 'Dieser Person jetzt mitteilen, dass kein Transporter gefunden wurde?'], told_ok: ['Their app will show it the next time it checks', 'Die App zeigt es bei der nächsten Abfrage an'],
-  nf_h: ['No van found yet', 'Noch kein Transporter gefunden'], nf_p: ['Your move is on {day}. There is still no offer, so please plan ahead. These are your options:', 'Ihr Transport ist am {day}. Es gibt noch kein Angebot, planen Sie deshalb bitte vor. Das können Sie tun:'], nf_dates: ['Change dates and send again', 'Termin ändern und neu senden'], nf_keep: ['Keep looking', 'Weiter suchen'], nf_own: ['Book a van just for you. As a guide, from about {eur}.', 'Einen eigenen Transporter buchen. Richtwert: ab etwa {eur}.'], nf_dates_p: ['More days make a shared van more likely.', 'Mehr mögliche Tage erhöhen die Chance auf eine gemeinsame Fahrt.'], nf_kept: ['No van found yet. The search goes on, and you will see any offer here.', 'Noch kein Transporter gefunden. Die Suche läuft weiter, ein Angebot erscheint hier.'], nf_sure: ['Take the request back to change it? You can send it again right after.', 'Anfrage zurückholen, um sie zu ändern? Danach können Sie sie gleich wieder abschicken.'],
+  nf_h: ['No van found yet', 'Noch kein Transporter gefunden'], nf_p: ['Your move is on {day}. There is still no offer, so please plan ahead. These are your options:', 'Ihr Transport ist am {day}. Es gibt noch kein Angebot, planen Sie deshalb bitte vor. Das können Sie tun:'], nf_dates: ['Change dates and send again', 'Termin ändern und neu senden'], nf_keep: ['Keep looking', 'Weiter suchen'], nf_own: ['Book a van just for you. Ask two or three movers for a price.', 'Einen eigenen Transporter buchen. Fragen Sie zwei oder drei Transporteure nach dem Preis.'], nf_dates_p: ['More days make a shared van more likely.', 'Mehr mögliche Tage erhöhen die Chance auf eine gemeinsame Fahrt.'], nf_kept: ['No van found yet. The search goes on, and you will see any offer here.', 'Noch kein Transporter gefunden. Die Suche läuft weiter, ein Angebot erscheint hier.'], nf_sure: ['Take the request back to change it? You can send it again right after.', 'Anfrage zurückholen, um sie zu ändern? Danach können Sie sie gleich wieder abschicken.'],
   wt_p: ['If there is no offer by {day}, you will be told here.', 'Gibt es bis {day} kein Angebot, erfahren Sie es hier.'], wt_short: ['Your move is less than 14 days away. Please have another plan ready in case no van is found.', 'Bis zu Ihrem Termin sind es weniger als 14 Tage. Halten Sie bitte eine Alternative bereit, falls sich kein Transporter findet.'], wt_note: ['Bundlemove has no email or phone number of yours. Your app has to be open to tell you, so a calendar reminder is the safest.', 'Bundlemove kennt weder Ihre E-Mail-Adresse noch Ihre Telefonnummer. Die App muss offen sein, um Sie zu informieren. Am sichersten ist ein Kalendereintrag.'], wt_cal: ['Add calendar reminder', 'Erinnerung für den Kalender'], wt_push: ['Notify me on this computer', 'Auf diesem Computer benachrichtigen'], wt_push_ok: ['Notifications are on while Bundlemove is open in the browser', 'Benachrichtigungen sind an, solange Bundlemove im Browser offen ist'], wt_push_no: ['The browser blocks notifications for this page.', 'Der Browser blockiert Benachrichtigungen für diese Seite.'],
   cal_title: ['Bundlemove: is there a van for {route}?', 'Bundlemove: Gibt es einen Transporter für {route}?'], cal_text: ['Start Bundlemove and check move {id}. If there is no offer yet, change the dates or book another van.', 'Bundlemove starten und Transport {id} ansehen. Ohne Angebot den Termin ändern oder einen anderen Transporter buchen.'],
   auto_h: ['Ask movers automatically', 'Transporteure automatisch anfragen'], auto_p: ['As soon as a van is full enough or time is short, the request goes by email to up to 10 movers near the route. It holds no name and no address. You get an email each time.', 'Sobald ein Transporter voll genug ist oder die Zeit knapp wird, geht die Anfrage per E-Mail an bis zu 10 Transporteure nahe der Strecke. Sie enthält keinen Namen und keine Adresse. Sie bekommen jedes Mal eine E-Mail.'], auto_from: ['Sent from {box}.', 'Gesendet wird aus {box}.'], auto_box: ['Set up your mailbox first. Run this command on your computer:', 'Richten Sie zuerst Ihr Postfach ein. Führen Sie dazu auf Ihrem Computer diesen Befehl aus:'], auto_on: ['Switch on', 'Einschalten'], auto_off: ['Switch off', 'Ausschalten'], auto_is: ['On', 'Eingeschaltet'], auto_sure: ['From now on, requests go to movers without asking you first. Switch it on?', 'Ab jetzt gehen Anfragen an Transporteure, ohne dass Sie vorher gefragt werden. Einschalten?'], bk_full: ['{n}% full', '{n} % voll'], bk_areas: ['Stop areas: {n}', 'Haltegebiete: {n}'], bk_r_full: ['Ready: full enough', 'Bereit: voll genug'], bk_r_date: ['Ready: time is short', 'Bereit: Zeit wird knapp'], bk_open: ['Takes in more moves until {day}', 'Nimmt bis {day} weitere Umzüge auf'], bk_movers: ['Checked, insured movers nearby: {n}', 'Geprüfte, versicherte Transporteure in der Nähe: {n}'], bk_hand: ['This van fell apart before, so it waits for you.', 'Diese Fahrt ist schon einmal geplatzt. Deshalb wartet sie auf Sie.'], out_auto: ['Goes out by itself', 'Geht von selbst hinaus'], ev_auto_on: ['Automatic asking switched on', 'Automatisches Anfragen eingeschaltet'], ev_auto_off: ['Automatic asking switched off', 'Automatisches Anfragen ausgeschaltet'], ev_bucket_asked: ['Movers asked automatically', 'Transporteure automatisch angefragt'], e_no_mailbox: ['Set up your mailbox first.', 'Richten Sie zuerst Ihr Postfach ein.'],
@@ -57,6 +57,7 @@ export const TEXT = {
   movers_h: ['Movers', 'Transporteure'], movers_p: ['Search OpenStreetMap for free, or add the ones you know. Check licence and insurance yourself before you tick them.', 'Suchen Sie kostenlos in OpenStreetMap oder tragen Sie bekannte ein. Prüfen Sie Genehmigung und Versicherung selbst, bevor Sie sie abhaken.'], find_near: ['Find moving companies near', 'Umzugsfirmen suchen bei'], find: ['Search', 'Suchen'], found: ['{n} new movers added', '{n} neue Transporteure hinzugefügt'], m_add: ['Add a mover', 'Transporteur hinzufügen'], m_name: ['Company', 'Firma'], m_cap: ['Van size in m³', 'Laderaum in m³'], m_lic: ['Licence checked', 'Genehmigung geprüft'], m_ins: ['Insurance checked', 'Versicherung geprüft'], m_no: ['Do not contact', 'Nicht kontaktieren'], m_web: ['Website', 'Website'], osm: ['Map data © OpenStreetMap contributors', 'Kartendaten © OpenStreetMap-Mitwirkende'], movers_none: ['No movers yet', 'Noch keine Transporteure'],
   outbox_h: ['Outbox', 'Postausgang'], outbox_p: ['Read, approve, then send from your own mail app.', 'Lesen, freigeben und dann aus dem eigenen Mailprogramm senden.'], outbox_none: ['Nothing waiting', 'Nichts offen'], ms_draft: ['Waiting for your OK', 'Wartet auf Freigabe'], ms_approved: ['Approved, not sent yet', 'Freigegeben, noch nicht gesendet'], ms_sent: ['Sent', 'Gesendet'], ms_rejected: ['Discarded', 'Verworfen'], approve: ['Approve', 'Freigeben'], reject: ['Discard', 'Verwerfen'], mail_open: ['Open in mail app', 'Im Mailprogramm öffnen'], mark_sent: ['I sent it', 'Habe ich gesendet'], no_mail: ['No email. Try {x}', 'Keine E-Mail. Versuchen Sie {x}'], subject: ['Subject', 'Betreff'], text: ['Text', 'Text'],
   a_self: ['Ask movers myself', 'Transporteure selbst anfragen'],
+  pr_h: ['Prices from movers', 'Preise von Transporteuren'], pr_none: ['None yet. A price appears here only once a mover has named it.', 'Noch keine. Ein Preis steht hier erst, wenn ein Transporteur ihn genannt hat.'], re_h: ['Where should movers answer?', 'Wohin sollen die Transporteure antworten?'], re_p: ['Movers send their prices by email. Your address goes into the request. It is stored encrypted on this computer, and only movers you write to see it.', 'Transporteure schicken ihre Preise per E-Mail. Ihre Adresse steht in der Anfrage. Sie wird verschlüsselt auf diesem Computer gespeichert, und nur die Transporteure, denen Sie schreiben, sehen sie.'], re_f: ['Your email address', 'Ihre E-Mail-Adresse'], re_ok: ['Is in the request', 'Steht in der Anfrage'], re_need: ['Enter your email address first, so that movers know where to answer.', 'Tragen Sie zuerst Ihre E-Mail-Adresse ein, damit die Transporteure wissen, wohin sie antworten sollen.'], re_auto: ['If Claude sends the request, the answers arrive in the mailbox you connected to Claude.', 'Verschickt Claude die Anfrage, kommen die Antworten in dem Postfach an, das Sie mit Claude verbunden haben.'], a_notyet: ['From OpenStreetMap, or added by you. Nobody here has been asked, and nobody has named a price yet.', 'Aus OpenStreetMap oder von Ihnen eingetragen. Hier wurde noch niemand angefragt, und niemand hat einen Preis genannt.'],
   w_self_h: ['Send it yourself', 'Selbst verschicken'], w_self_p: ['Find movers, tick the ones you like and send the request from your own mail program. You need nothing else.', 'Transporteure suchen, passende ankreuzen und die Anfrage aus Ihrem eigenen Mailprogramm senden. Mehr brauchen Sie nicht.'], w_auto_h: ['Let Claude do it', 'Claude machen lassen'], w_auto_p: ['Claude finds and checks the movers, sends your request, collects the answers and compares the prices. You choose the offer.', 'Claude sucht und prüft die Transporteure, verschickt Ihre Anfrage, sammelt die Antworten und vergleicht die Preise. Das Angebot wählen Sie.'], w_sent_h: ['Did you send the email?', 'Haben Sie die E-Mail gesendet?'], w_sent_p: ['Press send in your mail app first. If no window has opened, copy the text below and send it yourself. The movers count as asked only after you say yes here.', 'Klicken Sie zuerst in Ihrem Mailprogramm auf Senden. Hat sich kein Fenster geöffnet, kopieren Sie den Text unten und senden ihn selbst. Erst nach Ihrem Ja hier gelten die Transporteure als angefragt.'], w_sent_y: ['Yes, sent', 'Ja, gesendet'], w_sent_n: ['Not sent', 'Nicht gesendet'],
   a_h: ['Ask movers for a price', 'Transporteure nach dem Preis fragen'],
   a_p: ['Find moving companies near you and send them your request. It goes out from your own mailbox, and their answers come back to you.', 'Finden Sie Umzugsfirmen in Ihrer Nähe und schicken Sie ihnen Ihre Anfrage. Sie geht aus Ihrem eigenen Postfach raus, und die Antworten kommen zu Ihnen.'],
@@ -107,8 +108,7 @@ export const TEXT = {
   fl_us6: ['Floor 7 or higher', '7. Stock oder höher'],
   no_road: ['No van can drive between these two places. Such a move goes by ship or plane, and Bundlemove does not arrange that.', 'Zwischen diesen beiden Orten kann kein Transporter fahren. Solche Umzüge gehen per Schiff oder Flugzeug, das vermittelt Bundlemove nicht.'],
   miss_no_road: ['Two places a van can drive between', 'Zwei Orte, zwischen denen ein Transporter fahren kann'],
-  est_rough: ["A rough calculation with World Bank price levels for {y}, not an offer and not a checked market price.", "Eine grobe Rechnung mit dem Preisniveau der Weltbank für {y}, kein Angebot und kein geprüfter Marktpreis."],
-  est_nofig: ['For this country there are no reliable figures to calculate with. Ask two or three movers for a price.', 'Für dieses Land gibt es keine verlässlichen Zahlen zum Rechnen. Fragen Sie zwei oder drei Transporteure nach einem Preis.'],
+
   customs: ['This move crosses a customs border. Household goods can often be brought in without duty, but papers are needed. Ask the customs office of the country you are moving to.', 'Dieser Transport geht über eine Zollgrenze. Umzugsgut ist oft zollfrei, aber es braucht Papiere. Fragen Sie beim Zoll des Landes nach, in das Sie ziehen.'],
   b_customs: ['Customs', 'Zoll'],
   b_customs_y: ['crosses a customs border', 'über eine Zollgrenze'],
@@ -117,7 +117,7 @@ export const TEXT = {
   sv_clean: ['Clean the old flat', 'Alte Wohnung reinigen'],
   sv_kitchen: ['Take down and fit the kitchen', 'Küche ab- und aufbauen'],
   permit_h: ['Ask movers in my name', 'Transporteure in meinem Namen fragen'],
-  permit_p: ['I allow Bundlemove and my assistant to ask movers for quotes in my name, for every move I complete here: up to {n} movers per move, others in place of those who decline, and each of them once for a better price. Movers get the town, in Germany with its postal code, the floors, the days, the things and the volume. They do not get my name, my street or my phone number.', 'Ich erlaube Bundlemove und meinem Assistenten, in meinem Namen Angebote einzuholen, für jeden Transport, den ich hier fertig ausfülle: bei bis zu {n} Transporteuren je Transport, bei weiteren anstelle derer, die absagen, und bei jedem einmal nach einem besseren Preis. Transporteure bekommen den Ort, in Deutschland mit der Postleitzahl, die Stockwerke, die Tage, die Sachen und das Volumen. Meinen Namen, meine Straße und meine Telefonnummer bekommen sie nicht.'],
+  permit_p: ['I allow Bundlemove and my assistant to ask movers for quotes in my name, for every move I complete here: up to {n} movers per move, others in place of those who decline, and each of them once for a better price. Movers get the town, in Germany with its postal code, the floors, the days, the things, the volume and my email address, so that they can answer. They do not get my name, my street or my phone number.', 'Ich erlaube Bundlemove und meinem Assistenten, in meinem Namen Angebote einzuholen, für jeden Transport, den ich hier fertig ausfülle: bei bis zu {n} Transporteuren je Transport, bei weiteren anstelle derer, die absagen, und bei jedem einmal nach einem besseren Preis. Transporteure bekommen den Ort, in Deutschland mit der Postleitzahl, die Stockwerke, die Tage, die Sachen, das Volumen und meine E-Mail-Adresse, damit sie antworten können. Meinen Namen, meine Straße und meine Telefonnummer bekommen sie nicht.'],
   permit_p2: ['I decide on every offer myself. What a mover says about itself, such as being insured, is the mover’s responsibility, and a real company is taken at its word. Nobody promises me a price, a mover or a good result, and I accept the outcome as it is. I can take this back here at any time.', 'Über jedes Angebot entscheide ich selbst. Für das, was ein Transporteur über sich sagt, etwa dass er versichert ist, ist er selbst verantwortlich, und einer echten Firma wird das geglaubt. Niemand verspricht mir einen Preis, einen Transporteur oder ein gutes Ergebnis, und ich nehme das Ergebnis so an, wie es ausfällt. Ich kann das hier jederzeit zurücknehmen.'],
   permit_on: ['I allow this', 'Ich erlaube das'],
   permit_off: ['Take it back', 'Zurücknehmen'],
@@ -142,80 +142,80 @@ export const TEXT = {
   f_bad_reports: ['several serious complaints', 'mehrere schwere Beschwerden'],
   stars: ['{s} of 5 stars, {n} reviews ({x})', '{s} von 5 Sternen, {n} Bewertungen ({x})'],
   also: ['Also offers: {x}', 'Bietet auch: {x}'],
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   talked: ['asked for a better price', 'nach besserem Preis gefragt'],
   words_h: ['A message from a mover', 'Eine Nachricht von einem Transporteur'],
   words_p: ['This is a short summary. Bundlemove passes it on and has not checked it. To answer, change your request and send it again. Never pay before the drive.', 'Das ist eine kurze Zusammenfassung. Bundlemove gibt sie nur weiter und hat sie nicht geprüft. Zum Antworten ändern Sie Ihre Anfrage und senden sie neu. Zahlen Sie nie vor der Fahrt.'],
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   stop_h: ['Stop everything', 'Alles stoppen'],
   stop_p: ['One press, and nothing more goes out for you: no requests to movers, no talks about prices, no search for answers and no shared van. Requests at a service are withdrawn, and your permission ends.', 'Ein Klick, und für Sie geht nichts mehr hinaus: keine Anfragen an Transporteure, keine Preisverhandlung, keine Suche nach Antworten und keine gemeinsame Fahrt. Anfragen bei einem Dienst werden zurückgezogen, und Ihre Erlaubnis endet.'],
   stop_do: ['Stop everything now', 'Jetzt alles stoppen'],
@@ -238,15 +238,15 @@ export const TEXT = {
   ev_mandate_off: ['Permission taken back', 'Erlaubnis zurückgenommen'],
   ev_own_checked: ['A mover was looked up', 'Transporteur nachgesehen'],
   ev_own_haggled: ['Asked for a better price', 'Nach besserem Preis gefragt'],
-  
+
   ev_message_sent: ['Requests sent', 'Anfragen gesendet'],
-  
-  
-  
-  
-  
-  
-  
+
+
+
+
+
+
+
   e_bad_rating: ['A rating needs stars from 1 to 5, the number of reviews and where it stands.', 'Eine Bewertung braucht 1 bis 5 Sterne, die Anzahl und die Quelle.'],
 };
 /** The languages of the dashboard, with the locale for dates and numbers. Arabic keeps the digits German forms use. */

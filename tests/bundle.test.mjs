@@ -31,5 +31,5 @@ test('the unpacked file answers an agent, in a folder with a space and without t
   const input = [say(1, 'initialize', { protocolVersion: '2025-06-18' }), say(2, 'tools/list'), say(3, 'tools/call', { name: 'start_move', arguments: { said: 'A sofa and six boxes from Leeds to London on 20 May 2027' } })].join('\n') + '\n';
   const r = spawnSync(process.execPath, args.map((a) => a.replace('${__dirname}', dir)), { input, encoding: 'utf8', cwd: tmp(), env: { ...process.env, BUNDLEMOVE_HOME: tmp() }, timeout: 30_000 });
   const out = r.stdout.trim().split('\n').map((l) => JSON.parse(l)); // nothing but answers may be on this channel
-  assert.deepEqual(out.map((o) => o.id), [1, 2, 3]); assert.equal(out[1].result.tools.length, manifest().tools.length); assert.match(out[2].result.content[0].text, /"currency": "GBP"/);
+  assert.deepEqual(out.map((o) => o.id), [1, 2, 3]); assert.equal(out[1].result.tools.length, manifest().tools.length); assert.match(out[2].result.content[0].text, /Only movers name prices/);
 });

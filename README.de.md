@@ -20,7 +20,7 @@ Tragen Sie ein, was wohin soll. Bundlemove findet Umzugsfirmen in Ihrer Nähe un
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/today-de-dark.png">
-  <img src="docs/images/today-de-light.png" alt="Die Startseite: die eigenen Transporte mit Platzbedarf, Preisschätzung und Knöpfen zum Bearbeiten und Löschen">
+  <img src="docs/images/today-de-light.png" alt="Die Startseite: die eigenen Transporte mit Platzbedarf, den Preisen der Transporteure und Knöpfen zum Bearbeiten und Löschen">
 </picture>
 
 **In einer Zeile ausprobieren.** Sie brauchen [Node.js](https://nodejs.org) 22.13 oder neuer und Git:
@@ -45,7 +45,7 @@ Auch Umzüge über Grenzen sind möglich. Preise zeigt die App in der Währung v
 
 ### 1. Füllen Sie das Formular aus
 
-Abholung, Lieferung, Tage, Möbel und Kartons und gewünschte Hilfe. Unter **Heute** sehen Sie dann, wie viel Platz das braucht, was es ungefähr kostet und was noch fehlt. Sie können eine Anfrage später bearbeiten oder löschen, auch nach dem Abschicken, solange noch kein Angebot vorliegt.
+Abholung, Lieferung, Tage, Möbel und Kartons und gewünschte Hilfe. Unter **Heute** sehen Sie dann, wie viel Platz das braucht, was noch fehlt und später die Preise, die Transporteure genannt haben. Sie können eine Anfrage später bearbeiten oder löschen, auch nach dem Abschicken, solange noch kein Angebot vorliegt.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/check-de-dark.png">
@@ -63,7 +63,7 @@ Name, Telefonnummer und Adressen bleiben bei Ihnen und sind verschlüsselt gespe
 
 ### 3. Fragen Sie Transporteure in Ihrer Nähe
 
-Die App sucht in OpenStreetMap nach Umzugsfirmen bei beiden Orten. Haken Sie bis zu zehn an, dann öffnet sich Ihr Mailprogramm mit der fertigen Anfrage in der Sprache des Landes. Tragen Sie die Preise ein, die Sie bekommen, vergleichen Sie sie mit der Schätzung und wählen Sie einen Transporteur. Erst dann schicken Sie Ihre Adresse.
+Die App sucht in OpenStreetMap nach Umzugsfirmen bei beiden Orten. Gefragt ist zu diesem Zeitpunkt noch niemand, deshalb gibt es auch noch keinen Preis. Tragen Sie die E-Mail-Adresse ein, an die die Transporteure antworten sollen: Sie steht in der Anfrage. Haken Sie dann bis zu zehn an, und Ihr Mailprogramm öffnet sich mit der fertigen Anfrage in der Sprache des Landes. Tragen Sie die Preise ein, die Sie bekommen, vergleichen Sie sie und wählen Sie einen Transporteur. Erst dann schicken Sie Ihre Anschrift.
 
 Wie viele Firmen Sie finden, hängt vom Ort ab. Im Dezember 2026 standen in OpenStreetMap 36 im Umkreis von 35 km um Berlin, 16 um München, 9 um Hamburg und keine um Tunis. Eigene Kontakte können Sie immer eintragen. Ein Agent wie Claude sucht auch bei Google oder Bing, nach mindestens zehn verschiedenen Firmen.
 
@@ -133,46 +133,11 @@ Wenn Sie den Transport ändern, gilt ein Ja zu einer einzelnen Nachricht nicht m
 
 Die Firma wählen Sie selbst, im Dashboard. Ohne verbundenes Postfach schicken Sie die Anfragen auch von dort ab. Bundlemove selbst verschickt nichts und sieht Ihr Postfach nie.
 
-Ihr Agent kann auch einen Transport anlegen, ergänzen und den Preis schätzen. Ein Angebot annehmen kann er nicht. Was Sie im Chat sagen, geht an den Anbieter Ihres Agenten, zum Beispiel Anthropic oder OpenAI. Lassen Sie Name und Adresse dort weg, Bundlemove braucht sie nicht.
+Ihr Agent kann auch einen Transport anlegen und ergänzen. Einen Preis berechnet er nicht, denn ein Preis ist nur, was ein Transporteur geantwortet hat. Ein Angebot annehmen kann er nicht. Was Sie im Chat sagen, geht an den Anbieter Ihres Agenten, zum Beispiel Anthropic oder OpenAI. Lassen Sie Name und Adresse dort weg, Bundlemove braucht sie nicht.
 
 ## Was es kostet
 
-Die App ist kostenlos. Für den Transport gelten diese Richtwerte für Ihren Anteil.
-
-### In Deutschland
-
-<!-- prices -->
-| Strecke | 3 m³ | 5 m³ | 10 m³ |
-| --- | --- | --- | --- |
-| Innerhalb von Berlin | 150 bis 170 € | 150 bis 175 € | 225 bis 285 € |
-| Berlin nach Hamburg | 170 bis 215 € | 225 bis 285 € | 360 bis 455 € |
-| Berlin nach München | 195 bis 250 € | 270 bis 340 € | 450 bis 570 € |
-| Köln nach Berlin | 195 bis 245 € | 265 bis 335 € | 440 bis 560 € |
-| Berlin nach Leipzig | 150 bis 175 € | 185 bis 235 € | 300 bis 385 € |
-| Hamburg nach Frankfurt | 185 bis 235 € | 250 bis 315 € | 410 bis 520 € |
-| Stuttgart nach München | 150 bis 195 € | 200 bis 255 € | 325 bis 410 € |
-<!-- /prices -->
-
-### In anderen Ländern
-
-Hier rechnet die App grob, mit Preisniveau und Wechselkurs der Weltbank für das jeweilige Land. Das sind keine geprüften Marktpreise. Auf der Website steht eine [Tabelle mit 215 Ländern und Gebieten](https://bundlemove.com/de/laender/). Ihre eigene Strecke berechnet der [Umzugsrechner](https://bundlemove.com/de/umzugsrechner/).
-
-<!-- world -->
-| Strecke | Strecke | 3 m³ | 5 m³ |
-| --- | --- | --- | --- |
-| London nach Manchester | 192 Meilen | 145 £ bis 230 £ | 180 £ bis 305 £ |
-| New York City nach Boston | 224 Meilen | 210 $ bis 350 $ | 280 $ bis 465 $ |
-| Paris nach Lyon | 464 km | 150 € bis 250 € | 200 € bis 335 € |
-| Madrid nach Barcelona | 595 km | 135 € bis 225 € | 185 € bis 305 € |
-| Mexiko-Stadt nach Guadalajara | 545 km | 2.400 MX$ bis 4.000 MX$ | 3.200 MX$ bis 5.400 MX$ |
-| Kairo nach Alexandria | 212 km | 1.600 EGP bis 2.250 EGP | 1.800 EGP bis 3.000 EGP |
-| Riad nach Dschidda | 1.001 km | 490 SAR bis 820 SAR | 690 SAR bis 1.160 SAR |
-| Casablanca nach Marrakesch | 260 km | 840 MAD bis 1.260 MAD | 1.000 MAD bis 1.660 MAD |
-| Tunis nach Sfax | 280 km | 195 TND bis 300 TND | 240 TND bis 395 TND |
-| Sydney nach Melbourne | 842 km | 370 AU$ bis 610 AU$ | 520 AU$ bis 860 AU$ |
-<!-- /world -->
-
-Geschätzt nach Volumen und Strecke, kein Angebot.
+Die App ist kostenlos. Was der Transport kostet, kann Ihnen nur ein Transporteur sagen. Deshalb zeigt die App keinen eigenen Preis. Sie fragt Transporteure in Ihrer Nähe und stellt deren Antworten nebeneinander. Sie bezahlen den Transporteur, den Sie wählen, und Bundlemove nichts.
 
 ## Wann es passt
 
@@ -199,7 +164,7 @@ Von außen geprüft wurde das Projekt noch nicht. Auch die Grenzen stehen unter 
 - **Ohne Agenten an Transporteure schreiben.** Allein bereitet die App die Nachricht vor, Sie schicken sie ab und tragen die Preise ein, die Sie bekommen. Ein Agent mit Zugang zu Ihrem Postfach, etwa Claude Code, übernimmt das nach Ihrem Ja.
 - **Jeden Transporteur kennen.** Sie findet die, die in OpenStreetMap stehen, und ein Agent die, die Google oder Bing zeigen. Ein Agent kann auch nachsehen, ob es sie gibt und ob sie versichert sind, aber nur auf öffentlichen Seiten. Das ist keine Garantie. Sagt eine echte Firma, dass sie versichert ist, glaubt Bundlemove ihr das, und die Firma ist dafür verantwortlich. Den Nachweis können Sie sich zeigen lassen.
 - **Freien Text in jeder Sprache verstehen.** Das Formular gibt es in fünf Sprachen. Freie Beschreibungen versteht die App auf Deutsch und Englisch. Andere Sprachen übersetzt ein Agent für sie.
-- **Geprüfte Preise außerhalb Deutschlands nennen.** Dort sind die Werte berechnet, und für 30 Länder gibt es keine.
+- **Einen Preis nennen, bevor ein Transporteur geantwortet hat.** Sie rät keinen.
 - **Straßen oder Postleitzahlen außerhalb Deutschlands nachschlagen.** Dort kennt sie die Orte mit Namen.
 - **Auf dem Handy oder auf den Websites von ChatGPT und claude.ai laufen.** Nötig ist ein Computer mit Node.js.
 - **Sie informieren, wenn die App geschlossen ist.** Sie kann Ihnen keine E-Mail schreiben.
@@ -214,7 +179,7 @@ Die App meldet nichts, deshalb wissen wir nicht, wer sie nutzt. Wenn Sie Bundlem
 <!-- faq -->
 ### Was ist Bundlemove?
 
-Bundlemove ist eine kostenlose App für kleine Umzüge, in jedem Land, in dem ein Transporter fahren kann. Sie tragen ein, was wohin soll. Die App schätzt den Preis, findet Umzugsfirmen in Ihrer Nähe und schreibt die Anfrage, die Sie ihnen schicken. Bundlemove ist keine Umzugsfirma. Den Vertrag schließen Sie direkt mit der Firma, die Sie auswählen.
+Bundlemove ist eine kostenlose App für kleine Umzüge, in jedem Land, in dem ein Transporter fahren kann. Sie tragen ein, was wohin soll. Die App findet Umzugsfirmen in Ihrer Nähe, schreibt die Anfrage, die Sie ihnen schicken, und stellt deren Preise nebeneinander. Bundlemove ist keine Umzugsfirma. Den Vertrag schließen Sie direkt mit der Firma, die Sie auswählen.
 
 ### Kann ich Bundlemove heute schon nutzen?
 
@@ -222,7 +187,7 @@ Ja. Mit der App auf Ihrem Computer können Sie heute Umzugsfirmen in Ihrer Nähe
 
 ### In welchen Ländern funktioniert Bundlemove?
 
-In jedem Land, solange ein Transporter von einem Ort zum anderen fahren kann. Fähren zählen mit: London nach Paris geht, Berlin nach New York nicht. Die App kennt rund 65.000 Orte und zeigt Strecken und Preise in den Einheiten und der Währung vor Ort. Für 30 Länder gibt es keine verlässlichen Zahlen, dort zeigt sie keinen Preis.
+In jedem Land, solange ein Transporter von einem Ort zum anderen fahren kann. Fähren zählen mit: London nach Paris geht, Berlin nach New York nicht. Die App kennt rund 65.000 Orte und zeigt Strecken in den Einheiten vor Ort. Preise nennen die Transporteure in der Währung des Landes.
 
 ### Was ist eine Beiladung?
 
@@ -234,7 +199,7 @@ Bei einem Kleinumzug ziehen nur wenige Möbel und Kartons um, kein ganzer Hausha
 
 ### Was kostet eine Beiladung?
 
-In Deutschland kosten 3 bis 5 m³ Möbel innerhalb einer Stadt etwa 150 bis 175 € und zwischen Berlin und München etwa 195 bis 340 €. Für andere Länder nennen App und Rechner einen groben Wert in der Währung vor Ort. Entscheidend sind Land, Volumen und Strecke. Das sind Schätzungen, keine Angebote. Den endgültigen Preis nennt der Transporteur.
+Das kann Ihnen nur ein Transporteur sagen. Es hängt von Land, Volumen, Strecke, Stockwerken und Tag ab. Bundlemove berechnet keinen Preis. Es fragt Transporteure in Ihrer Nähe, und jeder Preis, den Sie sehen, stammt von einem Transporteur. Fragen Sie zwei oder drei und vergleichen Sie.
 
 ### Wie transportiere ich ein paar Möbel am günstigsten?
 
@@ -246,7 +211,7 @@ Ein Möbeltaxi fährt nur für Sie, meist innerhalb einer Stadt und zum Wunschte
 
 ### Sieht Bundlemove meinen Namen und meine Adresse?
 
-Nein. Name, Telefonnummer, E-Mail und Adressen liegen verschlüsselt und nur auf Ihrem Computer. Bundlemove und die Transporteure erhalten eine Zufallsnummer, den Ort, in Deutschland mit Postleitzahl, dazu Stockwerke, Termine und die Möbelliste. Die Postleitzahl braucht ein Transporteur für einen verlässlichen Preis. Ihre eigenen Notizen bleiben bei Ihnen. Ihre Adresse schicken Sie dem Transporteur selbst, nachdem Sie ein Angebot angenommen haben.
+Nein. Name, Telefonnummer, E-Mail und Adressen liegen verschlüsselt und nur auf Ihrem Computer. Bundlemove und die Transporteure erhalten eine Zufallsnummer, den Ort, in Deutschland mit Postleitzahl, dazu Stockwerke, Termine und die Möbelliste. Die Postleitzahl braucht ein Transporteur für einen verlässlichen Preis. Fragen Sie selbst bei Transporteuren an, bekommen diese auch Ihre E-Mail-Adresse, damit sie antworten können. Ihre eigenen Notizen bleiben bei Ihnen. Ihre Anschrift schicken Sie dem Transporteur selbst, nachdem Sie ein Angebot angenommen haben.
 
 ### Welche Sprachen spricht die App?
 

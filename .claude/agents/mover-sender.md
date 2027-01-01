@@ -1,7 +1,7 @@
 ---
 name: mover-sender
 description: Sends requests for a quote to moving companies, by email from the connected mailbox or through the contact form on their website, and notes who got them. A messenger only, it never confirms, declines or decides. Use it once the yes or the standing permission is noted, with the id of the move, the numbers of the chosen companies, the full agreed subject and text for each language, the words of the yes, the mailbox, the contact details for forms and the language to answer in.
-disallowedTools: Bash, PowerShell, Write, Edit, NotebookEdit, WebSearch, Agent, mcp__computer-use__*, mcp__bundlemove__start_move, mcp__bundlemove__update_move, mcp__bundlemove__estimate_price, mcp__bundlemove__add_mover, mcp__bundlemove__set_mailbox, mcp__bundlemove__note_yes, mcp__bundlemove__note_mover_check, mcp__bundlemove__note_haggled, mcp__bundlemove__note_reply, mcp__bundlemove__compare_offers, mcp__bundlemove__whats_next, mcp__bundlemove__show_buckets, mcp__bundlemove__show_van_requests, mcp__bundlemove__note_van_reply, mcp__bundlemove__stop_everything
+disallowedTools: Bash, PowerShell, Write, Edit, NotebookEdit, WebSearch, Agent, mcp__computer-use__*, mcp__bundlemove__start_move, mcp__bundlemove__update_move, mcp__bundlemove__add_mover, mcp__bundlemove__set_mailbox, mcp__bundlemove__note_yes, mcp__bundlemove__note_mover_check, mcp__bundlemove__note_haggled, mcp__bundlemove__note_reply, mcp__bundlemove__compare_offers, mcp__bundlemove__whats_next, mcp__bundlemove__show_buckets, mcp__bundlemove__show_van_requests, mcp__bundlemove__note_van_reply, mcp__bundlemove__stop_everything
 background: false
 ---
 

@@ -4,7 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { countries, zones, suggest, towns } from '../src/places.mjs';
 import { findArea, areaName, coarse, countryAt, currency, customs, drivable, tripKm, talk } from '../src/geo.mjs';
-import { cleanMove, estimate, missing, toBrief, readBrief } from '../src/move.mjs';
+import { cleanMove, missing, toBrief, readBrief } from '../src/move.mjs';
+import { estimate } from '../site/guide-price.mjs';
 import { findBundles, planBundle, split } from '../src/match.mjs';
 import { newMoveId } from '../src/core.mjs';
 import { understand } from '../src/dictation.mjs';
@@ -36,7 +37,7 @@ test('a mover reads the town itself, passers-by only the next larger one or thre
   // A code alone names only the region, because that is all the app knows about it.
   assert.match(ownRequest(toBrief(newMoveId(), cleanMove(aMove({ from: { area: '15711', floor: 1, lift: 'none' } }))), 'en').body, /15711 \(area of Frankfurt \(Oder\)\)/); run('DELETE FROM briefs');
 });
-test('prices come in local money, and only where there are figures', () => {
+test('the guide prices on the website come in local money, and only where there are figures', () => {
   for (const [a, b, cur] of [['Lyon', 'Paris', 'EUR'], ['London', 'Leeds', 'GBP'], ['Chicago', 'Austin', 'USD'], ['Tunis', 'Sousse', 'TND'], ['Tokyo', 'Osaka', 'JPY'], ['Berlin', 'Tunis', 'EUR'], ['Sofia', 'Varna', 'EUR']]) {
     const e = estimate(move(a, b)); assert.equal(e.cur, cur, a); assert.ok(e.rough && e.low < e.high && e.dedicated > e.mid, a);
   }
@@ -86,9 +87,8 @@ test('personal details are taken out in the formats of other countries', () => {
 });
 test('an agent can enter a move in any country', () => {
   const call = (name, args) => JSON.parse(handle({ id: 1, method: 'tools/call', params: { name, arguments: args } }).result.content[0].text);
-  const m = call('start_move', { said: 'A sofa and six boxes from Lyon, second floor without a lift, to Barcelona, ground floor, on 20 May 2027' }); assert.equal(m.estimate.currency, 'EUR'); assert.match(m.estimate.note, /Rough/); assert.deepEqual(m.still_to_ask, []);
+  const m = call('start_move', { said: 'A sofa and six boxes from Lyon, second floor without a lift, to Barcelona, ground floor, on 20 May 2027' }); assert.equal(m.estimate, undefined); assert.match(m.prices, /Only movers name prices/); assert.ok(m.volume_m3 > 0 && m.km > 0); assert.deepEqual(m.still_to_ask, []);
   const n = call('update_move', { id: m.id, changes: { to: { area: 'Geneva', country: 'CH', postal_code: '1201' } } }); assert.match(n.customs, /customs/); assert.ok(!JSON.stringify(n).includes('1201'));
-  assert.ok(call('estimate_price', { move: { from: { area: 'Tokyo, Japan' }, to: { area: 'Osaka, Japan' }, boxes: 10 } }).currency === 'JPY');
 });
 test('the dashboard answers in the reader\'s language; the file with your moves keeps what was stored', async () => {
   const me = await instance(5479);

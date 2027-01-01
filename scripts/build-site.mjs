@@ -1,11 +1,12 @@
-// npm run site: refreshes the FAQ and prices in both READMEs and writes the website to _site/.
+// npm run site: refreshes the FAQ in both READMEs and writes the website to _site/.
 // `-- --publish` stops if the imprint in site/config.mjs is incomplete. SITE=https://… sets another address.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { prices, VOLUMES, pieces, PIECES, world as routes } from '../docs/content.mjs';
+import { readme, prices, VOLUMES, pieces, PIECES, world as routes } from '../docs/content.mjs';
 import { catalog, pricing } from '../src/core.mjs';
-import { cleanMove, estimate, volume } from '../src/move.mjs';
+import { cleanMove, volume } from '../src/move.mjs';
+import { estimate } from '../site/guide-price.mjs';
 import { countries, zones, towns, label, PRICE_YEAR, PLACE_LANGS } from '../src/places.mjs';
 import { bigOf } from '../site/where.js';
 import { findArea, areaName, regionOf, areaOf, coarse } from '../src/geo.mjs';
@@ -67,7 +68,7 @@ const day = (l) => new Date(`${CHECKED}T12:00:00Z`).toLocaleDateString(LANG[l].l
 // ---- READMEs
 const block = (s, key, body) => { const re = new RegExp(`(<!-- ${key} -->\\n)[\\s\\S]*?\\n?(<!-- /${key} -->)`); if (!re.test(s)) throw new Error(`No ${key} block`); return s.replace(re, (_, a, b) => `${a}${body}\n${b}`); };
 if (!process.env.OUT) for (const [l, f] of [['en', 'README.md'], ['de', 'README.de.md']]) {
-  fs.writeFileSync(path.join(ROOT, f), block(block(block(read(f), 'faq', faq[l].map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')), 'prices', priceTable(l)), 'world', worldTable(l)));
+  fs.writeFileSync(path.join(ROOT, f), block(read(f), 'faq', readme[l].map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')));
 }
 
 // ---- addresses
@@ -360,7 +361,7 @@ const VERSION = kept.reduce((h, f) => h.update(fs.readFileSync(path.join(OUT, f)
 for (const f of kept.filter((x) => x.endsWith('.js'))) fs.writeFileSync(path.join(OUT, f), fs.readFileSync(path.join(OUT, f), 'utf8').replace(/((?:from |import |import\()'\.\/[\w-]+\.js)'/g, `$1?v=${VERSION}'`));
 /** The route of the example conversation, the same towns as in the text ai_said. */
 const TALK = { en: ['London', 'Leeds'], de: ['Berlin', 'München'], es: ['Madrid', 'Valencia'], fr: ['Lyon', 'Paris'], ar: ['Cairo', 'Alexandria'] };
-const talk = (l) => { const [a, b] = TALK[l].map((n) => ({ area: findArea(n, { country: LANG[l].land }) })), e = estimate(cleanMove({ from: a, to: b, items: [{ id: 'sofa3', qty: 1 }], boxes: 6 })), f = writer(l, LANG[l].land, WORLD, LANG[l]); return { v: f.space(e.volume), km: f.way(e.km), price: f.range(e) }; };
+const talk = (l) => { const [a, b] = TALK[l].map((n) => ({ area: findArea(n, { country: LANG[l].land }) })), e = estimate(cleanMove({ from: a, to: b, items: [{ id: 'sofa3', qty: 1 }], boxes: 6 })), f = writer(l, LANG[l].land, WORLD, LANG[l]); return { v: f.space(e.volume), km: f.way(e.km) }; };
 
 for (const l of L) {
   const t = (k) => texts[l][k], map = mapOf(l), scene = invent(map, samples(l), l), keys = ['s_find', 's_bundle', 's_drive', 's_saved', 's_done', 'board_ex', 'board_mix', 'days', 'days_m', 'real', 'st_open', 'st_bundled', 'st_confirmed', 'st_moving', 'st_done', 'to', 'th_what', 'th_m3', 'th_days', 'th_state'];
@@ -433,7 +434,7 @@ out('llms.txt', `# Bundlemove
 
 > ${texts.en.desc}
 
-Bundlemove is a free app for small moves and shared furniture transport, for people in every country. It works wherever a van can drive from one place to the other, and it is not limited to Germany or to any other country. People can use it today: the app finds moving companies nearby, writes the request and estimates the price, and people send the request from their own mailbox. They make the contract directly with the mover. Bundlemove is not a moving company and takes no bookings. It covers part loads, backloading, consolidated moves, groupage, mudanza compartida, Beiladung. It speaks English, German, Spanish, French and Arabic and runs on the user's own computer. It is free for non-commercial use, and its source code can be read on GitHub (PolyForm Noncommercial 1.0.0). Prices for Germany are guide prices. Prices for other countries are rough calculations with World Bank price levels for ${PRICE_YEAR}, not market prices.${HUB ? '' : ' Matching the loads of different people is not available yet.'}
+Bundlemove is a free app for small moves and shared furniture transport, for people in every country. It works wherever a van can drive from one place to the other, and it is not limited to Germany or to any other country. People can use it today: the app finds moving companies nearby, writes the request and compares the prices movers name, and people send the request from their own mailbox. The app calculates no prices. They make the contract directly with the mover. Bundlemove is not a moving company and takes no bookings. It covers part loads, backloading, consolidated moves, groupage, mudanza compartida, Beiladung. It speaks English, German, Spanish, French and Arabic and runs on the user's own computer. It is free for non-commercial use, and its source code can be read on GitHub (PolyForm Noncommercial 1.0.0). The website also has a cost calculator. Its prices for Germany are guide prices. Its prices for other countries are rough calculations with World Bank price levels for ${PRICE_YEAR}, not market prices.${HUB ? '' : ' Matching the loads of different people is not available yet.'}
 
 ## About
 

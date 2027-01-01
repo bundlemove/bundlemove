@@ -2,20 +2,20 @@
 // joined in server.mjs, for the dashboard, and nowhere else.
 import { AppError, isDate, seen, newMoveId, newSecret, sha256, localDay, MOVE_ID } from './core.mjs';
 import { all, one, run, now, log, tx, fact } from './db.mjs';
-import { cleanMove, missing, estimate, toBrief, toService } from './move.mjs';
+import { cleanMove, missing, toBrief, toService } from './move.mjs';
 import { settings, hubUrl } from './settings.mjs';
 import { notice } from './notice.mjs';
 import * as hub from './hub.mjs';
 
 /** The last day it can still happen: the day of the offer once it is accepted, the end of the window before that. */
 const lastDay = (status, move, offer) => (['accepted', 'confirmed', 'done'].includes(status) && offer?.day) || move.date_to;
-const parse = (r) => { const move = JSON.parse(r.data), offer = r.offer ? JSON.parse(r.offer) : null, last = lastDay(r.status, move, offer); return { id: r.id, status: r.status, via: r.via, created: r.created, move, offer, past: !!last && last < localDay(), handed: !!r.handed, words: r.words ? JSON.parse(r.words) : [], missing: missing(move), estimate: estimate(move), brief: toBrief(r.id, move), notice: r.status === 'draft' ? null : { ...notice({ status: r.status, date_from: move.date_from, sent: r.sent || r.created, early: r.notice_early }), acked: !!r.notice_ack } }; };
+const parse = (r) => { const move = JSON.parse(r.data), offer = r.offer ? JSON.parse(r.offer) : null, last = lastDay(r.status, move, offer); return { id: r.id, status: r.status, via: r.via, created: r.created, move, offer, past: !!last && last < localDay(), handed: !!r.handed, words: r.words ? JSON.parse(r.words) : [], missing: missing(move), brief: toBrief(r.id, move), notice: r.status === 'draft' ? null : { ...notice({ status: r.status, date_from: move.date_from, sent: r.sent || r.created, early: r.notice_early }), acked: !!r.notice_ack } }; };
 const row = (id) => { const r = one('SELECT * FROM moves WHERE id=?', id); if (!r) throw new AppError('not_found', 404); return r; };
 export const listMoves = () => all('SELECT * FROM moves ORDER BY created DESC').map(parse);
 export const getMove = (id) => parse(row(id));
 
 /** An empty form. Nothing is stored until something is filled in. */
-export function blank() { const move = cleanMove({}); return { id: '', status: 'draft', move, offer: null, missing: missing(move), estimate: null, brief: toBrief('', move), notice: null }; }
+export function blank() { const move = cleanMove({}); return { id: '', status: 'draft', move, offer: null, missing: missing(move), brief: toBrief('', move), notice: null }; }
 export function createMove(input, actor = 'you') {
   const id = newMoveId();
   run('INSERT INTO moves (id,status,data,secret,created) VALUES (?,?,seal(?),seal(?),?)', id, 'draft', JSON.stringify(cleanMove(input)), newSecret(), now());
