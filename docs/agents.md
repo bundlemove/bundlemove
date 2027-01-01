@@ -9,7 +9,7 @@ The files for Claude Code are in [`.claude/agents/`](../.claude/agents/). In oth
 | Agent | Job | Must not |
 | --- | --- | --- |
 | **Orchestrator** (the conversation itself) | Talks to the person, gets the one yes, starts the others in order | Choose a mover for the person |
-| **Finder** (`mover-finder`) | Finds movers near both towns and how they want to be asked, by email or contact form. Notes ratings and what else they offer, such as packing, painting or fitting a kitchen. Picks three to five | Write to anybody |
+| **Finder** (`mover-finder`) | Finds movers near both towns, at least ten of them with Google or Bing, and how they want to be asked, by email or contact form. Notes ratings and what else they offer, such as packing, painting or fitting a kitchen. Picks three to five | Write to anybody |
 | **Evaluator** (`mover-evaluator`) | Checks in registers, on websites and on review pages whether a mover is real, licensed and insured, and notes signs of a scam | Set the verdict: the program works it out |
 | **Sender** (`mover-sender`) | A messenger. Sends the agreed requests by email or contact form and notes who got them | Confirm, decline or decide anything, change the text, solve captchas, tick consent |
 | **Reader** (`mover-reader`) | Finds the answers in the mailbox and notes prices and refusals | Answer, delete or forward mail |

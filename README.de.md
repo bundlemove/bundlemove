@@ -10,6 +10,8 @@ Tragen Sie ein, was wohin soll. Bundlemove findet Umzugsfirmen in Ihrer Nähe un
 
 [![Tests](https://github.com/bundlemove/bundlemove/actions/workflows/test.yml/badge.svg)](https://github.com/bundlemove/bundlemove/actions/workflows/test.yml) [![Lizenz: PolyForm Noncommercial](https://img.shields.io/badge/Lizenz-PolyForm_Noncommercial-401966)](LICENSE) ![Node.js 22.13 oder neuer](https://img.shields.io/badge/Node.js-22.13%2B-401966)
 
+[![Bundlemove MCP server](https://mcprush.com/badge/bundlemove-mcp/card.svg)](https://mcprush.com/to/bundlemove-mcp?ref=badge)
+
 [English](README.md) · [العربية](docs/README.ar.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md)
 
 [Demo starten](#ausprobieren) · [Mit einem Agenten nutzen](#in-claude-cursor-oder-codex-nutzen) · [Grenzen](#was-noch-nicht-geht) · [Fragen](#häufige-fragen) · [Datenschutz](docs/datenschutz.md) · [Hilfe](docs/hilfe.md)
@@ -63,7 +65,7 @@ Name, Telefonnummer und Adressen bleiben bei Ihnen und sind verschlüsselt gespe
 
 Die App sucht in OpenStreetMap nach Umzugsfirmen bei beiden Orten. Haken Sie bis zu zehn an, dann öffnet sich Ihr Mailprogramm mit der fertigen Anfrage in der Sprache des Landes. Tragen Sie die Preise ein, die Sie bekommen, vergleichen Sie sie mit der Schätzung und wählen Sie einen Transporteur. Erst dann schicken Sie Ihre Adresse.
 
-Wie viele Firmen Sie finden, hängt vom Ort ab. Im Dezember 2026 standen in OpenStreetMap 36 im Umkreis von 35 km um Berlin, 16 um München, 9 um Hamburg und keine um Tunis. Eigene Kontakte können Sie immer eintragen.
+Wie viele Firmen Sie finden, hängt vom Ort ab. Im Dezember 2026 standen in OpenStreetMap 36 im Umkreis von 35 km um Berlin, 16 um München, 9 um Hamburg und keine um Tunis. Eigene Kontakte können Sie immer eintragen. Ein Agent wie Claude sucht auch bei Google oder Bing, nach mindestens zehn verschiedenen Firmen.
 
 ### 4. Mit einem Dienst: Zahlen Sie nur Ihren Anteil
 
@@ -100,8 +102,6 @@ Die Demo öffnet sich im Browser, und nichts, was Sie dort eintragen, verlässt 
 Kein Git? Wählen Sie auf der GitHub-Seite **Code** und dann **Download ZIP**, entpacken Sie die Datei und starten Sie `npm run demo` in diesem Ordner. Weitere Pakete sind nicht nötig. Wenn etwas nicht startet, hilft die Seite [Hilfe](docs/hilfe.md).
 
 ## In Claude, Cursor oder Codex nutzen
-
-[![Bundlemove MCP server](https://mcprush.com/badge/bundlemove-mcp/card.svg)](https://mcprush.com/to/bundlemove-mcp?ref=badge)
 
 | Agent | Einrichtung |
 | --- | --- |
@@ -188,7 +188,7 @@ Geschätzt nach Volumen und Strecke, kein Angebot.
 - **Was gesendet wird, steht in einer kurzen Funktion.** `toBrief` in [src/move.mjs](src/move.mjs) legt fest, was Ihren Computer verlässt. Die App zeigt Ihnen dieselbe Liste vor dem Abschicken.
 - **Tests wachen darüber.** [tests/privacy.test.mjs](tests/privacy.test.mjs) schlägt fehl, sobald der Teil, der mit dem Dienst oder Ihrem Agenten spricht, persönliche Angaben liest.
 - **Keine fremden Pakete.** Die App nutzt nur, was Node.js mitbringt.
-- **Kein Tracking.** Die App kontaktiert nur den Dienst, den Sie wählen, und OpenStreetMap, wenn Sie nach Transporteuren suchen.
+- **Kein Tracking.** Die App kontaktiert nur den Dienst, den Sie wählen, und OpenStreetMap, wenn Sie nach Transporteuren suchen. Ihr Agent sucht im Web nur mit dem Namen des Ortes.
 - **Ihr Agent fragt Sie vorher.** Bundlemove gibt ihm kein Werkzeug zum Abschicken oder Annehmen. An Umzugsfirmen schreibt er nur über das Postfach oder den Browser, die Sie mit ihm verbunden haben. Deren Adressen bekommt er erst, wenn er Ihr Ja notiert hat, für eine Nachricht oder für alle Ihre Transporte, und höchstens 5 Firmen auf einmal.
 
 Von außen geprüft wurde das Projekt noch nicht. Auch die Grenzen stehen unter [Datenschutz](docs/datenschutz.md).
@@ -197,7 +197,7 @@ Von außen geprüft wurde das Projekt noch nicht. Auch die Grenzen stehen unter 
 
 - **Anfragen an einen öffentlichen Dienst schicken.** Es gibt noch keinen. Das ist die wichtigste Lücke.
 - **Ohne Agenten an Transporteure schreiben.** Allein bereitet die App die Nachricht vor, Sie schicken sie ab und tragen die Preise ein, die Sie bekommen. Ein Agent mit Zugang zu Ihrem Postfach, etwa Claude Code, übernimmt das nach Ihrem Ja.
-- **Jeden Transporteur kennen.** Sie findet die, die in OpenStreetMap stehen. Ein Agent kann nachsehen, ob es sie gibt und ob sie versichert sind, aber nur auf öffentlichen Seiten. Das ist keine Garantie. Sagt eine echte Firma, dass sie versichert ist, glaubt Bundlemove ihr das, und die Firma ist dafür verantwortlich. Den Nachweis können Sie sich zeigen lassen.
+- **Jeden Transporteur kennen.** Sie findet die, die in OpenStreetMap stehen, und ein Agent die, die Google oder Bing zeigen. Ein Agent kann auch nachsehen, ob es sie gibt und ob sie versichert sind, aber nur auf öffentlichen Seiten. Das ist keine Garantie. Sagt eine echte Firma, dass sie versichert ist, glaubt Bundlemove ihr das, und die Firma ist dafür verantwortlich. Den Nachweis können Sie sich zeigen lassen.
 - **Freien Text in jeder Sprache verstehen.** Das Formular gibt es in fünf Sprachen. Freie Beschreibungen versteht die App auf Deutsch und Englisch. Andere Sprachen übersetzt ein Agent für sie.
 - **Geprüfte Preise außerhalb Deutschlands nennen.** Dort sind die Werte berechnet, und für 30 Länder gibt es keine.
 - **Straßen oder Postleitzahlen außerhalb Deutschlands nachschlagen.** Dort kennt sie die Orte mit Namen.

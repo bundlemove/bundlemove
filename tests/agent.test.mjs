@@ -63,6 +63,16 @@ test('a mover with only a website is asked there, and mistakes are explained', a
   await fails('find_movers', { id: moves.createMove({}).id }, /not complete/);
   assert.deepEqual((await call('note_reply', { ...n, mover, answer: 'no_offer' })).prices, []);
 });
+test('the agent is told to search Google or Bing for ten different movers, with the town only', async () => {
+  const m = moves.createMove(aMove()), n = { id: m.id }, was = process.env.BUNDLEMOVE_DEMO; await yes(m.id);
+  try {
+    process.env.BUNDLEMOVE_DEMO = '1'; assert.equal((await call('add_mover', { ...n, name: 'Erste', website: 'https://erste.example.com' })).movers.length, 1); assert.equal((await call('find_movers', n)).how_to_search, undefined, 'the demo sends nobody to real companies');
+    process.env.BUNDLEMOVE_DEMO = ''; const how = (await call('find_movers', n)).how_to_search.join(' '); assert.match(how, /google\.com\/search.*bing\.com\/search/); assert.match(how, /at least 10 different/); assert.match(how, /Berlin/); assert.match(how, /Munich/); assert.match(how, /1 added so far/);
+    // Found under another name, but with the same page: one company.
+    const s = await call('add_mover', { ...n, name: 'Erste Umzüge GmbH', website: 'http://www.erste.example.com/', email: 'post@erste.example.com' }); assert.equal(s.movers.length, 1); assert.equal(s.movers[0].email, 'post@erste.example.com'); assert.equal(s.how_to_search, undefined);
+    for (let i = 2; i <= 14; i++) await call('add_mover', { ...n, name: `Firma ${i}`, website: `https://firma${i}.example.com` }); const all = await call('find_movers', n); assert.equal(all.movers.length, 14, 'whoever was found by hand is always listed'); assert.equal(all.how_to_search, undefined);
+  } finally { process.env.BUNDLEMOVE_DEMO = was; }
+});
 test('a looked up address completes the entry, and one more company can be at the other end', async () => {
   const m = moves.createMove(aMove()), n = { id: m.id }; await yes(m.id);
   const first = await call('add_mover', { ...n, name: 'Muster Umzüge', website: 'https://www.example.com' }), again = await call('add_mover', { ...n, name: 'muster umzüge', email: 'post@example.com', website: 'https://www.example.com/kontakt' });

@@ -10,6 +10,8 @@ Fill in what goes where. Bundlemove finds movers near you and writes the request
 
 [![Tests](https://github.com/bundlemove/bundlemove/actions/workflows/test.yml/badge.svg)](https://github.com/bundlemove/bundlemove/actions/workflows/test.yml) [![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm_Noncommercial-401966)](LICENSE) ![Node.js 22.13 or newer](https://img.shields.io/badge/Node.js-22.13%2B-401966)
 
+[![Bundlemove MCP server](https://mcprush.com/badge/bundlemove-mcp/card.svg)](https://mcprush.com/to/bundlemove-mcp?ref=badge)
+
 [Deutsch](README.de.md) · [العربية](docs/README.ar.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md)
 
 [Try the demo](#try-it) · [Use it with an agent](#use-it-in-claude-cursor-or-codex) · [Limits](#what-it-cannot-do-yet) · [Questions](#questions-and-answers) · [Privacy](docs/privacy.md) · [Help](docs/troubleshooting.md)
@@ -63,7 +65,7 @@ Name, phone number and addresses stay with you, stored encrypted. Movers see a r
 
 The app looks up moving companies near both towns in OpenStreetMap. Tick up to ten and your mail app opens with the finished request, in the language of the mover's country. Note the prices you get back, compare them with the estimate and choose one. Only then do you send your address.
 
-How many companies turn up depends on the place. In December 2026, OpenStreetMap listed 36 within 35 km of Berlin, 16 around Munich, 9 around Hamburg and none around Tunis. You can always add a mover yourself.
+How many companies turn up depends on the place. In December 2026, OpenStreetMap listed 36 within 35 km of Berlin, 16 around Munich, 9 around Hamburg and none around Tunis. You can always add a mover yourself. An agent such as Claude also searches Google or Bing, for at least ten different companies.
 
 ### 4. With a service: get your share of one price
 
@@ -100,8 +102,6 @@ The demo opens in your browser, and nothing you enter there leaves your computer
 No Git? On the GitHub page choose **Code**, then **Download ZIP**, unpack it and run `npm run demo` in that folder. There are no packages to install. If something doesn't start, see [Help](docs/troubleshooting.md).
 
 ## Use it in Claude, Cursor or Codex
-
-[![Bundlemove MCP server](https://mcprush.com/badge/bundlemove-mcp/card.svg)](https://mcprush.com/to/bundlemove-mcp?ref=badge)
 
 | Agent | Setup |
 | --- | --- |
@@ -188,7 +188,7 @@ All of them are estimated from volume and distance and are not offers.
 - **What is sent is one short function.** `toBrief` in [src/move.mjs](src/move.mjs) decides what leaves your computer. The app shows you the same list before you send it.
 - **Tests guard it.** [tests/privacy.test.mjs](tests/privacy.test.mjs) fails if the code that talks to the service or to your agent starts to read your personal details.
 - **No other packages.** The app uses only what comes with Node.js, so there is no third-party code to trust.
-- **No tracking.** The app contacts only the service you choose, and OpenStreetMap when you search for movers.
+- **No tracking.** The app contacts only the service you choose, and OpenStreetMap when you search for movers. Your agent searches the web with the name of the town only.
 - **Your agent asks you first.** Bundlemove gives it no tool to send or accept. It writes to movers only with the mailbox or browser you connected to it. It gets their addresses only after it has noted your yes, for one message or for all your moves, and at most 5 movers at a time.
 
 Nobody outside the project has audited it yet. [Privacy](docs/privacy.md) describes the limits too.
@@ -197,7 +197,7 @@ Nobody outside the project has audited it yet. [Privacy](docs/privacy.md) descri
 
 - **Send your request to a public service.** There is none. This is the most important missing piece.
 - **Write to movers without an agent.** On its own, the app prepares the message, you send it and you enter the prices you get. An agent connected to your mailbox, such as Claude Code, does that after your yes.
-- **Know every mover.** It finds the ones listed in OpenStreetMap. An agent can look up whether they are real and insured, but only on public pages. That is no guarantee. If a real company says it is insured, Bundlemove takes its word for it, and the company is responsible for that. You can ask it for the papers.
+- **Know every mover.** It finds the ones listed in OpenStreetMap, and an agent those that Google or Bing show. An agent can also look up whether they are real and insured, but only on public pages. That is no guarantee. If a real company says it is insured, Bundlemove takes its word for it, and the company is responsible for that. You can ask it for the papers.
 - **Understand free text in every language.** The form has five languages. It understands descriptions in your own words in German and English. An agent translates other languages for it.
 - **Name a checked price outside Germany.** The figures there are calculated, and for 30 countries there are none.
 - **Look up streets or postal codes outside Germany.** There it knows towns, by name.

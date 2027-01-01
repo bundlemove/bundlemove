@@ -6,6 +6,8 @@
 
 <p dir="rtl"><strong>نقل بضع قطع أثاث فقط؟ يمكن مشاركة الشاحنة وتقاسم التكلفة.</strong></p>
 
+[![Bundlemove MCP server](https://mcprush.com/badge/bundlemove-mcp/card.svg)](https://mcprush.com/to/bundlemove-mcp?ref=badge)
+
 [English](../README.md) · [Deutsch](../README.de.md) · [Español](README.es.md) · [Français](README.fr.md)
 
 </div>

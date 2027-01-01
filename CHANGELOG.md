@@ -10,6 +10,8 @@ Found while trying the app as somebody who has just downloaded it:
 - One company with the same email address, phone number or website is listed once, even under two names
 - The download command fetches only the current files and takes a fraction of the time
 
+Agents now search Google or Bing as well as OpenStreetMap, for at least ten different movers. Only the name of the town goes into that search. Two names with the same website, email address or phone number count as one company.
+
 If a real company says on its website that it is insured, Bundlemove takes its word for it, also in the offers. The company is responsible for what it says. [TERMS.md](TERMS.md) says so now, so the app asks for your permission once more.
 
 ## 0.1.7, 1 January 2027

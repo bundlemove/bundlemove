@@ -6,6 +6,8 @@
 
 **¿Solo unos pocos muebles? Comparta la furgoneta y los gastos.**
 
+[![Bundlemove MCP server](https://mcprush.com/badge/bundlemove-mcp/card.svg)](https://mcprush.com/to/bundlemove-mcp?ref=badge)
+
 [English](../README.md) · [Deutsch](../README.de.md) · [العربية](README.ar.md) · [Français](README.fr.md)
 
 </div>
