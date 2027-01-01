@@ -1,4 +1,4 @@
-// The story of the week: one of 52 small films (films.js) with its five sentences as subtitles. It changes by itself every Monday, and the sky over it every day.
+// The story of the week: one of 52 small films (films.js) with its eight sentences as subtitles. The film repeats as long as it is in view. The story changes by itself every Monday, and the sky over it every day.
 // The same for everybody, by the clock in Berlin. Nothing is stored and nothing is sent.
 import { dayOf, mod, since, weekOf } from './week.js';
 const root = document.documentElement, $$ = (s, e = document) => [...e.querySelectorAll(s)];
@@ -11,7 +11,7 @@ async function panel(part) {
     const day = dayOf(); if (day === shown) return; shown = day; const n = weekOf(day), story = (await get(`stories/${root.lang}.json`))[n], [title, ...lines] = story, from = since(day);
     told = lines; $('h2').textContent = title; $('canvas').setAttribute('aria-label', title); $('.tell').textContent = lines.join(' '); $('.daily').textContent = t.lines[mod(day, t.lines.length)];
     const date = $('time'); date.dateTime = from; date.textContent = new Intl.DateTimeFormat(t.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(from));
-    part.dataset.story = n + 1; if (show) show(n, day); else show = film($('canvas'), { n, day, month: month(), tell: (b) => { $('.sub').textContent = told[b < 0 ? 4 : b]; } }); part.dataset.ready = '1';
+    part.dataset.story = n + 1; if (show) show(n, day); else show = film($('canvas'), { n, day, month: month(), tell: (b) => { const s = document.createElement('span'); s.textContent = told[b < 0 ? told.length - 1 : b]; $('.sub').replaceChildren(s); } }); part.dataset.ready = '1';
   };
   await put(); document.addEventListener('visibilitychange', () => { if (!document.hidden) put(); }); // a page that stays open over midnight
 }

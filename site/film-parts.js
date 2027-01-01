@@ -4,9 +4,9 @@ export const C = '#ff8552', A = '#fbbd23', P = '#cdb4ee', W = '#ffffff', N = '#2
 let g, K = 0, T = 0, focus = 800;
 /** True when the scene has a sun or a moon of its own, so that the sky does not add a second one. */
 export const ownMoon = () => orb;
-let orb = false;
-/** Before every frame: the canvas, the time in beats (0 to 5) and in seconds. */
-export const begin = (ctx, beat, sec) => { orb = false; g = ctx; K = beat; T = sec; };
+let orb = false, dark = false;
+/** Before every frame: the canvas, the time in beats and in seconds. */
+export const begin = (ctx, beat, sec) => { orb = dark = false; focus = 800; g = ctx; K = beat; T = sec; };
 export const looked = () => focus;
 export const now = () => T;
 /** How high a building may be here, so that its top is still in the picture. */
@@ -26,8 +26,22 @@ export const at = (x, y, k, f, turn = 0) => { g.save(); g.translate(x, y); if (t
 export const fade = (o, f) => { if (o <= 0) return; g.save(); g.globalAlpha *= o; f(); g.restore(); };
 /** Shows only what is inside the rectangle. */
 export const only = (x, y, w, h, f) => { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); f(); g.restore(); };
-/** One scene, from beat a to beat b. Its dots grow in and shrink away. */
-export const shot = (a, b, f) => { if (K < a || K >= b) return; focus = 800; fade(Math.min(a ? (K - a) / 0.08 : 1, (b - K) / 0.08, 1), () => f((K - a) / (b - a))); };
+/** One scene, from beat a to beat b. How one turns into the next is in film.js. */
+export const shot = (a, b, f) => { if (K < a || K >= b) return; focus = 800; fade(1, () => f((K - a) / (b - a))); };
+
+// Effects
+/** Light around something. It lies behind what is already there. */
+export const glow = (x, y, r, c = A, o = 0.5) => { if (r <= 0) return; const l = g.createRadialGradient(x, y, 0, x, y, r); l.addColorStop(0, c + Math.round(o * 255).toString(16).padStart(2, '0')); l.addColorStop(1, c + '00'); g.save(); g.globalCompositeOperation = 'destination-over'; g.fillStyle = l; g.fillRect(x - r, y - r, r * 2, r * 2); g.restore(); };
+/** The light of a van at night. */
+const beam = (x, y, far = 420) => { const l = g.createLinearGradient(x, 0, x + far, 0); l.addColorStop(0, A + '99'); l.addColorStop(1, A + '00'); g.save(); g.globalCompositeOperation = 'destination-over'; g.fillStyle = l; g.beginPath(); g.moveTo(x, y - 12); g.lineTo(x + far, y - 110); g.lineTo(x + far, y + 70); g.lineTo(x, y + 12); g.fill(); g.restore(); };
+/** Dust where something lands. t from 0 to 1. */
+export const puff = (x, y, t, r = 90, c = W) => { if (t > 0 && t < 1) many(14, (i) => { const a = Math.PI * (i / 13), v = r * (0.6 + 0.5 * rnd(i, 11)) * (1 - (1 - t) ** 2); dot(x - Math.cos(a) * v, y - Math.sin(a) * v * 0.42, 15 * (1 - t) + 3, c, 1 - t * 0.7); }); };
+/** The picture shakes for a moment when something hits at beat a. */
+export const jolt = (a, h = 16) => { const t = (K - a) / 0.14; if (t > 0 && t < 1) g.translate(h * Math.sin(t * 24) * (1 - t), h * 0.6 * Math.cos(t * 30) * (1 - t)); };
+/** Small stars that rise and go out. */
+export const sparks = (x, y, c = W, r = 90) => many(10, (i) => { const t = (T * (0.3 + 0.2 * rnd(i, 21)) + i / 10) % 1; star(x + (rnd(i, 22) - 0.5) * 2 * r, y - t * r, 13 * Math.sin(t * 3.14), i % 3 ? c : A); });
+/** The wind of a fast ride. */
+export const rush = (v = 260) => many(8, (i) => { const s = 0.7 + rnd(i, 41) * 0.8, x = ((rnd(i, 42) * 2000 - T * v * 1.7 * s) % 2000 + 2000) % 2000 - 200, y = -130 - rnd(i, 43) * 210; line([x, y, x + 50 + 70 * s, y], W, 5, 0.45); });
 
 const ink = (c, o, f) => { g.save(); g.globalAlpha *= o; g.fillStyle = g.strokeStyle = c; f(); g.restore(); };
 export const box = (x, y, w, h, c = P, o = 1, r = 4) => ink(c, o, () => { g.beginPath(); g.roundRect(x, y, w, h, Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2)); g.fill(); });
@@ -50,8 +64,8 @@ export const road = (s = 0, o = 0.3) => { ground(o); many(14, (i) => box(((i * 1
 export const bob = (h = 8, s = 1.7, d = 0) => h * Math.sin(T * s + d);
 export const star = (x, y, r = 8, c = W, o = 0.9) => many(2, (i) => line(i ? [x - r, y, x + r, y] : [x, y - r, x, y + r], c, r * 0.5, o));
 export const shine = (x, y, r = 30, c = A) => many(8, (i) => { const a = i * 0.785 + T * 0.4, k = 1 + 0.18 * Math.sin(T * 4 + i); line([x + Math.cos(a) * r, y + Math.sin(a) * r, x + Math.cos(a) * r * 1.5 * k, y + Math.sin(a) * r * 1.5 * k], c, r * 0.16, 0.9); });
-export const moon = (x, y, r = 46) => { orb = true; dot(x, y, r, A, 1); dot(x + r * 0.45, y - r * 0.2, r * 0.82, N, 1); };
-export const sun = (x, y, r = 50) => { orb = true; dot(x, y, r, A, 1); };
+export const moon = (x, y, r = 46) => { orb = dark = true; glow(x, y, r * 2.6); dot(x, y, r, A, 1); dot(x + r * 0.45, y - r * 0.2, r * 0.82, N, 1); };
+export const sun = (x, y, r = 50) => { orb = true; glow(x, y, r * 2.8); dot(x, y, r, A, 1); };
 export const snow = (n = 90, wind = 40, v = 90, c = W) => many(n, (i) => { const s = 0.6 + rnd(i, 9), x = ((rnd(i) * 1800 + T * wind * s * 4) % 1800 + 1800) % 1800 - 100, y = ((rnd(i, 2) * 900 + T * v * s) % 900) - 820; dot(x, y, 5 + 4 * rnd(i, 5), c, 0.9); });
 export const rain = (n = 70, wind = 60) => many(n, (i) => { const y = ((rnd(i, 2) * 900 + T * 620) % 900) - 820, x = ((rnd(i) * 1800 + T * wind * 3) % 1800) - 100; line([x, y, x + wind * 0.2, y + 34], P, 5, 0.8); });
 export const smoke = (x, y, k = 1, c = P, wind = -1) => many(6, (i) => { const t = (T * 0.45 + i / 6) % 1; dot(x + wind * t * 120 * k + 8 * Math.sin(i * 9), y - t * 90 * k, (10 + t * 26) * k, c, 0.75 * (1 - t)); });
@@ -82,7 +96,7 @@ export const clock = (x, y, r, hour) => { dot(x, y, r, W); ring(x, y, r, A, r * 
 export const page = (x, y, s, k = 1) => at(x, y, k, () => { box(-60, -120, 120, 120, W, 1, 10); box(-60, -120, 120, 30, C, 1, 8); num(s, 0, -16, 78, N); });
 
 // Vehicles. roll: how far they have gone, so that the wheels turn.
-export const van = (x, y = 0, k = 1, load = null, roll = x) => at(x, y, k, () => { box(0, -250, 330, 236, C, 1, 18); box(20, -230, 290, 190, N, 1, 8); if (load) at(34, -44, 1, load); way('M342 -14V-196H420Q440 -196 450 -178L486 -104Q490 -96 490 -86V-14Z', C); way('M364 -174H412Q420 -174 424 -166L450 -110H364Z', N); [90, 410].forEach((w) => { dot(w, -6, 38, N); dot(w, -6, 28, A); const a = roll / 28; dot(w + Math.cos(a) * 14, -6 + Math.sin(a) * 14, 6, N, 0.7); }); });
+export const van = (x, y = 0, k = 1, load = null, roll = x) => at(x, y, k, () => { box(0, -250, 330, 236, C, 1, 18); box(20, -230, 290, 190, N, 1, 8); if (load) at(34, -44, 1, load); way('M342 -14V-196H420Q440 -196 450 -178L486 -104Q490 -96 490 -86V-14Z', C); way('M364 -174H412Q420 -174 424 -166L450 -110H364Z', N); [90, 410].forEach((w) => { dot(w, -6, 38, N); dot(w, -6, 28, A); const a = roll / 28; dot(w + Math.cos(a) * 14, -6 + Math.sin(a) * 14, 6, N, 0.7); }); if (dark) beam(488, -52); });
 export const bike = (x, y = 0, k = 1, { rider = true, c = C, load = null, pedals = true, step = 8 } = {}) => at(x, y, k, () => { wheel(-46, -28, 28, x / 28, W, 3); wheel(46, -28, 28, x / 28, W, 3); line([-46, -28, -18, -68, 30, -68, 0, -28, -46, -28], c, 8); line([46, -28, 28, -84, 42, -90], c, 8); if (load) at(-50, -62, 1, load); if (rider) { line([-16, -76, 2, -126], A, 22); dot(10, -148, 14, A); line([4, -116, 36, -90], A, 8); const a = T * step; line(pedals ? [-12, -74, 18, -52, 2 + Math.cos(a) * 12, -28 + Math.sin(a) * 12] : [-12, -74, 10, -40, 6 + Math.cos(a) * 34, -2 - 12 * Math.max(0, Math.sin(a))], A, 10); } });
 
 // Buildings
@@ -100,6 +114,6 @@ export const palm = (x, y = 0, k = 1) => at(x, y, k, () => { line('M0 0Q10 -70 -
 export const city = (x, k = 1, o = 0.5) => at(x, 0, k, () => [[0, 150], [64, 230], [126, 180], [186, 320], [250, 210], [312, 270], [376, 160]].forEach(([a, h], i) => { box(a, -h, 54, h, P, o, 2); if (i === 3) way('M186 -318L213 -392L240 -318Z', P, o); many(5, (j) => { if (rnd(i * 5 + j, 77) > 0.4) box(a + 12 + (j % 2) * 20, -h + 22 + j * 24, 11, 13, A, 1, 1); }); }));
 export const frame = (x, y, k = 1, turn = 0) => at(x, y, k, () => { box(-52, -136, 104, 136, A, 1, 4); box(-38, -122, 76, 108, N, 1, 2); way('M-30 -16Q-30 -62 0 -64Q30 -62 30 -16Z', C); way('M-22 -62Q-24 -110 0 -112Q24 -110 22 -62Z', P); dot(0, -84, 15, W); }, turn);
 
-/** How every film ends: the van between Berlin and Cologne, with something from the story in it. */
-export const ending = (load) => shot(4, 5.1, () => { const x = go(4, 4.75, -640, 545); berlin(430, fit(560)); dom(1130, fit(470)); road(0); van(x, 32, 1, load, x); look(790); });
+/** How every film ends: the van stops between Berlin and Cologne, with something from the story in it, and drives on. */
+export const ending = (load) => shot(4, 9, () => { jolt(4.75, 7); const x = go(4, 4.75, -640, 545) + 1350 * lin(5.5, 5.95) ** 2, still = K > 4.75 && K < 5.5; berlin(430, fit(560)); dom(1130, fit(470)); road(0); van(x, 32, 1, load, x); at(x, 32, 1, () => beam(488, -52, 300)); if (still) { puff(x + 90, 36, lin(4.74, 4.95), 110); puff(x + 410, 36, lin(4.74, 4.95), 110); sparks(x + 150, -236, W, 120); fade(Math.min(1, (K - 4.75) * 8, (5.5 - K) * 8), () => { party(330, -240); party(1290, -250, W); }); } else many(3, (i) => dot(x - 40 - i * 46, 34 + bob(5, 9, i), 15 - i * 3, P, 0.8)); look(790); });
 export const goods = () => { sofa(0, 0, 1); carton(188, 0, 66, 60); carton(194, -60, 48, 42, P); carton(40, -76, 66, 42, P); };

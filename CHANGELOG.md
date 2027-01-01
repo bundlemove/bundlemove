@@ -3,7 +3,7 @@
 ## Website, 1 January 2027
 
 - A blog about one real move, from Berlin to Cologne: why Bundlemove exists, six ways to move without a driver's license, and an invitation to share the van
-- A story of the week: 52 small films made of dots, each with subtitles in five languages and a tip at the end. The story changes by itself every Monday, the sky and the invitation below it every day. All of them are made up, and the page says so
+- A story of the week: 52 small films made of dots, each with eight scenes, subtitles in five languages and a tip at the end. The dots fly apart and come together between the scenes, and a film begins again by itself as long as it is in view. The story changes by itself every Monday, the sky and the invitation below it every day. All of them are made up, and the page says so
 - One page with all 52 stories in each language
 - New guide in five languages: how to get moving quotes, with six steps, a message to copy and the rules for quotes in France, Spain, the USA and Australia
 - The guide to moving costs has a section on small moves, with the prices of four German sources

@@ -383,7 +383,7 @@ fs.cpSync(path.join(ROOT, 'docs/images'), path.join(OUT, 'images'), { recursive:
 for (const d of ['maps', 'fonts']) fs.cpSync(path.join(ROOT, 'site', d), path.join(OUT, d), { recursive: true });
 // The table with towns is too large for the repository. Where it is missing, the website knows the country only.
 const CITY = path.join(ROOT, 'site/ip-city'); fs.cpSync(fs.existsSync(CITY) && !process.env.NO_CITY ? CITY : path.join(ROOT, 'site/ip'), path.join(OUT, 'ip'), { recursive: true });
-for (const f of ['site.css', 'page.js', 'map.js', 'early.js', 'consent.js', 'stats.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'where.js', 'city.js', 'calc.js', 'dates.js', 'journey.js', 'week.js', 'film.js', 'films.js', 'film-parts.js', ...(HUB ? ['request.js', 'mine.js'] : []), 'country.php', '.htaccess']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
+for (const f of ['site.css', 'page.js', 'map.js', 'early.js', 'consent.js', 'stats.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'where.js', 'city.js', 'calc.js', 'dates.js', 'journey.js', 'week.js', 'film.js', 'films.js', 'films-more.js', 'film-parts.js', ...(HUB ? ['request.js', 'mine.js'] : []), 'country.php', '.htaccess']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
 // The words of the 52 stories, for the story of the week (site/journey.js).
 fs.mkdirSync(path.join(OUT, 'stories'), { recursive: true }); for (const l of L) fs.writeFileSync(path.join(OUT, 'stories', `${l}.json`), JSON.stringify(stories.map((s) => s[l])));
 fs.copyFileSync(path.join(ROOT, 'web/logo.svg'), path.join(OUT, 'logo.svg'));

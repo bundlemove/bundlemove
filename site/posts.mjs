@@ -22,7 +22,7 @@ export const WORDS = {
 };
 
 export const posts = [
-{ id: 'join', day: '2027-01-01', cover: ['van-full-of-air', 4.98],
+{ id: 'join', day: '2027-01-01', cover: ['van-full-of-air', 7.98],
   en: { slug: 'berlin-to-cologne-together', title: 'Join My Move From Berlin to Cologne', desc: 'I’m moving from Berlin to Cologne. Going there too? Put your boxes and furniture in the same van, and we split what the mover charges. Here’s how.', body: `
 I'm moving from Berlin to Cologne. You too? Then let's take one van.
 
@@ -188,7 +188,7 @@ Voici ce que coûte le trajet quand on partage : [déménager de Berlin à Colo
 
 وهذه تكلفة الطريق عند المشاركة: [الانتقال من برلين إلى كولونيا](page:ro-berlin-koeln).
 ` } },
-{ id: 'why', day: '2027-01-01', cover: ['price-that-grew', 2.62],
+{ id: 'why', day: '2027-01-01', cover: ['price-that-grew', 3.62],
   en: { slug: 'why-i-built-bundlemove', title: 'Why I Built Bundlemove', desc: 'Movers are expensive, the train only takes bags, and I have no driver’s license. So I built a free app that helps people share one van.', body: `
 I'm moving from Berlin to Cologne. It should be easy. It isn't.
 
