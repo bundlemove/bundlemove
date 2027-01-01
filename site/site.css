@@ -185,7 +185,7 @@ footer button{background:none;border:0;padding:0;color:#fff;font:inherit;cursor:
 .a-vivid :is(.top,main,footer){filter:saturate(1.8)}.a-pale :is(.top,main,footer){filter:saturate(.45)}.a-mono :is(.top,main,footer){filter:grayscale(1)}:is(.a-vivid,.a-pale,.a-mono) .top{position:relative;z-index:12}
 .a-cursor,.a-cursor *{cursor:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"><path d="M3 2l15 12-7 1 4 7-3.500 1.500-3.700-7L3 21z" fill="black" stroke="white" stroke-width="1.500"/></svg>') 6 4,auto!important}
 .a-motion,.a-motion *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
-.a-images main :is(picture,.cards img){visibility:hidden}
+.a-images main :is(picture,.cards img,.film){visibility:hidden}
 .a-focus :focus-visible{outline:5px solid var(--coral)!important;outline-offset:4px!important;box-shadow:0 0 0 4px #1b1230,0 0 0 11px var(--amber)!important}
 .a-now{background:var(--amber)!important;color:#1b1230!important}
 :root.a-light{color-scheme:light;--bg:#f5faff;--card:#fff;--ink:#1b1230;--soft:#5b5470;--rule:#d9dbea;--link:#5a2391;--deep:#401966;--board:#24103c;--land:#5b2f88;--coral:#ff8552;--amber:#fbbd23;--tint:#fff1ea}
@@ -229,11 +229,15 @@ footer button{background:none;border:0;padding:0;color:#fff;font:inherit;cursor:
 .rq-card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1.6rem;margin-top:1.2rem;max-width:52rem}.rq-card h2{margin-top:0;font-size:1.5rem}.rq-price{font:700 2.6rem/1.1 Sign,Plex,sans-serif}.rq-card .btn.line:hover{color:var(--link)}.rq-card .acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
 .rq-steps{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:1rem 0}.rq-steps li{border:1px solid var(--rule);border-radius:99px;padding:.3rem .9rem;color:var(--soft)}.rq-steps .on{border-color:var(--coral);color:var(--ink)}.rq-steps [aria-current]{background:var(--coral);color:#1b1230;font-weight:600}
 
-/* The picture of the day (journey.js): words on top, below them a drawing made of dots. */
-.journey{background:#24103c;color:#fff;overflow:clip;margin-top:clamp(2.5rem,6vw,4.5rem)}.journey .in{padding-block:clamp(2rem,5vw,3.5rem) 0}.journey .when{color:#fbbd23;font-weight:600;margin:0 0 .6rem}.journey h2{font-size:clamp(2.1rem,5.2vw,4rem)}.journey h2 span{display:inline-block}.journey .lead{color:#e7dcf4;margin:1rem 0 1.4rem}.journey .go{display:flex;flex-wrap:wrap;gap:.8rem;margin:0}
-.journey canvas{display:block;width:100%;height:clamp(20rem,40vw,34rem);margin-top:1rem}
+/* The story of the week (journey.js): the title, a film made of dots, its subtitles, and the way to come along. */
+.journey{background:#24103c;color:#fff;overflow:clip;margin-top:clamp(2.5rem,6vw,4.5rem)}.journey .in{padding-block:clamp(2rem,5vw,3.5rem) 0}.journey .when{color:#fbbd23;font-weight:600;margin:0 0 .6rem}.journey h2{font-size:clamp(2.1rem,5.2vw,4rem)}.journey .lead{color:#e7dcf4;margin:1rem 0 1.4rem}.journey .go{display:flex;flex-wrap:wrap;gap:.8rem;margin:0}
+.journey h2{max-width:60rem;margin:0}.film canvas,.film img{display:block;width:100%;height:auto;background:#24103c}.journey .film{margin-top:1.6rem}.journey canvas,.journey .film img{aspect-ratio:1909/547;min-height:13rem;object-fit:cover}
+.journey .sub{min-height:3.9em;display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance;max-width:46rem;margin:0 auto;padding:.7rem 1.2rem 0;color:#fff;font:700 clamp(1.3rem,2.6vw,1.9rem)/1.25 Sign,Plex,sans-serif}html:not(.js) .journey .sub{display:none}
+.journey .sub+.in{padding-block:1rem clamp(2rem,5vw,3.5rem)}.journey .tell{color:#cdb4ee;max-width:46rem;margin:0}.journey .tiny{color:#cdb4ee;margin:.8rem 0 0}.journey .tiny a{color:#fbbd23}.journey .come{border-top:1px solid #57407a;margin-top:1.8rem;padding-top:1.6rem}.journey .daily{font:700 clamp(1.4rem,3vw,2.1rem)/1.15 Sign,Plex,sans-serif;margin:0}
+/* All 52 stories. */
+.tales{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(2.2rem,5vw,3.6rem);padding-top:clamp(2rem,5vw,3.5rem)}.tale{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(1rem,3vw,2.4rem);align-items:center;scroll-margin-top:1rem}.tale .film{position:relative;width:100%;border-radius:12px;overflow:hidden;background:#24103c;aspect-ratio:1909/547;min-height:13rem}.tale .film img{height:100%;object-fit:cover}.tale .film canvas{position:absolute;inset:0;height:100%}.tale h2{font-size:clamp(1.35rem,2.4vw,1.8rem);margin:0 0 .6rem}.tale ol{list-style:none;padding:0;margin:0}.tale li{margin:.25rem 0;padding-inline-start:.8rem;border-inline-start:3px solid transparent}.tale li:last-child{font-weight:600;margin-top:.6rem}.tale li.on{border-color:var(--coral)}
+@media (max-width:52rem){.tale{grid-template-columns:minmax(0,1fr)}.tale .film{aspect-ratio:auto;height:13rem}}
 .post .head{padding-bottom:.6rem}.post .prose{font-size:1.25rem}.post .prose p{margin:1rem 0}.post+.journey{margin-top:1.5rem}.journey+.post{padding-top:2.5rem}
-.strip{list-style:none;padding:0;margin:2.5rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,17rem),1fr));gap:1.6rem 1.2rem}.strip figure{margin:0}.strip img{display:block;width:100%;height:auto;border-radius:8px}.strip figcaption{color:inherit;font-weight:600;line-height:1.35;margin-top:.5rem}
 /* Five links in the head: a line of their own as soon as they no longer fit beside the name. */
 @media (max-width:60rem){.top nav{order:3;width:100%;margin:0;justify-content:space-between;flex-wrap:wrap;gap:.3rem 1rem}.top nav a{white-space:nowrap}.top .git{margin-inline-start:auto}}
 @media (max-width:30rem){.top nav{gap:.2rem .5rem;font-size:.92rem}}

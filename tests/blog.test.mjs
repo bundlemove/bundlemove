@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { L } from '../site/langs.mjs';
 import { posts, LINES, WORDS } from '../site/posts.mjs';
-import { SCENES } from '../site/journey-art.mjs';
+import { stories } from '../site/stories.mjs';
+import { dayOf, since, weekOf } from '../site/week.js';
 
 const nums = (s) => (s.replace(/\]\(.+?\)/g, ']').replace(/(\d)[.,\u00a0\u202f ](?=\d{3}(?!\d))/g, '$1').match(/\d+/g) || []).filter((x) => +x > 12).sort();
 const links = (s) => [...s.matchAll(/\]\((.+?)\)/g)].map((m) => m[1]);
@@ -14,8 +15,23 @@ test('every post says the same in five languages: links, figures, headings, list
     assert.match(p[l].slug, /^[a-z0-9-]+$/); assert.ok(p[l].title.length <= 52, p[l].title); assert.doesNotMatch(JSON.stringify(p[l]), /[–—]|\[your/);
   }
 });
-test('a picture for every line, and a line for every picture, in five languages', () => {
-  for (const l of L) { assert.equal(LINES[l].length, SCENES.length, l); assert.equal(new Set(LINES[l].map((x) => x[0])).size, SCENES.length, l); assert.deepEqual(Object.keys(WORDS[l]), Object.keys(WORDS.en)); assert.ok(LINES[l].every((x) => x.length === 2 && x.every(Boolean)), l); }
-  for (let i = 1; i <= SCENES.length; i++) assert.ok(fs.existsSync(new URL(`../docs/images/journey-${i}.png`, import.meta.url)), String(i));
+test('52 stories in five languages, each with a title, five sentences, a film and a picture', () => {
+  const films = fs.readFileSync(new URL('../site/films.js', import.meta.url), 'utf8');
+  assert.equal(stories.length, 52); assert.equal(new Set(stories.map((s) => s.id)).size, 52); assert.match(films, /export const FILMS/);
+  for (const s of stories) {
+    assert.match(s.id, /^[a-z0-9-]+$/); assert.ok(s.rest > 0 && s.rest < 5, s.id); assert.ok(fs.existsSync(new URL(`../docs/images/story-${s.id}.webp`, import.meta.url)), s.id);
+    for (const l of L) { assert.equal(s[l].length, 6, `${s.id} ${l}`); assert.ok(s[l].every((x) => x && x.length <= 130 && !/[–—;]|https?:|@|\+\d{6}/.test(x)), `${s.id} ${l}`); }
+  }
+  for (const l of L) { assert.equal(new Set(stories.map((s) => s[l][0])).size, 52, l); assert.equal(LINES[l].length, 14, l); assert.equal(new Set(LINES[l]).size, 14, l); assert.deepEqual(Object.keys(WORDS[l]).sort(), Object.keys(WORDS.en).sort(), l); }
 });
+test('the story changes by itself every Monday, by the clock in Berlin', () => {
+  const day = (s) => dayOf(new Date(s));
+  assert.deepEqual(['2027-01-01T12:00:00Z', '2027-01-01T23:30:00Z', '2027-01-15T12:00:00Z', '2027-04-01T22:30:00Z'].map(day), [0, 1, 14, 91]);
+  const at = (s) => [weekOf(day(s)), since(day(s))];
+  assert.deepEqual(at('2027-01-01T12:00:00Z'), [0, '2027-01-01']); assert.deepEqual(at('2027-01-10T22:00:00Z'), [0, '2027-01-01']);
+  assert.deepEqual(at('2027-01-10T23:30:00Z'), [1, '2027-01-11']); assert.deepEqual(at('2027-01-17T12:00:00Z'), [1, '2027-01-11']);
+  const seen = []; for (let d = 3; d < 3 + 52 * 7; d++) { const n = weekOf(d); if (n !== seen.at(-1)) { seen.push(n); assert.equal(new Date(Date.parse('2027-01-01') + d * 864e5).getUTCDay(), 1); } }
+  assert.deepEqual(seen, [...Array(52).keys()]); assert.equal(weekOf(3 + 52 * 7), 0);
+});
+test('a post has a picture', () => { for (const p of posts) { assert.ok(stories.some((s) => s.id === p.cover[0]), p.id); assert.ok(fs.existsSync(new URL(`../docs/images/post-${p.id}.png`, import.meta.url)), p.id); } });
 test('no post names a calculated price, a street or a phone number', () => { for (const p of posts) for (const l of L) assert.doesNotMatch(p[l].body, /\{\{|\+\d{6}|@/); });

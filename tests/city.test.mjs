@@ -26,7 +26,7 @@ test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no
   try {
     // The invitation to share the van: people in Berlin see it, people elsewhere don't. Every day has its own picture, by the clock in Berlin.
     let p = await visit('/de/', 'Europe/Berlin', { country: 'DE', at: BERLIN }); await town(p, 'Berlin'); await p.until("!document.querySelector('.journey').hidden&&document.querySelector('.journey').dataset.ready"); assert.match(await text(p, '.journey .btn'), /Kommen Sie mit/); assert.deepEqual(p.errors, []);
-    assert.deepEqual(await p.run("import('/journey.js').then((m)=>['2027-01-01T12:00:00Z','2027-01-01T23:30:00Z','2027-01-15T12:00:00Z','2027-04-01T22:30:00Z'].map((d)=>m.dayOf(new Date(d))))"), [0, 1, 14, 91]);
+    await p.until("document.querySelector('.journey canvas').dataset.ready"); assert.ok(await text(p, '.journey .tell')); assert.equal(await p.run("document.querySelectorAll('.journey button').length"), 0);
     // Cologne, on the German page: headline, map, list, prices, the city's own fee and the calculator.
     p = await visit('/de/', 'Europe/Berlin', { country: 'DE', at: COLOGNE }); await town(p, 'Cologne'); assert.equal(await p.run("document.querySelector('.journey').hidden"), true);
     assert.match(await text(p, 'h1'), /in Köln\?/); assert.equal(await text(p, '#near h2'), 'Umzugsunternehmen in Köln finden'); assert.equal(await p.run("document.querySelector('#land').value"), 'DE');

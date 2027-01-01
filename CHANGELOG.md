@@ -3,7 +3,8 @@
 ## Website, 1 January 2027
 
 - A blog about one real move, from Berlin to Cologne: why Bundlemove exists, six ways to move without a driver's license, and an invitation to share the van
-- A picture of the day made of dots, with a line that invites people in Berlin to come along. Visitors can save it and pass it on
+- A story of the week: 52 small films made of dots, each with subtitles in five languages and a tip at the end. The story changes by itself every Monday, the sky and the invitation below it every day. All of them are made up, and the page says so
+- One page with all 52 stories in each language
 - New guide in five languages: how to get moving quotes, with six steps, a message to copy and the rules for quotes in France, Spain, the USA and Australia
 - The guide to moving costs has a section on small moves, with the prices of four German sources
 - The start page says how to find small movers nearby, with the visitor's town in the heading. City pages have a section on finding a mover there

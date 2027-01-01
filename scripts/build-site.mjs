@@ -17,14 +17,15 @@ import { CHECKED } from '../site/guides.mjs';
 /** The day the pages below last got a new text. The guides and cities count from the day their facts were checked. */
 const EDITED = '2027-01-01', REWRITTEN = new Set(['home', 'how', 'about', 'lands', 'calc', 'privacy', 'guides', 'angebote', 'umzugskosten']);
 /** The day a page got its present text. City pages have the id cy-<number>. */
-const dated = (id) => (REWRITTEN.has(id) || id.startsWith('cy-') || id.startsWith('post-') || id === 'blog' || id === 'ro-berlin-koeln' ? EDITED : CHECKED);
+const dated = (id) => (REWRITTEN.has(id) || id.startsWith('cy-') || id.startsWith('post-') || id === 'blog' || id === 'stories' || id === 'ro-berlin-koeln' ? EDITED : CHECKED);
 import { INDEXNOW } from './indexnow.mjs';
 import { L, LANG, texts, guides, faq, city, item, room, country, app as inApp, HUB } from '../site/langs.mjs';
 import { ROUTES, endsOf, pair } from '../site/routes.mjs';
 import { cities, euro, fee, apply, signs, bulkyShort, bulkyLong, smooth } from '../site/cities.mjs';
 import { site } from '../site/config.mjs';
 import { posts, LINES, WORDS } from '../site/posts.mjs';
-import { svg as scene14 } from '../site/journey-art.mjs';
+import { stories } from '../site/stories.mjs';
+import { dayOf, since, weekOf } from '../site/week.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..'), OUT = path.resolve(process.env.OUT || path.join(ROOT, '_site'));
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
@@ -79,6 +80,7 @@ if (!process.env.OUT) for (const [l, f] of [['en', 'README.md'], ['de', 'README.
 
 // ---- addresses
 const url = Object.fromEntries(['home', 'blog', 'guides', 'calc', 'imprint', 'privacy', 'access', 'about', 'how', 'cities', 'lands', 'terms', 'mine'].map((k) => [k, Object.fromEntries(L.map((l) => [l, LANG[l][k]]))]));
+url.stories = Object.fromEntries(L.map((l) => [l, `${LANG[l].blog}${WORDS[l].slug}/`]));
 for (const p of posts) url[`post-${p.id}`] = Object.fromEntries(L.map((l) => [l, `${LANG[l].blog}${p[l].slug}/`]));
 for (const g of guides) url[g.id] = Object.fromEntries(L.map((l) => [l, `${LANG[l].guides}${g[l].slug}/`]));
 const to = (id, l) => BASE + url[id][l];
@@ -238,22 +240,30 @@ function roadMap(l, lines, main, small, text) {
   const name = (p, r, cls) => `<g class="place${cls}" transform="translate(${p.x} ${p.y})"><circle r="${r}"/>${cls || free(p) ? `<text x="${p.x < m.w / 2 ? 18 : -18}" y="${cls ? -14 : 9}" text-anchor="${p.x < m.w / 2 ? 'start' : 'end'}">${esc(p.n)}</text>` : ''}</g>`; small = small.map(spot);
   return `<figure class="routes"><svg viewBox="-20 -20 ${m.w + 40} ${m.h + 40}" role="img" aria-label="${esc(text)}: ${esc(small.map((p) => p.n).join(l === 'ar' ? '، ' : ', '))}"><path class="land" d="${m.d}"/><g class="live">${lines.map((x) => `<path class="road" d="M${x.map((p) => { const q = xy(p); return `${q.x} ${q.y}`; }).join('L')}"/>`).join('')}${small.map((t) => name(t, 9, '')).join('')}${ends.map((p) => name(p, 14, ' home')).join('')}</g></svg><figcaption>${esc(text)}</figcaption></figure>`;
 }
-/** The owner's own move: one picture a day, the same for everybody, and the way to come along. mail: the button writes an email. */
-function journey(l, { mail = false, berlin = false } = {}) {
-  const w = WORDS[l], n = ((Math.round((Date.parse(EDITED) - Date.parse('2027-01-01')) / 864e5) % 14) + 14) % 14, [line, shows] = LINES[l][n], t = { lines: LINES[l].map((x) => x[0]), shows: LINES[l].map((x) => x[1]), alt: w.alt, way: w.subject, site: `${new URL(SITE).host}/${LANG[l].blog.replace(/\/$/, '')}`, locale: LANG[l].locale };
+/** The picture of a story: one moment of its film. */
+const still = (s, l, more = '') => `<img src="${BASE}images/story-${s.id}.webp" alt="${esc(WORDS[l].alt.replace('{x}', s[l][1 + Math.floor(s.rest)]))}" width="1200" height="344"${more}>`;
+/** The story of the week with its film, and the owner's own move: the way to come along. mail: the button writes an email. all: this is the page with all stories. */
+function journey(l, { mail = false, berlin = false, all = false } = {}) {
+  const w = WORDS[l], now = dayOf(new Date(`${EDITED}T12:00:00Z`)), story = stories[weekOf(now)], from = since(now), t = { lines: LINES[l], locale: LANG[l].locale };
   const go = mail ? `mailto:${site.legal.email}?subject=${encodeURIComponent(w.subject)}&body=${encodeURIComponent(w.text)}` : to('post-join', l);
-  return `<section class="journey${berlin ? ` ${HIDE}" data-for="berlin" hidden` : '"'}><div class="in"><p class="when">${w.day}, <time datetime="${EDITED}">${day(l, EDITED)}</time></p><h2>${line.split(/(?<=[.?؟]) /).map((s) => `<span>${esc(s)}</span>`).join(' ')}</h2><p class="lead">${esc(w.say)}</p><p class="go"><a class="btn" href="${esc(go)}">${mail ? w.mail : w.go}</a> <button type="button" class="btn line" data-save hidden>${w.save}</button></p></div><canvas role="img" aria-label="${esc(w.alt.replace('{x}', shows))}"></canvas><script type="application/json">${json(t)}</script></section>`;
+  return `<section class="journey${berlin ? ` ${HIDE}" data-for="berlin" hidden` : '"'}><div class="in"><p class="when">${w.week} <time datetime="${from}">${day(l, from)}</time></p><h2>${esc(story[l][0])}</h2></div><div class="film"><canvas role="img" aria-label="${esc(story[l][0])}"></canvas><noscript>${still(story, l)}</noscript></div><p class="sub" aria-hidden="true"></p><div class="in"><p class="tell">${esc(story[l].slice(1).join(' '))}</p><p class="tiny">${esc(w.made)}${all ? '' : ` <a href="${to('stories', l)}">${w.stories}</a>`}</p><div class="come"><p class="daily">${esc(LINES[l][((now % 14) + 14) % 14])}</p><p class="lead">${esc(w.say)}</p><p class="go"><a class="btn" href="${esc(go)}">${mail ? w.mail : w.go}</a></p></div></div><script type="application/json">${json(t)}</script></section>`;
+}
+/** All 52 stories on one page. The words and a picture are in the page itself; the film takes the place of the picture (site/journey.js). */
+function storiesPage(l) {
+  const t = (k) => texts[l][k], w = WORDS[l], here = SITE + url.stories[l];
+  page(l, 'stories', { title: w.st_title, desc: w.st_desc, type: 'article', image: 'images/stories.png', crumbs: [[w.nav, SITE + url.blog[l]], [w.st_h1, here]], ld: [{ '@type': 'CollectionPage', name: w.st_h1, description: w.st_desc, url: here, inLanguage: l, datePublished: '2027-01-01', dateModified: EDITED, author: { '@id': `${SITE}#org` }, publisher: { '@id': `${SITE}#org` }, isPartOf: { '@type': 'Blog', url: SITE + url.blog[l] }, mainEntity: { '@type': 'ItemList', numberOfItems: stories.length, itemListElement: stories.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'ShortStory', name: s[l][0], url: `${here}#${s.id}`, genre: 'Fiction', inLanguage: l, image: `${SITE}images/story-${s.id}.webp` } })) } }], body: `<div class="in head"><p class="crumbs"><a href="${to('home', l)}">${t('home')}</a> / <a href="${to('blog', l)}">${w.nav}</a></p><h1>${esc(w.st_h1)}</h1><p class="lead">${esc(w.st_lead)}</p></div>${journey(l, { all: true })}
+<section class="in tales">${stories.map((s, i) => `<article class="tale" id="${s.id}" data-n="${i}" data-rest="${s.rest}"><div class="film">${still(s, l, ' loading="lazy" decoding="async"')}</div><div><h2>${esc(s[l][0])}</h2><ol>${s[l].slice(1).map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div></article>`).join('\n')}</section>` });
 }
 /** The blog: its own page with all posts, and one page for each post. */
 function blogPages(l) {
-  const t = (k) => texts[l][k], w = WORDS[l], own = (p) => SITE + url[`post-${p.id}`][l], pic = (p) => `images/journey-${p.cover + 1}.png`, author = { '@id': `${SITE}#org` };
+  const t = (k) => texts[l][k], w = WORDS[l], own = (p) => SITE + url[`post-${p.id}`][l], pic = (p) => `images/post-${p.id}.png`, author = { '@id': `${SITE}#org` };
   const list = (some) => `<ul class="cards">${some.map((p) => `<li><a href="${to(`post-${p.id}`, l)}"><h3>${esc(p[l].title)}</h3><p>${esc(p[l].desc)}</p></a></li>`).join('')}</ul>`;
   page(l, 'blog', { title: w.title, desc: w.desc, image: pic(posts[0]), crumbs: [[w.nav, SITE + url.blog[l]]], ld: [{ '@type': 'Blog', name: w.h1, description: w.desc, url: SITE + url.blog[l], inLanguage: l, publisher: author, blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p[l].title, url: own(p), datePublished: p.day })) }], body: `<div class="in head"><h1>${esc(w.h1)}</h1><p class="lead">${esc(w.lead)}</p></div>${journey(l)}<section class="in"><h2>${w.all}</h2>${list(posts)}</section>` });
   for (const p of posts) {
     const a = p[l], join = p.id === 'join', words = a.body.split(/\s+/).length;
     page(l, `post-${p.id}`, { title: `${a.title} | Bundlemove`, desc: a.desc, type: 'article', image: pic(p), crumbs: [[w.nav, SITE + url.blog[l]], [a.title, own(p)]], ld: [{ '@type': 'BlogPosting', headline: a.title, description: a.desc, inLanguage: l, datePublished: p.day, dateModified: p.day, image: SITE + pic(p), author, publisher: author, mainEntityOfPage: own(p), wordCount: words, isPartOf: { '@type': 'Blog', url: SITE + url.blog[l] } }], body: `
 <article class="in post"><header class="head"><p class="crumbs"><a href="${to('home', l)}">${t('home')}</a> / <a href="${to('blog', l)}">${w.nav}</a></p><h1>${esc(a.title)}</h1><p class="meta">${esc(w.by)}, <time datetime="${p.day}">${day(l, p.day)}</time>${words > 300 ? `, ${t('mins').replace('{n}', Math.round(words / 200))}` : ''}</p></header>${join ? '' : `<div class="prose">${md(l, a.body)}</div>`}</article>${journey(l, { mail: join })}
-${join ? `<div class="in post"><div class="prose">${md(l, a.body)}</div><ul class="strip">${LINES[l].map(([line, shows], i) => `<li><figure><img src="${BASE}images/journey-${i + 1}.png" alt="${esc(w.alt.replace('{x}', shows))}" width="1200" height="630" loading="lazy" decoding="async"><figcaption>${esc(line)}</figcaption></figure></li>`).join('')}</ul></div>` : ''}<section class="in more"><h2>${w.all}</h2>${list(posts.filter((x) => x !== p))}</section>` });
+${join ? `<div class="in post"><div class="prose">${md(l, a.body)}</div></div>` : ''}<section class="in more"><h2>${w.all}</h2>${list(posts.filter((x) => x !== p))}</section>` });
   }
 }
 /** The frame of a page about a city or a route. */
@@ -373,8 +383,9 @@ fs.cpSync(path.join(ROOT, 'docs/images'), path.join(OUT, 'images'), { recursive:
 for (const d of ['maps', 'fonts']) fs.cpSync(path.join(ROOT, 'site', d), path.join(OUT, d), { recursive: true });
 // The table with towns is too large for the repository. Where it is missing, the website knows the country only.
 const CITY = path.join(ROOT, 'site/ip-city'); fs.cpSync(fs.existsSync(CITY) && !process.env.NO_CITY ? CITY : path.join(ROOT, 'site/ip'), path.join(OUT, 'ip'), { recursive: true });
-for (const f of ['site.css', 'page.js', 'map.js', 'early.js', 'consent.js', 'stats.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'where.js', 'city.js', 'calc.js', 'dates.js', 'journey.js', ...(HUB ? ['request.js', 'mine.js'] : []), 'country.php', '.htaccess']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
-fs.mkdirSync(path.join(OUT, 'journey'), { recursive: true }); LINES.en.forEach((_, i) => fs.writeFileSync(path.join(OUT, 'journey', `${i + 1}.svg`), scene14(i)));
+for (const f of ['site.css', 'page.js', 'map.js', 'early.js', 'consent.js', 'stats.js', 'ease.js', 'estimate.js', 'trips.js', 'visitor.js', 'where.js', 'city.js', 'calc.js', 'dates.js', 'journey.js', 'week.js', 'film.js', 'films.js', 'film-parts.js', ...(HUB ? ['request.js', 'mine.js'] : []), 'country.php', '.htaccess']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
+// The words of the 52 stories, for the story of the week (site/journey.js).
+fs.mkdirSync(path.join(OUT, 'stories'), { recursive: true }); for (const l of L) fs.writeFileSync(path.join(OUT, 'stories', `${l}.json`), JSON.stringify(stories.map((s) => s[l])));
 fs.copyFileSync(path.join(ROOT, 'web/logo.svg'), path.join(OUT, 'logo.svg'));
 for (const f of ['favicon.ico', 'icon.png']) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(OUT, f));
 fs.mkdirSync(path.join(OUT, 'places'));
@@ -412,7 +423,7 @@ ${journey(l, { berlin: true })}
 <section class="in prose wide"><h2>${t('cmp_h')}</h2>${md(l, `${t('cmp')}\n\n${t('cmp_src')}`)}</section>
 <section class="in prose"><h2>${t('ready_h')}</h2>${md(l, t('ready_b'))}</section>
 <section class="agent" id="ai"><div class="in"><h2>${t('ai_h')}</h2><p class="sub">${t('ai_p')}</p><div class="two"><figure class="chat"><p class="me">${t('ai_said')}</p><p class="it">${put(t('ai_got'), talk(l))}</p><figcaption>${t('ai_cap')}</figcaption></figure><div class="setup">${t('ai_steps').map(([h, p, c]) => `<div><h3>${h}</h3><p>${p}</p><pre tabindex="0"><code>${esc(c.replace('{gh}', GH).replaceAll('{name}', name))}</code></pre></div>`).join('')}</div></div><p class="tiny">${t('ai_warn')}</p>${rush(t)}</div></section>
-<section class="in"><h2>${t('guides_h')}</h2>${cards(l, home(l))}<p><a href="${to('guides', l)}">${t('g_all')}</a></p></section>
+<section class="in"><h2>${t('guides_h')}</h2>${cards(l, home(l))}<p><a href="${to('guides', l)}">${t('g_all')}</a></p><p><a href="${to('stories', l)}">${WORDS[l].st_h1}</a></p></section>
 <section class="in">${l === 'de' ? `<h2>${t('cy_home')}</h2>${cityLinks(l, TOWNS)}<p><a href="${to('cities', l)}">${t('cy_all')}</a></p><h2 class="after">${t('ro_home')}</h2>${routeLinks(l, TRIPS)}${landHome(l).replace('<h2>', '<h2 class="after">')}` : `${landHome(l)}<p><a href="${to('cities', l)}">${put(t('cy_link'), { n: TOWNS.length })}</a></p>`}</section>
 <section class="in two"><div class="prose" id="movers"><h2>${t('pro_h')}</h2>${md(l, t('pro_b'))}</div><div class="prose"><h2>${t('who_h')}</h2>${md(l, t('who_b'))}</div></section>
 <section class="in"><h2>${t('faq_h')}</h2>${faqHtml(faq[l])}</section>
@@ -422,7 +433,7 @@ ${journey(l, { berlin: true })}
 
   page(l, 'guides', { title: t('guides_title'), desc: t('guides_desc'), crumbs: [[t('nav_guides'), SITE + url.guides[l]]], ld: [{ '@type': 'CollectionPage', name: t('guides_h'), url: SITE + url.guides[l], inLanguage: l, hasPart: guides.map((g) => ({ '@type': 'Article', headline: g[l].title, url: SITE + url[g.id][l] })) }], body: `<div class="in head"><h1>${t('guides_h')}</h1><p class="lead">${fill(l, t('guides_p'))}</p></div><div class="in">${(l === 'de' ? [['g_de', HERE], ['g_world', WIDE]] : [['g_world', WIDE], ['g_de', HERE]]).map(([k, list]) => `<h2>${t(k)}</h2>${cards(l, list)}`).join('')}</div>` });
 
-  blogPages(l); howPage(l); landIndex(l); cityIndex(l); for (const c of TOWNS) cityPage(l, c); for (const r of TRIPS) routePage(l, r);
+  blogPages(l); storiesPage(l); howPage(l); landIndex(l); cityIndex(l); for (const c of TOWNS) cityPage(l, c); for (const r of TRIPS) routePage(l, r);
   for (const [n, g] of guides.entries()) {
     const image = `images/guide-${g.id}.png`, a = g[l], body = md(l, a.body), heads = [...body.matchAll(/<h2 id="(.+?)">(.+?)<\/h2>/g)], answer = fill(l, a.answer), words = `${a.body} ${answer}`.split(/\s+/).length;
     const at = guides.indexOf(g), next = [1, 2, 3].map((k) => guides[(at + k) % guides.length]);
@@ -457,8 +468,8 @@ out(`${INDEXNOW}.txt`, INDEXNOW);
 // country.php would show a search engine the page for the town of its own computers; without it, it reads the general page.
 // A crawler reads only the group with its own name, so the owner's rule on AI training stands in every group.
 out('robots.txt', '# Search may use these pages. AI models may not be trained on them. See https://contentsignals.org\n\n' + ['*', 'Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended'].map((a) => `User-agent: ${a}\nContent-Signal: search=yes, ai-train=no\nAllow: /\nDisallow: /country.php\n`).join('\n') + `\nSitemap: ${SITE}sitemap.xml\n`);
-out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${ids.flatMap((id) => L.map((l) => `<url><loc>${SITE}${url[id][l]}</loc><lastmod>${dated(id)}</lastmod>${L.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITE}${url[id][x]}"/>`).join('')}${guides.some((g) => g.id === id) ? `<image:image><image:loc>${SITE}images/guide-${id}.png</image:loc></image:image>` : ''}${id === 'post-join' ? LINES.en.map((_, i) => `<image:image><image:loc>${SITE}images/journey-${i + 1}.png</image:loc></image:image>`).join('') : ''}</url>`)).join('\n')}\n</urlset>\n`);
-for (const l of L) out(`${LANG[l].home}feed.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Bundlemove ${texts[l].nav_guides}</title><link>${SITE}${url.guides[l]}</link><description>${esc(texts[l].guides_desc)}</description><language>${l}</language>${guides.map((g) => `<item><title>${esc(g[l].title)}</title><link>${SITE}${url[g.id][l]}</link><guid>${SITE}${url[g.id][l]}</guid><pubDate>${new Date(CHECKED).toUTCString()}</pubDate><description>${esc(g[l].desc)}</description></item>`).join('')}${posts.map((p) => `<item><title>${esc(p[l].title)}</title><link>${SITE}${url[`post-${p.id}`][l]}</link><guid>${SITE}${url[`post-${p.id}`][l]}</guid><pubDate>${new Date(p.day).toUTCString()}</pubDate><description>${esc(p[l].desc)}</description></item>`).join('')}</channel></rss>\n`);
+out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${ids.flatMap((id) => L.map((l) => `<url><loc>${SITE}${url[id][l]}</loc><lastmod>${dated(id)}</lastmod>${L.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITE}${url[id][x]}"/>`).join('')}${guides.some((g) => g.id === id) ? `<image:image><image:loc>${SITE}images/guide-${id}.png</image:loc></image:image>` : id === 'stories' ? stories.map((s) => `<image:image><image:loc>${SITE}images/story-${s.id}.webp</image:loc></image:image>`).join('') : ''}</url>`)).join('\n')}\n</urlset>\n`);
+for (const l of L) out(`${LANG[l].home}feed.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Bundlemove ${texts[l].nav_guides}</title><link>${SITE}${url.guides[l]}</link><description>${esc(texts[l].guides_desc)}</description><language>${l}</language>${guides.map((g) => `<item><title>${esc(g[l].title)}</title><link>${SITE}${url[g.id][l]}</link><guid>${SITE}${url[g.id][l]}</guid><pubDate>${new Date(CHECKED).toUTCString()}</pubDate><description>${esc(g[l].desc)}</description></item>`).join('')}${posts.map((p) => `<item><title>${esc(p[l].title)}</title><link>${SITE}${url[`post-${p.id}`][l]}</link><guid>${SITE}${url[`post-${p.id}`][l]}</guid><pubDate>${new Date(p.day).toUTCString()}</pubDate><description>${esc(p[l].desc)}</description></item>`).join('')}<item><title>${esc(WORDS[l].st_h1)}</title><link>${SITE}${url.stories[l]}</link><guid>${SITE}${url.stories[l]}</guid><pubDate>${new Date('2027-01-01').toUTCString()}</pubDate><description>${esc(WORDS[l].st_desc)}</description></item></channel></rss>\n`);
 const raw = `https://raw.githubusercontent.com/${REPO}/main`;
 const list = (l, some) => some.map((g) => `- [${g[l].title}](${SITE}${url[g.id][l]}): ${fill(l, g[l].answer)}`).join('\n');
 const more = ['de', 'es', 'fr', 'ar'];
@@ -484,6 +495,7 @@ ${[...routes.map((r) => r.cc), 'DE'].map((cc) => { const r = landRow('en', PRICE
 
 ## Blog: one real move from Berlin to Cologne
 
+- [${WORDS.en.st_h1}](${SITE}${url.stories.en}): ${WORDS.en.st_desc}
 ${posts.map((p) => `- [${p.en.title}](${SITE}${url[`post-${p.id}`].en}): ${p.en.desc}`).join('\n')}
 
 ## Guides for every country
