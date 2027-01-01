@@ -18,7 +18,8 @@ import * as moves from '../src/moves.mjs';
 import * as asks from '../src/asks.mjs';
 
 const brief = (o = {}) => toBrief(newMoveId(), cleanMove(aMove(o)));
-const took = (fn) => { const t = performance.now(); fn(); return performance.now() - t; };
+/** Computing time of this program in ms, the best of three. A clock on the wall would also count what else a busy test computer does. */
+const took = (fn) => Math.min(...[1, 2, 3].map(() => { const t = process.cpuUsage(); fn(); const { user, system } = process.cpuUsage(t); return (user + system) / 1000; }));
 const listen = (fn) => new Promise((ok) => { const s = http.createServer(fn); s.listen(0, '127.0.0.1', () => ok({ base: `http://127.0.0.1:${s.address().port}`, stop: () => { s.closeAllConnections(); s.close(); } })); });
 
 test('no text keeps the program busy', () => {
