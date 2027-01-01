@@ -26,13 +26,13 @@ test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no
   try {
     // Cologne, on the German page: headline, map, list, prices, the city's own fee and the calculator.
     let p = await visit('/de/', 'Europe/Berlin', { country: 'DE', at: COLOGNE }); await town(p, 'Cologne');
-    assert.match(await text(p, 'h1'), /in Köln\?/); assert.equal(await p.run("document.querySelector('#land').value"), 'DE');
+    assert.match(await text(p, 'h1'), /in Köln\?/); assert.equal(await text(p, '#near h2'), 'Umzugsunternehmen in Köln finden'); assert.equal(await p.run("document.querySelector('#land').value"), 'DE');
     await p.until("document.querySelector('#c-from').value==='Köln'"); await p.until("document.querySelector('.place.home text')?.textContent==='Köln'");
     const list = await names(p); assert.equal(list.length, 7); assert.ok(list.filter((x) => x.includes('Köln')).length > 3, list.join('; ')); // the others share a van that passes through
     const part = await text(p, '#city'); assert.match(part, /Umzug in Köln/); assert.match(part, /Köln nach Berlin/); assert.match(part, /36\s€ für den ersten Tag/); assert.equal(await p.run("document.querySelector('#city .btn').getAttribute('href')"), '/de/umzug/koeln/');
     assert.match(await text(p, '#board-note'), /simuliert/); assert.equal(await p.run("document.querySelectorAll('#town,#play,.status').length"), 0, 'no line about the town, no notice and no pause button'); assert.equal(await p.run('document.documentElement.scrollWidth<=innerWidth'), true);
     // A country chosen below the map brings the general page of that country back.
-    await p.run("(()=>{const s=document.querySelector('#land');s.value='FR';s.dispatchEvent(new Event('change'))})()"); await p.until("!document.documentElement.dataset.town"); assert.match(await text(p, 'h1'), /Kleiner Umzug\?/); assert.equal(await p.run("document.querySelector('#city').hidden"), true); assert.deepEqual(p.errors, []);
+    await p.run("(()=>{const s=document.querySelector('#land');s.value='FR';s.dispatchEvent(new Event('change'))})()"); await p.until("!document.documentElement.dataset.town"); assert.match(await text(p, 'h1'), /Kleiner Umzug\?/); assert.equal(await text(p, '#near h2'), 'Umzugsunternehmen in der Nähe finden'); assert.equal(await p.run("document.querySelector('#city').hidden"), true); assert.deepEqual(p.errors, []);
 
     p = await visit('/', 'Europe/Berlin', { country: 'DE', at: BERLIN }); await town(p, 'Berlin'); assert.match(await text(p, 'h1'), /Small move in Berlin\?/); assert.match(await text(p, '#city'), /from €21/);
     // The address says Berlin, the person is in Cologne. After a no the guess stays, after a yes the device decides, without a click.
@@ -73,5 +73,7 @@ test('the start page opens with the visitor\'s own town', { skip: !chrome && 'no
     await p.until("document.querySelector('#c-from-list button')"); await town(p, 'Rome'); await new Promise((r) => setTimeout(r, 400)); assert.deepEqual(await p.run("[document.querySelector('#c-from').value,document.querySelector('#c-from-land').value]"), ['Leeds', 'GB']);
     // Crawlers may not ask for the town and read the general page.
     p = await visit('/de/', 'Europe/Berlin', null); await new Promise((r) => setTimeout(r, 500)); assert.match(await text(p, 'h1'), /Kleiner Umzug\?/);
+    // Google reads every page with the clock of California and in American English. Each language keeps its own example country, map and money.
+    for (const [url, cc, money] of [['/de/', 'DE', '€'], ['/fr/', 'FR', '€'], ['/', 'GB', '£']]) { p = await visit(url, 'America/Los_Angeles', null); await new Promise((r) => setTimeout(r, 500)); assert.equal(await p.run("document.querySelector('#land').value"), cc, url); const sum = await text(p, '.big strong'); assert.ok(sum.includes(money), `${url} ${sum}`); assert.deepEqual(p.errors.filter((x) => !/403/.test(x)), []); }
   } finally { server.close(); server.closeAllConnections(); await chrome.close(); }
 });

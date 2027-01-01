@@ -95,6 +95,10 @@ const S = {
   movimp: ['Movinga, Impressum', 'https://movinga.com/de/de/imprint/'],
   uzimp: ['umzuege.de, Impressum', 'https://www.umzuege.de/de/impressum/'],
   uorgpriv: ['umzug.org, Datenschutz', 'https://umzug.org/index.php/privacy-policy/'],
+  u365ang: ['Umzug-365, Umzugsangebote (Germany)', 'https://www.umzug-365.de/umzugskosten/umzugsangebote/'],
+  u365mini: ['Umzug-365, Kleiner Umzug Kosten', 'https://www.umzug-365.de/umzugsunternehmen/mini-umzug/'],
+  movehaus: ['Movehaus, Kleinumzug', 'https://movehaus.de/kleinumzug/'],
+  umzugb: ['Umzug-Berlin.de, Mini-Umzug', 'https://www.umzug-berlin.de/leistungen/miniumzug/'],
   u365home: ['Umzug-365, Startseite', 'https://www.umzug-365.de/'],
   bmfuk: ['BMF-Schreiben vom 28. Dezember 2023 zu Umzugskosten (Lohnsteuer-Handbuch 2026)', 'https://esth.bundesfinanzministerium.de/lsth/2026/B-Anhaenge/Anhang-29/IV/inhalt.html'],
   lsth99: ['Lohnsteuer-Handbuch 2026, Umzugskosten (H 9.9)', 'https://lsth.bundesfinanzministerium.de/lsth/2026/A-Einkommensteuergesetz/II-Einkommen-2-24b/4-Ueberschuss-d-Einnahmen-ueber-die-Werbungsk-8-9a/Paragraf-9/h-9-9.html'],
@@ -476,6 +480,143 @@ In the EU and Great Britain, alcohol, tobacco and commercial vehicles are not in
 
 The exemption applies to the person who is moving. If several people share a van, ask the company which papers it needs for your part. How sharing works otherwise is in [sharing a moving van](guide:teilen).
 ` } },
+{ id: 'angebote', world: true, howto: true, sources: src('vzumzug', 'justice', 'inc', 'andalucia', 'cfr375', 'nsw', 'hgb451e', 'u365ang'),
+  de: { slug: 'umzugsangebote-einholen', title: 'Umzugsangebote einholen in 6 Schritten, mit Vorlage', short: 'Umzugsangebote einholen', desc: 'So holen Sie Umzugsangebote ein: was in die Anfrage gehört, eine Vorlage zum Kopieren, Festpreis oder Abrechnung nach Stunden und was im Angebot stehen muss.',
+    answer: 'Schicken Sie mindestens drei Umzugsfirmen dieselbe Liste mit Möbeln, Kartons, Stockwerken und möglichen Tagen. Lassen Sie sich jeden Preis schriftlich geben, am besten als Festpreis. Vergleichen Sie erst, was enthalten ist, und dann den Preis.',
+    faq: [['Wie viele Umzugsangebote sollte ich einholen?', 'Die Verbraucherzentrale rät zu Angeboten von mehreren Firmen. Drei sind ein guter Anfang. Ziehen Sie in eine andere Stadt, fragen Sie auch eine Firma am neuen Wohnort.'], ['Kostet ein Umzugsangebot etwas?', 'Meist nicht. In Frankreich muss es kostenlos sein. In Spanien darf die Firma Geld verlangen, wenn Sie ablehnen, und in den USA darf ein bindendes Angebot etwas kosten. Fragen Sie vorher.'], ['Darf die Rechnung höher sein als das Angebot?', 'Bei einem Festpreis trägt die Firma den Mehraufwand, wenn sie sich verrechnet hat. Bei Abrechnung nach Stunden hält die Verbraucherzentrale 15 bis 20 Prozent mehr für noch akzeptabel.'], ['Reicht ein Angebot am Telefon?', 'Als erster Anhaltspunkt ja. Das französische Verbraucherinstitut INC warnt, dass Angebote per Telefon oder Internet nur eine Schätzung sind. Lassen Sie sich den Preis schriftlich bestätigen.']],
+    body: `
+## Wie holen Sie Umzugsangebote ein?
+
+1. **Liste schreiben.** Notieren Sie jedes Möbelstück und die Zahl der Kartons. Der [Umzugsrechner](page:calc) zeigt das Volumen in Kubikmetern.
+2. **Zugang beschreiben.** Nennen Sie Stockwerk, Aufzug und den Weg bis zum Wagen, für beide Adressen.
+3. **Firmen suchen.** Suchen Sie nach Umzugsunternehmen in Ihrer Nähe und am neuen Wohnort.
+4. **Allen dasselbe schicken.** Nur mit derselben Liste lassen sich die Preise vergleichen.
+5. **Schriftliches Angebot verlangen.** Ein Preis am Telefon ist noch kein Angebot.
+6. **Vergleichen und nachfragen.** Prüfen Sie zuerst die Leistungen und fragen Sie dann nach einem besseren Preis.
+
+## Was gehört in die Anfrage?
+
+| Angabe | Beispiel | Warum die Firma das braucht |
+| --- | --- | --- |
+| Orte | Köln nach Berlin, mit Postleitzahl | für Strecke und Fahrzeit |
+| Möbel und Kartons | Sofa, Bett, Waschmaschine, 10 Kartons | für die Größe des Wagens |
+| Stockwerk und Aufzug | 3. Stock ohne Aufzug, dann Erdgeschoss | für Zeit und Helfer |
+| Tage | zwischen dem 3. und 10. März | mit mehreren Tagen passt Ihre Ladung eher in eine andere Fahrt |
+| Hilfe | Tragen ja, Packen nein | sonst fehlt ein Posten im Preis |
+
+Namen, Telefonnummer und die genaue Adresse braucht eine Firma für einen ersten Preis meist noch nicht.
+
+## Vorlage für Ihre Anfrage
+
+> Guten Tag, ich möchte einige Möbel von Köln nach Berlin bringen lassen. Es geht um ein Sofa, ein Bett, eine Waschmaschine und 10 Kartons. In Köln ist es der 3. Stock ohne Aufzug, in Berlin das Erdgeschoss. Möglich ist jeder Tag vom 3. bis 10. März. Bitte nennen Sie mir einen Festpreis mit Mehrwertsteuer und schreiben Sie dazu, was enthalten ist: Tragen, Abbau und Aufbau, Halteverbot und Versicherung. Vielen Dank.
+
+Die App Bundlemove schreibt diese Nachricht aus Ihren Angaben: auf Deutsch, Englisch, Spanisch, Französisch oder Arabisch, je nach Land der Firma. Für alle anderen Länder schreibt sie Englisch.
+
+## Festpreis oder Abrechnung nach Stunden?
+
+Die Verbraucherzentrale empfiehlt in den meisten Fällen einen Festpreis. Dann kennen Sie die Kosten vorher und können genau vergleichen. Verrechnet sich die Firma, geht der Mehraufwand zu ihren Lasten. Alle Leistungen müssen dafür genau im Vertrag stehen.
+
+Rechnet die Firma nach Stunden ab, zählt nicht nur der Stundenpreis. Fragen Sie, wie viele Stunden und wie viele Helfer sie ansetzt.
+
+## Was muss im Angebot stehen?
+
+- **Alle Leistungen:** Tragen, Abbau und Aufbau, Packmaterial, Außenlift und Halteverbotsschilder.
+- **Der ganze Preis** mit Mehrwertsteuer.
+- **Tag, Orte und Volumen** oder die Möbelliste.
+- **Die Haftung bei Schäden.** In Deutschland sind es in der Regel höchstens 620 Euro je Kubikmeter.
+- **Name und Anschrift der Firma,** die tatsächlich fährt.
+
+Fehlt ein Punkt, fragen Sie nach, bevor Sie zusagen. Ein niedriger Preis ohne Tragen ist am Ende oft nicht der günstigste.
+
+## Welche Regeln gelten in anderen Ländern?
+
+| Land | Regel für Angebote |
+| --- | --- |
+| Frankreich | Ein schriftliches Angebot ist Pflicht und kostenlos. Mehrkosten gibt es nur, wenn Sie einer Änderung zustimmen |
+| Spanien | Die Firma muss vorher ein schriftliches Angebot vorlegen. Lehnen Sie ab, darf sie dafür Geld verlangen |
+| USA, Umzug zwischen Bundesstaaten | Ein schriftliches Angebot ist Pflicht. Ist es nicht bindend, zahlen Sie bei der Lieferung höchstens 110 Prozent davon, den Rest später |
+| Australien, New South Wales | Die Behörde rät: immer ein schriftliches Angebot mit allen Posten verlangen |
+
+In den USA sieht sich die Firma Ihre Sachen vorher vor Ort oder per Video an, außer Sie verzichten schriftlich darauf.
+
+## Wann sollten Sie Angebote einholen?
+
+Fragen Sie, sobald die neue Adresse und der ungefähre Tag feststehen. Das Portal Umzug-365 rät zu 1 bis 3 Monaten vor dem Umzug. Mit einer kleinen Ladung und mehreren möglichen Tagen kann es auch später noch klappen.
+
+## Wie hilft Bundlemove dabei?
+
+Bundlemove ist unsere kostenlose App für kleine Umzüge. [[Sie findet Umzugsfirmen in Ihrer Nähe, schreibt die Anfrage und stellt die Antworten nebeneinander. Sie schicken die Anfrage selbst ab, oder Ihr KI-Assistent tut es aus Ihrem Postfach.||Sie schicken eine Anfrage ohne Namen und Adresse ab, und Bundlemove fragt bei Umzugsfirmen nach.]] Jeder Preis in der App kommt von einer Umzugsfirma. Den Vertrag schließen Sie direkt mit ihr.
+
+Möchten Sie lieber ein Portal nutzen, lesen Sie [Umzugsunternehmen vergleichen](guide:vergleich). Was ein Umzug im Schnitt kostet, steht unter [Umzugskosten](guide:umzugskosten).
+` },
+  en: { slug: 'how-to-get-moving-quotes', title: 'How to get moving quotes: 6 steps and a template', short: 'How to get moving quotes', desc: 'How to get moving quotes you can compare: what to put in your request, a message to copy, fixed price or hourly rate, and what belongs in a written quote.',
+    answer: 'Send the same list of furniture, boxes, floors and possible days to at least three movers. Get every price in writing, if possible as a fixed price. First compare what is included, then compare the price.',
+    faq: [['How many moving quotes should I get?', 'The German consumer advice centre (Verbraucherzentrale) recommends quotes from several companies. Three is a good start. If you move to another town, ask a mover there too.'], ['Do moving quotes cost anything?', 'Usually not. In France they must be free. In Spain a mover may charge for the quote if you decline it, and in the USA a mover may charge for a binding estimate. Ask first.'], ['Can the bill be higher than the quote?', 'With a fixed price, the mover bears the extra work if it got the sums wrong. With an hourly rate, the German consumer advice centre calls 15 to 20 percent more still acceptable.'], ['Is a quote over the phone enough?', 'As a first idea, yes. The French consumer institute INC warns that quotes by phone or online are only an estimate. Ask for the price in writing.']],
+    body: `
+## How do you get moving quotes?
+
+1. **Write a list.** Note every piece of furniture and the number of boxes. The [moving calculator](page:calc) shows the volume.
+2. **Describe the access.** Give the floor, the lift and the distance to the van for both addresses.
+3. **Look for movers.** Search for movers near you and near your new home.
+4. **Send everyone the same.** You can only compare prices that are based on the same list.
+5. **Ask for a written quote.** A price over the phone is not a quote yet.
+6. **Compare and ask again.** Check what is included first, then ask for a better price.
+
+## What should your request say?
+
+| Detail | Example | Why the mover needs it |
+| --- | --- | --- |
+| Places | Leeds to London, with postcodes | for the distance and the driving time |
+| Furniture and boxes | sofa, bed, washing machine, 10 boxes | for the size of the van |
+| Floor and lift | 3rd floor without a lift, then ground floor | for the time and the helpers |
+| Days | between 3 and 10 March | with several days, your load is more likely to fit into another trip |
+| Help | carrying yes, packing no | otherwise something is missing from the price |
+
+A mover usually doesn't need your name, phone number or exact address to give you a first price.
+
+## A message you can copy
+
+> Hello, I would like to have a few pieces of furniture moved from Leeds to London. It is a sofa, a bed, a washing machine and 10 boxes. In Leeds it is the 3rd floor without a lift, in London the ground floor. Any day from 3 to 10 March is possible. Please give me a fixed price including tax and say what it covers: carrying, taking apart and putting together, parking and insurance. Thank you.
+
+The Bundlemove app writes this message from your details: in English, German, Spanish, French or Arabic, depending on the mover's country. For all other countries it writes in English.
+
+## Fixed price or hourly rate?
+
+The German consumer advice centre recommends a fixed price in most cases. You know the cost in advance and can compare exactly. If the mover got the sums wrong, the extra work is at its own expense. For this, the contract has to list every service.
+
+If the mover charges by the hour, the hourly rate is not all that counts. Ask how many hours and how many helpers it has planned.
+
+## What belongs in a written quote?
+
+- **Every service:** carrying, taking apart and putting together, packing material, outside lift and parking signs.
+- **The full price** including tax.
+- **Day, places and volume,** or the list of furniture.
+- **Liability for damage.** In Germany it is usually up to €620 per cubic metre.
+- **Name and address of the company** that actually drives.
+
+If something is missing, ask before you say yes. A low price without carrying is often not the cheapest in the end.
+
+## What are the rules in other countries?
+
+| Country | Rule for quotes |
+| --- | --- |
+| France | A written quote is compulsory and free. Extra costs only arise if you agree to a change |
+| Spain | The mover must give you a written quote first. If you decline, it may charge for it |
+| USA, moves between states | A written estimate is compulsory. If it is non-binding, you pay at most 110 percent of it on delivery and the rest later |
+| Australia, New South Wales | The state government says: always ask for a written quote with every item listed |
+
+In the USA, the mover looks at your things first, on site or by video, unless you waive this in writing.
+
+## When should you ask for quotes?
+
+Ask as soon as you know the new address and the rough date. The German website Umzug-365 suggests 1 to 3 months before the move. With a small load and several possible days, later can still work.
+
+## How does Bundlemove help?
+
+Bundlemove is our free app for small moves. [[It finds movers near you, writes the request and puts the answers side by side. You send the request yourself, or your AI assistant does it from your mailbox.||You send a request without your name or address, and Bundlemove asks moving companies.]] Every price in the app comes from a mover. You make the contract directly with that mover.
+
+If you move in Germany and would rather use a website, read [Compare moving companies in Germany](guide:vergleich). Average prices there are in [moving costs in Germany](guide:umzugskosten).
+` } },
 { id: 'beiladung', sources: src('umz', 'umzk', 'mfz', 'hgb451e', 'hgb451f', 'hgb451g'),
   de: { slug: 'beiladung', title: 'Beiladung: Was ist das und was kostet sie? Mit Preistabelle', short: 'Beiladung einfach erklärt', desc: 'Was ist eine Beiladung, was kostet sie und wann lohnt sie sich? Mit Preistabelle für sieben Strecken, Volumen typischer Möbel und den Regeln zur Haftung.',
     answer: 'Bei einer Beiladung fahren Ihre Möbel in einem Transporter mit, der ohnehin in Ihre Richtung unterwegs ist. Sie zahlen nur für den Platz, den Sie brauchen. Innerhalb Deutschlands liegt der Schätzwert für 3 bis 5 m³ je nach Strecke bei etwa {{range}}.',
@@ -704,10 +845,10 @@ A company brings its own team and gets everything there in one day. ImmoScout24 
 - **Three rooms at the end of the month:** a moving company, booked early.
 ` } },
 
-{ id: 'umzugskosten', sources: src('spark', 'is24', 'umzk', 'ftip', 'estg35a', 'post'),
-  de: { slug: 'was-kostet-ein-umzug', title: 'Was kostet ein Umzug? Preise nach Wohnungsgröße', short: 'Was kostet ein Umzug?', desc: 'Umzugskosten 2026 nach Wohnungsgröße: Preistabellen von Sparkasse und ImmoScout24, Faustformel, versteckte Kosten und was Sie von der Steuer absetzen können.',
+{ id: 'umzugskosten', sources: src('spark', 'is24', 'u365mini', 'movehaus', 'umzugb', 'umzk', 'ftip', 'estg35a', 'post'),
+  de: { slug: 'was-kostet-ein-umzug', title: 'Was kostet ein Umzug? Preise nach Wohnungsgröße', short: 'Was kostet ein Umzug?', desc: 'Was kostet ein Umzug, was ein kleiner Umzug? Preise nach Wohnungsgröße, Preise für einzelne Möbel, Faustformel, vergessene Kosten und Steuer, mit Quellen.',
     answer: 'Der Transport mit einer Firma kostet innerhalb der Stadt für etwa 60 m² rund 700 bis 1.200 Euro. Auf langen Strecken über 600 km sind es etwa 1.000 bis 2.400 Euro. Das sind Durchschnittswerte der Sparkasse. Packen, Montage und Halteverbot kommen oft dazu.',
-    faq: [['Wie berechnet man Umzugskosten?', 'Eine grobe Formel nennt umziehen.de: etwa 25 Euro je Kubikmeter plus rund 80 Cent je gefahrenem Kilometer. Eine Wohnung mit 60 m² ergibt etwa 20 m³ Umzugsgut.'], ['Wie hoch ist die Umzugskostenpauschale?', 'Bei einem beruflichen Umzug sind es 964 Euro für eine Person und 643 Euro für jede weitere Person im Haushalt. Die Werte gelten seit dem 1. März 2024. Laut Finanztip gab es bis Mitte 2026 keine Erhöhung.'], ['Kann ich einen privaten Umzug absetzen?', 'Ja, teilweise. 20 Prozent der Arbeitskosten gehen direkt von der Steuer ab, höchstens 4.000 Euro im Jahr. Sie brauchen eine Rechnung und müssen überweisen.']],
+    faq: [['Was kostet ein Mini-Umzug?', 'Für einzelne Möbel oder wenige Kartons nennen Firmen in Berlin und Bochum Preise ab 199 und ab 290 Euro. Das Portal Umzug-365 gibt für eine Wohnung mit 1 Zimmer im Schnitt 150 bis 350 Euro an, bis 50 km.'], ['Wie berechnet man Umzugskosten?', 'Eine grobe Formel nennt umziehen.de: etwa 25 Euro je Kubikmeter plus rund 80 Cent je gefahrenem Kilometer. Eine Wohnung mit 60 m² ergibt etwa 20 m³ Umzugsgut.'], ['Wie hoch ist die Umzugskostenpauschale?', 'Bei einem beruflichen Umzug sind es 964 Euro für eine Person und 643 Euro für jede weitere Person im Haushalt. Die Werte gelten seit dem 1. März 2024. Laut Finanztip gab es bis Mitte 2026 keine Erhöhung.'], ['Kann ich einen privaten Umzug absetzen?', 'Ja, teilweise. 20 Prozent der Arbeitskosten gehen direkt von der Steuer ab, höchstens 4.000 Euro im Jahr. Sie brauchen eine Rechnung und müssen überweisen.']],
     body: `
 ## Was kostet ein Umzug nach Wohnungsgröße?
 
@@ -730,6 +871,27 @@ Wer auch ein- und auspacken lässt, zahlt mehr. ImmoScout24 gibt für den Umzug 
 | ca. 65 m² | 1.287 bis 2.160 Euro |
 | ca. 90 m² | 1.730 bis 2.820 Euro |
 | ca. 120 m² | 2.250 bis 3.580 Euro |
+
+## Was kostet ein kleiner Umzug?
+
+Ein kleiner Umzug in der Nähe kostet nach den Quellen in der Tabelle etwa 150 bis 1.100 Euro, ein einzelnes Möbelstück auch weniger. Gemeint sind ein paar Möbel, ein WG-Zimmer oder eine kleine Wohnung. Die Preise liegen weit auseinander:
+
+| Quelle | Was transportiert wird | Preis |
+| --- | --- | --- |
+| Umzug-365, Durchschnitt bis 50 km | ein Möbelstück | 18 bis 80 Euro |
+| Umzug-365, Durchschnitt bis 50 km | Wohnung mit 1 Zimmer | 150 bis 350 Euro |
+| Umzug-Berlin.de, Berlin | einzelne Möbel, wenige Kartons | ab 199 Euro |
+| Movehaus, Bochum | 1 bis 3 Möbelstücke | ab 290 Euro |
+| Movehaus, Bochum | ein Zimmer mit wenig Inventar | ab 390 Euro |
+| Movehaus, Bochum | kleine Wohnung mit 1 bis 2 Zimmern | 480 bis 1.100 Euro |
+
+Wir haben die Seiten am 1. Januar 2027 gelesen. Preise mit „ab“ gelten für den kleinsten Auftrag, und jede Firma macht ihren eigenen Preis. Fragen Sie deshalb mehrere: [So holen Sie Umzugsangebote ein](guide:angebote).
+
+So wird ein kleiner Umzug günstiger:
+
+- **Mehrere Tage nennen.** Dann passt Ihre Ladung eher in eine Fahrt, die ohnehin stattfindet.
+- **Wagen teilen.** Auf langen Strecken lohnt sich eine [Beiladung](guide:beiladung).
+- **Selbst tragen.** Fragen Sie nach einem Preis nur für die Fahrt.
 
 ## So rechnen Sie selbst
 
@@ -774,9 +936,9 @@ Bei einem beruflichen Umzug setzen Sie die Kosten für die Firma zusätzlich zur
 4. Packen Sie Kartons selbst und bauen Sie Möbel selbst ab.
 5. Teilen Sie sich bei kleinen Mengen den Transporter.
 ` },
-  en: { slug: 'moving-costs-germany', title: 'What does moving cost in Germany? Prices by flat size', short: 'Moving costs in Germany', desc: 'Moving costs in Germany by flat size, with price tables from Sparkasse and ImmoScout24, a simple formula, costs people forget and what you can deduct.',
+  en: { slug: 'moving-costs-germany', title: 'What does moving cost in Germany? Prices by flat size', short: 'Moving costs in Germany', desc: 'Moving costs in Germany by flat size and for small moves, with price tables, a simple formula, costs people forget and what you can deduct. With sources.',
     answer: 'With a moving company, transport for a flat of about 60 m² costs roughly €700 to €1,200 within a city and €1,000 to €2,400 for more than 600 km. These are averages published by the German savings banks (Sparkasse). Packing, assembly and a no-parking zone often come on top.',
-    faq: [['How are moving costs worked out in Germany?', 'The portal umziehen.de uses a rough formula: about €25 per cubic metre plus about 80 cents per kilometre. A flat of 60 m² holds about 20 m³.'], ['Can I deduct moving costs from German tax?', 'If you move for work, there is a flat rate of €964 for one person and €643 for each further person in the household. For a private move, 20 percent of the labour costs come off your tax, up to €4,000 a year.'], ['Do I have to pay by bank transfer?', 'For the tax reduction on a private move, yes. The tax office wants an invoice and a payment to the company\'s account.']],
+    faq: [['How much does a mini move (Mini-Umzug) cost?', 'For single pieces or a few boxes, companies in Berlin and Bochum quote prices from €199 and from €290. The website Umzug-365 gives an average of €150 to €350 for a flat with 1 room, up to 50 km.'], ['How are moving costs worked out in Germany?', 'The portal umziehen.de uses a rough formula: about €25 per cubic metre plus about 80 cents per kilometre. A flat of 60 m² holds about 20 m³.'], ['Can I deduct moving costs from German tax?', 'If you move for work, there is a flat rate of €964 for one person and €643 for each further person in the household. For a private move, 20 percent of the labour costs come off your tax, up to €4,000 a year.'], ['Do I have to pay by bank transfer?', 'For the tax reduction on a private move, yes. The tax office wants an invoice and a payment to the company\'s account.']],
     body: `
 ## How much does a move in Germany cost by size of flat?
 
@@ -799,6 +961,27 @@ If the company also packs and unpacks, it costs more. ImmoScout24 gives these fi
 | about 65 m² | €1,287 to €2,160 |
 | about 90 m² | €1,730 to €2,820 |
 | about 120 m² | €2,250 to €3,580 |
+
+## How much does a small move in Germany cost?
+
+A small move nearby costs about €150 to €1,100 in Germany, according to the sources in the table, and a single piece can cost less. That means a few pieces, a room in a shared flat or a small flat. Prices differ a lot:
+
+| Source | What is moved | Price |
+| --- | --- | --- |
+| Umzug-365, average up to 50 km | one piece of furniture | €18 to €80 |
+| Umzug-365, average up to 50 km | flat with 1 room | €150 to €350 |
+| Umzug-Berlin.de, Berlin | single pieces, a few boxes | from €199 |
+| Movehaus, Bochum | 1 to 3 pieces of furniture | from €290 |
+| Movehaus, Bochum | one room with few things | from €390 |
+| Movehaus, Bochum | small flat with 1 to 2 rooms | €480 to €1,100 |
+
+We read these pages on 1 January 2027. Prices with "from" are for the smallest job, and each mover sets its own price. So ask several: [how to get moving quotes](guide:angebote).
+
+How to make a small move cheaper:
+
+- **Give several days.** Your load is then more likely to fit into a trip that takes place anyway.
+- **Share a van.** On long routes, a [shared van](guide:beiladung) pays off.
+- **Carry things yourself.** Ask for a price for the drive only.
 
 ## Work it out yourself
 

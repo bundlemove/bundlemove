@@ -9,8 +9,8 @@ export const CITIES = {
 };
 
 export const text = {
-  title: "Mudanza: presupuestos de empresas cercanas, gratis | Bundlemove",
-  desc: "Bundlemove es una aplicación gratuita para mudanzas pequeñas en todos los países. Busca empresas cercanas y redacta la solicitud para comparar presupuestos.",
+  title: "Mudanzas pequeñas: presupuestos cerca de usted | Bundlemove",
+  desc: "Encuentre empresas de mudanzas cercanas y pida presupuesto para una mudanza pequeña. La aplicación gratuita Bundlemove redacta la solicitud y usted compara.",
   skip: 'Ir al contenido', nav_how: 'Cómo funciona', nav_price: 'Estimar precio', nav_guides: 'Guías',
   h1: "¿Mudanza pequeña? Presupuestos directos de empresas cercanas.",
   lead: "Bundlemove es una aplicación gratuita para mudanzas pequeñas, en todos los países por los que puede circular una furgoneta. Busca empresas de mudanzas cercanas y redacta la solicitud. Usted la envía, habla directamente con las empresas y decide. La solicitud no le compromete a nada.",
@@ -70,6 +70,19 @@ export const text = {
   g_de: 'Mudarse dentro de Alemania',
   g_all: 'Ver todas las guías',
   c_all: 'Mostrar todos los muebles', less: 'Menos', more: 'Más',
+  nr_h: "Cómo encontrar empresas de mudanzas cercanas",
+  nr_b: `Las empresas de mudanzas cercanas se encuentran con Google o Bing, en una web de comparación o con la aplicación Bundlemove. Si se muda a otra ciudad, pregunte también a las empresas de allí.
+
+| Vía | Cómo funciona | Conviene saber |
+| --- | --- | --- |
+| Google o Bing | Buscar «mudanzas pequeñas» y su ciudad y escribir a las empresas una por una | Los primeros resultados suelen ser anuncios |
+| Web de comparación | Rellenar un formulario y las empresas le contactan | Su teléfono puede llegar a varias empresas. [8 webs de Alemania comparadas](guide:vergleich) |
+| Bundlemove | Introducir la mudanza. La aplicación busca empresas en las dos ciudades y redacta la solicitud | Gratis. Las respuestas llegan a su propio correo |
+
+No todas las empresas hacen un viaje por unos pocos muebles. Diga por eso desde el principio cuánto es y qué días le sirven. Lo demás está en [pedir presupuesto de mudanza](guide:angebote).`,
+  t_near: "Cómo encontrar empresas de mudanzas en {town}",
+  cy_find_h: "Cómo encontrar una empresa de mudanzas en {c}",
+  cy_find: ["Las empresas de mudanzas en {c} se encuentran con Google o Bing (busque «Umzugsunternehmen {de}»), en una [web de comparación](guide:vergleich) o con la aplicación Bundlemove. Envíe a todas la misma lista de muebles, plantas y días. [Cómo pedir presupuesto](guide:angebote)","Pregunte también en los alrededores: de {c} a {x} hay solo unos {km} en línea recta.","Diga desde el principio que necesita una zona de prohibido parar. En {c} tiene que solicitarla la empresa de mudanzas."],
   calc_title: 'Calculadora de mudanza: volumen y precio | Bundlemove', calc_desc: 'Calcule el volumen de su mudanza en metros cúbicos y el precio del transporte: elija país, localidades y muebles y vea un precio estimado. Sin registro.', calc_h1: 'Calculadora de mudanza: volumen y precio',
   calc_more: `## ¿Cómo se calcula el volumen y el precio de una mudanza?
 
@@ -328,7 +341,7 @@ Para estos países y territorios no hay cifras fiables con las que calcular: {no
   la_all: "Ver precios estimados de {n} países y territorios",
   cy_link: "Tasas y plazos en {n} ciudades alemanas",
   t_more: "Todo sobre la mudanza en {town}",
-  g_alts: ["Una furgoneta con muebles de varios clientes va de casa en casa","Un sofá, una lámpara y una furgoneta medio cargada","Una furgoneta con muebles ante una barrera de aduana","Una furgoneta con sitio para una lavadora y cajas","Tres columnas comparan una furgoneta, un sofá y cajas","Una casa, una furgoneta y una calculadora","Una casa, una furgoneta y una cuenta con monedas de euro","Una lista con marcas junto a cajas de mudanza","Dos señales de prohibido parar guardan sitio para una furgoneta","Un piano sujeto con correas sobre una plataforma, entre una furgoneta y una escalera","Una lavadora sobre una carretilla","Un frigorífico de pie junto a una furgoneta","Una casa y un formulario firmado","Tres presupuestos uno junto a otro"],
+  g_alts: ["Una furgoneta con muebles de varios clientes va de casa en casa","Un sofá, una lámpara y una furgoneta medio cargada","Una furgoneta con muebles ante una barrera de aduana","Bocadillos con precios junto a una furgoneta con muebles","Una furgoneta con sitio para una lavadora y cajas","Tres columnas comparan una furgoneta, un sofá y cajas","Una casa, una furgoneta y una calculadora","Una casa, una furgoneta y una cuenta con monedas de euro","Una lista con marcas junto a cajas de mudanza","Dos señales de prohibido parar guardan sitio para una furgoneta","Un piano sujeto con correas sobre una plataforma, entre una furgoneta y una escalera","Una lavadora sobre una carretilla","Un frigorífico de pie junto a una furgoneta","Una casa y un formulario firmado","Tres presupuestos uno junto a otro"],
   t_link: "Cómo solicitar una zona de Halteverbot",
   days_m: "{n} días posibles",
   try_h: "Probar la aplicación",
@@ -409,6 +422,74 @@ export const faq = [
 ];
 
 export const guides = {
+angebote: { slug: 'pedir-presupuesto-mudanza', title: 'Pedir presupuesto de mudanza: 6 pasos y un modelo', short: 'Pedir presupuesto de mudanza', desc: 'Cómo pedir presupuestos de mudanza que se puedan comparar: qué escribir, un mensaje para copiar, precio cerrado o por horas y qué debe constar por escrito.',
+  answer: 'Envíe a tres empresas de mudanzas como mínimo la misma lista de muebles, cajas, plantas y días posibles. Pida cada precio por escrito, a ser posible cerrado. Compare primero lo que incluye y después el precio.',
+  faq: [['¿Cuántos presupuestos de mudanza conviene pedir?', 'La oficina alemana de consumo (Verbraucherzentrale) aconseja preguntar a varias empresas. Tres presupuestos son un buen comienzo. Si se muda a otra ciudad, pregunte también a una empresa de allí.'], ['¿Cuesta dinero un presupuesto de mudanza?', 'Normalmente no. En Francia tiene que ser gratuito. En España la empresa puede cobrarlo si usted no lo acepta, y en Estados Unidos puede cobrar por un presupuesto vinculante. Pregúntelo antes.'], ['¿Puede la factura superar el presupuesto?', 'Con un precio cerrado, la empresa asume el trabajo de más si calculó mal. Si cobra por horas, la Verbraucherzentrale considera aún aceptable entre un 15 y un 20 por ciento más.'], ['¿Basta con un presupuesto por teléfono?', 'Como primera orientación, sí. El instituto francés de consumo INC advierte de que los presupuestos por teléfono o internet son solo una estimación. Pida el precio por escrito.']],
+  body: `
+## ¿Cómo se pide un presupuesto de mudanza?
+
+1. **Hacer una lista.** Anote cada mueble y el número de cajas. La [calculadora de mudanzas](page:calc) muestra el volumen.
+2. **Describir el acceso.** Indique la planta, el ascensor y la distancia hasta la furgoneta en las dos direcciones.
+3. **Buscar empresas.** Busque empresas de mudanzas cerca de usted y cerca de la nueva vivienda.
+4. **Enviar lo mismo a todas.** Solo se pueden comparar precios basados en la misma lista.
+5. **Pedir un presupuesto por escrito.** Un precio por teléfono todavía no es un presupuesto.
+6. **Comparar y volver a preguntar.** Mire primero qué incluye y pida después un precio mejor.
+
+## ¿Qué debe decir la solicitud?
+
+| Dato | Ejemplo | Para qué lo necesita la empresa |
+| --- | --- | --- |
+| Lugares | de Valencia a Madrid, con códigos postales | para la distancia y el tiempo de viaje |
+| Muebles y cajas | sofá, cama, lavadora, 10 cajas | para el tamaño de la furgoneta |
+| Planta y ascensor | 3.ª planta sin ascensor, después planta baja | para el tiempo y los ayudantes |
+| Días | entre el 3 y el 10 de marzo | con varios días, su carga encaja mejor en otro viaje |
+| Ayuda | cargar sí, embalar no | si no, falta una parte del precio |
+
+Para un primer precio, la empresa no suele necesitar su nombre, su teléfono ni su dirección exacta.
+
+## Un mensaje para copiar
+
+> Hola, quiero trasladar algunos muebles de Valencia a Madrid. Son un sofá, una cama, una lavadora y 10 cajas. En Valencia es una 3.ª planta sin ascensor y en Madrid una planta baja. Me sirve cualquier día del 3 al 10 de marzo. Le ruego que me indique un precio cerrado con IVA y qué incluye: carga, desmontaje y montaje, aparcamiento y seguro. Muchas gracias.
+
+La aplicación Bundlemove redacta este mensaje con sus datos, en español, inglés, alemán, francés o árabe según el país de la empresa. Para los demás países escribe en inglés.
+
+## ¿Precio cerrado o por horas?
+
+La Verbraucherzentrale recomienda un precio cerrado en la mayoría de los casos. Así conoce el coste de antemano y puede comparar con exactitud. Si la empresa calculó mal, el trabajo de más corre de su cuenta. Para ello, el contrato debe detallar todos los servicios.
+
+Si la empresa cobra por horas, no cuenta solo el precio de la hora. Pregunte cuántas horas y cuántos ayudantes prevé.
+
+## ¿Qué debe constar en el presupuesto?
+
+- **Todos los servicios:** carga, desmontaje y montaje, material de embalaje, elevador exterior y señales de aparcamiento.
+- **El precio total** con impuestos.
+- **Día, lugares y volumen,** o la lista de muebles.
+- **La responsabilidad por daños.** En Alemania suele llegar hasta 620 € por metro cúbico.
+- **Nombre y dirección de la empresa** que realmente hace el viaje.
+
+Si falta algo, pregunte antes de aceptar. Un precio bajo sin la carga a menudo no resulta el más barato.
+
+## ¿Qué reglas hay en otros países?
+
+| País | Regla para los presupuestos |
+| --- | --- |
+| Francia | El presupuesto por escrito es obligatorio y gratuito. Solo hay costes extra si usted acepta un cambio |
+| España | La empresa debe presentar antes un presupuesto por escrito. Si usted no lo acepta, puede cobrarlo |
+| Estados Unidos, entre estados | El presupuesto por escrito es obligatorio. Si no es vinculante, usted paga en la entrega como máximo el 110 por ciento y el resto más tarde |
+| Australia, Nueva Gales del Sur | La administración aconseja pedir siempre un presupuesto por escrito y detallado |
+
+En Estados Unidos, la empresa mira antes sus cosas, en persona o por vídeo, salvo que usted renuncie por escrito.
+
+## ¿Cuándo conviene pedir presupuestos?
+
+Pregunte en cuanto conozca la nueva dirección y la fecha aproximada. La web alemana Umzug-365 aconseja hacerlo de 1 a 3 meses antes de la mudanza. Con una carga pequeña y varios días posibles, a veces también funciona más tarde.
+
+## ¿Cómo ayuda Bundlemove?
+
+Bundlemove es nuestra aplicación gratuita para mudanzas pequeñas. [[Busca empresas cercanas, redacta la solicitud y pone las respuestas una al lado de otra. La solicitud la envía usted, o su asistente de IA desde su correo.||Usted envía una solicitud sin nombre ni dirección, y Bundlemove pregunta a empresas de mudanzas.]] Cada precio de la aplicación viene de una empresa de mudanzas. El contrato lo firma usted directamente con ella.
+
+Si se muda en Alemania y prefiere una web, lea [Comparar empresas de mudanzas en Alemania](guide:vergleich). Los precios medios están en [cuánto cuesta una mudanza en Alemania](guide:umzugskosten).
+` },
 guenstig: { slug: 'mudanzas-baratas', title: 'Mudanzas baratas: cómo trasladar pocos muebles', short: 'Mudanzas baratas', desc: 'Mudanza compartida, conductor con furgoneta, alquiler o palés: qué es más barato para pocos muebles, con precios publicados en seis países.',
     answer: 'Para pocos muebles y una distancia larga, compartir furgoneta suele ser lo más barato si sus fechas son flexibles. En la misma ciudad suele convenir más un conductor con furgoneta que cobra por horas. Alquilar compensa si tiene ayuda y conduce usted.',
     faq: [['¿Cuál es la forma más barata de trasladar un sofá?', 'En la misma ciudad, pida un conductor con furgoneta y pague por horas. A otra ciudad, pida una carga compartida. Según Sirelo, las mudanzas compartidas dentro de España suelen costar entre 400 y 900 euros.'],
@@ -692,9 +773,9 @@ Una empresa trae su propio equipo y lo lleva todo en un solo día. ImmoScout24 i
 - **Una vivienda de tres habitaciones a final de mes:** empresa de mudanzas, reservada con tiempo.
 ` },
 
-umzugskosten: { slug: 'cuanto-cuesta-mudanza-alemania', title: '¿Cuánto cuesta una mudanza en Alemania? Precios por tamaño', short: 'Cuánto cuesta una mudanza', desc: 'Precios de mudanza en Alemania según el tamaño de la vivienda: tablas de Sparkasse e ImmoScout24, una fórmula sencilla, gastos olvidados y qué puede deducir.',
+umzugskosten: { slug: 'cuanto-cuesta-mudanza-alemania', title: '¿Cuánto cuesta una mudanza en Alemania? Precios por tamaño', short: 'Cuánto cuesta una mudanza', desc: 'Precios de mudanza en Alemania según el tamaño y para mudanzas pequeñas: tablas, una fórmula sencilla, gastos olvidados y qué puede deducir, con fuentes.',
   answer: 'Con una empresa de mudanzas, el transporte de una vivienda de unos 60 m² cuesta aproximadamente de 700 a 1.200 € dentro de una ciudad y de 1.000 a 2.400 € para más de 600 km. Son valores medios publicados por las cajas de ahorros alemanas (Sparkasse). A menudo se suman el embalaje, el montaje y la zona de prohibido estacionar (Halteverbot).',
-  faq: [['¿Cómo se calcula el precio de una mudanza en Alemania?', 'El portal umziehen.de usa una fórmula aproximada: unos 25 € por metro cúbico más unos 80 céntimos por kilómetro. En una vivienda de 60 m² hay unos 20 m³.'], ['¿Puedo deducir los gastos de mudanza en Alemania?', 'Si se muda por trabajo, hay un importe fijo de 964 € para una persona y 643 € por cada persona más del hogar. En una mudanza privada, el 20 por ciento de la mano de obra se resta directamente del impuesto, hasta 4.000 € al año.'], ['¿Tengo que pagar por transferencia?', 'Para la reducción fiscal de una mudanza privada, sí. La oficina de impuestos (Finanzamt) exige una factura y un pago a la cuenta de la empresa.']],
+  faq: [['¿Cuánto cuesta una minimudanza (Mini-Umzug)?', 'Para muebles sueltos o pocas cajas, empresas de Berlín y Bochum anuncian precios desde 199 y desde 290 €. La web Umzug-365 indica una media de 150 a 350 € para una vivienda de 1 habitación, hasta 50 km.'], ['¿Cómo se calcula el precio de una mudanza en Alemania?', 'El portal umziehen.de usa una fórmula aproximada: unos 25 € por metro cúbico más unos 80 céntimos por kilómetro. En una vivienda de 60 m² hay unos 20 m³.'], ['¿Puedo deducir los gastos de mudanza en Alemania?', 'Si se muda por trabajo, hay un importe fijo de 964 € para una persona y 643 € por cada persona más del hogar. En una mudanza privada, el 20 por ciento de la mano de obra se resta directamente del impuesto, hasta 4.000 € al año.'], ['¿Tengo que pagar por transferencia?', 'Para la reducción fiscal de una mudanza privada, sí. La oficina de impuestos (Finanzamt) exige una factura y un pago a la cuenta de la empresa.']],
   body: `
 ## ¿Cuánto cuesta una mudanza en Alemania según el tamaño?
 
@@ -717,6 +798,27 @@ Si la empresa también embala y desembala, cuesta más. ImmoScout24 indica estas
 | unos 65 m² | de 1.287 a 2.160 € |
 | unos 90 m² | de 1.730 a 2.820 € |
 | unos 120 m² | de 2.250 a 3.580 € |
+
+## ¿Cuánto cuesta una mudanza pequeña en Alemania?
+
+Una mudanza pequeña y cercana cuesta en Alemania unos 150 a 1.100 €, según las fuentes de la tabla, y un solo mueble puede costar menos. Se trata de algunos muebles, una habitación de piso compartido o una vivienda pequeña. Los precios varían mucho:
+
+| Fuente | Qué se transporta | Precio |
+| --- | --- | --- |
+| Umzug-365, media hasta 50 km | un mueble | de 18 a 80 € |
+| Umzug-365, media hasta 50 km | vivienda de 1 habitación | de 150 a 350 € |
+| Umzug-Berlin.de, Berlín | muebles sueltos, pocas cajas | desde 199 € |
+| Movehaus, Bochum | de 1 a 3 muebles | desde 290 € |
+| Movehaus, Bochum | una habitación con pocas cosas | desde 390 € |
+| Movehaus, Bochum | vivienda pequeña de 1 a 2 habitaciones | de 480 a 1.100 € |
+
+Leímos estas páginas el 1 de enero de 2027. Los precios con «desde» valen para el encargo más pequeño, y cada empresa fija su propio precio. Por eso conviene preguntar a varias: [cómo pedir presupuesto](guide:angebote).
+
+Así sale más barata:
+
+- **Indique varios días.** Su carga encaja entonces mejor en un viaje que ya está previsto.
+- **Comparta la furgoneta.** En trayectos largos compensa la [carga compartida](guide:beiladung).
+- **Cargue usted mismo.** Pregunte por un precio solo para el viaje.
 
 ## Calcúlelo usted mismo
 

@@ -7,8 +7,8 @@ export const CITIES = {
 };
 
 export const text = {
-  title: "Déménagement : devis de déménageurs proches, gratuit | Bundlemove",
-  desc: "Bundlemove est une application gratuite pour les petits déménagements dans tous les pays. Elle trouve des déménageurs près de chez vous et rédige la demande.",
+  title: "Petit déménagement : devis de déménageurs proches | Bundlemove",
+  desc: "Trouvez un déménageur près de chez vous et demandez un devis pour un petit déménagement. L’application gratuite Bundlemove rédige la demande, vous comparez.",
   skip: "Aller au contenu",
   nav_how: "Comment ça marche",
   nav_price: "Estimer le prix",
@@ -97,6 +97,19 @@ export const text = {
   c_all: "Afficher tous les meubles",
   less: "Moins",
   more: "Plus",
+  nr_h: "Trouver un déménageur près de chez vous",
+  nr_b: `Vous trouverez un déménageur près de chez vous avec Google ou Bing, sur un site de comparaison ou avec l’application Bundlemove. Si vous changez de ville, demandez aussi aux entreprises de votre nouvelle ville.
+
+| Moyen | Comment faire | Bon à savoir |
+| --- | --- | --- |
+| Google ou Bing | Chercher « petit déménagement » et votre ville, puis écrire aux entreprises une par une | Les premiers résultats sont souvent des annonces |
+| Site de comparaison | Remplir un formulaire, puis des entreprises vous contactent | Votre numéro peut être transmis à plusieurs entreprises. [8 sites comparés pour l’Allemagne](guide:vergleich) |
+| Bundlemove | Saisir le déménagement. L’application trouve des entreprises dans les deux villes et rédige la demande | Gratuit. Les réponses arrivent dans votre propre messagerie |
+
+Toutes les entreprises ne se déplacent pas pour quelques meubles. Indiquez donc tout de suite le volume et les jours possibles. Le reste est expliqué dans [demander un devis de déménagement](guide:angebote).`,
+  t_near: "Trouver un déménageur à {town}",
+  cy_find_h: "Trouver un déménageur à {c}",
+  cy_find: ["Vous trouverez un déménageur à {c} avec Google ou Bing (cherchez « Umzugsunternehmen {de} »), sur un [site de comparaison](guide:vergleich) ou avec l’application Bundlemove. Envoyez à tous la même liste de meubles, d’étages et de jours. [Comment demander un devis](guide:angebote)","Demandez aussi aux entreprises voisines : entre {c} et {x}, il n’y a qu’environ {km} à vol d’oiseau.","Dites tout de suite qu’il vous faut une zone de stationnement interdit. À {c}, c’est l’entreprise de déménagement qui doit la demander."],
   calc_title: 'Calculateur de volume et prix de déménagement | Bundlemove',
   calc_desc: 'Calculez votre volume de déménagement en m³ et le coût du transport : choisissez pays, villes et meubles, voyez un prix estimé. Sans inscription.',
   calc_h1: "Calculateur de déménagement : volume et prix",
@@ -310,7 +323,7 @@ Pour ces pays et territoires, il n’y a pas de chiffres fiables pour calculer :
   la_all: "Voir les prix estimés de {n} pays et territoires",
   cy_link: "Tarifs et délais dans {n} villes allemandes",
   t_more: "Tout sur le déménagement à {town}",
-  g_alts: ["Un camion avec les meubles de plusieurs clients va de maison en maison","Un canapé, une lampe et un camion en partie chargé","Un camion avec des meubles devant une barrière de douane","Un camion avec de la place pour un lave-linge et des cartons","Trois colonnes comparent un camion, un canapé et des cartons","Une maison, un camion et une calculatrice","Une maison, un camion et un décompte avec des pièces en euros","Une liste avec des cases cochées à côté de cartons","Deux panneaux d’arrêt interdit gardent une place pour un camion","Un piano sanglé sur un chariot entre un camion et un escalier","Un lave-linge sur un chariot","Un réfrigérateur debout à côté d’un camion","Une maison et un formulaire signé","Trois devis côte à côte"],
+  g_alts: ["Un camion avec les meubles de plusieurs clients va de maison en maison","Un canapé, une lampe et un camion en partie chargé","Un camion avec des meubles devant une barrière de douane","Des bulles avec des prix à côté d’un camion chargé de meubles","Un camion avec de la place pour un lave-linge et des cartons","Trois colonnes comparent un camion, un canapé et des cartons","Une maison, un camion et une calculatrice","Une maison, un camion et un décompte avec des pièces en euros","Une liste avec des cases cochées à côté de cartons","Deux panneaux d’arrêt interdit gardent une place pour un camion","Un piano sanglé sur un chariot entre un camion et un escalier","Un lave-linge sur un chariot","Un réfrigérateur debout à côté d’un camion","Une maison et un formulaire signé","Trois devis côte à côte"],
   t_link: "Comment demander une zone de Halteverbot",
   days_m: "possible sur {n} jours",
   try_h: "Essayer l’appli",
@@ -371,6 +384,74 @@ export const faq = [
 ];
 
 export const guides = {
+angebote: { slug: 'demander-devis-demenagement', title: 'Demander un devis de déménagement : 6 étapes et un modèle', short: 'Demander un devis de déménagement', desc: 'Comment demander des devis de déménagement comparables : quoi écrire, un modèle de message à copier, prix fixe ou tarif horaire et ce que le devis doit dire.',
+  answer: 'Envoyez à au moins trois déménageurs la même liste de meubles, de cartons, d’étages et de jours possibles. Demandez chaque prix par écrit, si possible un prix fixe. Comparez d’abord ce qui est compris, puis le prix.',
+  faq: [['Combien de devis de déménagement faut-il demander ?', 'Le centre allemand de conseil aux consommateurs (Verbraucherzentrale) recommande de demander à plusieurs entreprises. Trois devis sont un bon début. Si vous changez de ville, demandez aussi à un déménageur sur place.'], ['Un devis de déménagement est-il payant ?', 'En général, non. En France, il doit être gratuit. En Espagne, l’entreprise peut le facturer si vous le refusez, et aux États-Unis un devis ferme peut être payant. Demandez-le avant.'], ['La facture peut-elle dépasser le devis ?', 'Avec un prix fixe, l’entreprise supporte le travail en plus si elle s’est trompée dans ses calculs. Avec un tarif horaire, la Verbraucherzentrale juge encore acceptable un supplément de 15 à 20 %.'], ['Un devis par téléphone suffit-il ?', 'Pour une première idée, oui. L’Institut national de la consommation (INC) prévient que les devis par téléphone ou par Internet ne sont qu’une estimation. Demandez le prix par écrit.']],
+  body: `
+## Comment demander un devis de déménagement ?
+
+1. **Faire une liste.** Notez chaque meuble et le nombre de cartons. Le [calculateur de déménagement](page:calc) indique le volume.
+2. **Décrire l’accès.** Donnez l’étage, l’ascenseur et la distance jusqu’au camion pour les deux adresses.
+3. **Chercher des déménageurs.** Cherchez près de chez vous et près de votre nouveau logement.
+4. **Envoyer la même demande à tous.** On ne peut comparer que des prix établis sur la même liste.
+5. **Demander un devis écrit.** Un prix donné au téléphone n’est pas encore un devis.
+6. **Comparer et redemander.** Vérifiez d’abord ce qui est compris, puis demandez un meilleur prix.
+
+## Que faut-il écrire dans la demande ?
+
+| Information | Exemple | Pourquoi l’entreprise en a besoin |
+| --- | --- | --- |
+| Lieux | de Lyon à Paris, avec les codes postaux | pour la distance et le temps de route |
+| Meubles et cartons | canapé, lit, lave-linge, 10 cartons | pour la taille du camion |
+| Étage et ascenseur | 3e étage sans ascenseur, puis rez-de-chaussée | pour le temps et le nombre de personnes |
+| Jours | entre le 3 et le 10 mars | avec plusieurs jours, votre chargement s’ajoute plus facilement à un autre trajet |
+| Aide | portage oui, emballage non | sinon il manque un poste dans le prix |
+
+Pour un premier prix, l’entreprise n’a en général pas besoin de votre nom, de votre téléphone ni de votre adresse exacte.
+
+## Modèle de message à copier
+
+> Bonjour, je souhaite faire transporter quelques meubles de Lyon à Paris. Il s’agit d’un canapé, d’un lit, d’un lave-linge et de 10 cartons. À Lyon, c’est au 3e étage sans ascenseur, à Paris au rez-de-chaussée. Tous les jours du 3 au 10 mars conviennent. Merci de m’indiquer un prix fixe TTC et ce qu’il comprend : portage, démontage et remontage, stationnement et assurance. Merci d’avance.
+
+L’application Bundlemove rédige ce message à partir de vos indications, en français, anglais, allemand, espagnol ou arabe selon le pays de l’entreprise. Pour tous les autres pays, elle écrit en anglais.
+
+## Prix fixe ou tarif horaire ?
+
+La Verbraucherzentrale recommande un prix fixe dans la plupart des cas. Vous connaissez le coût à l’avance et pouvez comparer précisément. Si l’entreprise s’est trompée dans ses calculs, le travail en plus est à sa charge. Pour cela, le contrat doit détailler chaque prestation.
+
+Si l’entreprise facture à l’heure, le tarif horaire ne suffit pas. Demandez combien d’heures et combien de personnes elle prévoit.
+
+## Que doit contenir un devis écrit ?
+
+- **Toutes les prestations :** portage, démontage et remontage, matériel d’emballage, monte-meubles et panneaux de stationnement.
+- **Le prix total** taxes comprises.
+- **Le jour, les lieux et le volume,** ou la liste des meubles.
+- **La responsabilité en cas de dommages.** En Allemagne, elle va en général jusqu’à 620 € par mètre cube.
+- **Le nom et l’adresse de l’entreprise** qui fait réellement le trajet.
+
+S’il manque un point, posez la question avant d’accepter. Un prix bas sans portage n’est souvent pas le moins cher à la fin.
+
+## Quelles règles dans les différents pays ?
+
+| Pays | Règle pour les devis |
+| --- | --- |
+| France | Le devis écrit est obligatoire et gratuit. Des frais en plus ne sont possibles que si vous acceptez une modification |
+| Espagne | L’entreprise doit d’abord remettre un devis écrit. Si vous le refusez, elle peut le facturer |
+| États-Unis, d’un État à l’autre | Un devis écrit est obligatoire. S’il n’est pas ferme, vous payez au plus 110 % à la livraison et le reste plus tard |
+| Australie, Nouvelle-Galles du Sud | L’administration conseille de toujours demander un devis écrit et détaillé |
+
+Aux États-Unis, l’entreprise regarde d’abord vos affaires, sur place ou en vidéo, sauf si vous y renoncez par écrit.
+
+## Quand demander des devis ?
+
+Demandez dès que vous connaissez la nouvelle adresse et la date approximative. Le site allemand Umzug-365 conseille de s’y prendre 1 à 3 mois avant le déménagement. Avec un petit chargement et plusieurs jours possibles, c’est parfois encore faisable plus tard.
+
+## Comment Bundlemove vous aide-t-il ?
+
+Bundlemove est notre application gratuite pour les petits déménagements. [[Elle trouve des déménageurs près de chez vous, rédige la demande et présente les réponses côte à côte. Vous envoyez la demande vous-même, ou votre assistant IA le fait depuis votre messagerie.||Vous envoyez une demande sans nom ni adresse, et Bundlemove interroge des entreprises de déménagement.]] Chaque prix affiché dans l’application vient d’un déménageur. Vous signez le contrat directement avec lui.
+
+Vous déménagez en Allemagne et préférez un site web ? Lisez [Comparer les déménageurs en Allemagne](guide:vergleich). Les prix moyens se trouvent dans [Prix d’un déménagement en Allemagne](guide:umzugskosten).
+` },
 guenstig: { slug: 'demenagement-pas-cher', title: 'Déménagement pas cher : transporter quelques meubles', short: 'Déménagement pas cher', desc: 'Groupage, chauffeur avec camionnette, location ou palettes : la solution la moins chère pour quelques meubles, avec des prix publiés dans six pays.',
     answer: 'Pour quelques meubles sur une longue distance, le transport groupé est souvent le moins cher si vos dates sont souples. Dans la même ville, un chauffeur avec camionnette payé à l’heure convient mieux en général. La location vaut la peine si vous avez de l’aide et conduisez vous-même.',
     faq: [['Comment transporter un canapé pour le moins cher ?', 'Dans la même ville, demandez un chauffeur avec camionnette et payez à l’heure. Vers une autre ville, demandez un transport groupé. Selon le portail Mon Meilleur Déménageur, il coûte en général 25 à 40 % de moins qu’un camion pour vous seul.'],
@@ -654,9 +735,9 @@ L’entreprise vient avec sa propre équipe et livre tout en une journée. ImmoS
 - **Un trois-pièces à la fin du mois :** une entreprise de déménagement, réservée tôt.
 ` },
 
-umzugskosten: { slug: 'prix-demenagement-allemagne', title: 'Combien coûte un déménagement en Allemagne ? Prix par surface', short: 'Prix d’un déménagement en Allemagne', desc: 'Prix d’un déménagement en Allemagne selon la surface : tableaux de la Sparkasse et d’ImmoScout24, formule simple, frais oubliés et déductions fiscales.',
+umzugskosten: { slug: 'prix-demenagement-allemagne', title: 'Combien coûte un déménagement en Allemagne ? Prix par surface', short: 'Prix d’un déménagement en Allemagne', desc: 'Prix d’un déménagement en Allemagne selon la surface et pour un petit déménagement : tableaux, formule simple, frais oubliés et impôts, avec les sources.',
   answer: 'Avec une entreprise de déménagement, le transport pour un logement d’environ 60 m² coûte à peu près 700 à 1 200 € dans une même ville et 1 000 à 2 400 € pour plus de 600 km. Ce sont des moyennes publiées par les caisses d’épargne allemandes (Sparkasse). L’emballage, le montage et la réservation du stationnement s’y ajoutent souvent.',
-  faq: [['Comment calcule-t-on le prix d’un déménagement en Allemagne ?', 'Le portail umziehen.de donne une formule approximative : environ 25 € par mètre cube, plus environ 80 centimes par kilomètre. Un logement de 60 m² contient environ 20 m³.'], ['Peut-on déduire un déménagement des impôts en Allemagne ?', 'Pour un déménagement professionnel, il existe un forfait de 964 € pour une personne et de 643 € pour chaque autre personne du foyer. Pour un déménagement privé, 20 % des frais de main-d’œuvre sont déduits directement de l’impôt, jusqu’à 4 000 € par an.'], ['Faut-il payer par virement ?', 'Pour la réduction d’impôt liée à un déménagement privé, oui. Le fisc demande une facture et un paiement sur le compte de l’entreprise.']],
+  faq: [['Combien coûte un mini-déménagement (Mini-Umzug) ?', 'Pour quelques meubles ou cartons, des entreprises de Berlin et de Bochum annoncent des prix à partir de 199 et de 290 €. Le site Umzug-365 indique en moyenne 150 à 350 € pour un logement de 1 pièce, jusqu’à 50 km.'], ['Comment calcule-t-on le prix d’un déménagement en Allemagne ?', 'Le portail umziehen.de donne une formule approximative : environ 25 € par mètre cube, plus environ 80 centimes par kilomètre. Un logement de 60 m² contient environ 20 m³.'], ['Peut-on déduire un déménagement des impôts en Allemagne ?', 'Pour un déménagement professionnel, il existe un forfait de 964 € pour une personne et de 643 € pour chaque autre personne du foyer. Pour un déménagement privé, 20 % des frais de main-d’œuvre sont déduits directement de l’impôt, jusqu’à 4 000 € par an.'], ['Faut-il payer par virement ?', 'Pour la réduction d’impôt liée à un déménagement privé, oui. Le fisc demande une facture et un paiement sur le compte de l’entreprise.']],
   body: `
 ## Combien coûte un déménagement en Allemagne selon la surface ?
 
@@ -679,6 +760,27 @@ Si l’entreprise emballe et déballe aussi, c’est plus cher. ImmoScout24 donn
 | environ 65 m² | 1 287 à 2 160 € |
 | environ 90 m² | 1 730 à 2 820 € |
 | environ 120 m² | 2 250 à 3 580 € |
+
+## Combien coûte un petit déménagement en Allemagne ?
+
+Un petit déménagement à proximité coûte en Allemagne environ 150 à 1 100 €, selon les sources du tableau, et un seul meuble peut coûter moins. Il s’agit de quelques meubles, d’une chambre en colocation ou d’un petit logement. Les prix varient beaucoup :
+
+| Source | Ce qui est transporté | Prix |
+| --- | --- | --- |
+| Umzug-365, moyenne jusqu’à 50 km | un meuble | 18 à 80 € |
+| Umzug-365, moyenne jusqu’à 50 km | logement d’une pièce | 150 à 350 € |
+| Umzug-Berlin.de, Berlin | quelques meubles ou cartons | à partir de 199 € |
+| Movehaus, Bochum | 1 à 3 meubles | à partir de 290 € |
+| Movehaus, Bochum | une chambre peu meublée | à partir de 390 € |
+| Movehaus, Bochum | petit logement de 1 à 2 pièces | 480 à 1 100 € |
+
+Nous avons lu ces pages le 1er janvier 2027. Les prix « à partir de » valent pour la plus petite commande, et chaque entreprise fixe son propre prix. Demandez-en donc plusieurs : [comment demander un devis](guide:angebote).
+
+Pour payer moins :
+
+- **Proposez plusieurs jours.** Votre chargement s’ajoute alors plus facilement à un trajet déjà prévu.
+- **Partagez le camion.** Sur les longues distances, le [transport groupé](guide:beiladung) est avantageux.
+- **Portez vous-même.** Demandez un prix pour le trajet seul.
 
 ## Faites le calcul vous-même
 

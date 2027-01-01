@@ -41,7 +41,7 @@ The device is more exact than an address. If it is sure to within a kilometre an
 
 A start town entered in the calculator counts as well. Another country can be chosen below the map. Without a town the page keeps its general text.
 
-`robots.txt` keeps crawlers from `country.php`. Google would otherwise read the page for the town of its own computers. So search engines know the general start page only. For searches with a town in them there are the city pages.
+`robots.txt` keeps crawlers from `country.php`. Google would otherwise read the page for the town of its own computers. Their own clock is ignored as well: when `country.php` does not answer, the page keeps the example country of its language. Google reads every page with the clock of California, and the German page would otherwise show American trips and dollars. So search engines know the general start page only. For searches with a town in them there are the city pages.
 
 The town arrives a moment after the page, so its place is kept free from the start (`.hold` in `site/site.css`), and `early.js` decides before the first drawing whether to offer another language. Fonts are asked for early, and one that comes late is not used on that page. Otherwise the page jumps, which Google counts against it. `tests/city.test.mjs` measures it.
 
@@ -49,7 +49,7 @@ DB-IP publishes a new table every month. Download the City Lite CSV from https:/
 
 ## City pages
 
-`site/cities.json` has one line for each German city whose fee or deadline for a parking zone we could check. One function, `cityPage` in `scripts/build-site.mjs`, writes the page for every line in five languages: prices from there, fee and deadline, bulky waste, low emission zone, cities nearby. `cityIndex` writes the table of all cities. To add a city, add a line.
+`site/cities.json` has one line for each German city whose fee or deadline for a parking zone we could check. One function, `cityPage` in `scripts/build-site.mjs`, writes the page for every line in five languages: prices from there, fee and deadline, bulky waste, low emission zone, how to find a mover, cities nearby. `cityIndex` writes the table of all cities. To add a city, add a line.
 
 - Every figure comes from the city, its waste service, the state portal or the Umweltbundesamt, with the address of the page and a quote from it. No quote, no figure. What we could not check is left out, and the page says "ask the city".
 - Do not make a page for a city without such facts. Pages that differ only in the name of the town are against the rules of the search engines and help nobody.

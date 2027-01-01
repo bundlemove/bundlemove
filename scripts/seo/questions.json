@@ -34,5 +34,10 @@
   { "lang": "en", "country": "AU", "question": "backloading", "page": "/guides/shared-moving-van/", "volume": 390 },
   { "lang": "fr", "country": "FR", "question": "déménagement pas cher", "page": "/fr/guides/demenagement-pas-cher/", "volume": 4400 },
   { "lang": "es", "country": "ES", "question": "mudanzas baratas", "page": "/es/guias/mudanzas-baratas/", "volume": 720 },
-  { "lang": "ar", "country": "SA", "question": "نقل عفش", "page": "/ar/guides/cheapest-way-to-move-furniture/", "volume": 40500 }
+  { "lang": "ar", "country": "SA", "question": "نقل عفش", "page": "/ar/guides/cheapest-way-to-move-furniture/", "volume": 40500 },
+  { "lang": "de", "question": "umzugsangebote einholen", "page": "/de/ratgeber/umzugsangebote-einholen/", "volume": 70 },
+  { "lang": "de", "question": "umzugsunternehmen in der nähe", "page": "/de/", "volume": 8100 },
+  { "lang": "de", "question": "kleiner umzug kosten", "page": "/de/ratgeber/was-kostet-ein-umzug/", "volume": 90 },
+  { "lang": "en", "question": "get moving quotes", "page": "/guides/how-to-get-moving-quotes/", "volume": 210 },
+  { "lang": "en", "question": "small movers", "page": "/", "volume": 1000 }
 ]

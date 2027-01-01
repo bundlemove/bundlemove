@@ -2,6 +2,11 @@
 
 ## Website, 1 January 2027
 
+- New guide in five languages: how to get moving quotes, with six steps, a message to copy and the rules for quotes in France, Spain, the USA and Australia
+- The guide to moving costs has a section on small moves, with the prices of four German sources
+- The start page says how to find small movers nearby, with the visitor's town in the heading. City pages have a section on finding a mover there
+- Titles and descriptions say "small moves" and "movers near you"
+- A search engine that may not look up its own country now sees the country and currency a page starts with. With a clock in California it used to get dollars and American towns on the German and French pages
 - Every price the website calculates is marked as a rough estimate that can be wrong, at the calculator and above every table. Each mover sets its own price
 
 ## 0.1.10, 1 January 2027

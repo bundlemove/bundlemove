@@ -23,7 +23,8 @@ export function choose(cc) { remember('country', cc); remember('town', null); se
 /** A town entered as the start in the calculator. The browser remembers it if it may. */
 export function live(cc, town) { remember('country', cc); remember('town', town.n); settle(cc, town, 'typed'); }
 
-const server = get('country.php').catch(() => ({})), zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+/** `refused`: the lookup did not answer. That is a search engine, which robots.txt keeps away from it, or a copy of this page without the lookup. */
+const server = get('country.php').catch(() => ({ refused: true })), zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 /** The place the device reports, or null after a no or when it is off by more than 25 km. "exact" is within one kilometre. The coordinates stay in the browser and are not kept. */
 const device = new Promise((ok) => { if (navigator.geolocation) navigator.geolocation.getCurrentPosition(({ coords: c }) => ok(c.accuracy < 25000 ? { at: [c.latitude, c.longitude], exact: c.accuracy <= 1000 } : null), () => ok(null), { timeout: 15000, maximumAge: 600000 }); else ok(null); });
 /** Whether the browser may answer without asking. Then the page waits for it a moment instead of showing another town first. */
@@ -31,7 +32,10 @@ const allowed = navigator.permissions ? navigator.permissions.query({ name: 'geo
 export const visitor = (async () => {
   const w = await world, known = (c) => (w.countries[c] ? c : '');
   const slow = new Promise((r) => { setTimeout(r, 2500, {}); });
-  return known(recall('country')) || sure(zone, navigator.languages, w) || countryFor(zone, (await Promise.race([server, slow])).country, navigator.languages, w) || document.documentElement.dataset.country;
+  const chosen = known(recall('country')) || sure(zone, navigator.languages, w); if (chosen) return chosen;
+  // A search engine's own clock says nothing about its readers: Google reads every page with the clock of California. It keeps the example country of the page.
+  const { country, refused } = await Promise.race([server, slow]);
+  return (!refused && countryFor(zone, country, navigator.languages, w)) || document.documentElement.dataset.country;
 })();
 const said = () => now && ['chosen', 'typed'].includes(now.how);
 /** Done when the device's place is on the page, or at once after a no. */

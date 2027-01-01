@@ -15,7 +15,9 @@ import { checklistPdf } from './pdf.mjs';
 import { estimate as quote, tripKm, start, writer, townOf, nameOf } from '../site/estimate.js';
 import { CHECKED } from '../site/guides.mjs';
 /** The day the pages below last got a new text. The guides and cities count from the day their facts were checked. */
-const EDITED = '2027-01-01', REWRITTEN = new Set(['home', 'how', 'about', 'lands', 'calc', 'privacy']);
+const EDITED = '2027-01-01', REWRITTEN = new Set(['home', 'how', 'about', 'lands', 'calc', 'privacy', 'guides', 'angebote', 'umzugskosten']);
+/** The day a page got its present text. City pages have the id cy-<number>. */
+const dated = (id) => (REWRITTEN.has(id) || id.startsWith('cy-') ? EDITED : CHECKED);
 import { INDEXNOW } from './indexnow.mjs';
 import { L, LANG, texts, guides, faq, city, item, room, country, app as inApp, HUB } from '../site/langs.mjs';
 import { ROUTES, endsOf, pair } from '../site/routes.mjs';
@@ -65,7 +67,7 @@ const pieceTable = (l) => [...estMd(l), `| ${LANG[l].route} | ${PIECES.map((id) 
 const volumeTable = (l) => { const it = ['sofa3', 'bed', 'wardrobe_l', 'desk', 'bookcase', 'washer', 'fridge', 'bicycle'].map((id) => catalog.items.find((i) => i.id === id)); const ft = l === 'en', row = (n, m3) => `| ${n} | ${num(l, m3)} ${LANG[l].m3} |${ft ? ` ${num(l, Math.round(m3 * 353.147) / 10)} |` : ''}`; return [`| ${LANG[l].item} | ${LANG[l].vol} |${ft ? ' Cubic feet |' : ''}`, `| --- | --- |${ft ? ' --- |' : ''}`, ...it.map((i) => row(item(l, i), i.m3)), row(LANG[l].box, catalog.box_m3)].join('\n'); };
 /** Routes around the world, each in the money and units of its country. */
 const worldTable = (l) => [...estMd(l), `| ${LANG[l].route} | ${texts[l].c_km} | 3 ${LANG[l].m3} | 5 ${LANG[l].m3} |`, '| --- | --- | --- | --- |', ...routes.map((r) => { const f = writer(l, r.cc, WORLD, LANG[l]), m = writer(l, LANG[l].land, WORLD, LANG[l]); return `| ${put(LANG[l].trip, { a: areaName(r.from, l), b: areaName(r.to, l) })} | ${f.way(r.cells[0].km)} | ${r.cells.map((c) => m.range(c)).join(' | ')} |`; })].join('\n');
-const day = (l) => new Date(`${CHECKED}T12:00:00Z`).toLocaleDateString(LANG[l].locale, { day: 'numeric', month: 'long', year: 'numeric' });
+const day = (l, on = CHECKED) => new Date(`${on}T12:00:00Z`).toLocaleDateString(LANG[l].locale, { day: 'numeric', month: 'long', year: 'numeric' });
 
 // ---- READMEs
 const block = (s, key, body) => { const re = new RegExp(`(<!-- ${key} -->\\n)[\\s\\S]*?\\n?(<!-- /${key} -->)`); if (!re.test(s)) throw new Error(`No ${key} block`); return s.replace(re, (_, a, b) => `${a}${body}\n${b}`); };
@@ -236,8 +238,8 @@ function roadMap(l, lines, main, small, text) {
 /** The frame of a page about a city or a route. */
 function placePage(l, id, { title, desc, h1, crumb, about, src, answer, map, body, cls }) {
   const t = (k) => texts[l][k];
-  page(l, id, { title, desc, type: 'article', crumbs: [[t('nav_cities'), SITE + url.cities[l]], [crumb, SITE + url[id][l]]], ld: [{ '@type': 'Article', headline: h1, description: desc, inLanguage: l, datePublished: CHECKED, dateModified: CHECKED, image: `${SITE}images/${social(l)}`, author: { '@id': `${SITE}#org` }, publisher: { '@id': `${SITE}#org` }, mainEntityOfPage: SITE + url[id][l], about, citation: src.map(([u]) => u), speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.answer'] } }], body: `
-<article class="in guide ${cls}"><header class="head"><p class="crumbs"><a href="${to('home', l)}">${t('home')}</a> / <a href="${to('cities', l)}">${t('nav_cities')}</a></p><h1>${esc(h1)}</h1><p class="meta">${t('by')}, ${t('updated').toLowerCase()} <time datetime="${CHECKED}">${day(l)}</time></p></header>
+  page(l, id, { title, desc, type: 'article', crumbs: [[t('nav_cities'), SITE + url.cities[l]], [crumb, SITE + url[id][l]]], ld: [{ '@type': 'Article', headline: h1, description: desc, inLanguage: l, datePublished: CHECKED, dateModified: dated(id), image: `${SITE}images/${social(l)}`, author: { '@id': `${SITE}#org` }, publisher: { '@id': `${SITE}#org` }, mainEntityOfPage: SITE + url[id][l], about, citation: src.map(([u]) => u), speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.answer'] } }], body: `
+<article class="in guide ${cls}"><header class="head"><p class="crumbs"><a href="${to('home', l)}">${t('home')}</a> / <a href="${to('cities', l)}">${t('nav_cities')}</a></p><h1>${esc(h1)}</h1><p class="meta">${t('by')}, ${t('updated').toLowerCase()} <time datetime="${dated(id)}">${day(l, dated(id))}</time></p></header>
 <div class="answer"><h2>${t('short')}</h2><p>${esc(answer)}</p></div>
 ${map}
 <div class="prose">${body}
@@ -270,6 +272,9 @@ function cityPage(l, c) {
   const facts = [[0, fee(l, c.park)], [1, apply(l, c.park)], [2, signs(l, c.park)], ...(c.park.online ? [[3, t('cy_yes')]] : [])];
   const ways = ends.map((b) => { const x = onTheWay(road(b)); return [b, nameOf(a, 'de') < nameOf(b, 'de') ? x : x.reverse()]; }).filter(([, x]) => x.length);
   const near = TOWNS.filter((x) => x !== c).sort((x, y) => tripKm(a, x.town, pricing) - tripKm(a, y.town, pricing)).slice(0, 5);
+  // Movers in the next city come over for a small move, but not from far away.
+  const crow = (x) => Math.hypot((x.at[0] - a.at[0]) * 111.2, (x.at[1] - a.at[1]) * 111.2 * Math.cos((a.at[0] * Math.PI) / 180)), [where, beside, sign] = t('cy_find'), told = (s, v = {}) => smooth(l, put(s, { c: name, de: nameOf(a, 'de'), ...v }));
+  const next = near.map((x) => [x, crow(x.town)]).sort((x, y) => x[1] - y[1])[0], find = [told(where), ...(next[1] <= 45 ? [told(beside, { x: nameOf(next[0].town, l), km: f.way(Math.round(next[1])) })] : []), ...(c.park.firm ? [told(sign)] : [])].join('\n\n');
   placePage(l, c.id, { cls: 'city', title: fit(say('cy_title', { p: eur(l, here) }), 65), desc: fit(say('cy_desc'), 165), h1: say('cy_h1'), crumb: name, about: cityLd(l, a), src: [...sources(l, c), [OSM, t('ro_src')]],
     answer: `${say('cy_answer', { b: nameOf(ends[0], l), near: eur(l, here), far: eur(l, quote(3, a, ends[0], WORLD)) })}${c.park.fee ? ` ${say('cy_answer2', { fee: fee(l, c.park) })}` : ''}`,
     map: roadMap(l, ends.map((b) => road(b).line), [a], ends, say('cy_map')), body: `<h2>${esc(say('cy_price_h'))}</h2><p>${t('cy_price')}</p>${est(l)}${table([LANG[l].route, t('cy_dist'), f.space(3), f.space(5), t('cy_own')], [a, ...ends].map(row))}<p class="tiny">${t('c_note')}</p>
@@ -277,6 +282,7 @@ function cityPage(l, c) {
 <h2>${esc(say('cy_park_h'))}</h2><p>${t('cy_park')}${c.park.firm ? ` ${esc(say('cy_firm'))}` : ''}</p><dl class="facts">${facts.map(([i, v]) => `<div><dt>${t('cy_facts')[i]}</dt><dd>${v}</dd></div>`).join('')}</dl><p><a href="${to('halteverbot', l)}">${t('t_link')}</a></p>
 ${c.bulky ? `<h2>${esc(say('cy_bulk_h'))}</h2><p>${esc(smooth(l, bulkyLong(l, c.bulky, name)))}</p>` : ''}
 ${c.lez ? `<h2>${esc(say('cy_lez_h'))}</h2><p>${t('cy_lez')[c.lez.has ? 0 : 1]}</p>` : ''}
+<h2>${esc(say('cy_find_h'))}</h2>${md(l, find)}
 <h2>${esc(say('cy_share_h'))}</h2>${md(l, say('cy_share'))}
 <h2>${esc(say('cy_via_h'))}</h2><p>${t('cy_via')}</p><ul>${ways.map(([b, x]) => `<li><strong>${esc(smooth(l, put(LANG[l].trip, { a: name, b: nameOf(b, l) })))}:</strong> ${esc(listOf(l, x.map((v) => nameOf(v.town, l))))}</li>`).join('')}</ul>
 <h2>${esc(say('cy_near'))}</h2><p>${t('cy_fees')}</p>${cityLinks(l, near, (x) => fee(l, x.park))}<p><a href="${to('cities', l)}">${t('cy_all')}</a></p>` });
@@ -307,7 +313,7 @@ function howPage(l) {
 }
 /** The words for site/city.js, which fits the first page to the town of the visitor. */
 function townWords(l) {
-  const t = (k) => texts[l][k], { head, park, pages: own } = parkRows(l), words = { more: t('t_more'), pages: own, h1: t('t_h1'), board: t('t_board'), calc: t('t_calc'), city: t('t_h'), prices: t('t_h_all'), park_h: t('t_park'), park_other: t('t_other'), park_link: t('t_link'), park_to: to('halteverbot', l), park_head: head, park, route: LANG[l].route, trip: LANG[l].trip, within: LANG[l].within, rough: t('c_rough'), note: t('c_note'), nofig: t('c_nofig'), unit: { m3: LANG[l].m3, ft3: LANG[l].ft3, km: LANG[l].km, mi: LANG[l].mi, upto: LANG[l].upto } };
+  const t = (k) => texts[l][k], { head, park, pages: own } = parkRows(l), words = { more: t('t_more'), pages: own, h1: t('t_h1'), board: t('t_board'), near: t('t_near'), calc: t('t_calc'), city: t('t_h'), prices: t('t_h_all'), park_h: t('t_park'), park_other: t('t_other'), park_link: t('t_link'), park_to: to('halteverbot', l), park_head: head, park, route: LANG[l].route, trip: LANG[l].trip, within: LANG[l].within, rough: t('c_rough'), note: t('c_note'), nofig: t('c_nofig'), unit: { m3: LANG[l].m3, ft3: LANG[l].ft3, km: LANG[l].km, mi: LANG[l].mi, upto: LANG[l].upto } };
   return `<script type="application/json" id="town-words">${json(words)}</script>`;
 }
 const COMMON = ['sofa3', 'bed', 'mattress', 'wardrobe_l', 'desk', 'drawers', 'washer', 'bicycle'];
@@ -377,6 +383,7 @@ for (const l of L) {
 <script type="application/json" id="scene">${json({ samples: samples(l), map: { ...map, d: undefined }, unit: { m3: LANG[l].m3, ft3: LANG[l].ft3, km: LANG[l].km, mi: LANG[l].mi }, t: Object.fromEntries(keys.map((k) => [k, t(k)])) })}</script>
 <section class="in ${HIDE}" id="city" hidden><h2 data-town="city"></h2>${est(l, ' sub')}<div class="prose wide" id="city-in"></div></section>
 <section class="in" id="price"><h2 data-town="calc">${t('calc_h')}</h2><p class="sub">${t('calc_p')}</p>${calc(l, false)}</section>
+<section class="in prose wide" id="near"><h2 data-town="near">${t('nr_h')}</h2>${md(l, t('nr_b'))}</section>
 <section class="in" id="how"><h2>${t('how_h')}</h2><ol class="steps">${t('how').map(([h, p, i]) => `<li><div><h3>${h}</h3><p>${p}</p></div>${pic(l, i, h)}</li>`).join('')}</ol><p class="note">${t('how_note')}</p><p><a href="${to('how', l)}">${t('how_link')}</a></p></section>
 <section class="in two" id="try"><div class="prose"><h2>${t('try_h')}</h2>${md(l, t('try_p'))}<pre tabindex="0"><code>${esc(`git clone --depth 1 ${GH}.git\ncd ${name}\nnpm run demo`)}</code></pre></div>${HUB ? '' : `<div class="prose"><h2>${t('not_h')}</h2>${md(l, t('not_b'))}</div>`}</section>
 <section class="in prose wide"><h2>${t('cmp_h')}</h2>${md(l, `${t('cmp')}\n\n${t('cmp_src')}`)}</section>
@@ -396,11 +403,11 @@ for (const l of L) {
   for (const [n, g] of guides.entries()) {
     const image = `images/guide-${g.id}.png`, a = g[l], body = md(l, a.body), heads = [...body.matchAll(/<h2 id="(.+?)">(.+?)<\/h2>/g)], answer = fill(l, a.answer), words = `${a.body} ${answer}`.split(/\s+/).length;
     const at = guides.indexOf(g), next = [1, 2, 3].map((k) => guides[(at + k) % guides.length]);
-    const ld = [{ '@type': 'Article', headline: a.title, description: a.desc, inLanguage: l, datePublished: CHECKED, dateModified: CHECKED, image: SITE + image, author: { '@id': `${SITE}#org` }, publisher: { '@id': `${SITE}#org` }, mainEntityOfPage: SITE + url[g.id][l], wordCount: words, ...(g.world ? {} : { contentLocation: { '@type': 'Country', name: 'Germany' } }), citation: g.sources.map(([n, u]) => ({ '@type': 'WebPage', name: n, url: u })), speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.answer'] } }, faqLd(l, a.faq)];
+    const ld = [{ '@type': 'Article', headline: a.title, description: a.desc, inLanguage: l, datePublished: g.id === 'angebote' ? EDITED : CHECKED, dateModified: dated(g.id), image: SITE + image, author: { '@id': `${SITE}#org` }, publisher: { '@id': `${SITE}#org` }, mainEntityOfPage: SITE + url[g.id][l], wordCount: words, ...(g.world ? {} : { contentLocation: { '@type': 'Country', name: 'Germany' } }), citation: g.sources.map(([n, u]) => ({ '@type': 'WebPage', name: n, url: u })), speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.answer'] } }, faqLd(l, a.faq)];
     if (g.howto) { const ol = /<ol>([\s\S]*?)<\/ol>/.exec(body)[1]; ld.push({ '@type': 'HowTo', name: a.title, inLanguage: l, step: [...ol.matchAll(/<li><strong>(.+?)<\/strong> ?([\s\S]*?)<\/li>/g)].map((m, i) => ({ '@type': 'HowToStep', position: i + 1, name: m[1].replace(/\.$/, ''), text: m[2].replace(/<[^>]+>/g, '') })) }); }
     const pdfs = g.check && l !== 'ar'; // the fonts every PDF reader has don't cover Arabic
     page(l, g.id, { title: a.title.length <= 48 ? `${a.title} | Bundlemove` : a.title, desc: a.desc, type: 'article', image, crumbs: [[t('nav_guides'), SITE + url.guides[l]], [a.short, SITE + url[g.id][l]]], ld, body: `
-<article class="in guide${g.check ? ' check' : ''}"><header class="head"><p class="crumbs"><a href="${to('home', l)}">${t('home')}</a> / <a href="${to('guides', l)}">${t('nav_guides')}</a></p><h1>${esc(a.title)}</h1><p class="meta">${t('by')}, ${t('updated').toLowerCase()} <time datetime="${CHECKED}">${day(l)}</time>, ${t('mins').replace('{n}', Math.max(2, Math.round(words / 200)))}</p></header>
+<article class="in guide${g.check ? ' check' : ''}"><header class="head"><p class="crumbs"><a href="${to('home', l)}">${t('home')}</a> / <a href="${to('guides', l)}">${t('nav_guides')}</a></p><h1>${esc(a.title)}</h1><p class="meta">${t('by')}, ${t('updated').toLowerCase()} <time datetime="${dated(g.id)}">${day(l, dated(g.id))}</time>, ${t('mins').replace('{n}', Math.max(2, Math.round(words / 200)))}</p></header>
 <div class="answer"><h2>${t('short')}</h2><p>${esc(answer)}</p></div>
 <img class="pic" src="${BASE}${image}" alt="${esc(t('g_alts')[n])}" width="1200" height="630" decoding="async">
 <nav class="toc" aria-label="${t('toc')}"><h2>${t('toc')}</h2><ol>${heads.map((h) => `<li><a href="#${h[1]}">${h[2]}</a></li>`).join('')}</ol></nav>
@@ -427,7 +434,7 @@ out(`${INDEXNOW}.txt`, INDEXNOW);
 // country.php would show a search engine the page for the town of its own computers; without it, it reads the general page.
 // A crawler reads only the group with its own name, so the owner's rule on AI training stands in every group.
 out('robots.txt', '# Search may use these pages. AI models may not be trained on them. See https://contentsignals.org\n\n' + ['*', 'Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended'].map((a) => `User-agent: ${a}\nContent-Signal: search=yes, ai-train=no\nAllow: /\nDisallow: /country.php\n`).join('\n') + `\nSitemap: ${SITE}sitemap.xml\n`);
-out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${ids.flatMap((id) => L.map((l) => `<url><loc>${SITE}${url[id][l]}</loc><lastmod>${REWRITTEN.has(id) ? EDITED : CHECKED}</lastmod>${L.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITE}${url[id][x]}"/>`).join('')}${guides.some((g) => g.id === id) ? `<image:image><image:loc>${SITE}images/guide-${id}.png</image:loc></image:image>` : ''}</url>`)).join('\n')}\n</urlset>\n`);
+out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${ids.flatMap((id) => L.map((l) => `<url><loc>${SITE}${url[id][l]}</loc><lastmod>${dated(id)}</lastmod>${L.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITE}${url[id][x]}"/>`).join('')}${guides.some((g) => g.id === id) ? `<image:image><image:loc>${SITE}images/guide-${id}.png</image:loc></image:image>` : ''}</url>`)).join('\n')}\n</urlset>\n`);
 for (const l of L) out(`${LANG[l].home}feed.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Bundlemove ${texts[l].nav_guides}</title><link>${SITE}${url.guides[l]}</link><description>${esc(texts[l].guides_desc)}</description><language>${l}</language>${guides.map((g) => `<item><title>${esc(g[l].title)}</title><link>${SITE}${url[g.id][l]}</link><guid>${SITE}${url[g.id][l]}</guid><pubDate>${new Date(CHECKED).toUTCString()}</pubDate><description>${esc(g[l].desc)}</description></item>`).join('')}</channel></rss>\n`);
 const raw = `https://raw.githubusercontent.com/${REPO}/main`;
 const list = (l, some) => some.map((g) => `- [${g[l].title}](${SITE}${url[g.id][l]}): ${fill(l, g[l].answer)}`).join('\n');
