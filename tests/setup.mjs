@@ -8,6 +8,10 @@ import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { unseal } from '../src/seal.mjs';
 
+// No test asks a service on the internet: whether that one answers today says nothing about this code.
+const web = globalThis.fetch;
+globalThis.fetch = async (to, o) => { if (!/^(127\.0\.0\.1|localhost|\[::1\])$/.test(new URL(to?.url || to).hostname)) throw new TypeError('no internet in tests'); return web(to, o); };
+
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'bm-test-'));
 process.env.BUNDLEMOVE_HOME = tmp();

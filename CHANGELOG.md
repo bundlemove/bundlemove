@@ -2,6 +2,8 @@
 
 ## 0.1.7, 1 January 2027
 
+If OpenStreetMap does not answer, `find_movers` now still shows the request and the next step, and you can add a mover yourself.
+
 The service can be watched:
 
 - `GET /hub/v1/health` says whether a service can answer. A scheduled check on GitHub asks the website and the service every 15 minutes and opens an issue if one of them is silent
