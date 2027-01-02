@@ -209,10 +209,11 @@ function draft(m) {
   let mv = m.move, priv = m.private, timer = 0, saving = Promise.resolve();
   for (const s of ['from', 'to']) mv[s].country ||= (s === 'to' && mv.from.country) || homeland;
   const started = !!m.id;
-  // One save at a time: the first one creates the move, and the next must find it.
+  // One save at a time: the first one creates the move, and the next must find it. What changes while
+  // a save is on its way stays as it is; the next save takes it along.
   const push = () => { clearTimeout(timer); timer = setTimeout(flush, 250); };
   const flush = () => { if (timer) { clearTimeout(timer); timer = 0; saving = saving.then(save); } return saving; };
-  const save = async () => { try { const isNew = !m.id, r = await (isNew ? api('POST', '/moves', { move: { ...mv, language: getLang() }, private: priv }) : api('PUT', `/moves/${m.id}`, { move: mv, private: priv })); m = r; if (isNew && location.hash === '#new') history.replaceState(null, '', `#move/${r.id}`); if (f.isConnected) $('#del').hidden = false; mv = { ...r.move, note: mv.note, from: { ...r.move.from, area: mv.from.area || r.move.from.area, country: mv.from.country }, to: { ...r.move.to, area: mv.to.area || r.move.to.area, country: mv.to.country } }; if (f.isConnected && !$('#gaps').hidden) gaps(); mark(); } catch (e) { timer ||= -1; fail(e); } }; // -1: still to be saved, the next step tries again
+  const save = async () => { try { const isNew = !m.id, sent = JSON.stringify(mv), r = await (isNew ? api('POST', '/moves', { move: { ...mv, language: getLang() }, private: priv }) : api('PUT', `/moves/${m.id}`, { move: mv, private: priv })); m = r; if (isNew && location.hash === '#new') history.replaceState(null, '', `#move/${r.id}`); if (f.isConnected) $('#del').hidden = false; if (JSON.stringify(mv) === sent) mv = { ...r.move, note: mv.note, from: { ...r.move.from, area: mv.from.area || r.move.from.area, country: mv.from.country }, to: { ...r.move.to, area: mv.to.area || r.move.to.area, country: mv.to.country } }; if (f.isConnected && !$('#gaps').hidden) gaps(); mark(); } catch (e) { timer ||= -1; fail(e); } }; // -1: still to be saved, the next step tries again
   unsaved = flush;
   // Only after "Continue": what still has to be filled in before it can go out.
   const gaps = () => { const el = $('#gaps'); el.hidden = !m.missing.length; el.innerHTML = put(m.missing.length ? missingList(m) : ''); };

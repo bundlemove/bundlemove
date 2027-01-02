@@ -47,6 +47,14 @@ test('fill in, check, send, bundle, accept, hand over', { skip: !chrome && 'no C
     const boxes = () => p.run("document.querySelector('[data-qty=boxes]').value"), things = () => p.run("document.querySelectorAll('#items [data-dim]').length + '/' + document.querySelectorAll('#items li').length");
     const was = await things(); await enter('moving box'); assert.equal(await boxes(), '12'); await enter('3 Kartons'); assert.equal(await boxes(), '15'); assert.equal(await things(), was);
     await enter('couch'); assert.equal(await things(), was, 'another word for the sofa counts as the sofa');
+    // What changes while a save is on its way stays, on the page and in what is stored. Here the answer waits until it is let go.
+    await new Promise((r) => setTimeout(r, 400)); await p.run("(()=>{const real=window.fetch;window.fetch=async(u,o)=>{const r=await real(u,o);if(o?.method==='PUT'&&!window.__held){window.__held=true;await new Promise((go)=>{window.__go=go});window.fetch=real}return r}})()");
+    await type('[data-qty=boxes]', '11'); await p.until('window.__held');
+    await enter('moving box'); await click('[data-step="0"][data-by="1"]'); await type('[data-end=to] [name=floor]', '2');
+    await p.run('window.__go()'); await new Promise((r) => setTimeout(r, 100)); await enter('3 Kartons'); assert.equal(await boxes(), '15', 'a box added during a save is not lost');
+    await new Promise((r) => setTimeout(r, 900)); const kept = (await me.api('GET', '/moves')).list[0].move;
+    assert.deepEqual([kept.boxes, kept.items[0].qty, kept.to.floor], [15, 3, 2], 'another sofa and the floor stay too');
+    await click('[data-step="0"][data-by="-1"]'); await type('[data-end=to] [name=floor]', '1');
     await type('[data-qty=boxes]', '11'); await click('[data-step="0"][data-by="-1"]');
     await p.until("document.querySelector('#next').classList.contains('main')"); await new Promise((r) => setTimeout(r, 500));
     const own = (await me.api('GET', '/moves')).list; assert.equal(own.length, 1, 'one form, one move'); assert.equal(await p.run('location.hash'), `#move/${own[0].id}`);

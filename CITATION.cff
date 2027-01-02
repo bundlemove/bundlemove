@@ -5,8 +5,8 @@ abstract: Privacy-first app, source available and free for non-commercial use, f
 type: software
 authors:
   - name: Bundlemove contributors
-version: 0.1.10
-date-released: '2027-01-01'
+version: 0.1.11
+date-released: '2027-01-02'
 license: PolyForm-Noncommercial-1.0.0
 repository-code: https://github.com/bundlemove/bundlemove
 keywords: [part load, backloading, groupage, Beiladung, furniture transport, privacy, local-first, MCP]

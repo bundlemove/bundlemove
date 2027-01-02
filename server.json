@@ -3,7 +3,7 @@
   "name": "io.github.bundlemove/bundlemove",
   "title": "Bundlemove",
   "description": "Plan a small move, ask movers near you and compare their prices. Name and street stay with you.",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "websiteUrl": "https://bundlemove.com/",
   "icons": [
     {
@@ -21,8 +21,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/bundlemove/bundlemove/releases/download/v0.1.10/bundlemove.mcpb",
-      "fileSha256": "f3aff930fa9544d7fc59eadff962b474bbaf3d37a953aef37429433a318dceb9",
+      "identifier": "https://github.com/bundlemove/bundlemove/releases/download/v0.1.11/bundlemove.mcpb",
+      "fileSha256": "145f49f7d05c2c9801d5b388511cda8eba5c7121ad3b61bff0d6c9e75155692b",
       "transport": {
         "type": "stdio"
       }

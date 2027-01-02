@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.11, 2 January 2027
+
+- What you change in the form at the very moment it is being saved is no longer lost. Before, a box added in that split second could be missing from the request
+
 ## Website, 1 January 2027
 
 - A blog about one real move, from Berlin to Cologne: why Bundlemove exists, six ways to move without a driver's license, and an invitation to share the van
